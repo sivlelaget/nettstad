@@ -15,7 +15,7 @@ const utgivelser = await getUtgivelser();
       <p>
         Foreløpig forside. Alt innhold er eksempelmateriale som skal byttes ut.
       </p>
-      <form class="search-form" role="search" action="/sok/" method="get">
+      <form class="search-form" role="search" aria-label="Søk på siden" action="/sok/" method="get">
         <label for="q-hero" class="meta" style="position:absolute;left:-9999px">Søk i hele nettstedet</label>
         <input id="q-hero" type="search" name="q" placeholder="Søk i hele nettstedet" />
         <button class="btn" type="submit">Søk</button>

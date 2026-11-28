@@ -1,0 +1,16 @@
+# Ukentlige forslag om sikkerhetsoppdateringer av pakker, som pull requests.
+# Hver PR kjøres gjennom «Verifiser» før den kan flettes inn.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      astro-keystatic:
+        patterns: ["astro", "@astrojs/*", "@keystatic/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

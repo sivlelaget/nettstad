@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
       <h1>Siden finnes ikke</h1>
       <p class="lede">Prøv søket, eller gå tilbake til <a href="/">forsiden</a>.</p>
     </header>
-    <form class="search-form" role="search" action="/sok/" method="get">
+    <form class="search-form" role="search" aria-label="Søk på siden" action="/sok/" method="get">
       <label for="q404" class="meta" style="position:absolute;left:-9999px">Søkeord</label>
       <input id="q404" type="search" name="q" placeholder="Søk i hele nettstedet" />
       <button class="btn" type="submit">Søk</button>

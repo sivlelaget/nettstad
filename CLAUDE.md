@@ -46,6 +46,21 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 10. **Ingen hemmeligheter i repoet.** Miljøvariabler settes hos verten. `.env` er ignorert av Git.
 11. **Små, avgrensede endringer.** Én oppgave per commit, med beskrivende melding på norsk.
 
+## Design
+
+- All styling i `src/styles/global.css`. Endre tokens (farger, skrift, bredder) øverst før du skriver ny CSS.
+- Ingen CSS-rammeverk (Tailwind o.l.) og ingen eksterne skrifter uten godkjenning.
+- Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
+- Designvalg brukeren har bestemt, skrives inn her:
+  - (ingen ennå)
+
+## Sikkerhet
+
+- Aldri `set:html` med tekst som ikke kommer fra Markdoc-rendring av eget innhold.
+- Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
+- Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem.
+- Pakkeoppdateringer kommer som Dependabot-PR og flettes bare når «Verifiser» er grønn.
+
 ## Språk
 
 - Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.

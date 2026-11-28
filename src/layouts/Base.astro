@@ -39,6 +39,12 @@ const nav = site.nav;
             ))
           }
         </nav>
+        {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
+        <form class="header-search" role="search" aria-label="Søk i toppmenyen" action="/sok/" method="get">
+          <label for="header-q" class="visually-hidden">Søk i hele nettstedet</label>
+          <input id="header-q" type="search" name="q" placeholder="Søk" autocomplete="off" />
+          <button type="submit" class="header-search__btn">Søk</button>
+        </form>
       </div>
     </header>
 

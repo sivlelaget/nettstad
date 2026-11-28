@@ -12,8 +12,7 @@ export const site = {
     { id: 'dikt', href: '/dikt/', label: 'Dikt og fortellinger' },
     { id: 'utgivelser', href: '/utgivelser/', label: 'Utgivelser' },
     { id: 'om', href: '/om/', label: 'Om' },
-    { id: 'sok', href: '/sok/', label: 'Søk' },
   ],
 } as const;
 
-export type NavId = (typeof site.nav)[number]['id'];
+export type NavId = (typeof site.nav)[number]['id'] | 'sok';
