@@ -1,0 +1,62 @@
+# Arbeidsregler for AI i dette repoet
+
+Nettstedet til Sivle-laget, bygget med Astro (statisk HTML) og Keystatic (redigering).
+Denne filen leses av Claude og andre AI-verktøy før de endrer noe. Hold den kort og oppdatert.
+
+## Kommandoer
+
+| Kommando | Når |
+|---|---|
+| `npm install` | Første gang og etter endringer i `package.json` |
+| `npm run dev` | Lokal utvikling. Redigering på `/keystatic`. Søk virker ikke her. |
+| `npm run verify` | **Etter hver endring.** Typekontroll og full bygging med søkeindeks. |
+| `npm run preview` | Se ferdig bygg, inkludert søk |
+
+En oppgave er ikke ferdig før `npm run verify` går uten feil.
+
+## Struktur
+
+| Sted | Innhold |
+|---|---|
+| `src/site.config.ts` | Navn, beskrivelse, meny, standardspråk |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
+| `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder |
+| `src/layouts/Base.astro` | Felles sideskall |
+| `src/styles/global.css` | Designtokens øverst, deretter all CSS |
+| `src/components/` | Gjenbrukbare komponenter |
+| `src/pages/` | Ruter. Filnavn gir adresse. |
+| `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
+| `src/assets/` | Originalbilder. Astro lager WebP ved bygging. |
+
+## Faste regler
+
+1. **Ikke dikt opp innhold om Per Sivle.** Ingen årstall, sitater, dikttekster, utgivelser eller biografiske
+   opplysninger fra modellens hukommelse. Bruk bare tekst som ligger i repoet eller som brukeren gir.
+   Trengs plassholder, merk den tydelig med `EKSEMPELTEKST`.
+2. **Ikke endre filer i `src/content/`** med mindre oppgaven gjelder innhold eller migrering. Redaktørene eier dem.
+3. **Datoer er faste verdier** (`publishedAt`, `forstUtgittAr`, `ar`). Aldri fra filsystem, Git eller dagens dato.
+   Ukjent dato er tomt felt, ikke en gjetning.
+4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
+5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
+   Legg til felt som valgfrie, eller migrer alle filer i samme endring.
+6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
+7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden. Interaktive komponenter må begrunnes.
+8. **Farger bare via CSS-variabler** i `global.css`, slik at mørk modus kan legges til som én blokk.
+9. **Tilgjengelighet:** semantisk HTML, `alt` på bilder, riktig `lang` per tekst, synlig fokus, fungerer med tastatur.
+10. **Ingen hemmeligheter i repoet.** Miljøvariabler settes hos verten. `.env` er ignorert av Git.
+11. **Små, avgrensede endringer.** Én oppgave per commit, med beskrivende melding på norsk.
+
+## Språk
+
+- Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.
+- Målform for grensesnittet (meny, knapper) er ikke avgjort. Ikke endre den uten beskjed.
+- Brukerens nynorsknorm: «ynskje/ynskjer», ikke «ønskje/ønskjer».
+- Ikke moderniser stavemåten i Sivles tekster. Eldre former er tilsiktet.
+
+## Kjente begrensninger
+
+- Pagefind matcher regelmessige bøyningsformer, men ikke uregelmessige (mellomtittel/mellomtitler)
+  eller ulike ord i nb/nn (bilde/bilete).
+- Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
+- Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
+- Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.

@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { reader, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const utgivelser = await getUtgivelser();
+  return utgivelser.map((u) => ({ params: { slug: u.slug } }));
+}
+
+const { slug } = Astro.params;
+const utg = await reader.collections.utgivelser.read(slug!);
+if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
+
+const innhold = await getInnholdIUtgivelse(slug!);
+---
+
+<Base title={utg.title} description={`Utgivelse fra ${utg.ar}`} section="utgivelser">
+  <article class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Utgivelse" />
+    <header class="page__head">
+      <p class="meta">{utg.type === 'original' ? 'Original utgave' : 'Nyutgivelse'} · {utg.ar}</p>
+      <h1>{utg.title}</h1>
+    </header>
+
+    <dl class="facts">
+      <dt>Utgivelsesår</dt>
+      <dd>{utg.ar}</dd>
+      {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
+      {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
+      {utg.notes && (<><dt>Merknad</dt><dd>{utg.notes}</dd></>)}
+    </dl>
+
+    <h2>Innhold</h2>
+    <p class="meta">I den rekkefølgen tekstene har i denne utgivelsen.</p>
+    <ol class="list">
+      {
+        innhold.map((i) => (
+          <li>
+            <span class="year">{i.rekkefolge}.</span>
+            <span>
+              <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
+                {i.tekst.title}
+              </a>
+              {i.hovedkilde && <span class="meta"> · hovedkilde</span>}
+            </span>
+            <span class="meta">{i.side ? `s. ${i.side}` : ''}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </article>
+</Base>

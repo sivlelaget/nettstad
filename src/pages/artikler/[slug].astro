@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import {
+  reader,
+  getArtikler,
+  coverImage,
+  formatDate,
+  renderMarkdoc,
+  LANG_ATTR,
+  LANG_LABEL,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+  const artikler = await getArtikler();
+  return artikler.map((a) => ({ params: { slug: a.slug } }));
+}
+
+const { slug } = Astro.params;
+const entry = await reader.collections.artikler.read(slug!);
+if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
+
+const html = await renderMarkdoc(entry.content);
+const img = coverImage(entry.cover);
+const lang = LANG_ATTR[entry.language];
+---
+
+<Base title={entry.title} description={entry.summary} lang={lang} section="artikler">
+  <article class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Artikkel" />
+    <header class="page__head">
+      <p class="meta">
+        Opprinnelig publisert {formatDate(entry.publishedAt)} · {LANG_LABEL[entry.language]}
+      </p>
+      <h1>{entry.title}</h1>
+      {entry.summary && <p class="lede">{entry.summary}</p>}
+    </header>
+
+    {
+      img && (
+        <figure class="hero-img">
+          <Image
+            src={img}
+            alt={entry.coverAlt}
+            widths={[480, 800, 1200]}
+            sizes="(max-width: 64rem) 100vw, 64rem"
+            format="webp"
+            loading="eager"
+          />
+        </figure>
+      )
+    }
+
+    <div class="prose" set:html={html} />
+
+    {
+      entry.legacyUrl && (
+        <p class="meta" style="margin-top:2.5rem">
+          Opprinnelig adresse: <code>{entry.legacyUrl}</code>
+        </p>
+      )
+    }
+  </article>
+</Base>

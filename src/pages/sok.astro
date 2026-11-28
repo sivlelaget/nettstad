@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Søk" description="Søk i hele nettstedet." section="sok">
+  <div class="wrap page search-page">
+    <header class="page__head">
+      <h1>Søk</h1>
+      <p class="lede">Søker i artikler, dikt, fortellinger, utgivelser og sider.</p>
+    </header>
+
+    <form class="search-form" role="search" id="search-form" action="/sok/" method="get">
+      <label for="q" class="meta" style="position:absolute;left:-9999px">Søkeord</label>
+      <input id="q" type="search" name="q" autocomplete="off" placeholder="Skriv et søkeord" />
+      <button class="btn" type="submit">Søk</button>
+    </form>
+
+    <div class="search-filter" id="filter-wrap" hidden>
+      <label for="type-filter">Vis bare
+        <select id="type-filter"><option value="">Alle typer</option></select>
+      </label>
+    </div>
+
+    <p class="meta" id="status" role="status" aria-live="polite"></p>
+    <ol class="results" id="results"></ol>
+  </div>
+
+  <noscript>
+    <div class="wrap"><p>Søk krever JavaScript.</p></div>
+  </noscript>
+
+  <!--
+    Pagefind-indeksen lages etter `astro build` og ligger i /pagefind/.
+    Den finnes ikke i utviklingsmodus (npm run dev); test søk mot et ferdig bygg.
+  -->
+  <script is:inline type="module">
+    const input = document.getElementById('q');
+    const status = document.getElementById('status');
+    const list = document.getElementById('results');
+    const select = document.getElementById('type-filter');
+    const filterWrap = document.getElementById('filter-wrap');
+    const form = document.getElementById('search-form');
+
+    let pagefind = null;
+    let timer = null;
+    let token = 0;
+
+    async function init() {
+      try {
+        pagefind = await import('/pagefind/pagefind.js');
+        await pagefind.options({ excerptLength: 22 });
+        await pagefind.init();
+        const filters = await pagefind.filters();
+        const types = filters.type ? Object.entries(filters.type) : [];
+        if (types.length) {
+          for (const [name, count] of types) {
+            const o = document.createElement('option');
+            o.value = name;
+            o.textContent = `${name} (${count})`;
+            select.appendChild(o);
+          }
+          filterWrap.hidden = false;
+        }
+        return true;
+      } catch (e) {
+        status.textContent =
+          'Søket er ikke tilgjengelig i utviklingsmodus. Kjør «npm run build» og «npm run preview».';
+        return false;
+      }
+    }
+
+    async function run(q) {
+      const my = ++token;
+      list.replaceChildren();
+      if (!q.trim()) {
+        status.textContent = '';
+        return;
+      }
+      const opts = select.value ? { filters: { type: select.value } } : {};
+      const search = await pagefind.search(q, opts);
+      if (my !== token) return;
+      const shown = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+      if (my !== token) return;
+      status.textContent =
+        search.results.length === 0
+          ? `Ingen treff på «${q}».`
+          : `${search.results.length} treff på «${q}».`;
+      for (const d of shown) {
+        const li = document.createElement('li');
+        const h = document.createElement('h2');
+        const a = document.createElement('a');
+        a.href = d.url;
+        a.textContent = d.meta.title || d.url;
+        h.appendChild(a);
+        const p = document.createElement('p');
+        p.innerHTML = d.excerpt; // Pagefind returnerer utdrag med <mark> rundt treff
+        const t = document.createElement('span');
+        t.className = 'badge';
+        t.textContent = (d.filters.type && d.filters.type[0]) || '';
+        li.append(h, p, t);
+        list.appendChild(li);
+      }
+      history.replaceState(null, '', `?q=${encodeURIComponent(q)}`);
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(() => run(input.value), 150);
+    }
+
+    (async () => {
+      const ok = await init();
+      if (!ok) return;
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) {
+        input.value = q;
+        run(q);
+      }
+      input.addEventListener('input', schedule);
+      select.addEventListener('change', () => run(input.value));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        run(input.value);
+      });
+      // Fanger opp tekst som ble skrevet før indeksen var lastet.
+      if (!q && input.value) run(input.value);
+      document.body.dataset.searchReady = 'true';
+    })();
+  </script>
+</Base>

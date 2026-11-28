@@ -1,0 +1,153 @@
+import { config, collection, fields } from '@keystatic/core';
+
+/**
+ * Innholdsmodell for nettstedet. Fire samlinger:
+ *
+ *  - artikler    : tekstartikler (Markdoc) med original publiseringsdato og gammel adresse
+ *  - tekster     : dikt og fortellinger, lagret som JSON så linjeskift bevares
+ *  - utgivelser  : bøker og nyutgivelser
+ *  - sider       : vanlige sider (Om, kontakt osv.)
+ *
+ * Tekst og utgivelse er holdt adskilt: `forstUtgittAr` på teksten er året den først
+ * kom ut, mens `ar` på utgivelsen gjelder akkurat den utgaven. En tekst kan stå i
+ * flere utgivelser, med egen rekkefølge i hver.
+ *
+ * Alle datoer er faste verdier som redaktøren fyller inn. Ingenting hentes fra
+ * filsystemet eller Git.
+ */
+
+const spraakform = fields.select({
+  label: 'Språkform',
+  description: 'Styrer lang-attributtet på siden og vises til leseren.',
+  options: [
+    { label: 'Nynorsk', value: 'nn' },
+    { label: 'Bokmål', value: 'nb' },
+    { label: 'Eldre riksmål (før 1907)', value: 'riksmal-eldre' },
+    { label: 'Eldre nynorsk/landsmål', value: 'nynorsk-eldre' },
+  ],
+  defaultValue: 'nn',
+});
+
+export default config({
+  // Lokal lagring under `npm run dev`, Keystatic Cloud i produksjonsbygg.
+  // Prosjektnavnet (team/prosjekt) opprettes på keystatic.cloud og settes som
+  // miljøvariabel PUBLIC_KEYSTATIC_CLOUD_PROJECT på verten. Se DEPLOY.md.
+  storage: import.meta.env.PROD ? { kind: 'cloud' } : { kind: 'local' },
+  cloud: { project: import.meta.env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? 'SETT-INN/team-prosjekt' },
+  ui: { brand: { name: 'Sivle-laget' } },
+
+  collections: {
+    artikler: collection({
+      label: 'Artikler',
+      slugField: 'title',
+      path: 'src/content/artikler/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Tittel' } }),
+        publishedAt: fields.date({
+          label: 'Opprinnelig publisert',
+          description: 'Faktisk publiseringsdato. Ikke dagens dato ved migrering.',
+          validation: { isRequired: true },
+        }),
+        legacyUrl: fields.url({
+          label: 'Gammel adresse',
+          description: 'Brukes til omdirigeringer fra det gamle nettstedet.',
+        }),
+        language: spraakform,
+        summary: fields.text({ label: 'Ingress', multiline: true }),
+        cover: fields.image({
+          label: 'Hovedbilde',
+          directory: 'src/assets/artikler',
+          publicPath: '/src/assets/artikler/',
+        }),
+        coverAlt: fields.text({ label: 'Alternativ tekst for hovedbildet' }),
+        content: fields.markdoc({ label: 'Innhold' }),
+      },
+    }),
+
+    tekster: collection({
+      label: 'Dikt og fortellinger',
+      slugField: 'title',
+      path: 'src/content/tekster/*',
+      format: { data: 'json' },
+      schema: {
+        title: fields.slug({ name: { label: 'Tittel' } }),
+        type: fields.select({
+          label: 'Type',
+          options: [
+            { label: 'Dikt', value: 'dikt' },
+            { label: 'Fortelling', value: 'fortelling' },
+          ],
+          defaultValue: 'dikt',
+        }),
+        forstUtgittAr: fields.integer({
+          label: 'Først utgitt (år)',
+          description: 'Tomt hvis ukjent. Ikke gjett.',
+        }),
+        language: spraakform,
+        body: fields.text({
+          label: 'Tekst',
+          description: 'Linjeskift og blanke linjer (strofer/avsnitt) bevares.',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
+        source: fields.text({ label: 'Kilde', multiline: true }),
+        verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
+        utgivelser: fields.array(
+          fields.object({
+            utgivelse: fields.relationship({
+              label: 'Utgivelse',
+              collection: 'utgivelser',
+              validation: { isRequired: true },
+            }),
+            rekkefolge: fields.integer({ label: 'Plass i utgivelsen', validation: { isRequired: true } }),
+            side: fields.integer({ label: 'Side (valgfritt)' }),
+            hovedkilde: fields.checkbox({ label: 'Hovedkilde for teksten som vises', defaultValue: false }),
+          }),
+          {
+            label: 'Utgivelser teksten står i',
+            itemLabel: (props) => props.fields.utgivelse.value ?? 'Utgivelse',
+          },
+        ),
+      },
+    }),
+
+    utgivelser: collection({
+      label: 'Utgivelser',
+      slugField: 'title',
+      path: 'src/content/utgivelser/*',
+      format: { data: 'json' },
+      schema: {
+        title: fields.slug({ name: { label: 'Tittel' } }),
+        ar: fields.integer({
+          label: 'Utgivelsesår',
+          description: 'Året for akkurat denne utgaven.',
+          validation: { isRequired: true },
+        }),
+        type: fields.select({
+          label: 'Type',
+          options: [
+            { label: 'Original', value: 'original' },
+            { label: 'Nyutgivelse', value: 'nyutgivelse' },
+          ],
+          defaultValue: 'original',
+        }),
+        redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
+        forlag: fields.text({ label: 'Forlag' }),
+        notes: fields.text({ label: 'Merknad', multiline: true }),
+      },
+    }),
+
+    sider: collection({
+      label: 'Sider',
+      slugField: 'title',
+      path: 'src/content/sider/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Tittel' } }),
+        summary: fields.text({ label: 'Ingress', multiline: true }),
+        content: fields.markdoc({ label: 'Innhold' }),
+      },
+    }),
+  },
+});

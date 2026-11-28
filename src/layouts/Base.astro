@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { site, type NavId } from '../site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Språk for selve innholdet på siden. Gir riktig uttale i skjermlesere. */
+  lang?: 'nb' | 'nn';
+  /** Hvilken nav-lenke som er aktiv. */
+  section?: NavId;
+}
+
+const { title, description = site.description, lang = site.lang, section } = Astro.props;
+
+const nav = site.nav;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {site.name}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#innhold">Hopp til innhold</a>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{site.name}</a>
+        <nav class="nav" aria-label="Hovedmeny">
+          {
+            nav.map((n) => (
+              <a href={n.href} aria-current={section === n.id ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="innhold">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        {site.name} · Innholdet er foreløpig eksempelmateriale.
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getUtgivelser, getInnholdIUtgivelse } from '../../lib/content';
+
+const utgivelser = await getUtgivelser();
+const antall = new Map<string, number>();
+for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slug)).length);
+---
+
+<Base title="Utgivelser" description="Alle utgivelser og nyutgivelser." section="utgivelser">
+  <div class="wrap page">
+    <header class="page__head">
+      <h1>Utgivelser</h1>
+      <p class="lede">Originalutgaver og nyutgivelser, sortert etter utgivelsesår.</p>
+    </header>
+
+    <ul class="list">
+      {
+        utgivelser.map((u) => (
+          <li>
+            <span class="year">{u.ar}</span>
+            <span>
+              <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
+              <span class="meta"> · {antall.get(u.slug)} tekster</span>
+            </span>
+            <span class={`badge ${u.type === 'nyutgivelse' ? 'badge--warn' : ''}`}>
+              {u.type === 'original' ? 'Original' : 'Nyutgivelse'}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { reader, getSider, renderMarkdoc } from '../lib/content';
+
+export async function getStaticPaths() {
+  const sider = await getSider();
+  return sider.map((s) => ({ params: { slug: s.slug } }));
+}
+
+const { slug } = Astro.params;
+const side = await reader.collections.sider.read(slug!);
+if (!side) throw new Error(`Fant ikke side: ${slug}`);
+const html = await renderMarkdoc(side.content);
+---
+
+<Base title={side.title} description={side.summary} section={slug === 'om' ? 'om' : undefined}>
+  <article class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Side" />
+    <header class="page__head">
+      <h1>{side.title}</h1>
+      {side.summary && <p class="lede">{side.summary}</p>}
+    </header>
+    <div class="prose" set:html={html} />
+  </article>
+</Base>

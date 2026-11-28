@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArtikler, getTekster, getUtgivelser, LANG_LABEL } from '../lib/content';
+
+const artikler = (await getArtikler()).slice(0, 3);
+const tekster = (await getTekster()).slice(0, 4);
+const utgivelser = await getUtgivelser();
+---
+
+<Base title="Forside">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Et arkiv for tekster, artikler og utgivelser</h1>
+      <p>
+        Foreløpig forside. Alt innhold er eksempelmateriale som skal byttes ut.
+      </p>
+      <form class="search-form" role="search" action="/sok/" method="get">
+        <label for="q-hero" class="meta" style="position:absolute;left:-9999px">Søk i hele nettstedet</label>
+        <input id="q-hero" type="search" name="q" placeholder="Søk i hele nettstedet" />
+        <button class="btn" type="submit">Søk</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="section" aria-labelledby="h-artikler">
+      <div class="section__head">
+        <h2 id="h-artikler">Nyeste artikler</h2>
+        <a href="/artikler/">Alle artikler</a>
+      </div>
+      <ul class="cards">
+        {artikler.map((a) => <ArticleCard {...a} />)}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="h-tekster">
+      <div class="section__head">
+        <h2 id="h-tekster">Fra biblioteket</h2>
+        <a href="/dikt/">Alle tekster</a>
+      </div>
+      <ul class="list">
+        {
+          tekster.map((t) => (
+            <li>
+              <span class="year">{t.forstUtgittAr ?? '–'}</span>
+              <a href={`/dikt/${t.slug}/`}>{t.title}</a>
+              <span class="badge">{t.type === 'dikt' ? 'Dikt' : 'Fortelling'} · {LANG_LABEL[t.language]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="h-utg">
+      <div class="section__head">
+        <h2 id="h-utg">Utgivelser</h2>
+        <a href="/utgivelser/">Alle utgivelser</a>
+      </div>
+      <ul class="list">
+        {
+          utgivelser.map((u) => (
+            <li>
+              <span class="year">{u.ar}</span>
+              <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
+              <span class="badge">{u.type === 'original' ? 'Original' : 'Nyutgivelse'}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

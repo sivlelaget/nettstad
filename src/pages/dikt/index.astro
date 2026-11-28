@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTekster, getUtgivelser, LANG_LABEL, LANG_ATTR } from '../../lib/content';
+
+const tekster = await getTekster();
+const utgivelser = await getUtgivelser();
+const utgTittel = new Map(utgivelser.map((u) => [u.slug, u.title]));
+
+const dikt = tekster.filter((t) => t.type === 'dikt');
+const fortellinger = tekster.filter((t) => t.type === 'fortelling');
+
+const groups = [
+  { id: 'dikt', title: 'Dikt', items: dikt },
+  { id: 'fortellinger', title: 'Fortellinger', items: fortellinger },
+];
+---
+
+<Base title="Dikt og fortellinger" description="Alle dikt og fortellinger." section="dikt">
+  <div class="wrap page">
+    <header class="page__head">
+      <h1>Dikt og fortellinger</h1>
+      <p class="lede">Sortert etter året teksten først ble utgitt.</p>
+    </header>
+
+    {
+      groups.map((g) => (
+        <section class="section" aria-labelledby={`g-${g.id}`}>
+          <div class="section__head">
+            <h2 id={`g-${g.id}`}>{g.title}</h2>
+          </div>
+          <ul class="list">
+            {g.items.map((t) => {
+              const hoved = t.utgivelser.find((u) => u.hovedkilde) ?? t.utgivelser[0];
+              return (
+                <li>
+                  <span class="year">{t.forstUtgittAr ?? '–'}</span>
+                  <span>
+                    <a href={`/dikt/${t.slug}/`} lang={LANG_ATTR[t.language]}>
+                      {t.title}
+                    </a>
+                    {hoved && (
+                      <span class="meta"> · fra «{utgTittel.get(hoved.utgivelse ?? '') ?? hoved.utgivelse}»</span>
+                    )}
+                  </span>
+                  <span class="badge">{LANG_LABEL[t.language]}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

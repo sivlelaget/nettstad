@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { coverImage, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
+
+interface Props {
+  slug: string;
+  title: string;
+  publishedAt: string | null;
+  summary: string;
+  cover: string | null;
+  language: Spraakform;
+}
+const { slug, title, publishedAt, summary, cover, language } = Astro.props;
+const img = coverImage(cover);
+---
+
+<li class="card">
+  {
+    img && (
+      <Image
+        class="card__img"
+        src={img}
+        alt=""
+        widths={[320, 480, 640]}
+        sizes="(max-width: 36rem) 100vw, 16rem"
+        format="webp"
+        loading="lazy"
+      />
+    )
+  }
+  <div class="card__body">
+    <span class="meta">{publishedAt ? formatDate(publishedAt) : 'Dato ukjent'}</span>
+    <h3 class="card__title" lang={LANG_ATTR[language]}>
+      <a href={`/artikler/${slug}/`}>{title}</a>
+    </h3>
+    {summary && <p lang={LANG_ATTR[language]}>{summary}</p>}
+  </div>
+</li>

@@ -1,0 +1,33 @@
+---
+import { splitBlocks } from '../lib/content';
+
+interface Props {
+  body: string;
+  type: 'dikt' | 'fortelling';
+}
+const { body, type } = Astro.props;
+const blocks = splitBlocks(body);
+---
+
+{
+  type === 'dikt' ? (
+    <div class="poem">
+      {blocks.map((stanza) => (
+        <p class="poem__stanza">
+          {/* Mellomrom etter hver linje: uten det klistrer søkeindeksen sammen siste og første ord. */}
+          {stanza.map((line) => (
+            <Fragment>
+              <span class="poem__line">{line}</span>{' '}
+            </Fragment>
+          ))}
+        </p>
+      ))}
+    </div>
+  ) : (
+    <div class="prose">
+      {blocks.map((para) => (
+        <p>{para.join(' ')}</p>
+      ))}
+    </div>
+  )
+}

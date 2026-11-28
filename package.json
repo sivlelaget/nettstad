@@ -1,0 +1,35 @@
+{
+  "name": "sivlelaget-web",
+  "type": "module",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist --force-language nb",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "astro check && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^8.2.10",
+    "@astrojs/react": "^7.1.1",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.9",
+    "@markdoc/markdoc": "^0.5.10",
+    "astro": "^7.4.2",
+    "pagefind": "^1.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArtikler } from '../../lib/content';
+
+const artikler = await getArtikler();
+
+// Gruppér etter originalt publiseringsår, nyeste først.
+const perAar = new Map<string, typeof artikler>();
+for (const a of artikler) {
+  const aar = a.publishedAt ? a.publishedAt.slice(0, 4) : 'Ukjent år';
+  perAar.set(aar, [...(perAar.get(aar) ?? []), a]);
+}
+---
+
+<Base title="Artikler" description="Alle artikler, sortert etter original publiseringsdato." section="artikler">
+  <div class="wrap page">
+    <header class="page__head">
+      <h1>Artikler</h1>
+      <p class="lede">Sortert etter når artiklene opprinnelig ble publisert, ikke når de ble flyttet hit.</p>
+    </header>
+
+    {
+      [...perAar.entries()].map(([aar, items]) => (
+        <section class="section" aria-labelledby={`aar-${aar}`}>
+          <div class="section__head">
+            <h2 id={`aar-${aar}`}>{aar}</h2>
+          </div>
+          <ul class="cards">
+            {items.map((a) => <ArticleCard {...a} />)}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
