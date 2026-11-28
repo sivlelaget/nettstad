@@ -45,6 +45,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 9. **Tilgjengelighet:** semantisk HTML, `alt` på bilder, riktig `lang` per tekst, synlig fokus, fungerer med tastatur.
 10. **Ingen hemmeligheter i repoet.** Miljøvariabler settes hos verten. `.env` er ignorert av Git.
 11. **Små, avgrensede endringer.** Én oppgave per commit, med beskrivende melding på norsk.
+12. **Aldri push direkte til `main`.** Arbeid på en egen gren (`claude/<kort-beskrivelse>`), kjør
+    `npm run verify`, push grenen og åpne en pull request mot `main`. Har du ikke verktøy for å åpne
+    pull requests, gi brukeren lenken `https://github.com/<eier>/<repo>/compare/main...<gren>`.
+    Flett aldri din egen pull request. Brukeren fletter når «Verifiser» er grønn.
+    Unntak: redaktørenes lagringer via Keystatic går rett til `main`, og skal ikke endres.
 
 ## Design
 
