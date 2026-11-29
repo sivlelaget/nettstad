@@ -1,6 +1,7 @@
 # Testdeployering: Netlify + Keystatic Cloud
 
-Formål: avgjøre om redaktører kan opprette og endre innhold på nettet uten teknisk hjelp.
+Formål: teste om innhold kan opprettes og endres på nettet uten teknisk hjelp, og hva oppsettet gir av resultater.
+Inntil videre er eieren av repoet eneste tester.
 Testen koster ingenting hvis du holder deg innenfor gratisnivåene, og kan slettes etterpå.
 
 ## Hva som er verifisert og ikke
@@ -11,23 +12,13 @@ Testen koster ingenting hvis du holder deg innenfor gratisnivåene, og kan slett
 | Alle 18 sider forblir statisk HTML | Lagring av endringer til GitHub |
 | `/keystatic` leveres av serverfunksjonen (HTTP 200) | Automatisk ny deployering ved push |
 | Pagefind-indeksen lages i samme bygg | Tid fra «Save» til endringen er synlig |
-| Vanlig `npm run build` (uten Netlify) er fortsatt ren statisk HTML | Hva en redaktør faktisk opplever |
+| Vanlig `npm run build` (uten Netlify) er fortsatt ren statisk HTML | Hvordan redigeringen oppleves i praksis |
 
 ## Oppsett (omtrent 30 minutter)
 
-### 1. Legg koden i et privat GitHub-repo
+### 1. GitHub-repo
 
-```bash
-cd mockup
-git init -b main
-git add .
-git commit -m "Mockup: Astro + Keystatic"
-# Opprett et tomt, privat repo på github.com (uten README), og kopier adressen:
-git remote add origin git@github.com:<bruker>/<repo>.git
-git push -u origin main
-```
-
-Bruk gjerne en egen testkonto eller en organisasjon, ikke en privat hovedkonto.
+Koden ligger allerede i `fgaltung/testsiteai` på GitHub. Ingenting å gjøre her.
 
 ### 2. Opprett prosjekt i Keystatic Cloud
 
@@ -42,16 +33,17 @@ Bruk gjerne en egen testkonto eller en organisasjon, ikke en privat hovedkonto.
 2. Velg repoet. Bygg-innstillingene hentes fra `netlify.toml`.
 3. Legg inn miljøvariabelen under «Site configuration → Environment variables»:
    `PUBLIC_KEYSTATIC_CLOUD_PROJECT` = `<team>/<prosjekt>`
+   Mangler variabelen, stopper bygget med en feilmelding i stedet for å publisere en admin som ikke virker.
 4. Deployer. Åpne `<ditt-navn>.netlify.app` og deretter `/keystatic`.
 
-### 4. Inviter en redaktør
+### 4. Flere redaktører (valgfritt, senere)
 
 Inviter en testperson som ikke er teknisk (helst den som faktisk skal redigere) til Keystatic Cloud-teamet.
 Personen skal ikke trenge GitHub-konto.
 
 ## Redaktørtest
 
-Gi redaktøren adressen og ingen annen veiledning enn det en ny redaktør ville fått. Noter tid og hva hun ikke forstår.
+Gjør oppgavene selv, og noter tid og hva som er uklart. T7 og T8 kan gjøres med to nettleservinduer.
 
 | # | Oppgave | Bestått hvis |
 |---|---|---|
@@ -74,7 +66,7 @@ Ikke bestått hvis noen av disse gjelder:
 - T7 eller T8 taper endringer uten varsel.
 - T9 tar ned hele nettstedet.
 
-Notér også: tid fra lagring til synlig endring, og hvor mange steg redaktøren synes er forvirrende.
+Notér også: tid fra lagring til synlig endring, og hvilke steg som er forvirrende.
 
 ## Forhold å avklare før en eventuell videreføring
 
