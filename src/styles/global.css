@@ -20,6 +20,8 @@
   --ok-ink: #1e4d2b;
   --warn-bg: #fff1cf;
   --warn-ink: #5e4300;
+  --field-border: #8d8678;
+  --mark-bg: #ffe9a8;
 
   --font-text: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -188,7 +190,7 @@ main {
   min-width: 0;
   font: inherit;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #8d8678;
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
@@ -237,7 +239,7 @@ main {
   min-width: 0;
   font: inherit;
   padding: 0.7rem 0.9rem;
-  border: 1px solid #8d8678;
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
@@ -461,7 +463,7 @@ main {
   font: inherit;
   padding: 0.4rem 0.6rem;
   margin-left: 0.5rem;
-  border: 1px solid #8d8678;
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
@@ -486,7 +488,7 @@ main {
   font-size: 1rem;
 }
 mark {
-  background: #ffe9a8;
+  background: var(--mark-bg);
   color: var(--ink);
   padding: 0 0.1em;
 }
