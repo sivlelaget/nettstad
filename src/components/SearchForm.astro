@@ -1,0 +1,30 @@
+---
+/**
+ * Søkeskjema i full bredde (forside, søkeside, 404, stilguide).
+ * Vanlig GET-skjema uten JavaScript som sender til /sok/?q=.
+ * Søket i toppmenyen er eget mønster (.header-search) i Base.astro.
+ */
+interface Props {
+  /** id på søkefeltet. Må være unik på siden. */
+  inputId: string;
+  /** Skjult etikett for skjermlesere. */
+  label?: string;
+  placeholder?: string;
+  /** id på selve skjemaet, når et skript trenger det (søkesiden). */
+  formId?: string;
+  autocomplete?: 'on' | 'off';
+}
+const {
+  inputId,
+  label = 'Søk i hele nettstedet',
+  placeholder = 'Søk i hele nettstedet',
+  formId,
+  autocomplete,
+} = Astro.props;
+---
+
+<form class="search-form" role="search" aria-label="Søk på siden" id={formId} action="/sok/" method="get">
+  <label for={inputId} class="visually-hidden">{label}</label>
+  <input id={inputId} type="search" name="q" placeholder={placeholder} autocomplete={autocomplete} />
+  <button class="btn" type="submit">Søk</button>
+</form>

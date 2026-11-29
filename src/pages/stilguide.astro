@@ -10,6 +10,7 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Poem from '../components/Poem.astro';
+import SearchForm from '../components/SearchForm.astro';
 import css from '../styles/global.css?raw';
 
 // --- Tokens fra :root ---------------------------------------------------------
@@ -182,12 +183,8 @@ const sections = [
       <p class="sg-label meta">.btn</p>
       <p><button class="btn" type="button">Primærknapp</button></p>
 
-      <p class="sg-label meta">.search-form (forside, søkeside, 404)</p>
-      <form class="search-form" role="search" aria-label="Eksempel på søkeskjema" action="/sok/" method="get">
-        <label for="sg-q" class="visually-hidden">Søkeord</label>
-        <input id="sg-q" type="search" name="q" placeholder="Søk i hele nettstedet" />
-        <button class="btn" type="submit">Søk</button>
-      </form>
+      <p class="sg-label meta">SearchForm · <code>src/components/SearchForm.astro</code> (forside, søkeside, 404)</p>
+      <SearchForm inputId="sg-q" />
 
       <p class="sg-label meta">.header-search (toppmenyen, se øverst på siden)</p>
       <div class="sg-demo-box">
