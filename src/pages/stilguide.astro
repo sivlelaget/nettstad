@@ -1,0 +1,359 @@
+---
+/**
+ * Stilguide: viser alle designtokens og komponenter slik de ser ut i dag.
+ * Skjult fra menyen, ikke i søkeindeksen (ingen data-pagefind-body) og merket noindex.
+ *
+ * Tokens leses direkte fra global.css ved bygging, så siden er alltid i takt med CSS-en.
+ * Nye visuelle mønstre legges til her før de tas i bruk på andre sider (se CLAUDE.md).
+ * All tekst er plassholder (EKSEMPELTEKST) og handler ikke om Per Sivle.
+ */
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Poem from '../components/Poem.astro';
+import SearchForm from '../components/SearchForm.astro';
+import css from '../styles/global.css?raw';
+
+// --- Tokens fra :root ---------------------------------------------------------
+const rootBlock = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+const tokens = [...rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => ({
+  name,
+  value: value.trim().replace(/\s+/g, ' '),
+}));
+const isColor = (v: string) => /^#|^rgb|^hsl|^oklch/i.test(v);
+const colors = tokens.filter((t) => isColor(t.value));
+const fonts = tokens.filter((t) => t.name.startsWith('--font-'));
+const spaces = tokens.filter((t) => t.name.startsWith('--space-'));
+const textSizes = tokens.filter((t) => t.name.startsWith('--text-'));
+const sizes = tokens.filter(
+  (t) => !isColor(t.value) && !/^--(font|space|text)-/.test(t.name),
+);
+
+// --- Faste farger utenfor :root (bryter regel 8 i CLAUDE.md) ------------------
+const afterRoot = css.slice(css.indexOf(rootBlock) + rootBlock.length);
+const hardcoded = [...afterRoot.matchAll(/^([^{}\n][^{}]*?)\{[^}]*?(#[0-9a-fA-F]{3,8})\b/gm)].map(
+  ([, selector, hex]) => ({ selector: selector.trim().split('\n').pop()!.trim(), hex }),
+);
+
+const posterBody =
+  'EKSEMPELTEKST, første linje i første strofe\nandre linje\nen lang tredje linje som skal bryte pent på smale skjermer uten å miste innrykket\n\nEKSEMPELTEKST, andre strofe\nsiste linje';
+const prosaBody =
+  'EKSEMPELTEKST. Første avsnitt i en fortelling. Linjer i samme avsnitt slås sammen.\n\nEKSEMPELTEKST. Andre avsnitt.';
+
+const sections = [
+  ['farger', 'Farger'],
+  ['typografi', 'Typografi'],
+  ['avstand', 'Avstander'],
+  ['mal', 'Mål og radius'],
+  ['lenker', 'Lenker og fokus'],
+  ['knapper', 'Knapper og skjema'],
+  ['merker', 'Merker'],
+  ['kort', 'ArticleCard'],
+  ['liste', 'Liste'],
+  ['fakta', 'Faktaboks'],
+  ['dikt', 'Poem'],
+  ['seksjon', 'Seksjonshode'],
+  ['treff', 'Søketreff'],
+  ['avvik', 'Avvik å rydde'],
+] as const;
+---
+
+<Base title="Stilguide" description="Designtokens og komponenter." noindex>
+  <div class="wrap page styleguide">
+    <header class="page__head">
+      <p class="meta">Intern side · skjult fra menyen</p>
+      <h1>Stilguide</h1>
+      <p class="lede">
+        Alle designtokens og komponenter slik de er i dag. Endre tokens øverst i
+        <code>src/styles/global.css</code>; nye mønstre vises her før de brukes andre steder.
+      </p>
+    </header>
+
+    <nav class="sg-toc" aria-label="Innhold i stilguiden">
+      <ul>
+        {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <!-- Farger -->
+    <section class="sg-section" aria-labelledby="farger">
+      <h2 id="farger">Farger</h2>
+      <p class="meta">Brukes bare via CSS-variabler. Mørk modus legges til som én egen blokk.</p>
+      <ul class="sg-swatches">
+        {
+          colors.map((t) => (
+            <li class="sg-swatch">
+              <span class="sg-swatch__chip" style={`background: var(${t.name})`} />
+              <code>{t.name}</code>
+              <span class="meta">{t.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3>Fargepar i bruk</h3>
+      <div class="sg-pairs">
+        <p class="sg-pair" style="background: var(--paper); color: var(--ink)">--ink på --paper</p>
+        <p class="sg-pair" style="background: var(--paper); color: var(--muted)">--muted på --paper</p>
+        <p class="sg-pair" style="background: var(--surface-alt); color: var(--ink)">--ink på --surface-alt</p>
+        <p class="sg-pair" style="background: var(--accent); color: var(--accent-ink)">--accent-ink på --accent</p>
+        <p class="sg-pair" style="background: var(--ok-bg); color: var(--ok-ink)">--ok-ink på --ok-bg</p>
+        <p class="sg-pair" style="background: var(--warn-bg); color: var(--warn-ink)">--warn-ink på --warn-bg</p>
+      </div>
+    </section>
+
+    <!-- Typografi -->
+    <section class="sg-section" aria-labelledby="typografi">
+      <h2 id="typografi">Typografi</h2>
+      <ul class="sg-tokens">
+        {
+          fonts.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="sg-font-sample" style={`font-family: var(${t.name})`}>
+                Æ Ø Å æ ø å · Aa Bb Cc 0123456789
+              </span>
+              <span class="meta">{t.value}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="sg-demo">
+        <ul class="sg-tokens">
+          {
+            textSizes.map((t) => (
+              <li>
+                <code>{t.name}</code>
+                <span style={`font-size: var(${t.name}); line-height: 1.2`}>Skriftstørrelse</span>
+                <span class="meta">{t.value}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="sg-label meta">h1</p>
+        <h1>Overskrift nivå 1</h1>
+        <p class="sg-label meta">h2</p>
+        <h2>Overskrift nivå 2</h2>
+        <p class="sg-label meta">h3</p>
+        <h3>Overskrift nivå 3</h3>
+        <p class="sg-label meta">.lede</p>
+        <p class="lede">EKSEMPELTEKST. Ingress under hovedoverskriften.</p>
+        <p class="sg-label meta">.meta</p>
+        <p class="meta">EKSEMPELTEKST · metadata, dato og type</p>
+        <p class="sg-label meta">.prose</p>
+        <div class="prose">
+          <p>
+            EKSEMPELTEKST. Brødtekst i <code>--font-text</code> med lesebredde <code>--measure</code>. Her er
+            <a href="#typografi">en lenke</a> og et <mark>uthevet søketreff</mark>.
+          </p>
+          <blockquote><p>EKSEMPELTEKST. Sitatblokk.</p></blockquote>
+          <ul>
+            <li>Punktliste</li>
+            <li>Andre punkt</li>
+          </ul>
+          <ol>
+            <li>Nummerert liste</li>
+            <li>Andre punkt</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avstander -->
+    <section class="sg-section" aria-labelledby="avstand">
+      <h2 id="avstand">Avstander</h2>
+      <p class="meta">Bruk bare disse trinnene til <code>margin</code>, <code>padding</code> og <code>gap</code>.</p>
+      <ul class="sg-tokens">
+        {
+          spaces.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="meta">{t.value}</span>
+              <span class="sg-space" style={`width: var(${t.name})`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Mål -->
+    <section class="sg-section" aria-labelledby="mal">
+      <h2 id="mal">Mål og radius</h2>
+      <ul class="sg-tokens">
+        {
+          sizes.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="meta">{t.value}</span>
+              {t.name === '--radius' ? (
+                <span class="sg-radius" />
+              ) : (
+                <span class="sg-bar" style={`max-width: var(${t.name})`} />
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- Lenker og fokus -->
+    <section class="sg-section" aria-labelledby="lenker">
+      <h2 id="lenker">Lenker og fokus</h2>
+      <p>
+        <a href="#lenker">Vanlig lenke</a> · Bruk Tab for å se fokusringen (<code>--focus</code>, 3 px).
+      </p>
+      <p class="meta">
+        «Hopp til innhold» (<code>.skip-link</code>) vises øverst på hver side ved første Tab.
+      </p>
+    </section>
+
+    <!-- Knapper og skjema -->
+    <section class="sg-section" aria-labelledby="knapper">
+      <h2 id="knapper">Knapper og skjema</h2>
+      <p class="sg-label meta">.btn</p>
+      <p><button class="btn" type="button">Primærknapp</button></p>
+
+      <p class="sg-label meta">SearchForm · <code>src/components/SearchForm.astro</code> (forside, søkeside, 404)</p>
+      <SearchForm inputId="sg-q" />
+
+      <p class="sg-label meta">.header-search (toppmenyen, se øverst på siden)</p>
+      <div class="sg-demo-box">
+        <form class="header-search" role="search" aria-label="Eksempel på søk i toppmenyen" action="/sok/" method="get">
+          <label for="sg-hq" class="visually-hidden">Søk i hele nettstedet</label>
+          <input id="sg-hq" type="search" name="q" placeholder="Søk" />
+          <button type="submit" class="header-search__btn">Søk</button>
+        </form>
+      </div>
+
+      <p class="sg-label meta">.search-filter</p>
+      <div class="search-filter">
+        <label for="sg-filter">Vis bare
+          <select id="sg-filter"><option>Alle typer</option><option>Dikt</option></select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Merker -->
+    <section class="sg-section" aria-labelledby="merker">
+      <h2 id="merker">Merker</h2>
+      <p class="sg-row">
+        <span class="badge">.badge</span>
+        <span class="badge badge--ok">.badge--ok</span>
+        <span class="badge badge--warn">.badge--warn</span>
+      </p>
+    </section>
+
+    <!-- ArticleCard -->
+    <section class="sg-section" aria-labelledby="kort">
+      <h2 id="kort">ArticleCard</h2>
+      <p class="meta"><code>src/components/ArticleCard.astro</code> · brukes i <code>ul.cards</code></p>
+      <ul class="cards">
+        <ArticleCard
+          slug="eksempel"
+          title="EKSEMPELTEKST. Kort med bilde"
+          publishedAt="2000-01-01"
+          summary="EKSEMPELTEKST. Kort sammendrag av artikkelen."
+          cover="/src/assets/artikler/eksempelbilde-1.jpg"
+          language="nb"
+        />
+        <ArticleCard
+          slug="eksempel"
+          title="EKSEMPELTEKST. Kort uten bilde"
+          publishedAt={null}
+          summary="EKSEMPELTEKST. Viser «Dato ukjent» når dato mangler."
+          cover={null}
+          language="nn"
+        />
+      </ul>
+    </section>
+
+    <!-- Liste -->
+    <section class="sg-section" aria-labelledby="liste">
+      <h2 id="liste">Liste</h2>
+      <p class="meta"><code>ul.list</code> · årstall, tittel, merke</p>
+      <ul class="list">
+        <li>
+          <span class="year">–</span>
+          <a href="#liste">EKSEMPELTEKST. Tittel uten kjent årstall</a>
+          <span class="badge">Dikt · Nynorsk</span>
+        </li>
+        <li>
+          <span class="year">0000</span>
+          <a href="#liste">EKSEMPELTEKST. Tittel med årstall</a>
+          <span class="badge">Original</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Faktaboks -->
+    <section class="sg-section" aria-labelledby="fakta">
+      <h2 id="fakta">Faktaboks</h2>
+      <dl class="facts">
+        <dt>Felt</dt>
+        <dd>EKSEMPELTEKST</dd>
+        <dt>Ukjent verdi</dt>
+        <dd>Ukjent</dd>
+      </dl>
+    </section>
+
+    <!-- Poem -->
+    <section class="sg-section" aria-labelledby="dikt">
+      <h2 id="dikt">Poem</h2>
+      <p class="meta"><code>src/components/Poem.astro</code> · <code>type="dikt"</code> bevarer linjer og strofer</p>
+      <Poem body={posterBody} type="dikt" />
+      <p class="meta"><code>type="fortelling"</code> gir vanlige avsnitt</p>
+      <Poem body={prosaBody} type="fortelling" />
+    </section>
+
+    <!-- Seksjonshode -->
+    <section class="sg-section" aria-labelledby="seksjon">
+      <h2 id="seksjon">Seksjonshode</h2>
+      <div class="section__head">
+        <h3 class="sg-as-h2">EKSEMPELTEKST. Seksjon</h3>
+        <a href="#seksjon">Se alle</a>
+      </div>
+      <p class="sg-label meta">.hero (forsiden)</p>
+      <div class="hero sg-hero">
+        <div class="wrap">
+          <p class="sg-as-h1">EKSEMPELTEKST. Hovedtittel</p>
+          <p>EKSEMPELTEKST. Kort introduksjon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Søketreff -->
+    <section class="sg-section" aria-labelledby="treff">
+      <h2 id="treff">Søketreff</h2>
+      <ol class="results">
+        <li>
+          <h3 class="sg-as-result"><a href="#treff">EKSEMPELTEKST. Tittel på treff</a></h3>
+          <p>… utdrag med <mark>treffordet</mark> uthevet …</p>
+          <span class="badge">Dikt</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Avvik -->
+    <section class="sg-section" aria-labelledby="avvik">
+      <h2 id="avvik">Avvik å rydde</h2>
+      {
+        hardcoded.length ? (
+          <>
+            <p>Faste farger utenfor tokens (bryter regel 8 i CLAUDE.md):</p>
+            <ul class="sg-swatches">
+              {hardcoded.map((h) => (
+                <li class="sg-swatch">
+                  <span class="sg-swatch__chip" style={`background: ${h.hex}`} />
+                  <code>{h.hex}</code>
+                  <span class="meta">{h.selector}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p>Ingen faste farger utenfor tokens.</p>
+        )
+      }
+    </section>
+  </div>
+</Base>

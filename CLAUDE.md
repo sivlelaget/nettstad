@@ -60,8 +60,14 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
+- Avstander og skriftstørrelser bare via skalaen (`--space-*`, `--text-*`). Ingen nye faste rem-verdier
+  i `margin`, `padding`, `gap` eller `font-size`.
+- Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Designvalg brukeren har bestemt, skrives inn her:
-  - (ingen ennå)
+  - Fargepalett: papirbakgrunn `--paper` #fbf9f4 og rødbrun aksent `--accent` #7a2e1d (tokens i `global.css`).
+  - Skrifter: systemskrifter. Serif (Iowan Old Style/Palatino/Georgia) for tekst, `system-ui` for grensesnitt.
+  - Bredder: lesebredde `--measure` 38rem, sidebredde `--wide` 64rem, radius `--radius` 0.5rem.
+  - Mørk modus skal lages, som én egen token-blokk. Ikke bygget ennå.
 
 ## Sikkerhet
 

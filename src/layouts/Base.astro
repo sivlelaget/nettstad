@@ -9,9 +9,11 @@ interface Props {
   lang?: 'nb' | 'nn';
   /** Hvilken nav-lenke som er aktiv. */
   section?: NavId;
+  /** Hold siden utenfor søkemotorer (f.eks. stilguiden). */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, lang = site.lang, section } = Astro.props;
+const { title, description = site.description, lang = site.lang, section, noindex = false } = Astro.props;
 
 const nav = site.nav;
 ---
@@ -23,6 +25,7 @@ const nav = site.nav;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · {site.name}</title>
     {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
   </head>
   <body>
     <a class="skip-link" href="#innhold">Hopp til innhold</a>
