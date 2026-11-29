@@ -54,7 +54,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 ## Design
 
 - All styling i `src/styles/global.css`. Endre tokens (farger, skrift, bredder) øverst før du skriver ny CSS.
-- Ingen CSS-rammeverk (Tailwind o.l.) og ingen eksterne skrifter uten godkjenning.
+- Ingen eksterne komponent- eller stilrammeverk (Lumos, Tailwind o.l.) og ingen eksterne skrifter uten godkjenning.
+- Konsistens sikres med egne komponenter i `src/components/` og en stilguide på `/stilguide/`
+  (skjult fra menyen) som viser alle tokens og komponenter.
+- Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
+  stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
 - Designvalg brukeren har bestemt, skrives inn her:
   - (ingen ennå)
