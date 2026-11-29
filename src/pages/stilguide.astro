@@ -22,7 +22,11 @@ const tokens = [...rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, nam
 const isColor = (v: string) => /^#|^rgb|^hsl|^oklch/i.test(v);
 const colors = tokens.filter((t) => isColor(t.value));
 const fonts = tokens.filter((t) => t.name.startsWith('--font-'));
-const sizes = tokens.filter((t) => !isColor(t.value) && !t.name.startsWith('--font-'));
+const spaces = tokens.filter((t) => t.name.startsWith('--space-'));
+const textSizes = tokens.filter((t) => t.name.startsWith('--text-'));
+const sizes = tokens.filter(
+  (t) => !isColor(t.value) && !/^--(font|space|text)-/.test(t.name),
+);
 
 // --- Faste farger utenfor :root (bryter regel 8 i CLAUDE.md) ------------------
 const afterRoot = css.slice(css.indexOf(rootBlock) + rootBlock.length);
@@ -38,6 +42,7 @@ const prosaBody =
 const sections = [
   ['farger', 'Farger'],
   ['typografi', 'Typografi'],
+  ['avstand', 'Avstander'],
   ['mal', 'Mål og radius'],
   ['lenker', 'Lenker og fokus'],
   ['knapper', 'Knapper og skjema'],
@@ -114,6 +119,17 @@ const sections = [
       </ul>
 
       <div class="sg-demo">
+        <ul class="sg-tokens">
+          {
+            textSizes.map((t) => (
+              <li>
+                <code>{t.name}</code>
+                <span style={`font-size: var(${t.name}); line-height: 1.2`}>Skriftstørrelse</span>
+                <span class="meta">{t.value}</span>
+              </li>
+            ))
+          }
+        </ul>
         <p class="sg-label meta">h1</p>
         <h1>Overskrift nivå 1</h1>
         <p class="sg-label meta">h2</p>
@@ -143,6 +159,23 @@ const sections = [
       </div>
     </section>
 
+    <!-- Avstander -->
+    <section class="sg-section" aria-labelledby="avstand">
+      <h2 id="avstand">Avstander</h2>
+      <p class="meta">Bruk bare disse trinnene til <code>margin</code>, <code>padding</code> og <code>gap</code>.</p>
+      <ul class="sg-tokens">
+        {
+          spaces.map((t) => (
+            <li>
+              <code>{t.name}</code>
+              <span class="meta">{t.value}</span>
+              <span class="sg-space" style={`width: var(${t.name})`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
     <!-- Mål -->
     <section class="sg-section" aria-labelledby="mal">
       <h2 id="mal">Mål og radius</h2>
@@ -161,9 +194,6 @@ const sections = [
           ))
         }
       </ul>
-      <p class="meta">
-        Avstander og skriftstørrelser er ikke tokens ennå; de står som faste rem-verdier i CSS-en.
-      </p>
     </section>
 
     <!-- Lenker og fokus -->
