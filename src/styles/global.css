@@ -526,3 +526,124 @@ mark {
     transition: none !important;
   }
 }
+
+/* ---------- Stilguide (/stilguide/) ---------- */
+.sg-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.sg-section {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.sg-section > h2:first-child {
+  margin-top: 0;
+}
+.sg-label {
+  margin: 1.5rem 0 0.25rem;
+}
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.sg-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+}
+.sg-swatch__chip {
+  display: block;
+  height: 3.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  margin-bottom: 0.35rem;
+}
+.sg-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+.sg-pair {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.sg-tokens {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.sg-tokens li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sg-font-sample {
+  font-size: 1.4rem;
+}
+.sg-bar {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  background: var(--accent);
+  border-radius: var(--radius);
+}
+.sg-radius {
+  display: block;
+  width: 4rem;
+  height: 2.5rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+.sg-demo-box {
+  display: inline-block;
+  padding: 0.75rem;
+  background: var(--paper);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius);
+}
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sg-as-h2 {
+  font-size: 1.55rem;
+  margin: 0 0 0.5rem;
+}
+.hero .sg-as-h1 {
+  color: var(--ink);
+  max-width: none;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+.sg-hero {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 2rem 0;
+}
+.sg-as-result {
+  font-size: 1.2rem;
+  margin: 0 0 0.25rem;
+}
+code {
+  font-size: 0.9em;
+}
