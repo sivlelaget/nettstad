@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import netlify from '@astrojs/netlify';
+import { loadEnv } from 'vite';
 
 /**
  * Tre moduser:
@@ -19,6 +20,19 @@ import netlify from '@astrojs/netlify';
  */
 const isDev = process.argv.includes('dev');
 const withAdmin = process.env.NETLIFY === 'true' || process.env.KEYSTATIC_ADMIN === 'true';
+
+// Med admin må prosjektet i Keystatic Cloud være satt. Ellers bygger siden, men redigering
+// på nett virker ikke. Stopp heller bygget med en tydelig melding. Leser også .env lokalt.
+if (withAdmin) {
+  const env = { ...loadEnv('production', process.cwd(), 'PUBLIC_'), ...process.env };
+  const project = env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? '';
+  if (!/^[\w-]+\/[\w-]+$/.test(project) || project === 'team-navn/prosjekt-navn') {
+    throw new Error(
+      'PUBLIC_KEYSTATIC_CLOUD_PROJECT mangler eller er ugyldig. Sett den til <team>/<prosjekt> ' +
+        'fra keystatic.cloud som miljøvariabel hos verten. Se DEPLOY.md.',
+    );
+  }
+}
 
 export default defineConfig({
   output: 'static',
