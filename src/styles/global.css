@@ -461,13 +461,13 @@ main {
   height: 100%;
   object-fit: cover;
 }
-/* Tynt lag i bakgrunnsfargen over bildet, så bildet følger temaet (stilguiden §2.4) */
+/* Slør i bakgrunnsfargen over bildet: ingen i lys modus, svakt i mørk (--hero-veil, tokens.css) */
 .hero--image::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: color-mix(in srgb, var(--color-bg) 30%, transparent);
+  background: color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent);
 }
 .hero .wrap {
   position: relative;

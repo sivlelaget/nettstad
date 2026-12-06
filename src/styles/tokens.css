@@ -140,3 +140,18 @@
   --fs-nav: .9375rem;
   --logo-height: 2.75rem;
 }
+
+/* Slør over herobildet: klart bilde i lys modus, svakt slør i mørk modus.
+ * Avvik fra stilguiden §2.4 (der er sløret 30 % i begge modus), bestemt av brukeren. */
+:root,
+[data-mode="light"] {
+  --hero-veil: 0%;
+}
+[data-mode="dark"] {
+  --hero-veil: 30%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --hero-veil: 30%;
+  }
+}

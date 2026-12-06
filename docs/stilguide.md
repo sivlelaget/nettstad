@@ -190,7 +190,7 @@ Two independent axes set on `<html>`:
 ### 2.4 Rules for all themes
 - Dark sections stay dark in dark mode (no inversion). Footer is always dark.
 - Smooth theme change: `html { transition: background-color var(--dur-fast), color var(--dur-fast); }` — only on these two properties, never `transition: all`.
-- Photos do not change with theme; the hero overlay uses `color-mix(in srgb, var(--color-bg) 30%, transparent)` so it follows the theme.
+- Photos do not change with theme. The hero overlay is `color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent)`: `--hero-veil` is `0%` in light mode (clear photo) and `30%` in dark mode (faint veil).
 - `<meta name="theme-color">` is updated by the switcher script to the current `--color-bg`.
 
 ---
