@@ -7,7 +7,7 @@ const antall = new Map<string, number>();
 for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slug)).length);
 ---
 
-<Base title="Utgjevingar" description="Alle utgjevingar og nyutgåver." section="utgivelser">
+<Base title="Utgjevingar" description="Alle utgjevingar og nyutgåver.">
   <div class="wrap page">
     <header class="page__head">
       <h1>Utgjevingar</h1>

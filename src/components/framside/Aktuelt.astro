@@ -1,0 +1,68 @@
+---
+/** Seksjon «aktuelt» (stilguiden §7.8): nyaste artikkel og neste arrangement + «Neste i kalenderen». */
+import { Image } from 'astro:assets';
+import Band from '../Band.astro';
+import Fjellteikning from './Fjellteikning.astro';
+import { coverImage, formatDate, getArrangement, getArtikler, seksjonsbilete } from '../../lib/content';
+
+const [artikkel] = await getArtikler();
+const { komande } = await getArrangement();
+const [neste] = komande;
+const innlegg = [
+  artikkel && { type: 'Artikkel', dato: artikkel.publishedAt, tittel: artikkel.title, href: `/artikler/${artikkel.slug}/`, img: coverImage(artikkel.cover), alt: artikkel.coverAlt ?? '' },
+  neste && { type: 'Arrangement', dato: neste.start, tittel: neste.tittel, href: '/aktuelt/kalender/', img: seksjonsbilete(neste.bilete), alt: neste.alt ?? '' },
+].filter(Boolean) as { type: string; dato: string; tittel: string; href: string; img?: any; alt: string }[];
+const kalender = komande.slice(0, 3);
+---
+
+<Band labelledby="h-aktuelt" namn="aktuelt">
+  <div class="section__head">
+    <h2 id="h-aktuelt">Aktuelt</h2>
+    <a href="/aktuelt/kalender/">Alle nyheiter og aktivitetskalenderen</a>
+  </div>
+  <div class="aktuelt">
+    <ul class="cards cards--2">
+      {
+        innlegg.map((p, i) => (
+          <li class="card card--media">
+            <div class="card__media">
+              {p.img ? <Image src={p.img} alt={p.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 24rem" format="webp" /> : <Fjellteikning variant={i + 2} />}
+            </div>
+            <div class="card__body">
+              <p class="meta">
+                {p.type} · {formatDate(p.dato)}
+              </p>
+              <h3>
+                <a href={p.href} class="card__stretch">{p.tittel}</a>
+              </h3>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <aside class="kalender" aria-labelledby="h-kalender">
+      <p class="eyebrow" id="h-kalender">Neste i kalenderen</p>
+      {
+        kalender.length > 0 ? (
+          <ol>
+            {kalender.map((a) => (
+              <li>
+                <span class="kalender__dag" aria-hidden="true">{a.start.slice(8, 10)}</span>
+                <span>
+                  <span class="kalender__tittel">{a.tittel}</span>
+                  <span class="meta">
+                    {formatDate(a.start)}
+                    {a.stad && ` · ${a.stad}`}
+                    {a.klokkeslett && ` · ${a.klokkeslett}`}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="meta">Ingen arrangement i kalenderen no.</p>
+        )
+      }
+    </aside>
+  </div>
+</Band>

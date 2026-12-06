@@ -9,13 +9,15 @@
 interface Props {
   /** id på overskrifta i seksjonen, for aria-labelledby. */
   labelledby?: string;
+  /** Fast namn på seksjonen (docs/framside.md). Vert id og data-seksjon, så ein kan vise til han og lenkje til /#namn. */
+  namn?: string;
   class?: string;
 }
 
-const { labelledby, class: extra = '' } = Astro.props;
+const { labelledby, namn, class: extra = '' } = Astro.props;
 ---
 
-<section class={`band ${extra}`.trim()} aria-labelledby={labelledby}>
+<section class={`band ${extra}`.trim()} aria-labelledby={labelledby} id={namn} data-seksjon={namn}>
   <div class="wrap">
     <slot />
   </div>

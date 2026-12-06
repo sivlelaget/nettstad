@@ -14,7 +14,7 @@ if (!side) throw new Error(`Fant ikke side: ${slug}`);
 const tre = await markdocTre(side.content, 'sider');
 ---
 
-<Base title={side.title} description={side.summary} section={slug === 'om' ? 'om' : undefined}>
+<Base title={side.title} description={side.summary}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Side" />
     <header class="page__head">

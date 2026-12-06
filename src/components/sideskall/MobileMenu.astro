@@ -1,0 +1,61 @@
+---
+/**
+ * Hamburgarmeny for smale skjermar (stilguiden §6.2 seier < 1100px; her < 1152px, sidan seks menypunkt, søk og «Bli medlem» ikkje får plass smalare).
+ * Knappen vert berre vist med JavaScript; utan JavaScript vert vanleg meny vist i staden.
+ */
+import { site, lenkjePaa } from '../../site.config';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const bli = lenkjePaa(site.bliMedlem, locale);
+---
+
+<button class="icon-btn menu-btn" type="button" aria-haspopup="dialog" aria-controls="meny-dialog" data-menu-open>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M4 7h16M4 12h16M4 17h16"></path>
+  </svg>
+  <span class="visually-hidden">{t(locale, 'menu.open')}</span>
+</button>
+
+<dialog class="menu-dialog" id="meny-dialog" aria-label={t(locale, 'menu.open')}>
+  <div class="menu-dialog__head">
+    <p class="menu-dialog__title">{t(locale, 'menu.open')}</p>
+    <button class="icon-btn" type="button" data-menu-close>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"></path>
+      </svg>
+      <span class="visually-hidden">{t(locale, 'menu.close')}</span>
+    </button>
+  </div>
+  <nav aria-label={t(locale, 'nav.mobile')}>
+    <div class="menu-dialog__groups">
+      {
+        site.meny.map((g) => (
+          <section class="menu-group" aria-labelledby={`mg-${g.id}`}>
+            <h2 class="menu-group__title" id={`mg-${g.id}`}>{locale === 'en' ? (g.en ?? g.label) : g.label}</h2>
+            <ul>
+              {g.lenkjer.map((l) => {
+                const x = lenkjePaa(l, locale);
+                return (
+                  <li>
+                    <a href={x.href}>{x.label}</a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </nav>
+  <div class="menu-dialog__foot">
+    <a class="btn" href={bli.href}>{bli.label}</a>
+    <slot />
+  </div>
+</dialog>
+<script>
+  import "../../scripts/meny";
+</script>

@@ -13,6 +13,9 @@ interface Props {
   /** id på selve skjemaet, når et skript trenger det (søkesiden). */
   formId?: string;
   autocomplete?: 'on' | 'off';
+  /** Tekst på knappen og namn på skjemaet (engelsk under /en/). */
+  button?: string;
+  formLabel?: string;
 }
 const {
   inputId,
@@ -20,11 +23,13 @@ const {
   placeholder = 'Søk i tekstane – til dømes «Tord Foleson»',
   formId,
   autocomplete,
+  button = 'Søk',
+  formLabel = 'Søk på sida',
 } = Astro.props;
 ---
 
-<form class="search-form" role="search" aria-label="Søk på sida" id={formId} action="/sok/" method="get">
+<form class="search-form" role="search" aria-label={formLabel} id={formId} action="/sok/" method="get">
   <label for={inputId} class="visually-hidden">{label}</label>
   <input id={inputId} type="search" name="q" placeholder={placeholder} autocomplete={autocomplete} />
-  <button class="btn" type="submit">Søk</button>
+  <button class="btn" type="submit">{button}</button>
 </form>

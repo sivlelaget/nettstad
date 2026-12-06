@@ -1,0 +1,17 @@
+---
+/** Fjellteikning i temafargane (--illus-*), brukt når eit kort manglar bilete (stilguiden §1, §7.5). */
+interface Props {
+  variant?: number;
+}
+const { variant = 0 } = Astro.props;
+const v = variant % 4;
+const sol = [ [240, 46], [70, 50], [200, 40], [120, 44] ][v];
+---
+
+<svg class="fjell" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <rect width="320" height="160" fill="var(--illus-sky)"></rect>
+  <circle cx={sol[0]} cy={sol[1]} r="18" fill="var(--illus-sun)"></circle>
+  <path d={['M0 120 L60 70 L110 105 L170 55 L230 100 L280 75 L320 95 V160 H0Z', 'M0 110 L50 80 L120 115 L180 60 L250 105 L320 70 V160 H0Z', 'M0 115 L70 65 L130 110 L200 70 L260 100 L320 80 V160 H0Z', 'M0 105 L40 85 L100 60 L160 100 L220 65 L320 110 V160 H0Z'][v]} fill="var(--illus-far)"></path>
+  <path d={['M0 135 L80 95 L150 130 L220 90 L320 125 V160 H0Z', 'M0 130 L90 100 L160 135 L240 95 L320 120 V160 H0Z', 'M0 128 L60 105 L140 132 L210 98 L320 130 V160 H0Z', 'M0 132 L100 98 L170 128 L250 100 L320 118 V160 H0Z'][v]} fill="var(--illus-mid)"></path>
+  <path d="M0 150 L120 128 L200 148 L320 132 V160 H0Z" fill="var(--illus-near)"></path>
+</svg>

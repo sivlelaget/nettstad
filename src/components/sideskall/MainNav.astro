@@ -1,0 +1,52 @@
+---
+/**
+ * Hovudmenyen med nedtrekk (stilguiden §6.2). Byggd på <details>, så nedtrekka verkar utan JavaScript.
+ * src/scripts/meny.ts lukkar andre nedtrekk, og lukkar ved Escape og klikk utanfor.
+ */
+import { site, aktivGruppe, lenkjePaa } from '../../site.config';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const here = Astro.url.pathname;
+const aktiv = aktivGruppe(here.replace(/^\/en(?=\/)/, ''));
+---
+
+<nav class="nav" aria-label={t(locale, 'nav.main')}>
+  <ul class="nav__list">
+    {
+      site.meny.map((g) => {
+        const top = lenkjePaa({ label: g.label, en: g.en, href: g.href ?? '' }, locale);
+        return g.href ? (
+          <li>
+            <a class="nav__top" href={top.href} aria-current={aktiv === g.id ? 'page' : undefined}>
+              {top.label}
+            </a>
+          </li>
+        ) : (
+          <li>
+            <details class="dropdown" data-dropdown>
+              <summary class="nav__top" data-active={aktiv === g.id ? 'true' : undefined}>
+                {top.label}
+              </summary>
+              <ul class="dropdown__panel">
+                {g.lenkjer.map((l) => {
+                  const x = lenkjePaa(l, locale);
+                  return (
+                    <li>
+                      <a href={x.href} aria-current={here === x.href ? 'page' : undefined}>
+                        {x.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </details>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>

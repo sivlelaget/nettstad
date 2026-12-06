@@ -21,12 +21,17 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 | Sted | Innhold |
 |---|---|
-| `src/site.config.ts` | Navn, beskrivelse, meny, standardspråk |
+| `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
 | `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
+| `src/components/sideskall/` | Nyheitslinje, hovedmeny med nedtrekk, hamburgermeny, bunntekst |
+| `src/scripts/meny.ts` | JavaScript for nedtrekk og hamburgermeny |
+| `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
+| `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
+| `src/pages/[...side].astro` | Midlertidig side (EKSEMPELTEKST) for menylenker som ikke har egen side ennå |
 | `src/styles/tokens.css` | Alle fargetema og felles mål (stilguiden §2.3). Eneste fil med fargekoder. |
 | `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
 | `src/scripts/theme.ts` | Temavelgeren: all bruk av `localStorage` (stilguiden §3.2) |
@@ -35,7 +40,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
-| `.github/workflows/manadsbilete.yml` | Bygger nettstedet på nytt den 1. hver måned (herobilde). Se `DEPLOY.md`. |
+| `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: den 1. hver måned og hver mandag (herobilde, rotasjon). Se `DEPLOY.md`. |
+| `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
+| `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
 
 ## Faste regler
@@ -46,12 +53,15 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 2. **Ikke endre filer i `src/content/`** med mindre oppgaven gjelder innhold eller migrering. Redaktørene eier dem.
 3. **Datoer er faste verdier** (`publishedAt`, `forstUtgittAr`, `ar`). Aldri fra filsystem, Git eller dagens dato.
    Ukjent dato er tomt felt, ikke en gjetning. Unntak: valg av herobilde etter måned ved bygging
-   (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid.
+   (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid. Det samme
+   gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon og tal (`idagOslo()`):
+   Vekas sitat, Månadens dikt, Smakebit, «Neste i kalenderen» og «siste 12 månader».
 4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
-7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden og temavelgeren. Øvrige unntak er listet i
+7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren og menyen (nedtrekk og
+   hamburgermeny, `src/scripts/meny.ts`). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -79,6 +89,14 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
+- Menyen endres bare i `site.config.ts`. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
+  vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
+  Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
+- Nyheitslinja og bunnteksten henter faste punkt og kontaktopplysninger fra Keystatic
+  (singletons «Framsida og nyheitslinja» og «Innstillingar»).
+- Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.
+  Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
+  kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
@@ -101,7 +119,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
   standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`), med eget `lang` og
-  engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Månadens herobilete»
+  engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 
 ## Sikkerhet
@@ -118,7 +136,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.
 - Brukerens nynorsknorm: «ynskje/ynskjer», ikke «ønskje/ønskjer».
 - Ikke moderniser stavemåten i Sivles tekster. Eldre former er tilsiktet.
-- Engelsk versjon (stilguiden §10) er ikke bygget ennå.
+- Engelsk versjon (stilguiden §10): rammeverket finnes. Grensesnittekster ligger i `src/i18n/ui.ts` (nn/en);
+  bruk `t(locale, nøkkel)` i stedet for faste tekster i komponenter som vises på begge språk. Engelske sider
+  ligger under `/en/` med samme adresse som den norske (`/en/dikt/` osv.). Menyetiketter på engelsk står i
+  `site.config.ts` (`en`). Sider uten engelsk innhold viser en melding og lenke til den norske siden.
+  Engelske tekster utenom stilguidens ordliste er forslag og skal leses gjennom før lansering.
 
 ## Kjente begrensninger
 
@@ -128,7 +150,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
-- Fra stilguiden er ikke bygget ennå: nyheitslinje, nedtrekksmeny og hamburgermeny, «Bli medlem»,
-  språkvalg og engelsk versjon, og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
-  Stader å besøkje, tidslinje, For skular, Aktuelt, tal, Bli medlem/Nyheitsbrev). De krever nye
-  samlinger i Keystatic og innhold.
+- Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
+- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), tidslinja
+  (seksjonen `tidslinje` er plassholder), lydopplesing og «Ny smakebit»-knappen i `oppdag`, «Bilete for [månad]»
+  og lenke til minnesmerke i heroen, fade-up-animasjon. Eksempelinnhold i sitat, minnesmerke, arrangement
+  og opplegg er merket EKSEMPELTEKST og skal erstattes av redaktørene.

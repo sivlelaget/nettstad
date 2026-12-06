@@ -1,4 +1,4 @@
-import { config, collection, fields } from '@keystatic/core';
+import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, lagBlokker } from './src/lib/blokker';
 
 /**
@@ -41,7 +41,119 @@ export default config({
   // miljøvariabel PUBLIC_KEYSTATIC_CLOUD_PROJECT på verten. Se DEPLOY.md.
   storage: import.meta.env.PROD ? { kind: 'cloud' } : { kind: 'local' },
   cloud: { project: import.meta.env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? 'SETT-INN/team-prosjekt' },
-  ui: { brand: { name: 'Sivle-laget' } },
+  ui: {
+    brand: { name: 'Sivle-laget' },
+    navigation: {
+      Innhald: ['artikler', 'tekster', 'utgivelser', 'sider'],
+      Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'arrangement', 'opplegg'],
+      Oppsett: ['innstillingar'],
+    },
+  },
+
+  singletons: {
+    heim: singleton({
+      label: 'Framsida og nyheitslinja',
+      path: 'src/content/heim',
+      format: { data: 'json' },
+      schema: {
+        nyheitslinje: fields.array(
+          fields.object({
+            tekst: fields.text({ label: 'Tekst', validation: { isRequired: true } }),
+            lenkje: fields.text({ label: 'Lenkje (valfri)', description: 'Til dømes /jubileum/ eller https://…' }),
+          }),
+          {
+            label: 'Faste punkt i nyheitslinja',
+            description: 'Nyaste artikkel vert lagd til automatisk først. Hald lista kort.',
+            itemLabel: (props) => props.fields.tekst.value || 'Punkt',
+          },
+        ),
+        jubileumsmerke: fields.checkbox({
+          label: 'Vis «25 år»-merket i toppmenyen',
+          description: 'Lenkjer til /jubileum/.',
+          defaultValue: false,
+        }),
+        jubileumPille: fields.object(
+          {
+            vis: fields.checkbox({ label: 'Vis merket i introen om Per Sivle', defaultValue: false }),
+            tekst: fields.text({ label: 'Tekst', defaultValue: '170 år sidan han vart fødd · 2027' }),
+          },
+          { label: 'Merke i introen (seksjon per-sivle)' },
+        ),
+        manadensDikt: fields.relationship({
+          label: 'Månadens dikt (fest)',
+          description: 'Tomt: vel automatisk kvar månad blant tekstane «Med i utvalet til framsida».',
+          collection: 'tekster',
+        }),
+        oppdag: fields.object(
+          {
+            livOgVirke: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Liv og virke' }),
+            skrivebordet: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Skrivebordet' }),
+            biblioteket: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Biblioteket' }),
+            video: fields.object(
+              {
+                tittel: fields.text({ label: 'Tittel', description: 'Kortet «Vekas video» vert berre vist når tittel og adresse er fylte ut.' }),
+                url: fields.url({ label: 'Adresse til videoen (opnar hos YouTube o.l.)' }),
+              },
+              { label: 'Kort: Vekas video' },
+            ),
+          },
+          { label: 'Seksjon oppdag: tekstar på korta' },
+        ),
+        skular: fields.object(
+          {
+            tittel: fields.text({ label: 'Overskrift' }),
+            tekst: fields.text({ label: 'Tekst', multiline: true }),
+            knapp: fields.text({ label: 'Tekst på knappen' }),
+          },
+          { label: 'Seksjon skular' },
+        ),
+        medlemstal: fields.integer({
+          label: 'Tal på medlemer (seksjon tal)',
+          description: 'Tomt: talet vert ikkje vist.',
+        }),
+        bliMedlem: fields.object(
+          {
+            tittel: fields.text({ label: 'Overskrift' }),
+            tekst: fields.text({ label: 'Tekst', multiline: true }),
+            knapp: fields.text({ label: 'Tekst på knappen' }),
+          },
+          { label: 'Seksjon bli-medlem: kortet «Bli medlem»' },
+        ),
+        nyheitsbrev: fields.object(
+          {
+            tittel: fields.text({ label: 'Overskrift' }),
+            tekst: fields.text({ label: 'Tekst', multiline: true }),
+            knapp: fields.text({ label: 'Tekst på knappen' }),
+          },
+          {
+            label: 'Seksjon bli-medlem: kortet «Få nyheitsbrevet»',
+            description: 'Kortet vert vist når adressa til påmeldinga er sett i Innstillingar.',
+          },
+        ),
+      },
+    }),
+    innstillingar: singleton({
+      label: 'Innstillingar',
+      path: 'src/content/innstillingar',
+      format: { data: 'json' },
+      schema: {
+        epost: fields.text({ label: 'E-post' }),
+        orgnr: fields.text({ label: 'Organisasjonsnummer' }),
+        ansvarlegRedaktor: fields.text({ label: 'Ansvarleg redaktør', description: 'Vert vist nedst i bunnteksten.' }),
+        nyheitsbrevUrl: fields.url({
+          label: 'Påmelding til nyheitsbrev (ekstern adresse)',
+          description: 'Knappen «Nyheitsbrev» vert berre vist når adressa er fylt ut.',
+        }),
+        innmeldingUrl: fields.url({
+          label: 'Innmelding (ekstern adresse, til dømes Zubarus)',
+          description: 'Brukt på sida «Bli medlem».',
+        }),
+        facebook: fields.url({ label: 'Facebook' }),
+        instagram: fields.url({ label: 'Instagram' }),
+        youtube: fields.url({ label: 'YouTube' }),
+      },
+    }),
+  },
 
   collections: {
     artikler: collection({
@@ -104,6 +216,11 @@ export default config({
         }),
         source: fields.text({ label: 'Kilde', multiline: true }),
         verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
+        iRotasjon: fields.checkbox({
+          label: 'Med i utvalet til framsida',
+          description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle brukte.',
+          defaultValue: false,
+        }),
         utgivelser: fields.array(
           fields.object({
             utgivelse: fields.relationship({
@@ -199,6 +316,112 @@ export default config({
           description: 'Til den engelske versjonen av nettstaden (ikkje bygd enno).',
         }),
         fotograf: fields.text({ label: 'Fotograf', description: 'Valfritt. Vert vist som «Foto: …».' }),
+      },
+    }),
+
+    sitat: collection({
+      label: 'Sitat (Vekas sitat)',
+      slugField: 'namn',
+      path: 'src/content/sitat/*',
+      format: { data: 'json' },
+      schema: {
+        namn: fields.slug({ name: { label: 'Namn', description: 'Berre til bruk i Keystatic.' } }),
+        tekst: fields.text({ label: 'Sitat', multiline: true, validation: { isRequired: true } }),
+        kjeldeTekst: fields.text({ label: 'Kjelde', description: 'Til dømes «Frå «Tord Foleson»».' }),
+        kjelde: fields.relationship({
+          label: 'Teksten sitatet er henta frå',
+          description: 'Gir lenkja «Les heile diktet».',
+          collection: 'tekster',
+        }),
+        iRotasjon: fields.checkbox({ label: 'Med i vekesutvalet', defaultValue: true }),
+        festa: fields.checkbox({
+          label: 'Fest som Vekas sitat',
+          description: 'Vert vist kvar veke til du fjernar avkryssinga.',
+          defaultValue: false,
+        }),
+      },
+    }),
+
+    minnesmerke: collection({
+      label: 'Minnesmerke og stader',
+      slugField: 'namn',
+      path: 'src/content/minnesmerke/*',
+      format: { data: 'json' },
+      columns: ['namn', 'type'],
+      schema: {
+        namn: fields.slug({ name: { label: 'Namn' } }),
+        type: fields.select({
+          label: 'Type',
+          options: [
+            { label: 'Fødestaden', value: 'fodestad' },
+            { label: 'Minnesmerke', value: 'minnesmerke' },
+            { label: 'Grav', value: 'grav' },
+            { label: 'Stad', value: 'stad' },
+          ],
+          defaultValue: 'minnesmerke',
+        }),
+        kortTekst: fields.text({ label: 'Kort tekst', description: 'Vist på kortet på framsida.' }),
+        bilete: fields.image({
+          label: 'Bilete (valfritt)',
+          description: 'Utan bilete vert det vist ei teikning av fjell.',
+          directory: 'src/assets/minnesmerke',
+          publicPath: '/src/assets/minnesmerke/',
+        }),
+        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        kreditering: fields.text({ label: 'Foto' }),
+        framheva: fields.checkbox({ label: 'Vis på framsida (seksjon stader)', defaultValue: false }),
+        rekkjefolgje: fields.integer({ label: 'Rekkjefølgje på framsida', description: 'Lågaste først.' }),
+      },
+    }),
+
+    arrangement: collection({
+      label: 'Arrangement',
+      slugField: 'tittel',
+      path: 'src/content/arrangement/*',
+      format: { data: 'json' },
+      columns: ['tittel', 'start'],
+      schema: {
+        tittel: fields.slug({ name: { label: 'Tittel' } }),
+        start: fields.date({ label: 'Dato', validation: { isRequired: true } }),
+        klokkeslett: fields.text({ label: 'Klokkeslett', description: 'Til dømes «19.00».' }),
+        stad: fields.text({ label: 'Stad' }),
+        ingress: fields.text({ label: 'Kort tekst', multiline: true }),
+        bilete: fields.image({
+          label: 'Bilete (valfritt)',
+          directory: 'src/assets/arrangement',
+          publicPath: '/src/assets/arrangement/',
+        }),
+        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
+      },
+    }),
+
+    opplegg: collection({
+      label: 'Undervisningsopplegg',
+      slugField: 'tittel',
+      path: 'src/content/opplegg/*',
+      format: { data: 'json' },
+      columns: ['tittel', 'trinn'],
+      schema: {
+        tittel: fields.slug({ name: { label: 'Tittel' } }),
+        trinn: fields.select({
+          label: 'Trinn',
+          options: [
+            { label: '1.–4. trinn', value: '1-4' },
+            { label: '5.–7. trinn', value: '5-7' },
+            { label: '8.–10. trinn', value: '8-10' },
+            { label: 'Vidaregåande', value: 'vgs' },
+          ],
+          defaultValue: '8-10',
+        }),
+        skildring: fields.text({ label: 'Kort skildring', multiline: true }),
+        bilete: fields.image({
+          label: 'Bilete (valfritt)',
+          directory: 'src/assets/opplegg',
+          publicPath: '/src/assets/opplegg/',
+        }),
+        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        kahootUrl: fields.url({ label: 'Kahoot-lenkje (valfri)' }),
+        framheva: fields.checkbox({ label: 'Vis på framsida (seksjon skular)', defaultValue: true }),
       },
     }),
 
