@@ -39,11 +39,12 @@ export function formatDate(iso: string | null | undefined): string {
 }
 
 // ---------------------------------------------------------------------------
-// Bilder: originalene ligger i src/assets/artikler. Astro lager WebP-varianter
+// Bilder: originalene ligger i src/assets/artikler (Keystatic legg nye i undermappe
+// per artikkel: artikler/<slug>/cover.jpg). Astro lager WebP-varianter
 // ved bygging, så originalene (JPEG) bevares uendret.
 // ---------------------------------------------------------------------------
 const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/artikler/*.{jpg,jpeg,png,webp}',
+  '/src/assets/artikler/**/*.{jpg,jpeg,png,webp}',
   { eager: true },
 );
 
