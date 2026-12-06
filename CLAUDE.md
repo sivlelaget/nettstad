@@ -23,7 +23,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, meny, standardspråk |
 | `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
-| `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder |
+| `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
+| `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
+| `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
 | `src/styles/tokens.css` | Alle fargetema og felles mål (stilguiden §2.3). Eneste fil med fargekoder. |
 | `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
@@ -92,6 +94,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
+- Bilder i brødtekst (innebygd bilde og blokkene) lagres i `src/assets/<samling>/<oppføring>/` og vises
+  med `<Image>` via `innhaldsbilete()` i `src/lib/content.ts`. Ny blokk: legg den i `src/lib/blokker.ts`,
+  lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
@@ -101,7 +106,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Sikkerhet
 
-- Aldri `set:html` med tekst som ikke kommer fra Markdoc-rendring av eget innhold.
+- Ikke bruk `set:html`. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
+  og trygge lenker (http(s), mailto, tel, interne).
 - Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
 - Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem.
 - Pakkeoppdateringer kommer som Dependabot-PR og flettes bare når «Verifiser» er grønn.
@@ -121,8 +127,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
 - Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
-- Bilder satt inn inne i Markdoc-tekst i Keystatic lagres ved siden av innholdsfilen og vises ikke på
-  nettstedet (404). Må løses før redaktører bruker bilder i brødtekst.
+- Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Fra stilguiden er ikke bygget ennå: nyheitslinje, nedtrekksmeny og hamburgermeny, «Bli medlem»,
   språkvalg og engelsk versjon, og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
   Stader å besøkje, tidslinje, For skular, Aktuelt, tal, Bli medlem/Nyheitsbrev). De krever nye

@@ -1,0 +1,12 @@
+---
+/** «Sitat med kjelde». Enkelt blokksitat i editoren vert vist som vanleg blockquote. */
+interface Props {
+  kjelde?: string;
+}
+const { kjelde } = Astro.props;
+---
+
+<figure class="sitat">
+  <blockquote><slot /></blockquote>
+  {kjelde && <figcaption>{kjelde}</figcaption>}
+</figure>

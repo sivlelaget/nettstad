@@ -1,0 +1,20 @@
+---
+/** Album: fleire bilete i spalter (murverk). Rekkjefølgja går nedover kvar spalte. */
+import type { ImageMetadata } from 'astro';
+import Bilete from './Bilete.astro';
+
+interface Props {
+  bilete: { src: ImageMetadata; alt?: string; tekst?: string }[];
+}
+const { bilete } = Astro.props;
+---
+
+{
+  bilete.length > 0 && (
+    <div class="album">
+      {bilete.map((b) => (
+        <Bilete src={b.src} alt={b.alt} tekst={b.tekst} sizes="(max-width: 36rem) 100vw, 16rem" />
+      ))}
+    </div>
+  )
+}

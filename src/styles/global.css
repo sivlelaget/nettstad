@@ -713,8 +713,15 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
   margin: var(--space-2) 0 0;
 }
+/* Brødtekst: tekst i lesebreidd (--measure), album, kolonnar og tabellar kan bli breiare. */
 .prose {
+  max-width: var(--container-narrow);
+}
+.prose > * {
   max-width: var(--measure);
+}
+.prose > :is(.album, .kolonnar, .tabell) {
+  max-width: none;
 }
 .prose p {
   margin: 0 0 var(--space-4);
@@ -731,6 +738,139 @@ main:has(> .band:last-child) {
 .prose ul,
 .prose ol {
   padding-left: var(--space-5);
+}
+.prose h2,
+.prose h3 {
+  margin: var(--space-6) 0 var(--space-3);
+}
+.prose hr {
+  margin: var(--space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Blokker i brødtekst (src/lib/blokker.ts, src/components/blokker/) ---------- */
+.bilete {
+  margin: var(--space-5) 0;
+}
+.bilete img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.bilete figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* Tekst med bilete: biletet flyt til venstre eller høgre, teksten går rundt */
+.tekstbilete {
+  margin: var(--space-5) 0;
+}
+.tekstbilete::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+.tekstbilete__bilete {
+  margin: 0 0 var(--space-4);
+}
+@media (min-width: 36rem) {
+  .tekstbilete__bilete {
+    width: min(45%, 18rem);
+  }
+  .tekstbilete--venstre .tekstbilete__bilete {
+    float: left;
+    margin-right: var(--space-5);
+  }
+  .tekstbilete--hogre .tekstbilete__bilete {
+    float: right;
+    margin-left: var(--space-5);
+  }
+}
+.tekstbilete > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Album: murverk med CSS-spalter */
+.album {
+  margin: var(--space-6) 0;
+  columns: 3 12rem;
+  column-gap: var(--space-4);
+}
+.album .bilete {
+  margin: 0 0 var(--space-4);
+  break-inside: avoid;
+}
+
+/* Sitat med kjelde */
+.sitat {
+  margin: var(--space-6) 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface-alt);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+.prose .sitat blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--fs-quote);
+  line-height: 1.3;
+}
+.sitat blockquote > :last-child {
+  margin-bottom: 0;
+}
+.sitat figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+
+/* Kolonnar: 2–3 like breie, éin kolonne på smale skjermar */
+.kolonnar {
+  display: grid;
+  gap: var(--space-5);
+  margin: var(--space-5) 0;
+}
+@media (min-width: 40rem) {
+  .kolonnar {
+    grid-template-columns: repeat(var(--kolonnar, 2), minmax(0, 1fr));
+  }
+}
+.kolonne > :first-child {
+  margin-top: 0;
+}
+.kolonne > :last-child {
+  margin-bottom: 0;
+}
+
+/* Tabell: kan rullast sidelengs på smale skjermar */
+.tabell {
+  margin: var(--space-5) 0;
+  overflow-x: auto;
+}
+.tabell:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+.tabell table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+.tabell th,
+.tabell td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.tabell th {
+  font-weight: 600;
+  border-bottom-width: 2px;
 }
 .hero-img {
   margin: 0 0 var(--space-6);

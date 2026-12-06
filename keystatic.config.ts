@@ -1,4 +1,5 @@
 import { config, collection, fields } from '@keystatic/core';
+import { editorval, lagBlokker } from './src/lib/blokker';
 
 /**
  * Innholdsmodell for nettstedet. Fem samlinger:
@@ -67,7 +68,11 @@ export default config({
           publicPath: '/src/assets/artikler/',
         }),
         coverAlt: fields.text({ label: 'Alternativ tekst for hovedbildet' }),
-        content: fields.markdoc({ label: 'Innhold' }),
+        content: fields.markdoc({
+          label: 'Innhold',
+          options: editorval('artikler'),
+          components: lagBlokker('artikler'),
+        }),
       },
     }),
 
@@ -205,7 +210,11 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         summary: fields.text({ label: 'Ingress', multiline: true }),
-        content: fields.markdoc({ label: 'Innhold' }),
+        content: fields.markdoc({
+          label: 'Innhold',
+          options: editorval('sider'),
+          components: lagBlokker('sider'),
+        }),
       },
     }),
   },

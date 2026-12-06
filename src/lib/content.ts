@@ -1,7 +1,10 @@
 import { createReader } from '@keystatic/core/reader';
 import Markdoc, { type Node as MarkdocNode } from '@markdoc/markdoc';
 import type { ImageMetadata } from 'astro';
+import { fields } from '@keystatic/core';
+import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
+import { editorval, lagBlokker, type Samling } from './blokker';
 
 /** Leser innholdet redaktørene har lagret via Keystatic. Kjører bare ved bygging. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -55,12 +58,47 @@ export function coverImage(path: string | null | undefined): ImageMetadata | und
 // ---------------------------------------------------------------------------
 // Markdoc -> HTML
 // ---------------------------------------------------------------------------
-export async function renderMarkdoc(
+// Markdoc -> tre som src/components/Markdoc.astro teiknar (utan set:html).
+const markdocConfig = (samling: Samling) => {
+  const komponentar = lagBlokker(samling);
+  return fields.markdoc.createMarkdocConfig({
+    components: komponentar,
+    options: editorval(samling),
+    // Gi kvar blokk namnet sitt i treet, så Markdoc.astro kjenner han att.
+    render: { tags: Object.fromEntries(Object.keys(komponentar).map((k) => [k, k])) },
+  });
+};
+
+export async function markdocTre(
   content: () => Promise<{ node: unknown }>,
-): Promise<string> {
+  samling: Samling,
+): Promise<RenderableTreeNode[]> {
   const { node } = await content();
   // Keystatic bruker sin egen kopi av Markdoc-typene, så vi må caste her.
-  return Markdoc.renderers.html(Markdoc.transform(node as MarkdocNode));
+  const tre = Markdoc.transform(node as MarkdocNode, markdocConfig(samling) as never);
+  if (tre && typeof tre === 'object' && !Array.isArray(tre) && 'children' in tre) return tre.children as RenderableTreeNode[];
+  return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
+}
+
+// Bilete inne i Markdoc-tekst. Nye ligg i src/assets/<samling>/<oppføring>/. Eldre bilete frå
+// det innebygde biletet i editoren ligg ved innhaldsfila: src/content/<samling>/<oppføring>/content/.
+export type BileteKontekst = { samling: Samling; slug: string };
+const innhaldsbileter = import.meta.glob<{ default: ImageMetadata }>(
+  ['/src/assets/{artikler,sider}/**/*.{jpg,jpeg,png,webp,gif}', '/src/content/**/*.{jpg,jpeg,png,webp,gif}'],
+  { eager: true },
+);
+
+export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): ImageMetadata | undefined {
+  if (!src) return undefined;
+  const kandidatar = src.startsWith('/')
+    ? [src]
+    : [`/src/content/${ctx.samling}/${ctx.slug}/content/${src}`, `/src/assets/${ctx.samling}/${ctx.slug}/${src}`];
+  for (const k of kandidatar) {
+    const funne = innhaldsbileter[decodeURI(k)] ?? innhaldsbileter[k];
+    if (funne) return funne.default;
+  }
+  console.warn(`[bilete] Fann ikkje biletet «${src}» i ${ctx.samling}/${ctx.slug}.`);
+  return undefined;
 }
 
 // ---------------------------------------------------------------------------
