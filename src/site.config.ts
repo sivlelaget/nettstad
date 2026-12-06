@@ -21,8 +21,8 @@ export const site = {
   hero: {
     alt: 'Utsikt over Nærøydalen',
     stad: {
-      tekst: 'Utsikten mot Nærøydalen fra Stalheim, Vossestrand, Voss',
-      lang: 'nb',
+      tekst: 'Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss',
+      lang: 'nn',
       en: '',
     },
   },
