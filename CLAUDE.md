@@ -31,8 +31,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/components/` | Gjenbrukbare komponenter |
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
-| `src/assets/site/` | Nettstedets egne bilder: logo, hero. Eies av utviklingen. |
-| `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`) |
+| `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
+| `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
+| `.github/workflows/manadsbilete.yml` | Bygger nettstedet på nytt den 1. hver måned (herobilde). Se `DEPLOY.md`. |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
 
 ## Faste regler
@@ -42,7 +43,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Trengs plassholder, merk den tydelig med `EKSEMPELTEKST`.
 2. **Ikke endre filer i `src/content/`** med mindre oppgaven gjelder innhold eller migrering. Redaktørene eier dem.
 3. **Datoer er faste verdier** (`publishedAt`, `forstUtgittAr`, `ar`). Aldri fra filsystem, Git eller dagens dato.
-   Ukjent dato er tomt felt, ikke en gjetning.
+   Ukjent dato er tomt felt, ikke en gjetning. Unntak: valg av herobilde etter måned ved bygging
+   (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid.
 4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
@@ -92,9 +94,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Stad for herobildet vises nederst til høyre (`caption` på `Hero`). Teksten ligger foreløpig i
-  `site.config.ts` (`hero.stad`) med eget `lang` og engelsk utgave i `stad.en`. Ikke oversett eller
-  rett den uten at brukeren har gitt teksten.
+- Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
+  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`), med eget `lang` og
+  engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Månadens herobilete»
+  med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 
 ## Sikkerhet
 

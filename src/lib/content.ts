@@ -88,6 +88,64 @@ export async function getUtgivelser() {
   return all.map(({ slug, entry }) => ({ slug, ...entry })).sort((a, b) => (a.ar ?? 0) - (b.ar ?? 0));
 }
 
+// ---------------------------------------------------------------------------
+// Herobilete: biletet for månaden vert valt når nettstaden vert bygd.
+// Dette er visingslogikk, ikkje ein innhaldsdato (regel 3 i CLAUDE.md gjeld ikkje).
+// Ein planlagd GitHub Action byggjer nettstaden på nytt den 1. kvar månad.
+//
+// Testmånad (overstyrer dagens månad):
+//  - lokalt:   HERO_MANAD=3 npm run build
+//  - Netlify:  build hook med teksten «manad=3» (GitHub Action «Månadens herobilete», køyr manuelt)
+// ---------------------------------------------------------------------------
+const herobilder = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/herobilete/**/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+
+function gyldigManad(v: string | undefined): number | undefined {
+  return v && /^(?:[1-9]|1[0-2])$/.test(v.trim()) ? Number(v.trim()) : undefined;
+}
+
+export function aktivManad(now = new Date()): { manad: number; test: boolean } {
+  let hook = process.env.INCOMING_HOOK_BODY ?? '';
+  try {
+    hook = decodeURIComponent(hook.replace(/\+/g, ' '));
+  } catch {
+    /* ugyldig koding: ignorer */
+  }
+  const test = gyldigManad(process.env.HERO_MANAD) ?? gyldigManad(/(?:^|[&\s])manad=(\d{1,2})\b/.exec(hook)?.[1]);
+  if (test) return { manad: test, test: true };
+  const manad = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(now));
+  return { manad, test: false };
+}
+
+export async function getHerobilete() {
+  const { manad, test } = aktivManad();
+  const all = (await reader.collections.herobilete.all())
+    .filter((e) => e.entry.bilete && herobilder[e.entry.bilete])
+    .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
+  const forManad = all.filter((e) => e.entry.manader.includes(String(manad)));
+  if (forManad.length > 1) {
+    console.warn(
+      `[herobilete] ${forManad.length} bilete er valde for månad ${manad} (${forManad.map((e) => e.slug).join(', ')}). Brukar «${forManad[0].slug}».`,
+    );
+  }
+  const valt = forManad[0] ?? all.find((e) => e.entry.standard) ?? all[0];
+  if (!valt) return undefined;
+  console.info(`[herobilete] månad ${manad}${test ? ' (testmånad)' : ''}: «${valt.slug}»`);
+  return {
+    slug: valt.slug,
+    manad,
+    test,
+    image: herobilder[valt.entry.bilete!].default,
+    alt: valt.entry.alt,
+    stad: valt.entry.stad,
+    stadLang: valt.entry.stadLang,
+    stadEn: valt.entry.stadEn,
+    fotograf: valt.entry.fotograf,
+  };
+}
+
 export async function getSider() {
   const all = await reader.collections.sider.all();
   return all.map(({ slug, entry }) => ({ slug, ...entry }));

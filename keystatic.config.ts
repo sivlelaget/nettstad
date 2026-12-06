@@ -1,12 +1,13 @@
 import { config, collection, fields } from '@keystatic/core';
 
 /**
- * Innholdsmodell for nettstedet. Fire samlinger:
+ * Innholdsmodell for nettstedet. Fem samlinger:
  *
  *  - artikler    : tekstartikler (Markdoc) med original publiseringsdato og gammel adresse
  *  - tekster     : dikt og fortellinger, lagret som JSON så linjeskift bevares
  *  - utgivelser  : bøker og nyutgivelser
  *  - sider       : vanlige sider (Om, kontakt osv.)
+ *  - herobilete  : bilete øvst på framsida. Byggjet vel biletet for månaden (src/lib/content.ts).
  *
  * Tekst og utgivelse er holdt adskilt: `forstUtgittAr` på teksten er året den først
  * kom ut, mens `ar` på utgivelsen gjelder akkurat den utgaven. En tekst kan stå i
@@ -15,6 +16,11 @@ import { config, collection, fields } from '@keystatic/core';
  * Alle datoer er faste verdier som redaktøren fyller inn. Ingenting hentes fra
  * filsystemet eller Git.
  */
+
+const MANADER = [
+  'januar', 'februar', 'mars', 'april', 'mai', 'juni',
+  'juli', 'august', 'september', 'oktober', 'november', 'desember',
+].map((label, i) => ({ label, value: String(i + 1) }));
 
 const spraakform = fields.select({
   label: 'Språkform',
@@ -135,6 +141,59 @@ export default config({
         redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
         forlag: fields.text({ label: 'Forlag' }),
         notes: fields.text({ label: 'Merknad', multiline: true }),
+      },
+    }),
+
+    herobilete: collection({
+      label: 'Herobilete (framsida)',
+      slugField: 'title',
+      path: 'src/content/herobilete/*',
+      format: { data: 'json' },
+      columns: ['title'],
+      schema: {
+        title: fields.slug({
+          name: { label: 'Namn', description: 'Berre til bruk her i Keystatic, til dømes «Nærøydalen».' },
+        }),
+        bilete: fields.image({
+          label: 'Bilete',
+          description: 'Liggjande bilete, helst minst 2000 px breitt. Fjern GPS-data før opplasting.',
+          directory: 'src/assets/herobilete',
+          publicPath: '/src/assets/herobilete/',
+          validation: { isRequired: true },
+        }),
+        alt: fields.text({
+          label: 'Alternativ tekst',
+          description: 'Kva biletet viser, for skjermlesarar. Til dømes «Utsikt over Nærøydalen».',
+          validation: { isRequired: true },
+        }),
+        manader: fields.multiselect({
+          label: 'Vis i desse månadene',
+          description: 'Biletet vert vist på framsida i dei valde månadene. Byttet skjer natt til den 1.',
+          options: MANADER,
+          defaultValue: [],
+        }),
+        standard: fields.checkbox({
+          label: 'Standardbilete',
+          description: 'Vert brukt i månader utan eige bilete. Kryss av på eitt bilete.',
+          defaultValue: false,
+        }),
+        stad: fields.text({
+          label: 'Stad',
+          description: 'Vist nedst til høgre på biletet. Til dømes «Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss».',
+        }),
+        stadLang: fields.select({
+          label: 'Språk for stad',
+          options: [
+            { label: 'Nynorsk', value: 'nn' },
+            { label: 'Bokmål', value: 'nb' },
+          ],
+          defaultValue: 'nn',
+        }),
+        stadEn: fields.text({
+          label: 'Stad på engelsk',
+          description: 'Til den engelske versjonen av nettstaden (ikkje bygd enno).',
+        }),
+        fotograf: fields.text({ label: 'Fotograf', description: 'Valfritt. Vert vist som «Foto: …».' }),
       },
     }),
 
