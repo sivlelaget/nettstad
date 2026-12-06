@@ -76,7 +76,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
-- Logoen vises som maske fylt med `--color-accent`, så den følger temaet.
+- Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Temavelgeren (`ThemeSwitcher.astro`) lagrer bare etter et aktivt valg, aldri standardverdier,
   og bare i nøkkelen `sivle-tema`. Ingen informasjonskapsler.
 
@@ -112,8 +112,6 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
 - Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
-- Logoen (`src/assets/site/logo.svg`) har «SIVLE-LAGET» som tekst i skriften Bradley Hand ITC, som de fleste
-  besøkende ikke har. Den vises da med feil skrift. Må erstattes av en versjon der teksten er gjort om til stier.
 - Bilder satt inn inne i Markdoc-tekst i Keystatic lagres ved siden av innholdsfilen og vises ikke på
   nettstedet (404). Må løses før redaktører bruker bilder i brødtekst.
 - Fra stilguiden er ikke bygget ennå: nyheitslinje, nedtrekksmeny og hamburgermeny, «Bli medlem»,
