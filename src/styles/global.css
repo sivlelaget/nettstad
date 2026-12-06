@@ -154,17 +154,17 @@ main {
   padding-block: var(--space-2);
 }
 
-/* Logoen er en maske som fylles med aksentfargen, så den følger temaet. */
+/* Logoen er en maske som fylles med tekstfargen i toppmenyen, så den følger temaet. */
 .brand {
   display: block;
   line-height: 0;
   text-decoration: none;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 .brand__logo {
   display: block;
   height: var(--logo-height);
-  aspect-ratio: 507 / 168;
+  aspect-ratio: 492.62 / 92.67;
   background: currentColor;
   mask: var(--logo-url) center / contain no-repeat;
   -webkit-mask: var(--logo-url) center / contain no-repeat;
@@ -850,7 +850,7 @@ mark {
     margin-right: auto;
   }
   :root {
-    --logo-height: 2.25rem;
+    --logo-height: 1.6rem;
   }
 }
 
@@ -1023,5 +1023,5 @@ mark {
   border-radius: var(--radius-card);
 }
 .sg-logo {
-  color: var(--color-accent);
+  color: var(--color-text);
 }
