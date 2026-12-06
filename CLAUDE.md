@@ -26,7 +26,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/components/` | Gjenbrukbare komponenter |
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
-| `src/assets/` | Originalbilder. Astro lager WebP ved bygging. |
+| `src/assets/site/` | Nettstedets egne bilder: logo, hero. Eies av utviklingen. |
+| `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`) |
+| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
 
 ## Faste regler
 
@@ -69,6 +71,16 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   - Bredder: lesebredde `--measure` 38rem, sidebredde `--wide` 64rem, radius `--radius` 0.5rem.
   - Mørk modus skal lages, som én egen token-blokk. Ikke bygget ennå.
 
+## Bilder
+
+- Bilder som skal optimaliseres (alt som vises på sidene) ligger i `src/assets/`, aldri i `public/`.
+  Vis dem med `<Image>` fra `astro:assets`, så Astro lager WebP i flere bredder.
+- `public/` brukes bare til filer som må ha fast adresse og ikke skal behandles (favicon o.l.).
+- Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
+- Fjern EXIF/GPS fra fotografier før de legges i repoet.
+- Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
+- Hero på forsiden lages med `Hero.astro` (tekst i lyst panel over bildet).
+
 ## Sikkerhet
 
 - Aldri `set:html` med tekst som ikke kommer fra Markdoc-rendring av eget innhold.
@@ -90,3 +102,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
 - Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
+- Logoen (`src/assets/site/logo.svg`) har «SIVLE-LAGET» som tekst i skriften Bradley Hand ITC, som de fleste
+  besøkende ikke har. Den vises da med feil skrift. Må erstattes av en versjon der teksten er gjort om til stier.
+- Bilder satt inn inne i Markdoc-tekst i Keystatic lagres ved siden av innholdsfilen og vises ikke på
+  nettstedet (404). Må løses før redaktører bruker bilder i brødtekst.

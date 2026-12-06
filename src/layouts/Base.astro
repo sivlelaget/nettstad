@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import { site, type NavId } from '../site.config';
+// ?url gir en egen fil med hash i navnet, som nettleseren kan mellomlagre.
+// Logoen legges ikke inn i HTML-en på hver side.
+import logoUrl from '../assets/site/logo.svg?url';
 
 interface Props {
   title: string;
@@ -26,13 +29,17 @@ const nav = site.nav;
     <title>{title} · {site.name}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
     <a class="skip-link" href="#innhold">Hopp til innhold</a>
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">{site.name}</a>
+        <a class="brand" href="/">
+          <img class="brand__logo" src={logoUrl} alt={site.name} width="507" height="168" />
+        </a>
         <nav class="nav" aria-label="Hovedmeny">
           {
             nav.map((n) => (

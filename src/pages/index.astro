@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import SearchForm from '../components/SearchForm.astro';
+import Hero from '../components/Hero.astro';
+import heroImage from '../assets/site/hero-naeroydalen.jpg';
 import { getArtikler, getTekster, getUtgivelser, LANG_LABEL } from '../lib/content';
 
 const artikler = (await getArtikler()).slice(0, 3);
@@ -10,15 +12,13 @@ const utgivelser = await getUtgivelser();
 ---
 
 <Base title="Forside">
-  <section class="hero">
-    <div class="wrap">
-      <h1>Et arkiv for tekster, artikler og utgivelser</h1>
-      <p>
-        Foreløpig forside. Alt innhold er eksempelmateriale som skal byttes ut.
-      </p>
-      <SearchForm inputId="q-hero" />
-    </div>
-  </section>
+  <Hero image={heroImage} alt="Utsikt over Nærøydalen">
+    <h1>Et arkiv for tekster, artikler og utgivelser</h1>
+    <p>
+      Foreløpig forside. Alt innhold er eksempelmateriale som skal byttes ut.
+    </p>
+    <SearchForm inputId="q-hero" />
+  </Hero>
 
   <div class="wrap">
     <section class="section" aria-labelledby="h-artikler">

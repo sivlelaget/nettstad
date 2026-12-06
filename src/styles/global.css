@@ -22,6 +22,8 @@
   --warn-ink: #5e4300;
   --field-border: #8d8678;
   --mark-bg: #ffe9a8;
+  /* Lyst panel over hero-bildet. Samme farge som --paper, litt gjennomsiktig. */
+  --hero-panel: rgb(251 249 244 / 0.93);
 
   --font-text: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -29,6 +31,7 @@
   --measure: 38rem;
   --wide: 64rem;
   --radius: 0.5rem;
+  --logo-height: 3rem;
 
   /* Avstander. Bruk bare disse trinnene til margin, padding og gap. */
   --space-1: 0.25rem;
@@ -145,11 +148,14 @@ h3 {
   padding-bottom: var(--space-4);
 }
 .brand {
-  font-size: var(--text-lg);
-  font-weight: 700;
+  display: block;
+  line-height: 0;
   text-decoration: none;
   color: var(--ink);
-  letter-spacing: -0.01em;
+}
+.brand__logo {
+  height: var(--logo-height);
+  width: auto;
 }
 .nav {
   display: flex;
@@ -231,6 +237,35 @@ main {
 }
 .site-header .wrap {
   align-items: center;
+}
+
+/* ---------- Hero med bilde (Hero.astro) ---------- */
+.hero--image {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero--image .wrap {
+  position: relative;
+}
+.hero__panel {
+  max-width: var(--measure);
+  padding: var(--space-7);
+  background: var(--hero-panel);
+  border-radius: var(--radius);
+}
+.hero__panel h1 {
+  margin-top: 0;
+}
+.hero__panel > :last-child {
+  margin-bottom: 0;
 }
 
 /* ---------- Forside ---------- */
@@ -540,6 +575,12 @@ mark {
   }
   .hero {
     padding: var(--space-8) 0 var(--space-7);
+  }
+  .hero__panel {
+    padding: var(--space-5);
+  }
+  :root {
+    --logo-height: 2.5rem;
   }
 }
 
