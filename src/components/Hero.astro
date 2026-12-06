@@ -16,14 +16,17 @@ interface Props {
   eager?: boolean;
   class?: string;
   /** Kort tekst om kvar biletet er teke, vist nedst til høgre i eit glasmerke. */
-  caption?: { text: string; lang?: string };
+  caption?: { text?: string; lang?: string; fotograf?: string };
+  /** Andre attributt (til dømes data-*) vert sette på <section>. */
+  [key: `data-${string}`]: string | number | undefined;
 }
 
-const { image, alt, eager = true, class: extra = '', caption } = Astro.props;
+const { image, alt, eager = true, class: extra = '', caption, ...rest } = Astro.props;
+const visCaption = Boolean(caption?.text || caption?.fotograf);
 const hasPanel = Astro.slots.has('default');
 ---
 
-<section class={`hero hero--image ${extra}`.trim()}>
+<section class={`hero hero--image ${extra}`.trim()} {...rest}>
   <Image
     class="hero__img"
     src={image}
@@ -34,7 +37,15 @@ const hasPanel = Astro.slots.has('default');
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
   />
-  {caption?.text && <p class="hero__caption" lang={caption.lang}>{caption.text}</p>}
+  {
+    visCaption && (
+      <p class="hero__caption">
+        {caption?.text && <span lang={caption.lang}>{caption.text}</span>}
+        {caption?.text && caption?.fotograf && ' · '}
+        {caption?.fotograf && <span>Foto: {caption.fotograf}</span>}
+      </p>
+    )
+  }
   {
     hasPanel && (
       <div class="wrap">

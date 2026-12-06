@@ -36,7 +36,23 @@ Koden ligger allerede i `fgaltung/testsiteai` på GitHub. Ingenting å gjøre he
    Mangler variabelen, stopper bygget med en feilmelding i stedet for å publisere en admin som ikke virker.
 4. Deployer. Åpne `<ditt-navn>.netlify.app` og deretter `/keystatic`.
 
-### 4. Flere redaktører (valgfritt, senere)
+### 4. Månadens herobilete (automatisk bygging den 1. kvar månad)
+
+Framsida viser biletet som er valt for månaden i Keystatic (Herobilete). Sidan nettstaden er statisk,
+må han byggjast på nytt når månaden skiftar. Det gjer GitHub Action-en «Månadens herobilete».
+
+1. Netlify: **Site configuration → Build & deploy → Build hooks → Add build hook**.
+   Namn: `Månadens herobilete`, grein: `main`. Kopier adressa.
+2. GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   Namn: `NETLIFY_BUILD_HOOK`, verdi: adressa frå punkt 1. Lim ho aldri inn i chat, e-post eller repoet.
+3. Test: **Actions → Månadens herobilete → Run workflow**.
+   - Tomt felt: vanleg bygging. Framsida skal vise biletet for denne månaden.
+   - Testmånad, til dømes `3`: framsida viser biletet for mars. Køyr på nytt med tomt felt etterpå.
+   - Kontroll: sjå kjeldekoden til framsida. `data-herobilete` viser kva bilete som er valt, og
+     `data-manad` viser månaden (med «(test)» ved testmånad). Netlify-loggen viser same linje: `[herobilete] …`.
+4. Lokalt: `HERO_MANAD=3 npm run build && npm run preview`.
+
+### 5. Flere redaktører (valgfritt, senere)
 
 Inviter en testperson som ikke er teknisk (helst den som faktisk skal redigere) til Keystatic Cloud-teamet.
 Personen skal ikke trenge GitHub-konto.

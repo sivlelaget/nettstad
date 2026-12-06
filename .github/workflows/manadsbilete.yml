@@ -1,0 +1,56 @@
+# Byggjer nettstaden på nytt den 1. kvar månad, slik at framsida får herobiletet for den nye månaden.
+# Biletet vert valt i src/lib/content.ts (getHerobilete), etter månaden i norsk tid.
+#
+# Krev GitHub-secret NETLIFY_BUILD_HOOK (adressa til ein build hook i Netlify).
+# Adressa skal aldri stå i repoet: alle som har ho, kan starte byggingar.
+#
+# Test utan å vente ein månad: Actions → «Månadens herobilete» → Run workflow.
+#  - Tomt felt: vanleg bygging, same som den månadlege.
+#  - Månad 1–12: framsida viser biletet for den månaden («testmånad»). Køyr på nytt med tomt felt
+#    etterpå for å gå tilbake til rett månad.
+name: Månadens herobilete
+
+on:
+  schedule:
+    # 00:15 UTC den 1. = 01:15 (vinter) eller 02:15 (sommar) norsk tid. GitHub kan forseinke litt.
+    - cron: '15 0 1 * *'
+  workflow_dispatch:
+    inputs:
+      manad:
+        description: 'Testmånad 1–12 (tomt = vanleg bygging for denne månaden)'
+        required: false
+        default: ''
+        type: string
+
+permissions: {}
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Be Netlify byggje nettstaden på nytt
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+          MANAD: ${{ inputs.manad }}
+        run: |
+          set -eu
+          if [ -z "${HOOK:-}" ]; then
+            echo "::error::Secret NETLIFY_BUILD_HOOK manglar. Lag ein build hook i Netlify og legg adressa inn under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          MANAD="$(printf '%s' "${MANAD:-}" | tr -d '[:space:]')"
+          if [ -n "$MANAD" ] && ! printf '%s' "$MANAD" | grep -Eq '^([1-9]|1[0-2])$'; then
+            echo "::error::Testmånad må vere eit tal frå 1 til 12, eller tom."
+            exit 1
+          fi
+          if [ -n "$MANAD" ]; then
+            BODY="manad=$MANAD"; TITTEL="Herobilete+testmanad+$MANAD"
+          else
+            BODY=""; TITTEL="Herobilete+manadleg+bygging"
+          fi
+          # Teksten i BODY kjem fram i bygginga som INCOMING_HOOK_BODY.
+          curl --fail --silent --show-error --max-time 30 -X POST \
+            -H 'Content-Type: text/plain' --data-raw "$BODY" \
+            "$HOOK?trigger_title=$TITTEL"
+          echo "Netlify byggjer no (${TITTEL//+/ }). Sjå Deploys i Netlify. Ferdig om om lag eitt minutt."

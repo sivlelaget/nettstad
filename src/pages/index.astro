@@ -4,23 +4,29 @@ import ArticleCard from '../components/ArticleCard.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
-import { site } from '../site.config';
-import heroImage from '../assets/site/hero-naeroydalen.jpg';
 import portrait from '../assets/site/portrett-sivle.png';
 import { Image } from 'astro:assets';
-import { getArtikler, getTekster, getUtgivelser, LANG_LABEL } from '../lib/content';
+import { getArtikler, getHerobilete, getTekster, getUtgivelser, LANG_LABEL } from '../lib/content';
 
 const artikler = (await getArtikler()).slice(0, 3);
 const tekster = (await getTekster()).slice(0, 4);
 const utgivelser = await getUtgivelser();
+const hero = await getHerobilete();
 ---
 
 <Base title="Framside">
-  <Hero
-    image={heroImage}
-    alt={site.hero.alt}
-    caption={{ text: site.hero.stad.tekst, lang: site.hero.stad.lang }}
-  />
+  {/* Biletet for månaden vert valt ved bygging (Keystatic: Herobilete). data-* er til kontroll av byttet. */}
+  {
+    hero && (
+      <Hero
+        image={hero.image}
+        alt={hero.alt}
+        caption={{ text: hero.stad, lang: hero.stadLang, fotograf: hero.fotograf }}
+        data-herobilete={hero.slug}
+        data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}
+      />
+    )
+  }
 
   {/* Tekstane i introen er ordrett frå stilguiden v2.2, §7.2 (flytta ut av heroen). */}
   <Band labelledby="h-sivle" class="intro">
