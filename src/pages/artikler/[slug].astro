@@ -30,7 +30,7 @@ const lang = LANG_ATTR[entry.language];
     <meta data-pagefind-filter="type[content]" content="Artikkel" />
     <header class="page__head">
       <p class="meta">
-        Opprinnelig publisert {formatDate(entry.publishedAt)} · {LANG_LABEL[entry.language]}
+        Først publisert {formatDate(entry.publishedAt)} · {LANG_LABEL[entry.language]}
       </p>
       <h1>{entry.title}</h1>
       {entry.summary && <p class="lede">{entry.summary}</p>}
@@ -55,8 +55,8 @@ const lang = LANG_ATTR[entry.language];
 
     {
       entry.legacyUrl && (
-        <p class="meta" style="margin-top:2.5rem">
-          Opprinnelig adresse: <code>{entry.legacyUrl}</code>
+        <p class="meta" style="margin-top: var(--space-7)">
+          Opphavleg adresse: <code>{entry.legacyUrl}</code>
         </p>
       )
     }

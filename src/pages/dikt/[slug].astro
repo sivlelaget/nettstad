@@ -15,7 +15,7 @@ if (!tekst) throw new Error(`Fant ikke tekst: ${slug}`);
 const utgivelser = await getUtgivelser();
 const utg = new Map(utgivelser.map((u) => [u.slug, u]));
 const lang = LANG_ATTR[tekst.language];
-const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Fortelling';
+const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
 ---
 
 <Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={lang} section="dikt">
@@ -29,12 +29,12 @@ const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Fortelling';
     <Poem body={tekst.body} type={tekst.type} />
 
     <dl class="facts">
-      <dt>Først utgitt</dt>
-      <dd>{tekst.forstUtgittAr ?? 'Ukjent'}</dd>
+      <dt>Først utgjeven</dt>
+      <dd>{tekst.forstUtgittAr ?? 'Ukjend'}</dd>
 
       <dt>Står i</dt>
       <dd>
-        <ul style="margin:0;padding-left:1.1rem">
+        <ul style="margin: 0; padding-left: var(--space-4)">
           {
             [...tekst.utgivelser]
               .sort((a, b) => (a.utgivelse === b.utgivelse ? 0 : a.hovedkilde ? -1 : 1))
@@ -43,9 +43,9 @@ const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Fortelling';
                 return (
                   <li>
                     <a href={`/utgivelser/${u.utgivelse}/`}>{g?.title ?? u.utgivelse}</a>
-                    {g && ` (${g.ar}${g.type === 'nyutgivelse' ? ', nyutgivelse' : ''})`}
+                    {g && ` (${g.ar}${g.type === 'nyutgivelse' ? ', nyutgåve' : ''})`}
                     {u.side ? `, s. ${u.side}` : ''}
-                    {u.hovedkilde ? ' · hovedkilde for teksten' : ''}
+                    {u.hovedkilde ? ' · hovudkjelde for teksten' : ''}
                   </li>
                 );
               })
@@ -53,16 +53,16 @@ const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Fortelling';
         </ul>
       </dd>
 
-      <dt>Kilde</dt>
-      <dd>{tekst.source || 'Ikke oppgitt'}</dd>
+      <dt>Kjelde</dt>
+      <dd>{tekst.source || 'Ikkje oppgjeve'}</dd>
 
       <dt>Kontroll</dt>
       <dd>
         {
           tekst.verified ? (
-            <span class="badge badge--ok">Kontrollert mot kilde</span>
+            <span class="badge badge--ok">Kontrollert mot kjelde</span>
           ) : (
-            <span class="badge badge--warn">Ikke kontrollert mot kilde</span>
+            <span class="badge badge--warn">Ikkje kontrollert mot kjelde</span>
           )
         }
       </dd>

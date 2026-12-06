@@ -3,18 +3,18 @@ import Base from '../layouts/Base.astro';
 import SearchForm from '../components/SearchForm.astro';
 ---
 
-<Base title="Søk" description="Søk i hele nettstedet." section="sok">
+<Base title="Søk" description="Søk i heile nettstaden." section="sok">
   <div class="wrap page search-page">
     <header class="page__head">
       <h1>Søk</h1>
-      <p class="lede">Søker i artikler, dikt, fortellinger, utgivelser og sider.</p>
+      <p class="lede">Søkjer i artiklar, dikt, forteljingar, utgjevingar og sider.</p>
     </header>
 
-    <SearchForm inputId="q" formId="search-form" label="Søkeord" placeholder="Skriv et søkeord" autocomplete="off" />
+    <SearchForm inputId="q" formId="search-form" label="Søkjeord" placeholder="Skriv eit søkjeord" autocomplete="off" />
 
     <div class="search-filter" id="filter-wrap" hidden>
-      <label for="type-filter">Vis bare
-        <select id="type-filter"><option value="">Alle typer</option></select>
+      <label for="type-filter">Vis berre
+        <select id="type-filter"><option value="">Alle typar</option></select>
       </label>
     </div>
 
@@ -23,7 +23,7 @@ import SearchForm from '../components/SearchForm.astro';
   </div>
 
   <noscript>
-    <div class="wrap"><p>Søk krever JavaScript.</p></div>
+    <div class="wrap"><p>Søket krev JavaScript.</p></div>
   </noscript>
 
   <!--
@@ -61,7 +61,7 @@ import SearchForm from '../components/SearchForm.astro';
         return true;
       } catch (e) {
         status.textContent =
-          'Søket er ikke tilgjengelig i utviklingsmodus. Kjør «npm run build» og «npm run preview».';
+          'Søket er ikkje tilgjengeleg i utviklingsmodus. Køyr «npm run build» og «npm run preview».';
         return false;
       }
     }

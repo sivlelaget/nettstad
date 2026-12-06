@@ -30,7 +30,7 @@ export const LANG_LABEL: Record<Spraakform, string> = {
 // ---------------------------------------------------------------------------
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return '';
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('nb-NO', {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('nn-NO', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

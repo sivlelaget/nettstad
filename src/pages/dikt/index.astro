@@ -11,15 +11,15 @@ const fortellinger = tekster.filter((t) => t.type === 'fortelling');
 
 const groups = [
   { id: 'dikt', title: 'Dikt', items: dikt },
-  { id: 'fortellinger', title: 'Fortellinger', items: fortellinger },
+  { id: 'forteljingar', title: 'Forteljingar', items: fortellinger },
 ];
 ---
 
-<Base title="Dikt og fortellinger" description="Alle dikt og fortellinger." section="dikt">
+<Base title="Dikt og forteljingar" description="Alle dikt og forteljingar." section="dikt">
   <div class="wrap page">
     <header class="page__head">
-      <h1>Dikt og fortellinger</h1>
-      <p class="lede">Sortert etter året teksten først ble utgitt.</p>
+      <h1>Dikt og forteljingar</h1>
+      <p class="lede">Sorterte etter året teksten først kom ut.</p>
     </header>
 
     {
@@ -39,7 +39,7 @@ const groups = [
                       {t.title}
                     </a>
                     {hoved && (
-                      <span class="meta"> · fra «{utgTittel.get(hoved.utgivelse ?? '') ?? hoved.utgivelse}»</span>
+                      <span class="meta"> · frå «{utgTittel.get(hoved.utgivelse ?? '') ?? hoved.utgivelse}»</span>
                     )}
                   </span>
                   <span class="badge">{LANG_LABEL[t.language]}</span>
