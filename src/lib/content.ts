@@ -104,11 +104,23 @@ export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): Im
 // ---------------------------------------------------------------------------
 // Samlinger
 // ---------------------------------------------------------------------------
+/** Publiserte artiklar: utan «Publiser frå», eller med datoen i dag eller tidlegare (norsk tid). */
 export async function getArtikler() {
+  const idag = idagOslo();
   const all = await reader.collections.artikler.all();
   return all
+    .filter(({ entry }) => !entry.publiserFraa || entry.publiserFraa <= idag)
     .map(({ slug, entry }) => ({ slug, ...entry }))
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+}
+
+/** Planlagde artiklar (ikkje publiserte enno), sorterte etter publiseringsdato. Berre til bruk i byggjeloggen. */
+export async function getPlanlagdeArtiklar() {
+  const idag = idagOslo();
+  return (await reader.collections.artikler.all())
+    .filter(({ entry }) => entry.publiserFraa && entry.publiserFraa > idag)
+    .map(({ slug, entry }) => ({ slug, title: entry.title, publiserFraa: entry.publiserFraa! }))
+    .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
 }
 
 export async function getTekster() {

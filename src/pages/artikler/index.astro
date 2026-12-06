@@ -1,9 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { getArtikler } from '../../lib/content';
+import { getArtikler, getPlanlagdeArtiklar } from '../../lib/content';
 
 const artikler = await getArtikler();
+// Planlagde artiklar vert ikkje bygde. Lista står i byggjeloggen (Netlify) som kontroll.
+for (const a of await getPlanlagdeArtiklar()) console.info(`[planlagd] ${a.publiserFraa} · ${a.title}`);
 
 // Gruppér etter originalt publiseringsår, nyeste først.
 const perAar = new Map<string, typeof artikler>();
