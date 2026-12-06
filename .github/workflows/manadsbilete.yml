@@ -1,5 +1,6 @@
-# Byggjer nettstaden på nytt den 1. kvar månad (herobilete, Månadens dikt) og kvar måndag (Vekas sitat,
-# Smakebit). Utvalet skjer i src/lib/content.ts, etter dato i norsk tid. Sjå docs/framside.md.
+# Byggjer nettstaden på nytt kvar natt: herobilete og Månadens dikt (ny månad), Vekas sitat og Smakebit
+# (ny veke), aktivitetskalenderen og planlagde artiklar. Utvalet skjer i src/lib/content.ts, etter dato
+# i norsk tid. Sjå docs/framside.md.
 #
 # Krev GitHub-secret NETLIFY_BUILD_HOOK (adressa til ein build hook i Netlify).
 # Adressa skal aldri stå i repoet: alle som har ho, kan starte byggingar.
@@ -12,10 +13,9 @@ name: Planlagd bygging
 
 on:
   schedule:
-    # 00:15 UTC den 1. = 01:15 (vinter) eller 02:15 (sommar) norsk tid. GitHub kan forseinke litt.
-    - cron: '15 0 1 * *'
-    # Måndag 02:15 UTC = 03:15 (vinter) eller 04:15 (sommar) norsk tid.
-    - cron: '15 2 * * 1'
+    # Kvar natt 23:15 UTC = 00:15 (vinter) eller 01:15 (sommar) norsk tid. Dagleg, fordi kalenderen
+    # og planlagde artiklar skal oppdaterast kvar dag. Månads- og vekesskifte kjem med av seg sjølv.
+    - cron: '15 23 * * *'
   workflow_dispatch:
     inputs:
       manad:

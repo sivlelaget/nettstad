@@ -990,6 +990,73 @@ main:has(> .band:last-child) {
   font-weight: 600;
 }
 
+a.kalender__tittel {
+  color: var(--color-text);
+  text-decoration: none;
+}
+a.kalender__tittel:hover {
+  text-decoration: underline;
+}
+
+/* Kalendersida (/aktuelt/kalender/) */
+.kalender-side {
+  max-width: var(--container-narrow);
+}
+.kalender-side h2 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--fs-h3);
+  text-transform: capitalize;
+}
+.hending-liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hending {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+.hending:target {
+  background: var(--color-mark);
+}
+@media (min-width: 40rem) {
+  .hending:has(.hending__bilete) {
+    grid-template-columns: 3.5rem 1fr 12rem;
+  }
+}
+.hending__dato {
+  margin: 0;
+}
+.hending__dag {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.hending__tekst > * {
+  margin: 0 0 var(--space-2);
+}
+.hending__tekst h3 {
+  font-size: var(--fs-h3);
+}
+.hending .badge {
+  margin-left: var(--space-2);
+}
+.hending__bilete {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+@media (max-width: 39.99rem) {
+  .hending__bilete {
+    grid-column: 2;
+  }
+}
+
 /* tal */
 .tal {
   display: grid;

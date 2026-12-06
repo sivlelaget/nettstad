@@ -40,7 +40,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
-| `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: den 1. hver måned og hver mandag (herobilde, rotasjon). Se `DEPLOY.md`. |
+| `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
@@ -55,7 +55,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Ukjent dato er tomt felt, ikke en gjetning. Unntak: valg av herobilde etter måned ved bygging
    (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid. Det samme
    gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon og tal (`idagOslo()`):
-   Vekas sitat, Månadens dikt, Smakebit, «Neste i kalenderen» og «siste 12 månader».
+   Vekas sitat, Månadens dikt, Smakebit, «Neste i kalenderen» og «siste 12 månader», og kalenderens
+   utregning av årlige arrangement (`getForekomstar`).
 4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
@@ -92,6 +93,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Menyen endres bare i `site.config.ts`. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
+- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Arrangement». Årlige arrangement
+  gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Nyheitslinja og bunnteksten henter faste punkt og kontaktopplysninger fra Keystatic
   (singletons «Framsida og nyheitslinja» og «Innstillingar»).
 - Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.

@@ -30,7 +30,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
 | Neste i kalenderen, tal | Ved kvar bygging | Ut frå dagens dato |
 
-Ny bygging skjer når redaktørar lagrar, og automatisk kvar måndag og den 1. i månaden
+Ny bygging skjer når redaktørar lagrar, og automatisk kvar natt
 (GitHub Action «Planlagd bygging», sjå `DEPLOY.md`).
 
 ## Bakgrunn
