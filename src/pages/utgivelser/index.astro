@@ -7,11 +7,11 @@ const antall = new Map<string, number>();
 for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slug)).length);
 ---
 
-<Base title="Utgivelser" description="Alle utgivelser og nyutgivelser." section="utgivelser">
+<Base title="Utgjevingar" description="Alle utgjevingar og nyutgåver." section="utgivelser">
   <div class="wrap page">
     <header class="page__head">
-      <h1>Utgivelser</h1>
-      <p class="lede">Originalutgaver og nyutgivelser, sortert etter utgivelsesår.</p>
+      <h1>Utgjevingar</h1>
+      <p class="lede">Originalutgåver og nyutgåver, sorterte etter utgjevingsår.</p>
     </header>
 
     <ul class="list">
@@ -21,10 +21,10 @@ for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slu
             <span class="year">{u.ar}</span>
             <span>
               <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
-              <span class="meta"> · {antall.get(u.slug)} tekster</span>
+              <span class="meta"> · {antall.get(u.slug)} tekstar</span>
             </span>
             <span class={`badge ${u.type === 'nyutgivelse' ? 'badge--warn' : ''}`}>
-              {u.type === 'original' ? 'Original' : 'Nyutgivelse'}
+              {u.type === 'original' ? 'Original' : 'Nyutgåve'}
             </span>
           </li>
         ))

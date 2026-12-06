@@ -1,0 +1,141 @@
+---
+/**
+ * Modusknapp og fargetema-velger i toppmenyen (stilguiden §3.1).
+ * Skjult uten JavaScript (klassen no-js-hide); da gjelder Klassisk + systemets modus.
+ * Lagring og logikk: src/scripts/theme.ts.
+ */
+const palettes = [
+  { id: 'klassisk', label: 'Klassisk' },
+  { id: 'natur', label: 'Natur' },
+  { id: 'poetisk', label: 'Poetisk' },
+] as const;
+---
+
+<button class="icon-btn no-js-hide" id="mode-btn" type="button" aria-pressed="false" aria-label="Byt til mørk modus">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+  </svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+</button>
+
+<div class="theme-menu no-js-hide">
+  <button
+    class="icon-btn"
+    id="palette-btn"
+    type="button"
+    aria-label="Fargetema"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="theme-pop"
+  >
+    <span class="theme-dots" aria-hidden="true">
+      {palettes.map((p) => <i class="theme-dot" data-palette={p.id} data-mode="light"></i>)}
+    </span>
+  </button>
+  <div class="theme-pop" id="theme-pop" hidden>
+    <p class="eyebrow theme-pop__label" id="theme-pop-label">Fargetema</p>
+    <div role="radiogroup" aria-labelledby="theme-pop-label">
+      {
+        palettes.map((p) => (
+          <button class="theme-opt" type="button" role="radio" aria-checked="false" data-value={p.id} tabindex="-1">
+            <span class="theme-opt__radio" aria-hidden="true" />
+            {p.label}
+            <span class="swatch" data-palette={p.id} data-mode="light" aria-hidden="true">
+              <i class="sw-bg" />
+              <i class="sw-feature" />
+              <i class="sw-accent" />
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <button class="theme-reset" id="theme-reset" type="button" hidden>↺ Tilbakestill til standard</button>
+  </div>
+  <span class="visually-hidden" id="theme-live" aria-live="polite"></span>
+</div>
+
+<script>
+  import {
+    setPalette,
+    setMode,
+    reset,
+    hasStored,
+    followSystem,
+    currentPalette,
+    currentMode,
+    type Palette,
+  } from '../scripts/theme';
+
+  const modeBtn = document.getElementById('mode-btn') as HTMLButtonElement;
+  const palBtn = document.getElementById('palette-btn') as HTMLButtonElement;
+  const pop = document.getElementById('theme-pop') as HTMLDivElement;
+  const resetBtn = document.getElementById('theme-reset') as HTMLButtonElement;
+  const live = document.getElementById('theme-live') as HTMLSpanElement;
+  const opts = [...pop.querySelectorAll<HTMLButtonElement>('.theme-opt')];
+
+  function sync() {
+    const dark = currentMode() === 'dark';
+    modeBtn.setAttribute('aria-pressed', String(dark));
+    modeBtn.setAttribute('aria-label', dark ? 'Byt til lys modus' : 'Byt til mørk modus');
+    const p = currentPalette();
+    opts.forEach((o) => {
+      const on = o.dataset.value === p;
+      o.setAttribute('aria-checked', String(on));
+      o.tabIndex = on ? 0 : -1;
+    });
+    resetBtn.hidden = !hasStored();
+  }
+
+  function open(show: boolean) {
+    pop.hidden = !show;
+    palBtn.setAttribute('aria-expanded', String(show));
+    if (show) (opts.find((o) => o.getAttribute('aria-checked') === 'true') ?? opts[0]).focus();
+  }
+
+  function close() {
+    open(false);
+    palBtn.focus();
+  }
+
+  modeBtn.addEventListener('click', () => {
+    setMode(currentMode() === 'dark' ? 'light' : 'dark');
+    sync();
+  });
+
+  palBtn.addEventListener('click', () => open(pop.hasAttribute('hidden')));
+
+  opts.forEach((o, i) => {
+    o.addEventListener('click', () => {
+      setPalette(o.dataset.value as Palette);
+      sync();
+      close();
+    });
+    o.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : opts.length - 1;
+        opts[(i + step) % opts.length].focus();
+      }
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    reset();
+    sync();
+    close();
+    live.textContent = 'Visninga er tilbakestilt';
+  });
+
+  pop.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') close();
+  });
+  document.addEventListener('click', (e) => {
+    if (!pop.hidden && !(e.target as Element).closest('.theme-menu')) open(false);
+  });
+
+  followSystem(sync);
+  sync();
+</script>

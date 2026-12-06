@@ -16,14 +16,14 @@ interface Props {
 }
 const {
   inputId,
-  label = 'Søk i hele nettstedet',
-  placeholder = 'Søk i hele nettstedet',
+  label = 'Søk i heile nettstaden',
+  placeholder = 'Søk i tekstane – til dømes «Tord Foleson»',
   formId,
   autocomplete,
 } = Astro.props;
 ---
 
-<form class="search-form" role="search" aria-label="Søk på siden" id={formId} action="/sok/" method="get">
+<form class="search-form" role="search" aria-label="Søk på sida" id={formId} action="/sok/" method="get">
   <label for={inputId} class="visually-hidden">{label}</label>
   <input id={inputId} type="search" name="q" placeholder={placeholder} autocomplete={autocomplete} />
   <button class="btn" type="submit">Søk</button>

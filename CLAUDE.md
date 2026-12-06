@@ -3,6 +3,9 @@
 Nettstedet til Sivle-laget, bygget med Astro (statisk HTML) og Keystatic (redigering).
 Denne filen leses av Claude og andre AI-verktøy før de endrer noe. Hold den kort og oppdatert.
 
+**Utseende og struktur følger `docs/stilguide.md` (v2.2).** Ved motstrid gjelder denne fila for
+arbeidsmåte og sikkerhet, og stilguiden for utseende, tekster i grensesnittet og innhold på framsida.
+
 ## Kommandoer
 
 | Kommando | Når |
@@ -22,7 +25,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder |
 | `src/layouts/Base.astro` | Felles sideskall |
-| `src/styles/global.css` | Designtokens øverst, deretter all CSS |
+| `src/styles/tokens.css` | Alle fargetema og felles mål (stilguiden §2.3). Eneste fil med fargekoder. |
+| `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
+| `src/scripts/theme.ts` | Temavelgeren: all bruk av `localStorage` (stilguiden §3.2) |
 | `src/components/` | Gjenbrukbare komponenter |
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
@@ -42,8 +47,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
-7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden. Interaktive komponenter må begrunnes.
-8. **Farger bare via CSS-variabler** i `global.css`, slik at mørk modus kan legges til som én blokk.
+7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden og temavelgeren. Øvrige unntak er listet i
+   stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
+8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
+   Stilguidesiden viser avvik under «Avvik å rydde».
 9. **Tilgjengelighet:** semantisk HTML, `alt` på bilder, riktig `lang` per tekst, synlig fokus, fungerer med tastatur.
 10. **Ingen hemmeligheter i repoet.** Miljøvariabler settes hos verten. `.env` er ignorert av Git.
 11. **Små, avgrensede endringer.** Én oppgave per commit, med beskrivende melding på norsk.
@@ -55,21 +62,23 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Design
 
-- All styling i `src/styles/global.css`. Endre tokens (farger, skrift, bredder) øverst før du skriver ny CSS.
-- Ingen eksterne komponent- eller stilrammeverk (Lumos, Tailwind o.l.) og ingen eksterne skrifter uten godkjenning.
+- Tokens i `src/styles/tokens.css`, kopiert ordrett fra stilguiden §2.3. Endre dem der, ikke i komponenter.
+- Tre fargetema (Klassisk, Natur, Poetisk), hver i lys og mørk: `data-palette` og `data-mode` på `<html>`.
+  Alt nytt må testes i alle seks kombinasjoner (axe, WCAG 2.1 AA).
+- Skrifter: Playfair Display (overskrifter, dikt) og Source Sans 3 (brødtekst), selvhostet via Fontsource.
+  Ingen skrifter fra CDN.
+- Avstander bare via `--space-1` … `--space-9`, skriftstørrelser bare via `--fs-*`. Ingen nye faste
+  rem-verdier i `margin`, `padding`, `gap` eller `font-size`.
+- Ingen eksterne komponent- eller stilrammeverk (Lumos, Tailwind o.l.).
 - Konsistens sikres med egne komponenter i `src/components/` og en stilguide på `/stilguide/`
-  (skjult fra menyen) som viser alle tokens og komponenter.
+  (skjult fra menyen) som viser alle tokens, alle seks tema og komponentene.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
-- Avstander og skriftstørrelser bare via skalaen (`--space-*`, `--text-*`). Ingen nye faste rem-verdier
-  i `margin`, `padding`, `gap` eller `font-size`.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
-- Designvalg brukeren har bestemt, skrives inn her:
-  - Fargepalett: papirbakgrunn `--paper` #fbf9f4 og rødbrun aksent `--accent` #7a2e1d (tokens i `global.css`).
-  - Skrifter: systemskrifter. Serif (Iowan Old Style/Palatino/Georgia) for tekst, `system-ui` for grensesnitt.
-  - Bredder: lesebredde `--measure` 38rem, sidebredde `--wide` 64rem, radius `--radius` 0.5rem.
-  - Mørk modus skal lages, som én egen token-blokk. Ikke bygget ennå.
+- Logoen vises som maske fylt med `--color-accent`, så den følger temaet.
+- Temavelgeren (`ThemeSwitcher.astro`) lagrer bare etter et aktivt valg, aldri standardverdier,
+  og bare i nøkkelen `sivle-tema`. Ingen informasjonskapsler.
 
 ## Bilder
 
@@ -79,7 +88,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
-- Hero på forsiden lages med `Hero.astro` (tekst i lyst panel over bildet).
+- Hero på forsiden lages med `Hero.astro` (glaskort over bildet, stilguiden §7.2).
 
 ## Sikkerhet
 
@@ -90,10 +99,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Språk
 
+- Grensesnittet er på **nynorsk**. Tekster i anførselstegn i stilguiden brukes ordrett.
 - Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.
-- Målform for grensesnittet (meny, knapper) er ikke avgjort. Ikke endre den uten beskjed.
 - Brukerens nynorsknorm: «ynskje/ynskjer», ikke «ønskje/ønskjer».
 - Ikke moderniser stavemåten i Sivles tekster. Eldre former er tilsiktet.
+- Engelsk versjon (stilguiden §10) er ikke bygget ennå.
 
 ## Kjente begrensninger
 
@@ -106,3 +116,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   besøkende ikke har. Den vises da med feil skrift. Må erstattes av en versjon der teksten er gjort om til stier.
 - Bilder satt inn inne i Markdoc-tekst i Keystatic lagres ved siden av innholdsfilen og vises ikke på
   nettstedet (404). Må løses før redaktører bruker bilder i brødtekst.
+- Fra stilguiden er ikke bygget ennå: nyheitslinje, nedtrekksmeny og hamburgermeny, «Bli medlem»,
+  språkvalg og engelsk versjon, og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
+  Stader å besøkje, tidslinje, For skular, Aktuelt, tal, Bli medlem/Nyheitsbrev). De krever nye
+  samlinger i Keystatic og innhold.

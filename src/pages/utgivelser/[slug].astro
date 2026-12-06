@@ -14,24 +14,24 @@ if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
 const innhold = await getInnholdIUtgivelse(slug!);
 ---
 
-<Base title={utg.title} description={`Utgivelse fra ${utg.ar}`} section="utgivelser">
+<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`} section="utgivelser">
   <article class="wrap page" data-pagefind-body>
-    <meta data-pagefind-filter="type[content]" content="Utgivelse" />
+    <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">
-      <p class="meta">{utg.type === 'original' ? 'Original utgave' : 'Nyutgivelse'} · {utg.ar}</p>
+      <p class="meta">{utg.type === 'original' ? 'Originalutgåve' : 'Nyutgåve'} · {utg.ar}</p>
       <h1>{utg.title}</h1>
     </header>
 
     <dl class="facts">
-      <dt>Utgivelsesår</dt>
+      <dt>Utgjevingsår</dt>
       <dd>{utg.ar}</dd>
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
       {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
       {utg.notes && (<><dt>Merknad</dt><dd>{utg.notes}</dd></>)}
     </dl>
 
-    <h2>Innhold</h2>
-    <p class="meta">I den rekkefølgen tekstene har i denne utgivelsen.</p>
+    <h2>Innhald</h2>
+    <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>
     <ol class="list">
       {
         innhold.map((i) => (
@@ -41,7 +41,7 @@ const innhold = await getInnholdIUtgivelse(slug!);
               <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
                 {i.tekst.title}
               </a>
-              {i.hovedkilde && <span class="meta"> · hovedkilde</span>}
+              {i.hovedkilde && <span class="meta"> · hovudkjelde</span>}
             </span>
             <span class="meta">{i.side ? `s. ${i.side}` : ''}</span>
           </li>

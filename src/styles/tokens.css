@@ -1,0 +1,142 @@
+/*
+ * Fargetema og felles mål. Kopiert ordrett fra stilguiden v2.2, §2.3.
+ * Dette er den ENESTE fila som kan inneholde fargekoder (hex).
+ * Tema styres av data-palette (klassisk/natur/poetisk) og data-mode (light/dark) på <html>.
+ * Komponenter bruker bare semantiske tokens (var(--color-accent) osv.).
+ */
+/* ================= Shared (non-colour) ================= */
+:root {
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-body:    "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+
+  --fs-hero:  clamp(3rem, 1.8rem + 4.6vw, 5rem);
+  --fs-h1:    clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --fs-h2:    clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --fs-h3:    clamp(1.125rem, 1.05rem + .35vw, 1.375rem);
+  --fs-quote: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-stat:  clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --fs-lead:  1.1875rem;
+  --fs-body:  1.0625rem;
+  --fs-small: .875rem;
+  --fs-micro: .75rem;
+  --lh-tight: 1.1;
+  --lh-body:  1.6;
+  --tracking-eyebrow: .16em;
+
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.5rem; --space-6: 2rem;  --space-7: 3rem;   --space-8: 4rem; --space-9: 6rem;
+  --section-pad: clamp(3.5rem, 2rem + 5vw, 6rem);
+  --container: 75rem;
+  --container-narrow: 45rem;
+  --gutter: clamp(1.25rem, .5rem + 3vw, 2rem);
+
+  --radius-card: .75rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+  --glass-blur: 14px;
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 150ms;
+  --dur: 400ms;
+  --header-h: 4rem;
+  --newsbar-h: 2.25rem;
+}
+
+/* ================= KLASSISK ================= */
+:root,
+[data-palette="klassisk"] {
+  --color-bg: #F6F5F0;  --color-surface: #FFFFFF; --color-surface-alt: #EEEBE2; --color-tint: #E6EBE7;
+  --color-feature: #2C4A42; --color-on-feature: #FFFFFF;
+  --color-text: #1D242B; --color-text-muted: #5A6166;
+  --color-accent: #9D2A2B; --color-accent-hover: #842223; --color-on-accent: #FFFFFF;
+  --color-link: #2C4A42; --color-border: #E2DFD6; --color-focus: #9D2A2B;
+  --color-footer-bg: #1C232B; --color-footer-text: #F6F5F0; --color-footer-muted: #A9B0B5;
+  --illus-sky: #E6EBE7; --illus-far: #C3D1C9; --illus-mid: #9DB3A8; --illus-near: #2C4A42; --illus-sun: #F3EFE4;
+  color-scheme: light;
+}
+[data-palette="klassisk"][data-mode="dark"] {
+  --color-bg: #13161B;  --color-surface: #1C232B; --color-surface-alt: #171C22; --color-tint: #161B21;
+  --color-feature: #21322C; --color-on-feature: #E9E5DF;
+  --color-text: #E9E5DF; --color-text-muted: #A3A59F;
+  --color-accent: #DF6A55; --color-accent-hover: #E8806D; --color-on-accent: #13161B;
+  --color-link: #93BFA9; --color-border: #2A323B; --color-focus: #DF6A55;
+  --color-footer-bg: #0F1217; --color-footer-text: #E9E5DF; --color-footer-muted: #A3A59F;
+  --illus-sky: #161B21; --illus-far: #232C33; --illus-mid: #2E3B38; --illus-near: #3F6656; --illus-sun: #2A3036;
+  color-scheme: dark;
+}
+
+/* ================= NATUR ================= */
+[data-palette="natur"] {
+  --color-bg: #F4F6F5;  --color-surface: #FFFFFF; --color-surface-alt: #E7ECEF; --color-tint: #E2EAED;
+  --color-feature: #1E4C59; --color-on-feature: #FFFFFF;
+  --color-text: #1A252B; --color-text-muted: #56616A;
+  --color-accent: #A2302A; --color-accent-hover: #882722; --color-on-accent: #FFFFFF;
+  --color-link: #1E4C59; --color-border: #DCE3E6; --color-focus: #A2302A;
+  --color-footer-bg: #15222A; --color-footer-text: #F4F6F5; --color-footer-muted: #A3B1B8;
+  --illus-sky: #E2EAED; --illus-far: #C9D6DA; --illus-mid: #9FB4BC; --illus-near: #2F5D4A; --illus-sun: #F1EFE6;
+  color-scheme: light;
+}
+[data-palette="natur"][data-mode="dark"] {
+  --color-bg: #0E1619;  --color-surface: #182329; --color-surface-alt: #131C21; --color-tint: #111A21;
+  --color-feature: #16313A; --color-on-feature: #E7EBEC;
+  --color-text: #E7EBEC; --color-text-muted: #9AA7AD;
+  --color-accent: #DE705C; --color-accent-hover: #E7856F; --color-on-accent: #0E1619;
+  --color-link: #86BCCB; --color-border: #24333B; --color-focus: #DE705C;
+  --color-footer-bg: #091114; --color-footer-text: #E7EBEC; --color-footer-muted: #9AA7AD;
+  --illus-sky: #111A21; --illus-far: #1E2B33; --illus-mid: #263A43; --illus-near: #2E5A4C; --illus-sun: #26313A;
+  color-scheme: dark;
+}
+
+/* ================= POETISK ================= */
+[data-palette="poetisk"] {
+  --color-bg: #F7F6FB;  --color-surface: #FFFFFF; --color-surface-alt: #F0EDF8; --color-tint: #E4DFF3;
+  --color-feature: #4C1C94; --color-on-feature: #FFFFFF;
+  --color-text: #1B1531; --color-text-muted: #5E5779;
+  --color-accent: #6C27D8; --color-accent-hover: #5A1FB8; --color-on-accent: #FFFFFF;
+  --color-link: #4C1C94; --color-border: #E3DEF0; --color-focus: #6C27D8;
+  --color-footer-bg: #2D1064; --color-footer-text: #F7F6FB; --color-footer-muted: #C4B5FB;
+  --illus-sky: #E4DFF3; --illus-far: #CFC5EC; --illus-mid: #A897DE; --illus-near: #4C1C94; --illus-sun: #F4F1FB;
+  color-scheme: light;
+}
+[data-palette="poetisk"][data-mode="dark"] {
+  --color-bg: #100D20;  --color-surface: #1B1531; --color-surface-alt: #161128; --color-tint: #191432;
+  --color-feature: #231B40; --color-on-feature: #EDE9F7;
+  --color-text: #EDE9F7; --color-text-muted: #A9A1C8;
+  --color-accent: #A68AFA; --color-accent-hover: #B9A2FB; --color-on-accent: #100D20;
+  --color-link: #C4B5FB; --color-border: #2A2245; --color-focus: #A68AFA;
+  --color-footer-bg: #20193A; --color-footer-text: #EDE9F7; --color-footer-muted: #A9A1C8;
+  --illus-sky: #191432; --illus-far: #241C45; --illus-mid: #33285E; --illus-near: #5B3FB0; --illus-sun: #2A2348;
+  color-scheme: dark;
+}
+
+/* Dark mode without explicit choice: follow the OS */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) { /* the head script always sets data-mode; this is only a no-JS fallback for Klassisk */
+    --color-bg: #13161B; --color-surface: #1C232B; --color-text: #E9E5DF; --color-text-muted: #A3A59F;
+    --color-accent: #DF6A55; --color-on-accent: #13161B; --color-link: #93BFA9; --color-border: #2A323B;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; --dur-fast: 0ms; }
+}
+
+/* ================= Tillegg for dette nettstedet =================
+ * Ikke i stilguiden, men trengs av eksisterende komponenter.
+ * Avleda av tema-tokens, så de følger tema og modus automatisk.
+ * Sett på [data-palette] slik at forhåndsvisninger med eget tema (stilguiden) også får riktige verdier.
+ */
+:root,
+[data-palette] {
+  --color-mark: color-mix(in srgb, var(--color-accent) 22%, var(--color-surface));
+  --color-ok-bg: color-mix(in srgb, var(--color-feature) 16%, var(--color-surface));
+  --color-warn-bg: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
+  --color-field-border: var(--color-text-muted);
+}
+:root {
+  --measure: 65ch;
+  --radius-sm: .5rem;
+  --fs-nav: .9375rem;
+  --logo-height: 2.75rem;
+}

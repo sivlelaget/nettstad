@@ -3,7 +3,7 @@
  * Stilguide: viser alle designtokens og komponenter slik de ser ut i dag.
  * Skjult fra menyen, ikke i søkeindeksen (ingen data-pagefind-body) og merket noindex.
  *
- * Tokens leses direkte fra global.css ved bygging, så siden er alltid i takt med CSS-en.
+ * Tokens leses direkte fra tokens.css ved bygging, så siden er alltid i takt med CSS-en.
  * Nye visuelle mønstre legges til her før de tas i bruk på andre sider (se CLAUDE.md).
  * All tekst er plassholder (EKSEMPELTEKST) og handler ikke om Per Sivle.
  */
@@ -15,26 +15,41 @@ import Hero from '../components/Hero.astro';
 import heroImage from '../assets/site/hero-naeroydalen.jpg';
 import logoUrl from '../assets/site/logo.svg?url';
 import css from '../styles/global.css?raw';
+import tokensCss from '../styles/tokens.css?raw';
 
-// --- Tokens fra :root ---------------------------------------------------------
-const rootBlock = css.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+// --- Felles tokens fra første :root-blokk i tokens.css -------------------------
+const rootBlock = tokensCss.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
 const tokens = [...rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => ({
   name,
   value: value.trim().replace(/\s+/g, ' '),
 }));
-const isColor = (v: string) => /^#|^rgb|^hsl|^oklch/i.test(v);
-const colors = tokens.filter((t) => isColor(t.value));
 const fonts = tokens.filter((t) => t.name.startsWith('--font-'));
 const spaces = tokens.filter((t) => t.name.startsWith('--space-'));
-const textSizes = tokens.filter((t) => t.name.startsWith('--text-'));
-const sizes = tokens.filter(
-  (t) => !isColor(t.value) && !/^--(font|space|text)-/.test(t.name),
-);
+const textSizes = tokens.filter((t) => t.name.startsWith('--fs-'));
+const sizes = tokens.filter((t) => /^--(container|radius|gutter|section-pad|header-h)/.test(t.name));
 
-// --- Faste farger utenfor :root (bryter regel 8 i CLAUDE.md) ------------------
-const afterRoot = css.slice(css.indexOf(rootBlock) + rootBlock.length);
-const hardcoded = [...afterRoot.matchAll(/^([^{}\n][^{}]*?)\{[^}]*?(#[0-9a-fA-F]{3,8})\b/gm)].map(
-  ([, selector, hex]) => ({ selector: selector.trim().split('\n').pop()!.trim(), hex }),
+// --- Seks tema (stilguiden §2.1) --------------------------------------------------
+const themes = (['klassisk', 'natur', 'poetisk'] as const).flatMap((palette) =>
+  (['light', 'dark'] as const).map((mode) => ({
+    palette,
+    mode,
+    name: { klassisk: 'Klassisk', natur: 'Natur', poetisk: 'Poetisk' }[palette],
+  })),
+);
+const chips = [
+  ['bg', 'bg'],
+  ['alt', 'alt'],
+  ['feature', 'feature'],
+  ['accent', 'accent'],
+  ['text', 'text'],
+  ['footer', 'footer'],
+] as const;
+
+// --- Faste farger utenfor tokens.css (bryter regel 8 i CLAUDE.md) --------------
+const components = import.meta.glob('../components/*.astro', { query: '?raw', import: 'default', eager: true });
+const sources: [string, string][] = [['global.css', css], ...Object.entries(components).map(([f, c]) => [f.split('/').pop()!, String(c)] as [string, string])];
+const hardcoded = sources.flatMap(([file, src]) =>
+  [...src.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].filter((m) => !/&#|href="#|#[a-z]+-/.test(src.slice(Math.max(0, m.index! - 6), m.index! + 10))).map((m) => ({ file, hex: m[0] })),
 );
 
 const posterBody =
@@ -68,8 +83,8 @@ const sections = [
       <p class="meta">Intern side · skjult fra menyen</p>
       <h1>Stilguide</h1>
       <p class="lede">
-        Alle designtokens og komponenter slik de er i dag. Endre tokens øverst i
-        <code>src/styles/global.css</code>; nye mønstre vises her før de brukes andre steder.
+        Alle designtokens og komponenter slik de er i dag. Farger og mål ligger i
+        <code>src/styles/tokens.css</code> (stilguiden v2.2, §2.3); nye mønstre vises her før de brukes andre steder.
       </p>
     </header>
 
@@ -82,36 +97,45 @@ const sections = [
     <!-- Logo og favicon -->
     <section class="sg-section" aria-labelledby="bilder">
       <h2 id="bilder">Logo og favicon</h2>
-      <p class="meta"><code>src/assets/site/logo.svg</code> · brukt i toppmenyen med høyde <code>--logo-height</code></p>
-      <img class="brand__logo" src={logoUrl} alt="Logo" width="507" height="168" />
+      <p class="meta"><code>src/assets/site/logo.svg</code> · vises som maske fylt med <code>--color-accent</code>, høyde <code>--logo-height</code></p>
+      <span class="sg-logo"><span class="brand__logo" role="img" aria-label="Logo" style={`--logo-url: url('${logoUrl}')`}></span></span>
       <p class="meta"><code>public/favicon.ico</code> og <code>public/apple-touch-icon.png</code></p>
       <img src="/apple-touch-icon.png" alt="Favicon" width="64" height="64" />
     </section>
 
     <!-- Farger -->
     <section class="sg-section" aria-labelledby="farger">
-      <h2 id="farger">Farger</h2>
-      <p class="meta">Brukes bare via CSS-variabler. Mørk modus legges til som én egen blokk.</p>
-      <ul class="sg-swatches">
+      <h2 id="farger">Farger: seks tema</h2>
+      <p class="meta">
+        Velges med <code>data-palette</code> og <code>data-mode</code> på <code>&lt;html&gt;</code>. Hver forhåndsvisning under har
+        eget tema, så alle seks vises samtidig. Bytt tema for hele siden med knappene i toppmenyen.
+      </p>
+      <div class="sg-themes">
         {
-          colors.map((t) => (
-            <li class="sg-swatch">
-              <span class="sg-swatch__chip" style={`background: var(${t.name})`} />
-              <code>{t.name}</code>
-              <span class="meta">{t.value}</span>
-            </li>
+          themes.map((t) => (
+            <div class="sg-theme" data-palette={t.palette} data-mode={t.mode}>
+              <div class="sg-theme__top">
+                <h3>{t.name}</h3>
+                <span class="eyebrow">{t.mode === 'light' ? 'Lys' : 'Mørk'}</span>
+              </div>
+              <ul class="sg-chips">
+                {chips.map(([k, label]) => (
+                  <li>
+                    <span class={`sg-chip--${k}`} />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <div class="sg-demo-row">
+                <span class="btn">Bli medlem</span>
+                <span class="sg-quote">«EKSEMPELTEKST»</span>
+                <a class="more" href="#farger">Les meir</a>
+              </div>
+              <p class="sg-feature">Feature-flate · --color-feature</p>
+              <p class="sg-footer"><span>Bunntekst</span><span>--color-footer-*</span></p>
+            </div>
           ))
         }
-      </ul>
-
-      <h3>Fargepar i bruk</h3>
-      <div class="sg-pairs">
-        <p class="sg-pair" style="background: var(--paper); color: var(--ink)">--ink på --paper</p>
-        <p class="sg-pair" style="background: var(--paper); color: var(--muted)">--muted på --paper</p>
-        <p class="sg-pair" style="background: var(--surface-alt); color: var(--ink)">--ink på --surface-alt</p>
-        <p class="sg-pair" style="background: var(--accent); color: var(--accent-ink)">--accent-ink på --accent</p>
-        <p class="sg-pair" style="background: var(--ok-bg); color: var(--ok-ink)">--ok-ink på --ok-bg</p>
-        <p class="sg-pair" style="background: var(--warn-bg); color: var(--warn-ink)">--warn-ink på --warn-bg</p>
       </div>
     </section>
 
@@ -157,7 +181,7 @@ const sections = [
         <p class="sg-label meta">.prose</p>
         <div class="prose">
           <p>
-            EKSEMPELTEKST. Brødtekst i <code>--font-text</code> med lesebredde <code>--measure</code>. Her er
+            EKSEMPELTEKST. Brødtekst i <code>--font-body</code> med lesebredde <code>--measure</code>. Her er
             <a href="#typografi">en lenke</a> og et <mark>uthevet søketreff</mark>.
           </p>
           <blockquote><p>EKSEMPELTEKST. Sitatblokk.</p></blockquote>
@@ -199,11 +223,7 @@ const sections = [
             <li>
               <code>{t.name}</code>
               <span class="meta">{t.value}</span>
-              {t.name === '--radius' ? (
-                <span class="sg-radius" />
-              ) : (
-                <span class="sg-bar" style={`max-width: var(${t.name})`} />
-              )}
+              {t.name.startsWith('--radius') && <span class="sg-radius" style={`border-radius: var(${t.name})`} />}
             </li>
           ))
         }
@@ -214,10 +234,10 @@ const sections = [
     <section class="sg-section" aria-labelledby="lenker">
       <h2 id="lenker">Lenker og fokus</h2>
       <p>
-        <a href="#lenker">Vanlig lenke</a> · Bruk Tab for å se fokusringen (<code>--focus</code>, 3 px).
+        <a href="#lenker">Vanlig lenke</a> · Bruk Tab for å se fokusringen (<code>--color-focus</code>, 2 px).
       </p>
       <p class="meta">
-        «Hopp til innhold» (<code>.skip-link</code>) vises øverst på hver side ved første Tab.
+        «Hopp til innhaldet» (<code>.skip-link</code>) vises øverst på hver side ved første Tab.
       </p>
     </section>
 
@@ -225,23 +245,21 @@ const sections = [
     <section class="sg-section" aria-labelledby="knapper">
       <h2 id="knapper">Knapper og skjema</h2>
       <p class="sg-label meta">.btn</p>
-      <p><button class="btn" type="button">Primærknapp</button></p>
+      <p class="sg-row"><button class="btn" type="button">Primærknapp</button> <button class="btn btn--outline" type="button">.btn--outline</button></p>
+      <p class="sg-label meta">.more (lenke med pil)</p>
+      <p><a class="more" href="#knapper">Utforsk</a></p>
+      <p class="sg-label meta">.eyebrow</p>
+      <p class="eyebrow">EKSEMPELTEKST · liten overskrift</p>
 
       <p class="sg-label meta">SearchForm · <code>src/components/SearchForm.astro</code> (forside, søkeside, 404)</p>
       <SearchForm inputId="sg-q" />
 
       <p class="sg-label meta">.header-search (toppmenyen, se øverst på siden)</p>
-      <div class="sg-demo-box">
-        <form class="header-search" role="search" aria-label="Eksempel på søk i toppmenyen" action="/sok/" method="get">
-          <label for="sg-hq" class="visually-hidden">Søk i hele nettstedet</label>
-          <input id="sg-hq" type="search" name="q" placeholder="Søk" />
-          <button type="submit" class="header-search__btn">Søk</button>
-        </form>
-      </div>
+      <p class="meta">Pilleforma felt med søkjeikon. Temavelgaren (<code>ThemeSwitcher.astro</code>) står ved sida av.</p>
 
       <p class="sg-label meta">.search-filter</p>
       <div class="search-filter">
-        <label for="sg-filter">Vis bare
+        <label for="sg-filter">Vis berre
           <select id="sg-filter"><option>Alle typer</option><option>Dikt</option></select>
         </label>
       </div>
@@ -274,7 +292,7 @@ const sections = [
           slug="eksempel"
           title="EKSEMPELTEKST. Kort uten bilde"
           publishedAt={null}
-          summary="EKSEMPELTEKST. Viser «Dato ukjent» når dato mangler."
+          summary="EKSEMPELTEKST. Viser «Ukjend dato» når dato manglar."
           cover={null}
           language="nn"
         />
@@ -326,22 +344,16 @@ const sections = [
         <h3 class="sg-as-h2">EKSEMPELTEKST. Seksjon</h3>
         <a href="#seksjon">Se alle</a>
       </div>
-      <p class="sg-label meta">.hero (forsiden)</p>
-      <div class="hero sg-hero">
-        <div class="wrap">
-          <p class="sg-as-h1">EKSEMPELTEKST. Hovedtittel</p>
-          <p>EKSEMPELTEKST. Kort introduksjon.</p>
-        </div>
-      </div>
     </section>
 
     <!-- Hero med bilde -->
     <section class="sg-section" aria-labelledby="hero">
       <h2 id="hero">Hero med bilde</h2>
-      <p class="meta"><code>src/components/Hero.astro</code> · tekst i lyst panel (<code>--hero-panel</code>) over bildet</p>
+      <p class="meta"><code>src/components/Hero.astro</code> · glaskort (<code>--color-surface</code> 70 % + blur) over bildet, tynt lag i <code>--color-bg</code></p>
       <Hero image={heroImage} alt="" eager={false} class="sg-hero">
+        <p class="eyebrow">EKSEMPELTEKST · eyebrow</p>
         <p class="sg-as-h1">EKSEMPELTEKST. Hovedtittel</p>
-        <p>EKSEMPELTEKST. Kort introduksjon.</p>
+        <p class="hero__lead">EKSEMPELTEKST. Kort introduksjon.</p>
       </Hero>
     </section>
 
@@ -363,19 +375,18 @@ const sections = [
       {
         hardcoded.length ? (
           <>
-            <p>Faste farger utenfor tokens (bryter regel 8 i CLAUDE.md):</p>
-            <ul class="sg-swatches">
+            <p>Fargekodar utanfor <code>tokens.css</code> (bryt regel 8 i CLAUDE.md):</p>
+            <ul class="sg-tokens">
               {hardcoded.map((h) => (
-                <li class="sg-swatch">
-                  <span class="sg-swatch__chip" style={`background: ${h.hex}`} />
+                <li>
                   <code>{h.hex}</code>
-                  <span class="meta">{h.selector}</span>
+                  <span class="meta">{h.file}</span>
                 </li>
               ))}
             </ul>
           </>
         ) : (
-          <p>Ingen faste farger utenfor tokens.</p>
+          <p>Ingen fargekodar utanfor <code>tokens.css</code>.</p>
         )
       }
     </section>

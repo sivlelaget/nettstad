@@ -1,6 +1,10 @@
 ---
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/global.css';
 import { site, type NavId } from '../site.config';
+import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 // ?url gir en egen fil med hash i navnet, som nettleseren kan mellomlagre.
 // Logoen legges ikke inn i HTML-en på hver side.
 import logoUrl from '../assets/site/logo.svg?url';
@@ -22,25 +26,46 @@ const nav = site.nav;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-palette="klassisk">
   <head>
+    <!--
+      Første ting i <head>: setter tema før siden tegnes, så det ikke blinker feil tema (stilguiden §3.2).
+      Leser bare et lagret valg; skriver aldri noe.
+    -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t = null, KEY = 'sivle-tema', MAX = 365 * 864e5;
+        d.classList.add('js');
+        try {
+          t = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (t && (!t.savedAt || Date.now() - new Date(t.savedAt).getTime() > MAX)) {
+            localStorage.removeItem(KEY); t = null;
+          }
+        } catch (e) { t = null; }
+        var p = t && t.palette, m = t && t.mode;
+        d.dataset.palette = (p === 'natur' || p === 'poetisk') ? p : 'klassisk';
+        d.dataset.mode = (m === 'dark' || m === 'light') ? m
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · {site.name}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <a class="skip-link" href="#innhold">Hopp til innhold</a>
+    <a class="skip-link" href="#innhald">Hopp til innhaldet</a>
 
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
-          <img class="brand__logo" src={logoUrl} alt={site.name} width="507" height="168" />
+        <a class="brand" href="/" aria-label={`${site.name}, til framsida`}>
+          <span class="brand__logo" role="img" aria-label={site.name} style={`--logo-url: url('${logoUrl}')`}></span>
         </a>
-        <nav class="nav" aria-label="Hovedmeny">
+        <nav class="nav" aria-label="Hovudmeny">
           {
             nav.map((n) => (
               <a href={n.href} aria-current={section === n.id ? 'page' : undefined}>
@@ -49,22 +74,42 @@ const nav = site.nav;
             ))
           }
         </nav>
-        {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
-        <form class="header-search" role="search" aria-label="Søk i toppmenyen" action="/sok/" method="get">
-          <label for="header-q" class="visually-hidden">Søk i hele nettstedet</label>
-          <input id="header-q" type="search" name="q" placeholder="Søk" autocomplete="off" />
-          <button type="submit" class="header-search__btn">Søk</button>
-        </form>
+        <div class="tools">
+          {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
+          <form class="header-search" role="search" aria-label="Søk i toppmenyen" action="/sok/" method="get">
+            <label for="header-q" class="visually-hidden">Søk i heile nettstaden</label>
+            <input id="header-q" type="search" name="q" placeholder="Søk" autocomplete="off" />
+            <button type="submit" class="header-search__btn" aria-label="Søk">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+            </button>
+          </form>
+          <ThemeSwitcher />
+        </div>
       </div>
     </header>
 
-    <main id="innhold">
+    <main id="innhald">
       <slot />
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
-        {site.name} · Innholdet er foreløpig eksempelmateriale.
+        <div class="footer-top">
+          <div>
+            <p class="footer-top__name">{site.name}</p>
+            <p>Vi tek vare på og formidlar diktinga og livet til Per Sivle.</p>
+          </div>
+        </div>
+        <nav aria-label="Bunnmeny">
+          <ul class="footer-links">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/sok/">Søk</a></li>
+          </ul>
+        </nav>
+        <p class="footer-fine">{site.name} · Innhaldet er førebels eksempelmateriale.</p>
       </div>
     </footer>
   </body>

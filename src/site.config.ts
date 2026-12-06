@@ -1,17 +1,17 @@
 /**
  * Felles innstillinger for nettstedet. Endre navn, meny og standardspråk her,
- * ikke rundt om i malene. Målform for grensesnittet (nb/nn) er ikke avgjort ennå.
+ * ikke rundt om i malene. Grensesnittet er på nynorsk (stilguiden v2.2).
  */
 export const site = {
   name: 'Sivle-laget',
-  description: 'Nettstedet til Sivle-laget.',
+  description: 'Vi tek vare på og formidlar diktinga og livet til Per Sivle.',
   /** Standardspråk for sidene. Hver artikkel og tekst overstyrer dette. */
-  lang: 'nb' as 'nb' | 'nn',
+  lang: 'nn' as 'nb' | 'nn',
   nav: [
-    { id: 'artikler', href: '/artikler/', label: 'Artikler' },
-    { id: 'dikt', href: '/dikt/', label: 'Dikt og fortellinger' },
-    { id: 'utgivelser', href: '/utgivelser/', label: 'Utgivelser' },
-    { id: 'om', href: '/om/', label: 'Om' },
+    { id: 'artikler', href: '/artikler/', label: 'Artiklar' },
+    { id: 'dikt', href: '/dikt/', label: 'Dikt og forteljingar' },
+    { id: 'utgivelser', href: '/utgivelser/', label: 'Utgjevingar' },
+    { id: 'om', href: '/om/', label: 'Om laget' },
   ],
 } as const;
 
