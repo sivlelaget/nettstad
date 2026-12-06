@@ -141,17 +141,17 @@
   --logo-height: 2rem;
 }
 
-/* Slør over herobildet: klart bilde i lys modus, svakt slør i mørk modus.
+/* Slør over herobildet: klart bilde i lys modus, slør på 40 % i mørk modus.
  * Avvik fra stilguiden §2.4 (der er sløret 30 % i begge modus), bestemt av brukeren. */
 :root,
 [data-mode="light"] {
   --hero-veil: 0%;
 }
 [data-mode="dark"] {
-  --hero-veil: 30%;
+  --hero-veil: 40%;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
-    --hero-veil: 30%;
+    --hero-veil: 40%;
   }
 }
