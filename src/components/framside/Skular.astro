@@ -1,0 +1,43 @@
+---
+/** Seksjon «skular»: For skular – UnderVis med Per Sivle (stilguiden §7.7). Ope innhald, ingen tilgangskode. */
+import { Image } from 'astro:assets';
+import Band from '../Band.astro';
+import Fjellteikning from './Fjellteikning.astro';
+import { getHeim, getOpplegg, seksjonsbilete, TRINN } from '../../lib/content';
+
+const heim = await getHeim();
+const s = (heim as any).skular ?? {};
+const opplegg = await getOpplegg();
+---
+
+<Band labelledby="h-skular" namn="skular" class="skular">
+  <div class="skular__tekst">
+    <p class="eyebrow">For skular</p>
+    <h2 id="h-skular">{s.tittel || 'UnderVis med Per Sivle'}</h2>
+    {s.tekst && <p>{s.tekst}</p>}
+    <a class="btn btn--outline" href="/for-skular/">{s.knapp || 'Til undervisningsopplegga'}</a>
+  </div>
+  {
+    opplegg.length > 0 && (
+      <ul class="cards cards--3 skular__kort">
+        {opplegg.map((o, i) => {
+          const img = seksjonsbilete(o.bilete);
+          return (
+            <li class="card card--media">
+              <div class="card__media">
+                {img ? <Image src={img} alt={o.alt ?? ''} widths={[320, 640]} sizes="(max-width: 40rem) 100vw, 16rem" format="webp" /> : <Fjellteikning variant={i + 1} />}
+              </div>
+              <div class="card__body">
+                <p class="badge">{TRINN[o.trinn]}</p>
+                <h3>
+                  <a href="/for-skular/opplegg/" class="card__stretch">{o.tittel}</a>
+                </h3>
+                {o.skildring && <p>{o.skildring}</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+</Band>

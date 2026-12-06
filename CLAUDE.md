@@ -40,7 +40,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
-| `.github/workflows/manadsbilete.yml` | Bygger nettstedet på nytt den 1. hver måned (herobilde). Se `DEPLOY.md`. |
+| `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: den 1. hver måned og hver mandag (herobilde, rotasjon). Se `DEPLOY.md`. |
+| `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
+| `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
 
 ## Faste regler
@@ -52,7 +54,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 3. **Datoer er faste verdier** (`publishedAt`, `forstUtgittAr`, `ar`). Aldri fra filsystem, Git eller dagens dato.
    Ukjent dato er tomt felt, ikke en gjetning. Unntak: valg av herobilde etter måned ved bygging
    (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid. Det samme
-   gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`).
+   gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon og tal (`idagOslo()`):
+   Vekas sitat, Månadens dikt, Smakebit, «Neste i kalenderen» og «siste 12 månader».
 4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
@@ -91,6 +94,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
 - Nyheitslinja og bunnteksten henter faste punkt og kontaktopplysninger fra Keystatic
   (singletons «Framsida og nyheitslinja» og «Innstillingar»).
+- Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.
+  Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
+  kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
@@ -113,7 +119,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
   standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`), med eget `lang` og
-  engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Månadens herobilete»
+  engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 
 ## Sikkerhet
@@ -145,6 +151,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
-- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
-  Stader å besøkje, tidslinje, For skular, Aktuelt, tal, Bli medlem/Nyheitsbrev). De krever nye
-  samlinger i Keystatic og innhold.
+- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), tidslinja
+  (seksjonen `tidslinje` er plassholder), lydopplesing og «Ny smakebit»-knappen i `oppdag`, «Bilete for [månad]»
+  og lenke til minnesmerke i heroen, fade-up-animasjon. Eksempelinnhold i sitat, minnesmerke, arrangement
+  og opplegg er merket EKSEMPELTEKST og skal erstattes av redaktørene.

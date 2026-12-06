@@ -1,19 +1,21 @@
-# Byggjer nettstaden på nytt den 1. kvar månad, slik at framsida får herobiletet for den nye månaden.
-# Biletet vert valt i src/lib/content.ts (getHerobilete), etter månaden i norsk tid.
+# Byggjer nettstaden på nytt den 1. kvar månad (herobilete, Månadens dikt) og kvar måndag (Vekas sitat,
+# Smakebit). Utvalet skjer i src/lib/content.ts, etter dato i norsk tid. Sjå docs/framside.md.
 #
 # Krev GitHub-secret NETLIFY_BUILD_HOOK (adressa til ein build hook i Netlify).
 # Adressa skal aldri stå i repoet: alle som har ho, kan starte byggingar.
 #
-# Test utan å vente ein månad: Actions → «Månadens herobilete» → Run workflow.
+# Test utan å vente: Actions → «Planlagd bygging» → Run workflow.
 #  - Tomt felt: vanleg bygging, same som den månadlege.
 #  - Månad 1–12: framsida viser biletet for den månaden («testmånad»). Køyr på nytt med tomt felt
 #    etterpå for å gå tilbake til rett månad.
-name: Månadens herobilete
+name: Planlagd bygging
 
 on:
   schedule:
     # 00:15 UTC den 1. = 01:15 (vinter) eller 02:15 (sommar) norsk tid. GitHub kan forseinke litt.
     - cron: '15 0 1 * *'
+    # Måndag 02:15 UTC = 03:15 (vinter) eller 04:15 (sommar) norsk tid.
+    - cron: '15 2 * * 1'
   workflow_dispatch:
     inputs:
       manad:

@@ -1,0 +1,27 @@
+---
+/** Seksjon «sitat»: Vekas sitat (stilguiden §7.3). Vel ved bygging etter vekenummer, eller festa sitat. */
+import Band from '../Band.astro';
+import { getVekasSitat } from '../../lib/content';
+
+const sitat = await getVekasSitat();
+---
+
+{
+  sitat && (
+    <Band labelledby="h-sitat" namn="sitat" class="vekas-sitat">
+      <figure>
+        <p class="eyebrow" id="h-sitat">Vekas sitat</p>
+        <blockquote>
+          <p>«{sitat.tekst}»</p>
+        </blockquote>
+        {(sitat.kjeldeTekst || sitat.kjelde) && (
+          <figcaption>
+            {sitat.kjeldeTekst}
+            {sitat.kjeldeTekst && sitat.kjelde && ' · '}
+            {sitat.kjelde && <a href={`/dikt/${sitat.kjelde}/`}>Les heile diktet</a>}
+          </figcaption>
+        )}
+      </figure>
+    </Band>
+  )
+}

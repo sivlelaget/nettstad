@@ -1,0 +1,31 @@
+---
+/** Seksjon «bli-medlem» (stilguiden §7.10). Nyheitsbrev-kortet vert vist når adressa er sett i Innstillingar. */
+import Band from '../Band.astro';
+import { getHeim, getInnstillingar } from '../../lib/content';
+import { site } from '../../site.config';
+
+const heim = await getHeim();
+const inn = await getInnstillingar();
+const b = (heim as any).bliMedlem ?? {};
+const n = (heim as any).nyheitsbrev ?? {};
+---
+
+<Band labelledby="h-bli-medlem" namn="bli-medlem">
+  <h2 id="h-bli-medlem" class="visually-hidden">Bli med</h2>
+  <div class={`cta-par ${inn.nyheitsbrevUrl ? '' : 'cta-par--ein'}`.trim()}>
+    <div class="cta cta--feature">
+      <h3>{b.tittel || 'Bli medlem i Sivle-laget'}</h3>
+      {b.tekst && <p>{b.tekst}</p>}
+      <a class="btn btn--on-feature" href={site.bliMedlem.href}>{b.knapp || 'Meld deg inn'}</a>
+    </div>
+    {
+      inn.nyheitsbrevUrl && (
+        <div class="cta">
+          <h3>{n.tittel || 'Få nyheitsbrevet'}</h3>
+          {n.tekst && <p>{n.tekst}</p>}
+          <a class="btn" href={inn.nyheitsbrevUrl}>{n.knapp || 'Meld på'}</a>
+        </div>
+      )
+    }
+  </div>
+</Band>

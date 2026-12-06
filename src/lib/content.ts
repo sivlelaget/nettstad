@@ -211,6 +211,125 @@ export async function getInnstillingar() {
 /** Byggjedato for «Sist oppdatert» i bunnteksten (stilguiden §6.4). Visingslogikk, ikkje innhaldsdato. */
 export const BYGGJEDATO = new Date().toISOString().slice(0, 10);
 
+// ---------------------------------------------------------------------------
+// Framsida: utval og rotasjon (stilguiden §9 «Rotation»). Vel ved bygging; planlagd bygging
+// kvar måndag og den 1. i månaden (.github/workflows/manadsbilete.yml). Visingslogikk, ikkje innhaldsdato.
+// ---------------------------------------------------------------------------
+const MANADSNAMN = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+
+/** Dagens dato i norsk tid som YYYY-MM-DD. */
+export function idagOslo(now = new Date()): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(now);
+}
+
+/** ISO-vekenummer for ein dato (YYYY-MM-DD). */
+export function isoVeke(dato: string): number {
+  const d = new Date(`${dato}T12:00:00Z`);
+  const dag = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dag + 3);
+  const forsteTorsdag = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  return 1 + Math.round(((d.getTime() - forsteTorsdag.getTime()) / 864e5 - 3 + ((forsteTorsdag.getUTCDay() + 6) % 7)) / 7);
+}
+
+const velFraa = <T,>(liste: T[], n: number) => (liste.length ? liste[((n % liste.length) + liste.length) % liste.length] : undefined);
+
+export async function getVekasSitat() {
+  const alle = (await reader.collections.sitat.all()).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
+  const festa = alle.find((s) => s.entry.festa);
+  const pool = alle.filter((s) => s.entry.iRotasjon);
+  const valt = festa ?? velFraa(pool.length ? pool : alle, isoVeke(idagOslo()));
+  return valt ? { slug: valt.slug, ...valt.entry } : undefined;
+}
+
+/** Tekstar i utvalet til framsida; utan avkryssa tekstar vert alle brukte. */
+async function rotasjonsTekstar() {
+  const alle = await getTekster();
+  const valde = alle.filter((t) => t.iRotasjon);
+  return (valde.length ? valde : alle).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
+}
+
+export async function getManadensDikt() {
+  const heim = await reader.singletons.heim.read();
+  const idag = idagOslo();
+  const manad = Number(idag.slice(5, 7));
+  const tekstar = await rotasjonsTekstar();
+  const dikt = tekstar.filter((t) => t.type === 'dikt');
+  const festa = heim?.manadensDikt ? (await getTekster()).find((t) => t.slug === heim.manadensDikt) : undefined;
+  const valt = festa ?? velFraa(dikt, Number(idag.slice(0, 4)) * 12 + manad);
+  if (!valt) return undefined;
+  return { ...valt, manadsnamn: MANADSNAMN[manad - 1], forsteStrofe: splitBlocks(valt.body)[0] ?? [] };
+}
+
+export async function getSmakebit() {
+  const tekstar = await rotasjonsTekstar();
+  const dikt = await getManadensDikt();
+  // Ikkje same tekst som Månadens dikt når det finst andre.
+  const pool = tekstar.length > 1 ? tekstar.filter((t) => t.slug !== dikt?.slug) : tekstar;
+  const valt = velFraa(pool, isoVeke(idagOslo()));
+  if (!valt) return undefined;
+  const linjer = valt.body.replace(/\r\n/g, '\n').trim().split('\n').filter((l) => l.trim()).slice(0, 4);
+  // Fjern teikn på slutten av siste linje, så «…» ikkje vert «.…».
+  if (linjer.length) linjer[linjer.length - 1] = linjer[linjer.length - 1].replace(/[\s.,;:!?–-]+$/, '');
+  return { slug: valt.slug, title: valt.title, language: valt.language, linjer };
+}
+
+const blandaBilete = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/{minnesmerke,arrangement,opplegg}/**/*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+export const seksjonsbilete = (path: string | null | undefined) => (path ? blandaBilete[path]?.default : undefined);
+
+export const MINNESMERKE_TYPE: Record<string, string> = {
+  fodestad: 'Fødestaden',
+  minnesmerke: 'Minnesmerke',
+  grav: 'Grav',
+  stad: 'Stad',
+};
+
+export async function getStader() {
+  const alle = await reader.collections.minnesmerke.all();
+  const framheva = alle
+    .filter((m) => m.entry.framheva)
+    .sort((a, b) => (a.entry.rekkjefolgje ?? 999) - (b.entry.rekkjefolgje ?? 999) || a.slug.localeCompare(b.slug, 'nb'))
+    .slice(0, 4);
+  return { tal: alle.length, framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry })) };
+}
+
+export async function getArrangement() {
+  const idag = idagOslo();
+  const alle = (await reader.collections.arrangement.all())
+    .map(({ slug, entry }) => ({ slug, ...entry }))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return { alle, komande: alle.filter((a) => a.start >= idag) };
+}
+
+export async function getOpplegg() {
+  return (await reader.collections.opplegg.all())
+    .filter((o) => o.entry.framheva)
+    .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'))
+    .slice(0, 3)
+    .map(({ slug, entry }) => ({ slug, ...entry }));
+}
+
+export const TRINN: Record<string, string> = { '1-4': '1.–4. trinn', '5-7': '5.–7. trinn', '8-10': '8.–10. trinn', vgs: 'Vidaregåande' };
+
+/** Tal til seksjonen «tal». Artiklar og arrangement siste 12 månader frå byggjedatoen. */
+export async function getTal() {
+  const idag = idagOslo();
+  const eittAarSidan = `${Number(idag.slice(0, 4)) - 1}${idag.slice(4)}`;
+  const [tekstar, stader, artiklar, arr, heim] = await Promise.all([
+    reader.collections.tekster.list(),
+    reader.collections.minnesmerke.list(),
+    getArtikler(),
+    getArrangement(),
+    reader.singletons.heim.read(),
+  ]);
+  const siste = [...artiklar.map((a) => a.publishedAt), ...arr.alle.map((a) => a.start)].filter(
+    (d): d is string => Boolean(d) && d! >= eittAarSidan && d! <= idag,
+  ).length;
+  return { medlemer: heim?.medlemstal ?? null, tekstar: tekstar.length, stader: stader.length, siste };
+}
+
 export async function getSider() {
   const all = await reader.collections.sider.all();
   return all.map(({ slug, entry }) => ({ slug, ...entry }));

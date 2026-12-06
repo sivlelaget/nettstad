@@ -5,5 +5,44 @@
       "lenkje": "/jubileum/"
     }
   ],
-  "jubileumsmerke": false
+  "jubileumsmerke": false,
+  "jubileumPille": {
+    "vis": false,
+    "tekst": "170 år sidan han vart fødd · 2027"
+  },
+  "manadensDikt": null,
+  "oppdag": {
+    "livOgVirke": {
+      "tittel": "Frå Flåm til heile landet",
+      "tekst": "Biografien i korte kapittel, med bilete og kjelder."
+    },
+    "skrivebordet": {
+      "tittel": "Set deg ved pulten hans",
+      "tekst": "Klikk deg inn i liv, brev og gjenstandar."
+    },
+    "biblioteket": {
+      "tittel": "Les tekstane frå A til Å",
+      "tekst": "Dikt og forteljingar i original, med søk."
+    },
+    "video": {
+      "tittel": "",
+      "url": null
+    }
+  },
+  "skular": {
+    "tittel": "UnderVis med Per Sivle",
+    "tekst": "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.",
+    "knapp": "Til undervisningsopplegga"
+  },
+  "medlemstal": null,
+  "bliMedlem": {
+    "tittel": "Bli medlem i Sivle-laget",
+    "tekst": "Ver med og ta vare på arven etter Per Sivle. Medlemer får Gamla-Marta og invitasjon til arrangement.",
+    "knapp": "Meld deg inn"
+  },
+  "nyheitsbrev": {
+    "tittel": "Få nyheitsbrevet",
+    "tekst": "Månadens dikt, nye artiklar og arrangement, rett i innboksen. Ingen spam.",
+    "knapp": "Meld på"
+  }
 }

@@ -17,16 +17,18 @@ interface Props {
   class?: string;
   /** Kort tekst om kvar biletet er teke, vist nedst til høgre i eit glasmerke. */
   caption?: { text?: string; lang?: string; fotograf?: string; fotoLabel?: string };
+  /** Fast namn/id på seksjonen (docs/framside.md). */
+  id?: string;
   /** Andre attributt (til dømes data-*) vert sette på <section>. */
   [key: `data-${string}`]: string | number | undefined;
 }
 
-const { image, alt, eager = true, class: extra = '', caption, ...rest } = Astro.props;
+const { image, alt, eager = true, class: extra = '', caption, id, ...rest } = Astro.props;
 const visCaption = Boolean(caption?.text || caption?.fotograf);
 const hasPanel = Astro.slots.has('default');
 ---
 
-<section class={`hero hero--image ${extra}`.trim()} {...rest}>
+<section class={`hero hero--image ${extra}`.trim()} id={id} {...rest}>
   <Image
     class="hero__img"
     src={image}

@@ -1,0 +1,44 @@
+---
+/** Seksjon «stader»: Stader å besøkje (stilguiden §7.5). Minnesmerke merkte «Vis på framsida», maks fire. */
+import { Image } from 'astro:assets';
+import Band from '../Band.astro';
+import Fjellteikning from './Fjellteikning.astro';
+import { getStader, MINNESMERKE_TYPE, seksjonsbilete } from '../../lib/content';
+
+const { framheva } = await getStader();
+---
+
+{
+  framheva.length > 0 && (
+    <Band labelledby="h-stader" namn="stader">
+      <div class="section__head">
+        <div>
+          <h2 id="h-stader">Stader å besøkje</h2>
+          <p class="section__lead">Minnesmerke og landskap knytte til Per Sivle.</p>
+        </div>
+        <a href="/minnesmerke/">Opne kartet</a>
+      </div>
+      <ul class="cards cards--4">
+        {framheva.map((m, i) => {
+          const img = seksjonsbilete(m.bilete);
+          return (
+            <li class="card card--media">
+              <div class="card__media">
+                {img ? <Image src={img} alt={m.alt ?? ''} widths={[320, 640]} sizes="(max-width: 40rem) 100vw, 18rem" format="webp" /> : <Fjellteikning variant={i} />}
+              </div>
+              <div class="card__body">
+                <h3>
+                  <a href="/minnesmerke/alle/" class="card__stretch">{m.namn}</a>
+                </h3>
+                <p class="meta">
+                  {MINNESMERKE_TYPE[m.type]}
+                  {m.kortTekst && ` · ${m.kortTekst}`}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Band>
+  )
+}

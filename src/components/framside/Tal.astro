@@ -1,0 +1,27 @@
+---
+/** Seksjon «tal» (stilguiden §7.9). Medlemstal frå Keystatic, resten tel ved bygging. */
+import Band from '../Band.astro';
+import { getTal } from '../../lib/content';
+
+const t = await getTal();
+const tal = [
+  t.medlemer != null && { n: t.medlemer, tekst: 'medlemer i Sivle-laget' },
+  { n: t.tekstar, tekst: 'digitaliserte tekstar' },
+  { n: t.stader, tekst: 'minnesmerke på kartet' },
+  { n: t.siste, tekst: 'artiklar og arrangement siste 12 månader' },
+].filter(Boolean) as { n: number; tekst: string }[];
+---
+
+<Band labelledby="h-tal" namn="tal">
+  <h2 id="h-tal" class="visually-hidden">Sivle-laget i tal</h2>
+  <ul class="tal">
+    {
+      tal.map((x) => (
+        <li>
+          <span class="tal__n">{x.n.toLocaleString('nb-NO')}</span>
+          <span class="tal__tekst">{x.tekst}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Band>

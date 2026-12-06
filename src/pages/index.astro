@@ -1,90 +1,88 @@
 ---
+/**
+ * Framsida. Seksjonane har faste namn (id og data-seksjon); sjå docs/framside.md.
+ * Rekkjefølgje: hero, per-sivle, sitat, tidslinje, oppdag, stader, skular, aktuelt, tal, bli-medlem.
+ * Bakgrunnen vekslar av seg sjølv mellom Band-ane (Band.astro).
+ */
 import Base from '../layouts/Base.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
+import VekasSitat from '../components/framside/VekasSitat.astro';
+import Oppdag from '../components/framside/Oppdag.astro';
+import Stader from '../components/framside/Stader.astro';
+import Skular from '../components/framside/Skular.astro';
+import Aktuelt from '../components/framside/Aktuelt.astro';
+import Tal from '../components/framside/Tal.astro';
+import BliMedlem from '../components/framside/BliMedlem.astro';
 import portrait from '../assets/site/portrett-sivle.png';
 import { Image } from 'astro:assets';
-import { getArtikler, getHerobilete, getTekster, getUtgivelser, LANG_LABEL } from '../lib/content';
+import { getHeim, getHerobilete, getManadensDikt } from '../lib/content';
 
-const artikler = (await getArtikler()).slice(0, 3);
-const tekster = (await getTekster()).slice(0, 4);
-const utgivelser = await getUtgivelser();
 const hero = await getHerobilete();
+const heim = await getHeim();
+const pille = (heim as any).jubileumPille;
+const manadensDikt = await getManadensDikt();
 ---
 
 <Base title="Framside">
-  {/* Biletet for månaden vert valt ved bygging (Keystatic: Herobilete). data-* er til kontroll av byttet. */}
+  {/* hero: biletet for månaden (Keystatic: Herobilete). data-* er til kontroll av byttet. */}
   {
     hero && (
       <Hero
+        id="hero"
         image={hero.image}
         alt={hero.alt}
         caption={{ text: hero.stad, lang: hero.stadLang, fotograf: hero.fotograf }}
+        data-seksjon="hero"
         data-herobilete={hero.slug}
         data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}
       />
     )
   }
 
-  {/* Tekstane i introen er ordrett frå stilguiden v2.2, §7.2 (flytta ut av heroen). */}
-  <Band labelledby="h-sivle" class="intro">
+  {/* per-sivle: tekstane er ordrett frå stilguiden v2.2, §7.2. */}
+  <Band labelledby="h-sivle" namn="per-sivle" class="intro">
     <Image class="intro__portrait" src={portrait} alt="Portrett av Per Sivle" width={128} height={128} format="webp" />
     <div class="intro__text">
       <p class="eyebrow">Diktar · forteljar · 1857–1904</p>
+      {pille?.vis && pille.tekst && <p class="pille">{pille.tekst}</p>}
       <h1 id="h-sivle">Per Sivle</h1>
       <p class="intro__lead">
         Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare.
       </p>
       <SearchForm inputId="q-hero" />
-      <p><a class="more" href="/dikt/">Utforsk dikta og livet hans</a></p>
+      <p class="intro__links">
+        <a class="more" href="/dikt/">Utforsk dikta og livet hans</a>
+        {manadensDikt && <a class="more" href={`/dikt/${manadensDikt.slug}/`}>Månadens dikt: {manadensDikt.title}</a>}
+      </p>
     </div>
   </Band>
 
-  <Band labelledby="h-artikler">
-    <div class="section__head">
-      <h2 id="h-artikler">Nyaste artiklar</h2>
-      <a href="/artikler/">Alle artiklar</a>
-    </div>
-    <ul class="cards">
-      {artikler.map((a) => <ArticleCard {...a} />)}
-    </ul>
+  {/* sitat: Vekas sitat (Keystatic: Sitat). */}
+  <VekasSitat />
+
+  {/* tidslinje: plasshaldar til tidslinja er klar. */}
+  <Band labelledby="h-tidslinje" namn="tidslinje" class="tidslinje-plass">
+    <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
+    <p>Tidslinje kommer her</p>
   </Band>
 
-  <Band labelledby="h-tekster">
-    <div class="section__head">
-      <h2 id="h-tekster">Frå biblioteket</h2>
-      <a href="/dikt/">Alle tekstar</a>
-    </div>
-    <ul class="list">
-      {
-        tekster.map((t) => (
-          <li>
-            <span class="year">{t.forstUtgittAr ?? '–'}</span>
-            <a href={`/dikt/${t.slug}/`}>{t.title}</a>
-            <span class="badge">{t.type === 'dikt' ? 'Dikt' : 'Forteljing'} · {LANG_LABEL[t.language]}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Band>
+  {/* oppdag: Månadens dikt, faste kort, Vekas video, Smakebit (Keystatic: Framsida, Dikt og fortellinger). */}
+  <Oppdag />
 
-  <Band labelledby="h-utg">
-    <div class="section__head">
-      <h2 id="h-utg">Utgjevingar</h2>
-      <a href="/utgivelser/">Alle utgjevingar</a>
-    </div>
-    <ul class="list">
-      {
-        utgivelser.map((u) => (
-          <li>
-            <span class="year">{u.ar}</span>
-            <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
-            <span class="badge">{u.type === 'original' ? 'Original' : 'Nyutgåve'}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Band>
+  {/* stader: minnesmerke merkte «Vis på framsida» (Keystatic: Minnesmerke og stader). */}
+  <Stader />
+
+  {/* skular: UnderVis med Per Sivle (Keystatic: Framsida, Undervisningsopplegg). */}
+  <Skular />
+
+  {/* aktuelt: nyaste artikkel, neste arrangement og kalender (Keystatic: Artikler, Arrangement). */}
+  <Aktuelt />
+
+  {/* tal: medlemstal (Keystatic: Framsida) og tal som vert talde ved bygging. */}
+  <Tal />
+
+  {/* bli-medlem: Bli medlem og nyheitsbrev (Keystatic: Framsida, Innstillingar). */}
+  <BliMedlem />
 </Base>
