@@ -1,0 +1,39 @@
+---
+/**
+ * Hero med bakgrunnsbilde. Teksten ligger i et lyst panel oppå bildet,
+ * slik at kontrasten er den samme som ellers på siden uansett hva bildet viser.
+ *
+ * Bildet hentes fra src/assets/site/. Astro lager WebP i flere bredder ved bygging.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  /** Beskrivelse av bildet. Tom streng hvis bildet bare er pynt. */
+  alt: string;
+  /** Last bildet med en gang (forsiden) eller først når det kommer til syne. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, alt, eager = true, class: extra = '' } = Astro.props;
+---
+
+<section class={`hero hero--image ${extra}`.trim()}>
+  <Image
+    class="hero__img"
+    src={image}
+    alt={alt}
+    widths={[480, 800, 1200, 1600].filter((w) => w <= image.width)}
+    sizes="100vw"
+    format="webp"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+  <div class="wrap">
+    <div class="hero__panel">
+      <slot />
+    </div>
+  </div>
+</section>
