@@ -1,0 +1,117 @@
+---
+/**
+ * Teiknar Markdoc-innhald frå Keystatic utan set:html. Vanlege element (p, h2, lister, tabell …)
+ * vert skrivne ut som dei er; blokkene i src/lib/blokker.ts får eigne komponentar i ./blokker/.
+ * Tekst vert alltid escapa av Astro.
+ */
+import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
+import type { ImageMetadata } from 'astro';
+import { innhaldsbilete, type BileteKontekst } from '../lib/content';
+import Bilete from './blokker/Bilete.astro';
+import Tekstbilete from './blokker/Tekstbilete.astro';
+import Album from './blokker/Album.astro';
+import Sitat from './blokker/Sitat.astro';
+import Kolonnar from './blokker/Kolonnar.astro';
+
+interface Props {
+  node: RenderableTreeNode | RenderableTreeNode[];
+  ctx: BileteKontekst;
+}
+const { node, ctx } = Astro.props;
+
+const nodes = Array.isArray(node) ? node : [node];
+const isTag = (n: RenderableTreeNode): n is Tag =>
+  typeof n === 'object' && n !== null && !Array.isArray(n) && 'name' in n;
+/** Avsnitt som berre inneheld eitt bilete, vert til <figure> utan <p> rundt. */
+const einaBilete = (t: Tag) =>
+  t.name === 'p' && t.children.length === 1 && isTag(t.children[0]) && t.children[0].name === 'img'
+    ? t.children[0]
+    : undefined;
+const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
+/** Berre trygge lenkjer: http(s), mailto, tel og interne adresser. */
+const tryggHref = (v: unknown) => {
+  const h = str(v)?.trim();
+  return h && /^(https?:|mailto:|tel:|\/|#|\.{0,2}\/)/i.test(h) ? h : undefined;
+};
+const JUSTERING = new Set(['left', 'center', 'right']);
+// Tillatne vanlege element. Alt anna vert hoppa over.
+const VANLEGE = new Set([
+  'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 's', 'del', 'code', 'pre',
+  'blockquote', 'hr', 'br', 'thead', 'tbody', 'tr', 'th', 'td', 'span',
+]);
+---
+
+{
+  nodes.map((n) => {
+    if (n === null || n === undefined || typeof n === 'boolean') return null;
+    if (typeof n === 'string' || typeof n === 'number') return n;
+    if (!isTag(n)) return null;
+    const a = n.attributes ?? {};
+    const img = einaBilete(n);
+    if (img) {
+      const src = innhaldsbilete(str(img.attributes.src), ctx);
+      return src ? <Bilete src={src} alt={str(img.attributes.alt)} tekst={str(img.attributes.title)} /> : null;
+    }
+    switch (n.name) {
+      case 'img': {
+        const src = innhaldsbilete(str(a.src), ctx);
+        return src ? <Bilete src={src} alt={str(a.alt)} tekst={str(a.title)} /> : null;
+      }
+      case 'tekstbilete':
+        return (
+          <Tekstbilete src={innhaldsbilete(str(a.bilete), ctx)} alt={str(a.alt)} tekst={str(a.bilettekst)} plassering={a.plassering}>
+            <Astro.self node={n.children} ctx={ctx} />
+          </Tekstbilete>
+        );
+      case 'album': {
+        const liste: { src: ImageMetadata; alt?: string; tekst?: string }[] = [];
+        for (const b of (Array.isArray(a.bilete) ? a.bilete : []) as { bilete?: string; alt?: string; tekst?: string }[]) {
+          const src = innhaldsbilete(b.bilete, ctx);
+          if (src) liste.push({ src, alt: b.alt, tekst: b.tekst });
+        }
+        return <Album bilete={liste} />;
+      }
+      case 'sitat':
+        return (
+          <Sitat kjelde={str(a.kjelde)}>
+            <Astro.self node={n.children} ctx={ctx} />
+          </Sitat>
+        );
+      case 'kolonnar':
+        return (
+          <Kolonnar antal={n.children.filter(isTag).length}>
+            <Astro.self node={n.children} ctx={ctx} />
+          </Kolonnar>
+        );
+      case 'kolonne':
+        return (
+          <div class="kolonne">
+            <Astro.self node={n.children} ctx={ctx} />
+          </div>
+        );
+      case 'table':
+        return (
+          <div class="tabell" role="region" aria-label="Tabell" tabindex="0">
+            <table>
+              <Astro.self node={n.children} ctx={ctx} />
+            </table>
+          </div>
+        );
+      default: {
+        if (!VANLEGE.has(n.name)) return <Astro.self node={n.children} ctx={ctx} />;
+        const El = n.name as any;
+        const attrs: Record<string, string> = {};
+        if (n.name === 'a' && tryggHref(a.href)) attrs.href = tryggHref(a.href)!;
+        if (n.name === 'a' && str(a.title)) attrs.title = a.title;
+        if ((n.name === 'th' || n.name === 'td') && JUSTERING.has(a.align)) attrs.style = `text-align: ${a.align}`;
+        if (n.name === 'ol' && typeof a.start === 'number') attrs.start = String(a.start);
+        if (n.name === 'hr' || n.name === 'br') return <El />;
+        return (
+          <El {...attrs}>
+            <Astro.self node={n.children} ctx={ctx} />
+          </El>
+        );
+      }
+    }
+  })
+}

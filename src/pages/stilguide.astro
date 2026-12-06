@@ -13,6 +13,13 @@ import Poem from '../components/Poem.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
+import Bilete from '../components/blokker/Bilete.astro';
+import Tekstbilete from '../components/blokker/Tekstbilete.astro';
+import Album from '../components/blokker/Album.astro';
+import Sitat from '../components/blokker/Sitat.astro';
+import Kolonnar from '../components/blokker/Kolonnar.astro';
+import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
+import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
 import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
 import logoUrl from '../assets/site/logo.svg?url';
 import css from '../styles/global.css?raw';
@@ -74,6 +81,7 @@ const sections = [
   ['seksjon', 'Seksjonshode'],
   ['hero', 'Hero med bilde'],
   ['band', 'Band (seksjonar)'],
+  ['blokker', 'Blokker i brødtekst'],
   ['treff', 'Søketreff'],
   ['avvik', 'Avvik å rydde'],
 ] as const;
@@ -367,6 +375,39 @@ const sections = [
         <Band><p>EKSEMPELTEKST. Første Band: <code>--color-bg</code></p></Band>
         <Band><p>EKSEMPELTEKST. Andre Band: <code>--color-surface-alt</code></p></Band>
         <Band><p>EKSEMPELTEKST. Tredje Band: <code>--color-bg</code></p></Band>
+      </div>
+    </section>
+
+    <!-- Blokker -->
+    <section class="sg-section" aria-labelledby="blokker">
+      <h2 id="blokker">Blokker i brødtekst</h2>
+      <p class="meta">
+        <code>src/lib/blokker.ts</code> (Keystatic) · <code>src/components/blokker/</code> · teikna av
+        <code>src/components/Markdoc.astro</code>. Innebygde: bilete, linje, tabell, enkelt sitat.
+      </p>
+      <div class="prose">
+        <p>EKSEMPELTEKST. Vanleg avsnitt i lesebreidd.</p>
+        <Bilete src={eks1} alt="" tekst="EKSEMPELTEKST. Bilete med bilettekst" />
+        <Tekstbilete src={eks2} alt="" tekst="EKSEMPELTEKST" plassering="venstre">
+          <p>EKSEMPELTEKST. Tekst med bilete: teksten flyt rundt biletet til venstre. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        </Tekstbilete>
+        <Album bilete={[{ src: eks1, alt: '' }, { src: eks2, alt: '', tekst: 'EKSEMPELTEKST' }, { src: eks2, alt: '' }, { src: eks1, alt: '' }]} />
+        <Sitat kjelde="EKSEMPELTEKST. Kjelde">
+          <p>EKSEMPELTEKST. Sitat med kjelde.</p>
+        </Sitat>
+        <Kolonnar antal={3}>
+          <div class="kolonne"><p>EKSEMPELTEKST. Kolonne ein.</p></div>
+          <div class="kolonne"><p>EKSEMPELTEKST. Kolonne to.</p></div>
+          <div class="kolonne"><p>EKSEMPELTEKST. Kolonne tre.</p></div>
+        </Kolonnar>
+        <hr />
+        <div class="tabell" role="region" aria-label="Eksempeltabell" tabindex="0">
+          <table>
+            <thead><tr><th>EKSEMPEL</th><th>Kolonne</th></tr></thead>
+            <tbody><tr><td>A</td><td>1</td></tr><tr><td>B</td><td>2</td></tr></tbody>
+          </table>
+        </div>
+        <blockquote><p>EKSEMPELTEKST. Enkelt sitat.</p></blockquote>
       </div>
     </section>
 

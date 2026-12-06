@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Markdoc from '../../components/Markdoc.astro';
 import {
   reader,
   getArtikler,
   coverImage,
   formatDate,
-  renderMarkdoc,
+  markdocTre,
   LANG_ATTR,
   LANG_LABEL,
 } from '../../lib/content';
@@ -20,7 +21,7 @@ const { slug } = Astro.params;
 const entry = await reader.collections.artikler.read(slug!);
 if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
 
-const html = await renderMarkdoc(entry.content);
+const tre = await markdocTre(entry.content, 'artikler');
 const img = coverImage(entry.cover);
 const lang = LANG_ATTR[entry.language];
 ---
@@ -51,7 +52,7 @@ const lang = LANG_ATTR[entry.language];
       )
     }
 
-    <div class="prose" set:html={html} />
+    <div class="prose"><Markdoc node={tre} ctx={{ samling: 'artikler', slug: slug! }} /></div>
 
     {
       entry.legacyUrl && (
