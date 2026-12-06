@@ -16,7 +16,7 @@
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.9",
     "@markdoc/markdoc": "^0.6.0",
-    "astro": "^7.4.2",
+    "astro": "^7.4.14",
     "pagefind": "^1.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
