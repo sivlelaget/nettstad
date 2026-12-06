@@ -1,7 +1,7 @@
 ---
 /**
  * Framsida. Seksjonane har faste namn (id og data-seksjon); sjå docs/framside.md.
- * Rekkjefølgje: hero, per-sivle, sitat, tidslinje, oppdag, stader, skular, aktuelt, tal, bli-medlem.
+ * Rekkjefølgje: hero, per-sivle, sitat, tidslinje, oppdag, stader, skular, quiz, aktuelt, tal, bli-medlem.
  * Bakgrunnen vekslar av seg sjølv mellom Band-ane (Band.astro).
  */
 import Base from '../layouts/Base.astro';
@@ -63,7 +63,7 @@ const manadensDikt = await getManadensDikt();
   <VekasSitat />
 
   {/* tidslinje: plasshaldar til tidslinja er klar. */}
-  <Band labelledby="h-tidslinje" namn="tidslinje" class="tidslinje-plass">
+  <Band labelledby="h-tidslinje" namn="tidslinje" class="plasshaldar">
     <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
     <p>Tidslinje kommer her</p>
   </Band>
@@ -76,6 +76,12 @@ const manadensDikt = await getManadensDikt();
 
   {/* skular: UnderVis med Per Sivle (Keystatic: Framsida, Undervisningsopplegg). */}
   <Skular />
+
+  {/* quiz: plasshaldar for Sivle-quiz; innhald kjem seinare. */}
+  <Band labelledby="h-quiz" namn="quiz" class="plasshaldar">
+    <h2 id="h-quiz">Sivle-quiz</h2>
+    <p>EKSEMPELTEKST. Innhaldet kjem seinare.</p>
+  </Band>
 
   {/* aktuelt: nyaste artikkel, neste arrangement og kalender (Keystatic: Artikler, Arrangement). */}
   <Aktuelt />

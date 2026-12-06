@@ -777,11 +777,11 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
-/* tidslinje (plasshaldar) */
-.tidslinje-plass h2 {
+/* plasshaldarseksjonar (tidslinje, quiz) */
+.plasshaldar h2 {
   margin-top: 0;
 }
-.tidslinje-plass p {
+.plasshaldar p {
   margin: 0;
   color: var(--color-text-muted);
 }
