@@ -1,42 +1,52 @@
 ---
 /**
- * Språkval «Nynorsk | English» (stilguiden §6.2/§6.4). Lenkjer til same side på det andre språket
- * når ho finst, elles til framsida for språket. Aktivt språk i --color-accent, vekt 600.
+ * Språkval som små flagg i toppmenyen (mellom søk og modusknapp). Det aktive språket er markert;
+ * det andre er ei lenkje til same side på det språket når ho finst, elles framsida for språket.
+ * Flagga er pynt for synlege brukarar; skjermlesarar får språknamnet.
  */
-import type { Locale } from '../../i18n/ui';
-import { t } from '../../i18n/ui';
+import { t, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
-  /** Adresse til same side på det andre språket. */
   alternate: string;
-  class?: string;
-  /** Berre eitt språkval per side er eit landemerke (nav); dei andre er vanlege blokker. */
-  landmark?: boolean;
 }
-const { locale, alternate, class: extra = '', landmark = false } = Astro.props;
-const Tag = landmark ? 'nav' : 'div';
+const { locale, alternate } = Astro.props;
 const items = [
-  { code: 'nn' as const, label: 'Nynorsk', lang: 'nn' },
-  { code: 'en' as const, label: 'English', lang: 'en' },
+  { code: 'nn' as const, label: 'Nynorsk' },
+  { code: 'en' as const, label: 'English' },
 ];
 ---
 
-<Tag class={`lang-switch ${extra}`.trim()} aria-label={landmark ? t(locale, 'nav.lang') : undefined}>
+<nav class="flagg" aria-label={t(locale, 'nav.lang')}>
   {
-    items.map((i, n) => (
-      <>
-        {n > 0 && <span aria-hidden="true">|</span>}
-        {i.code === locale ? (
-          <span class="lang-switch__active" lang={i.lang} aria-current="true">
-            {i.label}
-          </span>
+    items.map((i) => {
+      const flagg =
+        i.code === 'nn' ? (
+          <svg viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+            <rect width="22" height="16" fill="var(--flag-no-red)" />
+            <path d="M6 0h4v16H6zM0 6h22v4H0z" fill="var(--flag-white)" />
+            <path d="M7 0h2v16H7zM0 7h22v2H0z" fill="var(--flag-no-blue)" />
+          </svg>
         ) : (
-          <a href={alternate} lang={i.lang} hreflang={i.lang}>
-            {i.label}
-          </a>
-        )}
-      </>
-    ))
+          <svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+            <rect width="60" height="30" fill="var(--flag-uk-blue)" />
+            <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-white)" stroke-width="6" />
+            <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-uk-red)" stroke-width="2" />
+            <path d="M30 0v30M0 15h60" stroke="var(--flag-white)" stroke-width="10" />
+            <path d="M30 0v30M0 15h60" stroke="var(--flag-uk-red)" stroke-width="6" />
+          </svg>
+        );
+      return i.code === locale ? (
+        <span class="flagg__item flagg__item--aktiv" aria-current="true">
+          {flagg}
+          <span class="visually-hidden" lang={i.code}>{i.label}</span>
+        </span>
+      ) : (
+        <a class="flagg__item" href={alternate} hreflang={i.code} lang={i.code} title={i.label}>
+          {flagg}
+          <span class="visually-hidden">{i.label}</span>
+        </a>
+      );
+    })
   }
-</Tag>
+</nav>

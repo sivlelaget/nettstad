@@ -8,17 +8,17 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
-| 1 | `hero` | (biletet) | Herobilete | `Hero.astro` |
-| 2 | `per-sivle` | Per Sivle | Framsida og nyheitslinja (merke «170 år», fest Månadens dikt) | `index.astro` |
+| 1 | `hero` | (biletet, med fana «Nytt frå laget») | Herobilete; nyhende: Framsida og nyhende, Artikler, Arrangement | `Hero.astro`, `framside/NyhendeKort.astro` |
+| 2 | `per-sivle` | Per Sivle | Framsida og nyhende (merke «170 år», fest Månadens dikt) | `index.astro` |
 | 3 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 4 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |
-| 5 | `oppdag` | Oppdag Per Sivle | Framsida og nyheitslinja (korta), Dikt og fortellinger («Med i utvalet») | `framside/Oppdag.astro` |
+| 5 | `oppdag` | Oppdag Per Sivle | Framsida og nyhende (korta), Dikt og fortellinger («Med i utvalet») | `framside/Oppdag.astro` |
 | 6 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
-| 7 | `skular` | UnderVis med Per Sivle | Framsida og nyheitslinja, Undervisningsopplegg | `framside/Skular.astro` |
+| 7 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
 | 8 | `quiz` | Sivle-quiz | (plasshaldar, innhald kjem seinare) | `index.astro` |
 | 9 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
-| 10 | `tal` | (tal) | Framsida og nyheitslinja (medlemstal); resten vert talt | `framside/Tal.astro` |
-| 11 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyheitslinja, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |
+| 10 | `tal` | (tal) | Framsida og nyhende (medlemstal); resten vert talt | `framside/Tal.astro` |
+| 11 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyhende, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |
 
 ## Kva som skiftar av seg sjølv
 

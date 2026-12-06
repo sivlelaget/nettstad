@@ -25,6 +25,7 @@ interface Props {
 
 const { image, alt, eager = true, class: extra = '', caption, id, ...rest } = Astro.props;
 const visCaption = Boolean(caption?.text || caption?.fotograf);
+const hasOverlay = Astro.slots.has('overlay');
 const hasPanel = Astro.slots.has('default');
 ---
 
@@ -39,6 +40,7 @@ const hasPanel = Astro.slots.has('default');
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
   />
+  {hasOverlay && <slot name="overlay" />}
   {
     visCaption && (
       <p class="hero__caption">

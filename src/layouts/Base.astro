@@ -7,7 +7,6 @@ import { site, alleLenkjer, lenkjePaa } from '../site.config';
 import { t, localeFromUrl, localizedPath } from '../i18n/ui';
 import LangSwitch from '../components/sideskall/LangSwitch.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
-import NewsBar from '../components/sideskall/NewsBar.astro';
 import MainNav from '../components/sideskall/MainNav.astro';
 import MobileMenu from '../components/sideskall/MobileMenu.astro';
 import Footer from '../components/sideskall/Footer.astro';
@@ -84,10 +83,6 @@ const bli = lenkjePaa(site.bliMedlem, locale);
   <body>
     <a class="skip-link" href="#innhald">{t(locale, 'skip')}</a>
 
-    <NewsBar locale={locale}>
-      <LangSwitch locale={locale} alternate={alternate} class="newsbar__lang" landmark />
-    </NewsBar>
-
     <header class="site-header" id="toppen">
       <div class="wrap">
         <div class="brand-wrap">
@@ -109,11 +104,10 @@ const bli = lenkjePaa(site.bliMedlem, locale);
               </svg>
             </button>
           </form>
+          <LangSwitch locale={locale} alternate={alternate} />
           <ThemeSwitcher locale={locale} />
           <a class="btn btn--small header-cta" href={bli.href}>{bli.label}</a>
-          <MobileMenu locale={locale}>
-            <LangSwitch locale={locale} alternate={alternate} />
-          </MobileMenu>
+          <MobileMenu locale={locale} />
         </div>
       </div>
     </header>
@@ -122,8 +116,6 @@ const bli = lenkjePaa(site.bliMedlem, locale);
       <slot />
     </main>
 
-    <Footer locale={locale}>
-      <LangSwitch slot="sprak" locale={locale} alternate={alternate} class="footer-lang" />
-    </Footer>
+    <Footer locale={locale} />
   </body>
 </html>

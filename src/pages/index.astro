@@ -15,6 +15,7 @@ import Skular from '../components/framside/Skular.astro';
 import Aktuelt from '../components/framside/Aktuelt.astro';
 import Tal from '../components/framside/Tal.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
+import NyhendeKort from '../components/framside/NyhendeKort.astro';
 import portrait from '../assets/site/portrett-sivle.png';
 import { Image } from 'astro:assets';
 import { getHeim, getHerobilete, getManadensDikt } from '../lib/content';
@@ -37,7 +38,9 @@ const manadensDikt = await getManadensDikt();
         data-seksjon="hero"
         data-herobilete={hero.slug}
         data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}
-      />
+      >
+        <NyhendeKort slot="overlay" />
+      </Hero>
     )
   }
 

@@ -298,11 +298,13 @@ Fargetema
 ## 6. Global components
 
 ### 6.1 `NewsBar.astro` (top strip, above header)
+- **Endra (avvik frå v2.2):** ingen nyheitslinje. I staden ei fane «Nytt frå laget» øvst til venstre på heroen som opnar eit glaskort (`NyhendeKort.astro`).
 - Height `--newsbar-h`, background `--color-surface-alt`, `--fs-micro`, horizontally scrollable on mobile (no auto-scroll/marquee).
 - Content from Keystatic (`heim.newsBar`): eyebrow "NYTT FRÅ LAGET" · latest article "[dato] · [Tittel] →" · "Neste arrangement: [dato] [arrangement]" · "Sivle-laget 25 år · Jubileumsåret 2027 →" · "Tema: [[Tema]]".
 - Latest article and next event filled automatically from collections; static items editable.
 
 ### 6.2 `Header.astro` (sticky)
+- **Endra (avvik frå v2.2):** glas med skugge (`--shadow-header`), gøymer seg ved rulling nedover og kjem att ved rulling oppover. Språkval som to små flagg mellom søkefeltet og modusknappen. Hamburgarmeny under 1152px.
 - Background `--color-bg` at 92 % + blur; 1px bottom border.
 - **Left:** wordmark "Sivle-laget" in display font, `--color-accent`; small pill badge "25 år" (`--color-border` outline) linking to the jubilee page — badge visibility controlled by Keystatic toggle.
 - **Nav:** Per Sivle ▾ · Verka ▾ · Minnesmerke ▾ · Aktuelt ▾ · For skular · Sivle-laget ▾. Dropdown contents = footer groups (§6.4).
