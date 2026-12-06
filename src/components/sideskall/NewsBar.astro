@@ -4,27 +4,35 @@
  * Keystatic (Framsida og nyheitslinja). Kan rullast sidelengs på mobil, rullar aldri av seg sjølv.
  */
 import { formatDate, getArtikler, getHeim } from '../../lib/content';
+import { t, type Locale } from '../../i18n/ui';
 
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
 const [nyaste] = await getArtikler();
 const heim = await getHeim();
-const punkt = [
+// Punkta er norsk innhald; på engelske sider vert berre språkvalet vist.
+const punkt = locale === 'en' ? [] : [
   ...(nyaste ? [{ tekst: `${formatDate(nyaste.publishedAt)} · ${nyaste.title}`, lenkje: `/artikler/${nyaste.slug}/` }] : []),
   ...heim.nyheitslinje,
 ];
 ---
 
-{
-  punkt.length > 0 && (
-    <aside class="newsbar" aria-label="Nyheitslinje" data-pagefind-ignore>
-      <div class="wrap newsbar__inner">
-        <p class="newsbar__eyebrow">Nytt frå laget</p>
-        <ul class="newsbar__list">
-          {punkt.map((p) => (
-            <li>{p.lenkje ? <a href={p.lenkje}>{p.tekst}</a> : <span>{p.tekst}</span>}</li>
-          ))}
-        </ul>
-        <slot />
-      </div>
-    </aside>
-  )
-}
+<aside class="newsbar" aria-label={t(locale, 'news.label')} data-pagefind-ignore>
+  <div class="wrap newsbar__inner">
+    {
+      punkt.length > 0 && (
+        <>
+          <p class="newsbar__eyebrow">{t(locale, 'news.eyebrow')}</p>
+          <ul class="newsbar__list">
+            {punkt.map((p) => (
+              <li>{p.lenkje ? <a href={p.lenkje}>{p.tekst}</a> : <span>{p.tekst}</span>}</li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <slot />
+  </div>
+</aside>

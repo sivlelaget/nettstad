@@ -1,0 +1,52 @@
+---
+/**
+ * Engelsk framside (stilguiden §10). Rammeverk: same hero og intro som den norske, med engelske
+ * grensesnittekstar. Seksjonane med innhald kjem når det finst engelsk innhald.
+ */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Band from '../../components/Band.astro';
+import SearchForm from '../../components/SearchForm.astro';
+import portrait from '../../assets/site/portrett-sivle.png';
+import { Image } from 'astro:assets';
+import { getHerobilete } from '../../lib/content';
+import { t } from '../../i18n/ui';
+
+const hero = await getHerobilete();
+---
+
+<Base title="Per Sivle" description="We preserve and share the writing and life of Per Sivle.">
+  {
+    hero && (
+      <Hero
+        image={hero.image}
+        alt={hero.alt}
+        caption={{ text: hero.stadEn || hero.stad, lang: hero.stadEn ? 'en' : hero.stadLang, fotograf: hero.fotograf, fotoLabel: 'Photo' }}
+      />
+    )
+  }
+
+  <Band labelledby="h-sivle" class="intro">
+    <Image class="intro__portrait" src={portrait} alt="Portrait of Per Sivle" width={128} height={128} format="webp" />
+    <div class="intro__text">
+      <p class="eyebrow">Poet · storyteller · 1857–1904</p>
+      <h1 id="h-sivle">Per Sivle</h1>
+      <p class="intro__lead">
+        Read his poems and stories, meet the man behind them, and find the places where his memory lives on.
+      </p>
+      <SearchForm
+        inputId="q-hero"
+        label={t('en', 'search.label')}
+        placeholder={t('en', 'search.placeholder')}
+        button={t('en', 'search.short')}
+        formLabel={t('en', 'search.short')}
+      />
+    </div>
+  </Band>
+
+  <Band labelledby="h-en">
+    <h2 id="h-en">The English version is being prepared</h2>
+    <p>Most of the content is still only available in Norwegian.</p>
+    <p><a class="more" href="/" lang="nn" hreflang="nn">Sivle-laget på nynorsk</a></p>
+  </Band>
+</Base>

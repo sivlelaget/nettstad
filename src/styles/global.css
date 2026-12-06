@@ -1167,6 +1167,37 @@ mark {
   color: var(--color-link);
 }
 
+/* Språkval «Nynorsk | English» (LangSwitch.astro) */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.lang-switch a {
+  color: inherit;
+  text-decoration: none;
+}
+.lang-switch a:hover {
+  text-decoration: underline;
+}
+.lang-switch__active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.newsbar__lang {
+  margin-left: auto;
+  padding-left: var(--space-4);
+}
+.newsbar .lang-switch a::after {
+  content: none;
+}
+.site-footer .lang-switch__active {
+  color: var(--color-footer-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* ---------- Bunntekst: alltid mørk (stilguiden §6.4) ---------- */
 .site-footer {
   background: var(--color-footer-bg);

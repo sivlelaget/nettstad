@@ -1,0 +1,42 @@
+---
+/**
+ * Språkval «Nynorsk | English» (stilguiden §6.2/§6.4). Lenkjer til same side på det andre språket
+ * når ho finst, elles til framsida for språket. Aktivt språk i --color-accent, vekt 600.
+ */
+import type { Locale } from '../../i18n/ui';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  /** Adresse til same side på det andre språket. */
+  alternate: string;
+  class?: string;
+  /** Berre eitt språkval per side er eit landemerke (nav); dei andre er vanlege blokker. */
+  landmark?: boolean;
+}
+const { locale, alternate, class: extra = '', landmark = false } = Astro.props;
+const Tag = landmark ? 'nav' : 'div';
+const items = [
+  { code: 'nn' as const, label: 'Nynorsk', lang: 'nn' },
+  { code: 'en' as const, label: 'English', lang: 'en' },
+];
+---
+
+<Tag class={`lang-switch ${extra}`.trim()} aria-label={landmark ? t(locale, 'nav.lang') : undefined}>
+  {
+    items.map((i, n) => (
+      <>
+        {n > 0 && <span aria-hidden="true">|</span>}
+        {i.code === locale ? (
+          <span class="lang-switch__active" lang={i.lang} aria-current="true">
+            {i.label}
+          </span>
+        ) : (
+          <a href={alternate} lang={i.lang} hreflang={i.lang}>
+            {i.label}
+          </a>
+        )}
+      </>
+    ))
+  }
+</Tag>

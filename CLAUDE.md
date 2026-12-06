@@ -29,6 +29,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/layouts/Base.astro` | Felles sideskall |
 | `src/components/sideskall/` | Nyheitslinje, hovedmeny med nedtrekk, hamburgermeny, bunntekst |
 | `src/scripts/meny.ts` | JavaScript for nedtrekk og hamburgermeny |
+| `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
+| `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
 | `src/pages/[...side].astro` | Midlertidig side (EKSEMPELTEKST) for menylenker som ikke har egen side ennå |
 | `src/styles/tokens.css` | Alle fargetema og felles mål (stilguiden §2.3). Eneste fil med fargekoder. |
 | `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
@@ -128,7 +130,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.
 - Brukerens nynorsknorm: «ynskje/ynskjer», ikke «ønskje/ønskjer».
 - Ikke moderniser stavemåten i Sivles tekster. Eldre former er tilsiktet.
-- Engelsk versjon (stilguiden §10) er ikke bygget ennå.
+- Engelsk versjon (stilguiden §10): rammeverket finnes. Grensesnittekster ligger i `src/i18n/ui.ts` (nn/en);
+  bruk `t(locale, nøkkel)` i stedet for faste tekster i komponenter som vises på begge språk. Engelske sider
+  ligger under `/en/` med samme adresse som den norske (`/en/dikt/` osv.). Menyetiketter på engelsk står i
+  `site.config.ts` (`en`). Sider uten engelsk innhold viser en melding og lenke til den norske siden.
+  Engelske tekster utenom stilguidens ordliste er forslag og skal leses gjennom før lansering.
 
 ## Kjente begrensninger
 
@@ -138,6 +144,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
-- Fra stilguiden er ikke bygget ennå: språkvalg og engelsk versjon, egne sider bak menylenkene (de fleste er midlertidige), og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
+- Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
+- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), og framsidas seksjoner etter heroen (Vekas sitat, Oppdag Per Sivle,
   Stader å besøkje, tidslinje, For skular, Aktuelt, tal, Bli medlem/Nyheitsbrev). De krever nye
   samlinger i Keystatic og innhold.

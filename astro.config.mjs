@@ -35,6 +35,8 @@ if (withAdmin) {
 }
 
 export default defineConfig({
+  // Full adresse til nettstaden (Netlify set URL ved bygging). Trengst for hreflang-lenkjer.
+  site: process.env.URL || undefined,
   output: 'static',
   adapter: withAdmin ? netlify() : undefined,
   integrations: isDev || withAdmin ? [react(), keystatic()] : [],

@@ -1,14 +1,22 @@
 ---
 /** Bunnteksten (stilguiden §6.4): alltid mørk, seks lenkjekolonnar, juridisk rad og botnlinje. */
-import { site } from '../../site.config';
+import { site, lenkjePaa } from '../../site.config';
 import { BYGGJEDATO, formatDate, getInnstillingar } from '../../lib/content';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const bli = lenkjePaa(site.bliMedlem, locale);
+const dato = locale === 'en' ? BYGGJEDATO : formatDate(BYGGJEDATO);
 
 const inn = await getInnstillingar();
 const botn = [
-  `Sist oppdatert ${formatDate(BYGGJEDATO)}`,
-  inn.ansvarlegRedaktor && `Ansvarleg redaktør: ${inn.ansvarlegRedaktor}`,
+  `${t(locale, 'footer.updated')} ${dato}`,
+  inn.ansvarlegRedaktor && `${t(locale, 'footer.editor')}: ${inn.ansvarlegRedaktor}`,
   site.name,
-  inn.orgnr && `Org.nr. ${inn.orgnr}`,
+  inn.orgnr && `${t(locale, 'footer.orgnr')} ${inn.orgnr}`,
 ].filter(Boolean);
 ---
 
@@ -17,25 +25,28 @@ const botn = [
     <div class="footer-top">
       <div>
         <p class="footer-top__name">{site.name}</p>
-        <p>Vi tek vare på og formidlar diktinga og livet til Per Sivle.</p>
+        <p>{t(locale, 'footer.tagline')}</p>
       </div>
       <div class="footer-top__cta">
-        <a class="btn" href={site.bliMedlem.href}>Bli medlem</a>
-        {inn.nyheitsbrevUrl && <a class="btn btn--outline" href={inn.nyheitsbrevUrl}>Nyheitsbrev</a>}
+        <a class="btn" href={bli.href}>{bli.label}</a>
+        {inn.nyheitsbrevUrl && <a class="btn btn--outline" href={inn.nyheitsbrevUrl}>{t(locale, 'cta.newsletter')}</a>}
       </div>
     </div>
 
-    <nav class="footer-cols" aria-label="Bunnmeny">
+    <nav class="footer-cols" aria-label={t(locale, 'nav.footer')}>
       {
         site.meny.map((g) => (
           <div>
-            <h2 class="footer-cols__title">{g.label}</h2>
+            <h2 class="footer-cols__title">{locale === 'en' ? (g.en ?? g.label) : g.label}</h2>
             <ul>
-              {g.lenkjer.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
+              {g.lenkjer.map((l) => {
+                const x = lenkjePaa(l, locale);
+                return (
+                  <li>
+                    <a href={x.href}>{x.label}</a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))
@@ -46,7 +57,7 @@ const botn = [
       {
         inn.sosiale.length > 0 && (
           <p class="footer-row__social">
-            <span>Følg oss</span>
+            <span>{t(locale, 'footer.follow')}</span>
             {inn.sosiale.map((s) => (
               <a href={s.href} rel="noopener">
                 {s.label}
@@ -58,16 +69,19 @@ const botn = [
       <slot name="sprak" />
     </div>
 
-    <nav class="footer-legal" aria-label="Juridisk informasjon">
+    <nav class="footer-legal" aria-label={t(locale, 'nav.legal')}>
       <ul>
         {
-          site.juridisk.map((l) => (
-            <li>
-              <a href={l.href}>{l.label}</a>
-            </li>
-          ))
+          site.juridisk.map((l) => {
+            const x = lenkjePaa(l, locale);
+            return (
+              <li>
+                <a href={x.href}>{x.label}</a>
+              </li>
+            );
+          })
         }
-        <li><a href="#toppen">Til toppen ↑</a></li>
+        <li><a href="#toppen">{t(locale, 'footer.top')}</a></li>
       </ul>
     </nav>
 

@@ -6,10 +6,12 @@
  * Lenkjer til sider som ikkje finst enno, får ei mellombels side (src/pages/[...side].astro).
  * Når ei side vert laga, trengst ingen endring her.
  */
-export type Lenkje = { label: string; href: string };
+/** label: nynorsk, en: engelsk (framlegg, stilguiden §10 for hovudpunkta). */
+export type Lenkje = { label: string; en?: string; href: string };
 export type Menygruppe = {
   id: string;
   label: string;
+  en?: string;
   /** Direkte lenkje i toppmenyen (utan nedtrekk), til dømes «For skular». */
   href?: string;
   lenkjer: Lenkje[];
@@ -18,75 +20,75 @@ export type Menygruppe = {
 const meny: Menygruppe[] = [
   {
     id: 'per-sivle',
-    label: 'Per Sivle',
+    label: 'Per Sivle', en: 'Per Sivle',
     lenkjer: [
-      { label: 'Liv og virke', href: '/per-sivle/liv-og-virke/' },
-      { label: 'Tidslinje', href: '/per-sivle/tidslinje/' },
-      { label: 'Skrivebordet', href: '/per-sivle/skrivebordet/' },
-      { label: 'Sitat', href: '/per-sivle/sitat/' },
-      { label: 'Omtalar og minneord', href: '/per-sivle/omtalar/' },
+      { label: 'Liv og virke', en: 'Life and work', href: '/per-sivle/liv-og-virke/' },
+      { label: 'Tidslinje', en: 'Timeline', href: '/per-sivle/tidslinje/' },
+      { label: 'Skrivebordet', en: 'The writing desk', href: '/per-sivle/skrivebordet/' },
+      { label: 'Sitat', en: 'Quotes', href: '/per-sivle/sitat/' },
+      { label: 'Omtalar og minneord', en: 'Reviews and obituaries', href: '/per-sivle/omtalar/' },
     ],
   },
   {
     id: 'verka',
-    label: 'Verka',
+    label: 'Verka', en: 'Works',
     lenkjer: [
-      { label: 'Biblioteket', href: '/dikt/' },
-      { label: 'Bibliografi', href: '/utgivelser/' },
-      { label: 'Musikk, film og lydklipp', href: '/verka/media/' },
-      { label: 'Per Sivle på andre språk', href: '/verka/andre-sprak/' },
+      { label: 'Biblioteket', en: 'Library', href: '/dikt/' },
+      { label: 'Bibliografi', en: 'Bibliography', href: '/utgivelser/' },
+      { label: 'Musikk, film og lydklipp', en: 'Music, film and audio', href: '/verka/media/' },
+      { label: 'Per Sivle på andre språk', en: 'Per Sivle in other languages', href: '/verka/andre-sprak/' },
     ],
   },
   {
     id: 'minnesmerke',
-    label: 'Minnesmerke',
+    label: 'Minnesmerke', en: 'Memorials',
     lenkjer: [
-      { label: 'Kart', href: '/minnesmerke/' },
-      { label: 'Alle minnesmerka', href: '/minnesmerke/alle/' },
-      { label: 'Før og no', href: '/minnesmerke/for-og-no/' },
+      { label: 'Kart', en: 'Map', href: '/minnesmerke/' },
+      { label: 'Alle minnesmerka', en: 'All memorials', href: '/minnesmerke/alle/' },
+      { label: 'Før og no', en: 'Then and now', href: '/minnesmerke/for-og-no/' },
     ],
   },
   {
     id: 'aktuelt',
-    label: 'Aktuelt',
+    label: 'Aktuelt', en: 'News',
     lenkjer: [
-      { label: 'Nyheiter og artiklar', href: '/artikler/' },
-      { label: 'Aktivitetskalender', href: '/aktuelt/kalender/' },
-      { label: 'Månadens dikt', href: '/aktuelt/manadens-dikt/' },
-      { label: 'Gamla-Marta', href: '/aktuelt/gamla-marta/' },
+      { label: 'Nyheiter og artiklar', en: 'News and articles', href: '/artikler/' },
+      { label: 'Aktivitetskalender', en: 'Events calendar', href: '/aktuelt/kalender/' },
+      { label: 'Månadens dikt', en: 'Poem of the month', href: '/aktuelt/manadens-dikt/' },
+      { label: 'Gamla-Marta', en: 'Gamla-Marta', href: '/aktuelt/gamla-marta/' },
     ],
   },
   {
     id: 'for-skular',
-    label: 'For skular',
+    label: 'For skular', en: 'For schools',
     href: '/for-skular/',
     lenkjer: [
-      { label: 'UnderVis med Per Sivle', href: '/for-skular/' },
-      { label: 'Opplegg', href: '/for-skular/opplegg/' },
-      { label: 'Kahoot og quiz', href: '/for-skular/kahoot-og-quiz/' },
+      { label: 'UnderVis med Per Sivle', en: 'UnderVis with Per Sivle', href: '/for-skular/' },
+      { label: 'Opplegg', en: 'Teaching plans', href: '/for-skular/opplegg/' },
+      { label: 'Kahoot og quiz', en: 'Kahoot and quizzes', href: '/for-skular/kahoot-og-quiz/' },
     ],
   },
   {
     id: 'sivle-laget',
-    label: 'Sivle-laget',
+    label: 'Sivle-laget', en: 'About us',
     lenkjer: [
-      { label: 'Om laget', href: '/om/' },
-      { label: 'Styret og valnemnd', href: '/sivle-laget/styret/' },
-      { label: 'Bli medlem', href: '/bli-medlem/' },
-      { label: 'Gje gåve og Grasrotandel', href: '/stott-oss/' },
-      { label: 'Kontakt', href: '/sivle-laget/kontakt/' },
+      { label: 'Om laget', en: 'About the society', href: '/om/' },
+      { label: 'Styret og valnemnd', en: 'Board and nomination committee', href: '/sivle-laget/styret/' },
+      { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' },
+      { label: 'Gje gåve og Grasrotandel', en: 'Donate and Grasrotandel', href: '/stott-oss/' },
+      { label: 'Kontakt', en: 'Contact', href: '/sivle-laget/kontakt/' },
     ],
   },
 ];
 
 /** Juridisk rad i bunnteksten (stilguiden §6.4). */
 const juridisk: Lenkje[] = [
-  { label: 'Sidekart', href: '/sidekart/' },
-  { label: 'Personvern', href: '/personvern/' },
-  { label: 'Informasjonskapslar', href: '/informasjonskapslar/' },
-  { label: 'Tilgjenge', href: '/tilgjenge/' },
-  { label: 'Vilkår', href: '/vilkar/' },
-  { label: 'Opphavsrett', href: '/opphavsrett/' },
+  { label: 'Sidekart', en: 'Sitemap', href: '/sidekart/' },
+  { label: 'Personvern', en: 'Privacy', href: '/personvern/' },
+  { label: 'Informasjonskapslar', en: 'Cookies', href: '/informasjonskapslar/' },
+  { label: 'Tilgjenge', en: 'Accessibility', href: '/tilgjenge/' },
+  { label: 'Vilkår', en: 'Terms', href: '/vilkar/' },
+  { label: 'Opphavsrett', en: 'Copyright', href: '/opphavsrett/' },
 ];
 
 export const site = {
@@ -97,8 +99,8 @@ export const site = {
   meny,
   juridisk,
   /** Ekstra sider som ikkje står i menyen, men som andre lenkjer peikar til. */
-  andreSider: [{ label: 'Sivle-laget 25 år', href: '/jubileum/' }] as Lenkje[],
-  bliMedlem: { label: 'Bli medlem', href: '/bli-medlem/' } as Lenkje,
+  andreSider: [{ label: 'Sivle-laget 25 år', en: 'Sivle-laget 25 years', href: '/jubileum/' }] as Lenkje[],
+  bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
 };
 
 /** Alle lenkjer i menyen, bunnteksten og andre stader, utan duplikat. */
@@ -119,4 +121,10 @@ export function aktivGruppe(pathname: string): string | undefined {
     }
   }
   return best?.id;
+}
+
+/** Etikett og adresse for eit menypunkt på eit gitt språk. */
+export function lenkjePaa(l: { label: string; en?: string; href: string }, locale: 'nn' | 'en') {
+  const href = locale === 'en' && l.href.startsWith('/') ? `/en${l.href}` : l.href;
+  return { label: locale === 'en' ? (l.en ?? l.label) : l.label, href };
 }

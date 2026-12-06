@@ -1,0 +1,34 @@
+---
+/**
+ * Engelske sider for alle menylenkjer (rammeverk, stilguiden §10). Til det finst engelsk innhald,
+ * viser sida ei melding og lenkje til den norske sida. Merkt noindex.
+ */
+import Base from '../../layouts/Base.astro';
+import { alleLenkjer, site, lenkjePaa } from '../../site.config';
+import { t } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  return alleLenkjer()
+    .filter((l) => l.href.startsWith('/'))
+    .map((l) => ({ params: { side: l.href.replace(/^\/|\/$/g, '') }, props: { lenkje: l } }));
+}
+
+const { lenkje } = Astro.props;
+const en = lenkjePaa(lenkje, 'en');
+const gruppe = site.meny.find((g) => g.lenkjer.some((l) => l.href === lenkje.href));
+---
+
+<Base title={en.label} noindex alternate={lenkje.href}>
+  <article class="wrap page">
+    <header class="page__head">
+      {gruppe && <p class="meta">{gruppe.en ?? gruppe.label}</p>}
+      <h1>{en.label}</h1>
+      <p class="lede">{t('en', 'en.missing')}</p>
+    </header>
+    <div class="prose">
+      <p>
+        <a class="more" href={lenkje.href} lang="nn" hreflang="nn">{t('en', 'en.readNn')}: «<span lang="nn">{lenkje.label}</span>»</a>
+      </p>
+    </div>
+  </article>
+</Base>

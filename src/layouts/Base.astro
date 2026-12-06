@@ -3,7 +3,9 @@ import '@fontsource-variable/playfair-display/wght.css';
 import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/global.css';
-import { site } from '../site.config';
+import { site, alleLenkjer, lenkjePaa } from '../site.config';
+import { t, localeFromUrl, localizedPath } from '../i18n/ui';
+import LangSwitch from '../components/sideskall/LangSwitch.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import NewsBar from '../components/sideskall/NewsBar.astro';
 import MainNav from '../components/sideskall/MainNav.astro';
@@ -18,13 +20,32 @@ interface Props {
   title: string;
   description?: string;
   /** Språk for selve innholdet på siden. Gir riktig uttale i skjermlesere. */
-  lang?: 'nb' | 'nn';
+  lang?: 'nb' | 'nn' | 'en';
+  /** Same side på det andre språket, når ho ikkje kan reknast ut frå menyen. */
+  alternate?: string;
   /** Hold siden utenfor søkemotorer (f.eks. stilguiden). */
   noindex?: boolean;
 }
 
-const { title, description = site.description, lang = site.lang, noindex = false } = Astro.props;
+const locale = localeFromUrl(Astro.url);
+const { title, description = site.description, lang = locale === 'en' ? 'en' : site.lang, noindex = false } = Astro.props;
 const heim = await getHeim();
+
+// Språkval og hreflang: same side på det andre språket når ho finst (framsida og alle menylenkjer).
+const nnPath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+const finstBegge = new Set(['/', ...alleLenkjer().map((l) => l.href)]).has(nnPath);
+const alternate =
+  Astro.props.alternate ?? (locale === 'en' ? nnPath : finstBegge ? localizedPath(nnPath, 'en') : '/en/');
+const hreflang =
+  finstBegge && Astro.site
+    ? [
+        { lang: 'nn', href: new URL(nnPath, Astro.site).href },
+        { lang: 'en', href: new URL(localizedPath(nnPath, 'en'), Astro.site).href },
+        { lang: 'x-default', href: new URL(nnPath, Astro.site).href },
+      ]
+    : [];
+const heimHref = locale === 'en' ? '/en/' : '/';
+const bli = lenkjePaa(site.bliMedlem, locale);
 ---
 
 <!doctype html>
@@ -58,36 +79,41 @@ const heim = await getHeim();
     <meta name="theme-color" content="" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
   </head>
   <body>
-    <a class="skip-link" href="#innhald">Hopp til innhaldet</a>
+    <a class="skip-link" href="#innhald">{t(locale, 'skip')}</a>
 
-    <NewsBar />
+    <NewsBar locale={locale}>
+      <LangSwitch locale={locale} alternate={alternate} class="newsbar__lang" landmark />
+    </NewsBar>
 
     <header class="site-header" id="toppen">
       <div class="wrap">
         <div class="brand-wrap">
-          <a class="brand" href="/" aria-label={`${site.name}, til framsida`}>
+          <a class="brand" href={heimHref} aria-label={`${site.name}, ${t(locale, 'home.aria')}`}>
             <span class="brand__logo" role="img" aria-label={site.name} style={`--logo-url: url('${logoUrl}')`}></span>
           </a>
           {heim.jubileumsmerke && <a class="badge-25" href="/jubileum/">25 år</a>}
         </div>
-        <MainNav />
+        <MainNav locale={locale} />
         <div class="tools">
           {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
-          <form class="header-search" role="search" aria-label="Søk i toppmenyen" action="/sok/" method="get">
-            <label for="header-q" class="visually-hidden">Søk i heile nettstaden</label>
-            <input id="header-q" type="search" name="q" placeholder="Søk" autocomplete="off" />
-            <button type="submit" class="header-search__btn" aria-label="Søk">
+          <form class="header-search" role="search" aria-label={t(locale, 'search.region')} action="/sok/" method="get">
+            <label for="header-q" class="visually-hidden">{t(locale, 'search.label')}</label>
+            <input id="header-q" type="search" name="q" placeholder={t(locale, 'search.short')} autocomplete="off" />
+            <button type="submit" class="header-search__btn" aria-label={t(locale, 'search.short')}>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="7"></circle>
                 <path d="m20 20-3.5-3.5"></path>
               </svg>
             </button>
           </form>
-          <ThemeSwitcher />
-          <a class="btn btn--small header-cta" href={site.bliMedlem.href}>{site.bliMedlem.label}</a>
-          <MobileMenu />
+          <ThemeSwitcher locale={locale} />
+          <a class="btn btn--small header-cta" href={bli.href}>{bli.label}</a>
+          <MobileMenu locale={locale}>
+            <LangSwitch locale={locale} alternate={alternate} />
+          </MobileMenu>
         </div>
       </div>
     </header>
@@ -96,6 +122,8 @@ const heim = await getHeim();
       <slot />
     </main>
 
-    <Footer />
+    <Footer locale={locale}>
+      <LangSwitch slot="sprak" locale={locale} alternate={alternate} class="footer-lang" />
+    </Footer>
   </body>
 </html>

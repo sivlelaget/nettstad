@@ -4,14 +4,28 @@
  * Skjult uten JavaScript (klassen no-js-hide); da gjelder Klassisk + systemets modus.
  * Lagring og logikk: src/scripts/theme.ts.
  */
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'nn' } = Astro.props;
 const palettes = [
-  { id: 'klassisk', label: 'Klassisk' },
-  { id: 'natur', label: 'Natur' },
-  { id: 'poetisk', label: 'Poetisk' },
+  { id: 'klassisk', label: t(locale, 'theme.klassisk') },
+  { id: 'natur', label: t(locale, 'theme.natur') },
+  { id: 'poetisk', label: t(locale, 'theme.poetisk') },
 ] as const;
 ---
 
-<button class="icon-btn no-js-hide" id="mode-btn" type="button" aria-pressed="false" aria-label="Byt til mørk modus">
+<button
+  class="icon-btn no-js-hide"
+  id="mode-btn"
+  type="button"
+  aria-pressed="false"
+  aria-label={t(locale, 'mode.toDark')}
+  data-to-dark={t(locale, 'mode.toDark')}
+  data-to-light={t(locale, 'mode.toLight')}
+>
   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
   </svg>
@@ -26,7 +40,7 @@ const palettes = [
     class="icon-btn"
     id="palette-btn"
     type="button"
-    aria-label="Fargetema"
+    aria-label={t(locale, 'theme.label')}
     aria-haspopup="true"
     aria-expanded="false"
     aria-controls="theme-pop"
@@ -36,7 +50,7 @@ const palettes = [
     </span>
   </button>
   <div class="theme-pop" id="theme-pop" hidden>
-    <p class="eyebrow theme-pop__label" id="theme-pop-label">Fargetema</p>
+    <p class="eyebrow theme-pop__label" id="theme-pop-label">{t(locale, 'theme.label')}</p>
     <div role="radiogroup" aria-labelledby="theme-pop-label">
       {
         palettes.map((p) => (
@@ -52,9 +66,9 @@ const palettes = [
         ))
       }
     </div>
-    <button class="theme-reset" id="theme-reset" type="button" hidden>↺ Tilbakestill til standard</button>
+    <button class="theme-reset" id="theme-reset" type="button" hidden>↺ {t(locale, 'theme.reset')}</button>
   </div>
-  <span class="visually-hidden" id="theme-live" aria-live="polite"></span>
+  <span class="visually-hidden" id="theme-live" aria-live="polite" data-done={t(locale, 'theme.resetDone')}></span>
 </div>
 
 <script>
@@ -79,7 +93,7 @@ const palettes = [
   function sync() {
     const dark = currentMode() === 'dark';
     modeBtn.setAttribute('aria-pressed', String(dark));
-    modeBtn.setAttribute('aria-label', dark ? 'Byt til lys modus' : 'Byt til mørk modus');
+    modeBtn.setAttribute('aria-label', (dark ? modeBtn.dataset.toLight : modeBtn.dataset.toDark) ?? '');
     const p = currentPalette();
     opts.forEach((o) => {
       const on = o.dataset.value === p;
@@ -126,7 +140,7 @@ const palettes = [
     reset();
     sync();
     close();
-    live.textContent = 'Visninga er tilbakestilt';
+    live.textContent = live.dataset.done ?? '';
   });
 
   pop.addEventListener('keydown', (e) => {

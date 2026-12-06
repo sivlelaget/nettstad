@@ -16,7 +16,7 @@ interface Props {
   eager?: boolean;
   class?: string;
   /** Kort tekst om kvar biletet er teke, vist nedst til høgre i eit glasmerke. */
-  caption?: { text?: string; lang?: string; fotograf?: string };
+  caption?: { text?: string; lang?: string; fotograf?: string; fotoLabel?: string };
   /** Andre attributt (til dømes data-*) vert sette på <section>. */
   [key: `data-${string}`]: string | number | undefined;
 }
@@ -42,7 +42,7 @@ const hasPanel = Astro.slots.has('default');
       <p class="hero__caption">
         {caption?.text && <span lang={caption.lang}>{caption.text}</span>}
         {caption?.text && caption?.fotograf && ' · '}
-        {caption?.fotograf && <span>Foto: {caption.fotograf}</span>}
+        {caption?.fotograf && <span>{caption.fotoLabel ?? 'Foto'}: {caption.fotograf}</span>}
       </p>
     )
   }
