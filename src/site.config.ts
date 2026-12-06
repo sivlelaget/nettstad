@@ -16,14 +16,14 @@ export const site = {
   /**
    * Herobiletet på framsida. Vert flytta til Keystatic når «månadens bilete» vert bygd.
    * stad.tekst: vist nedst til høgre på biletet. stad.lang: språket teksten er skriven på.
-   * stad.en: engelsk utgåve, til den engelske versjonen (stilguiden §10). Tom til han finst.
+   * stad.en: engelsk utgåve, til den engelske versjonen (stilguiden §10). Vert ikkje vist før han finst.
    */
   hero: {
     alt: 'Utsikt over Nærøydalen',
     stad: {
       tekst: 'Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss',
       lang: 'nn',
-      en: '',
+      en: 'View towards Nærøydalen from Stalheim, Vossestrand, Voss',
     },
   },
 } as const;
