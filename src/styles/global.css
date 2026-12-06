@@ -469,6 +469,29 @@ main {
   z-index: 1;
   background: color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent);
 }
+/* Stad-merke nedst til høgre på biletet (stilguiden §7.2, «caption pill») */
+.hero__caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: var(--gutter);
+  inset-block-end: var(--space-4);
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+@media (max-width: 36rem) {
+  .hero__caption {
+    border-radius: var(--radius-card);
+  }
+}
 .hero .wrap {
   position: relative;
   z-index: 2;

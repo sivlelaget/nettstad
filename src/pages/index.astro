@@ -4,6 +4,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
+import { site } from '../site.config';
 import heroImage from '../assets/site/hero-naeroydalen.jpg';
 import portrait from '../assets/site/portrett-sivle.png';
 import { Image } from 'astro:assets';
@@ -15,7 +16,11 @@ const utgivelser = await getUtgivelser();
 ---
 
 <Base title="Framside">
-  <Hero image={heroImage} alt="Utsikt over Nærøydalen" />
+  <Hero
+    image={heroImage}
+    alt={site.hero.alt}
+    caption={{ text: site.hero.stad.tekst, lang: site.hero.stad.lang }}
+  />
 
   {/* Tekstane i introen er ordrett frå stilguiden v2.2, §7.2 (flytta ut av heroen). */}
   <Band labelledby="h-sivle" class="intro">
