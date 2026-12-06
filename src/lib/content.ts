@@ -185,6 +185,32 @@ export async function getHerobilete() {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Singletons: framsida/nyheitslinja og innstillingar
+// ---------------------------------------------------------------------------
+export async function getHeim() {
+  return (await reader.singletons.heim.read()) ?? { nyheitslinje: [], jubileumsmerke: false };
+}
+
+export async function getInnstillingar() {
+  const i = await reader.singletons.innstillingar.read();
+  return {
+    epost: i?.epost ?? '',
+    orgnr: i?.orgnr ?? '',
+    ansvarlegRedaktor: i?.ansvarlegRedaktor ?? '',
+    nyheitsbrevUrl: i?.nyheitsbrevUrl ?? null,
+    innmeldingUrl: i?.innmeldingUrl ?? null,
+    sosiale: [
+      { label: 'Facebook', href: i?.facebook ?? null },
+      { label: 'Instagram', href: i?.instagram ?? null },
+      { label: 'YouTube', href: i?.youtube ?? null },
+    ].filter((s): s is { label: string; href: string } => Boolean(s.href)),
+  };
+}
+
+/** Byggjedato for «Sist oppdatert» i bunnteksten (stilguiden §6.4). Visingslogikk, ikkje innhaldsdato. */
+export const BYGGJEDATO = new Date().toISOString().slice(0, 10);
+
 export async function getSider() {
   const all = await reader.collections.sider.all();
   return all.map(({ slug, entry }) => ({ slug, ...entry }));

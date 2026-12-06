@@ -1,0 +1,43 @@
+---
+/**
+ * Hovudmenyen med nedtrekk (stilguiden §6.2). Byggd på <details>, så nedtrekka verkar utan JavaScript.
+ * src/scripts/meny.ts lukkar andre nedtrekk, og lukkar ved Escape og klikk utanfor.
+ */
+import { site, aktivGruppe } from '../../site.config';
+
+const aktiv = aktivGruppe(Astro.url.pathname);
+const here = Astro.url.pathname;
+---
+
+<nav class="nav" aria-label="Hovudmeny">
+  <ul class="nav__list">
+    {
+      site.meny.map((g) =>
+        g.href ? (
+          <li>
+            <a class="nav__top" href={g.href} aria-current={aktiv === g.id ? 'page' : undefined}>
+              {g.label}
+            </a>
+          </li>
+        ) : (
+          <li>
+            <details class="dropdown" data-dropdown>
+              <summary class="nav__top" data-active={aktiv === g.id ? 'true' : undefined}>
+                {g.label}
+              </summary>
+              <ul class="dropdown__panel">
+                {g.lenkjer.map((l) => (
+                  <li>
+                    <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ),
+      )
+    }
+  </ul>
+</nav>

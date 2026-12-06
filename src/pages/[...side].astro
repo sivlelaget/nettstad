@@ -1,0 +1,57 @@
+---
+/**
+ * Mellombels side for lenkjer i menyen som enno ikkje har eiga side (brukaren valde «alle lenkjer»).
+ * Når det kjem ei ekte side for adressa (eigen fil i src/pages eller ei «Side» i Keystatic med same
+ * adresse), vert ho ikkje laga her lenger. Sida er merkt noindex og vert ikkje søkt i.
+ */
+import Base from '../layouts/Base.astro';
+import { alleLenkjer, site } from '../site.config';
+import { getSider } from '../lib/content';
+
+export async function getStaticPaths() {
+  const sider = await getSider();
+  const finst = new Set([
+    '/dikt/',
+    '/utgivelser/',
+    '/artikler/',
+    '/sok/',
+    '/sidekart/',
+    '/informasjonskapslar/',
+    ...sider.map((s) => `/${s.slug}/`),
+  ]);
+  return alleLenkjer()
+    .filter((l) => l.href.startsWith('/') && !finst.has(l.href))
+    .map((l) => ({ params: { side: l.href.replace(/^\/|\/$/g, '') }, props: { label: l.label, href: l.href } }));
+}
+
+const { label, href } = Astro.props;
+const gruppe = site.meny.find((g) => g.lenkjer.some((l) => l.href === href));
+const naboar = gruppe?.lenkjer.filter((l) => l.href !== href) ?? [];
+---
+
+<Base title={label} noindex>
+  <article class="wrap page">
+    <header class="page__head">
+      {gruppe && <p class="meta">{gruppe.label}</p>}
+      <h1>{label}</h1>
+      <p class="lede">Denne sida er under arbeid.</p>
+    </header>
+    <div class="prose">
+      <p>EKSEMPELTEKST. Innhaldet på sida kjem seinare.</p>
+      {
+        naboar.length > 0 && (
+          <>
+            <h2>Andre sider under {gruppe!.label}</h2>
+            <ul>
+              {naboar.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+    </div>
+  </article>
+</Base>

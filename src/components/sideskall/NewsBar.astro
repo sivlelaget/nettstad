@@ -1,0 +1,30 @@
+---
+/**
+ * Nyheitslinja øvst (stilguiden §6.1). Nyaste artikkel først (automatisk), så faste punkt frå
+ * Keystatic (Framsida og nyheitslinja). Kan rullast sidelengs på mobil, rullar aldri av seg sjølv.
+ */
+import { formatDate, getArtikler, getHeim } from '../../lib/content';
+
+const [nyaste] = await getArtikler();
+const heim = await getHeim();
+const punkt = [
+  ...(nyaste ? [{ tekst: `${formatDate(nyaste.publishedAt)} · ${nyaste.title}`, lenkje: `/artikler/${nyaste.slug}/` }] : []),
+  ...heim.nyheitslinje,
+];
+---
+
+{
+  punkt.length > 0 && (
+    <aside class="newsbar" aria-label="Nyheitslinje" data-pagefind-ignore>
+      <div class="wrap newsbar__inner">
+        <p class="newsbar__eyebrow">Nytt frå laget</p>
+        <ul class="newsbar__list">
+          {punkt.map((p) => (
+            <li>{p.lenkje ? <a href={p.lenkje}>{p.tekst}</a> : <span>{p.tekst}</span>}</li>
+          ))}
+        </ul>
+        <slot />
+      </div>
+    </aside>
+  )
+}

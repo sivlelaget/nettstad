@@ -14,7 +14,7 @@ if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
 const innhold = await getInnholdIUtgivelse(slug!);
 ---
 
-<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`} section="utgivelser">
+<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">

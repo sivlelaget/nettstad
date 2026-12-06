@@ -1,0 +1,37 @@
+---
+/**
+ * Informasjonskapslar og lagring. Teksten er ordrett frå stilguiden §8.1.
+ * Stilguiden ynskjer teksten redigerbar i Keystatic; det kan gjerast seinare som ei «Side».
+ */
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Informasjonskapslar og lagring" description="Kva Sivle-laget lagrar i nettlesaren din.">
+  <article class="wrap page" data-pagefind-body>
+    <header class="page__head">
+      <h1>Informasjonskapslar og lagring</h1>
+    </header>
+    <div class="prose">
+      <p>Sivle-laget brukar ikkje informasjonskapslar til sporing, statistikk eller marknadsføring.</p>
+      <p>Vi lagrar éin ting i nettlesaren din, og berre dersom du sjølv vel det:</p>
+      <div class="tabell" role="region" aria-label="Lagring i nettlesaren" tabindex="0">
+        <table>
+          <thead>
+            <tr><th>Namn</th><th>Føremål</th><th>Lagringstid</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sivle-tema</code></td>
+              <td>Hugsar fargetemaet og lys/mørk modus du har valt</td>
+              <td>12 månader frå siste endring, eller til du vel «Tilbakestill til standard»</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Når du spelar av ein video eller opnar kartet, hentar du innhald frå ein annan teneste (YouTube /
+        OpenStreetMap). Det skjer berre når du klikkar, og vi fortel deg det før du gjer det.
+      </p>
+    </div>
+  </article>
+</Base>

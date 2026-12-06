@@ -18,7 +18,7 @@ const lang = LANG_ATTR[tekst.language];
 const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
 ---
 
-<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={lang} section="dikt">
+<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={lang}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">

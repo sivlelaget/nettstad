@@ -3,8 +3,13 @@ import '@fontsource-variable/playfair-display/wght.css';
 import '@fontsource-variable/playfair-display/wght-italic.css';
 import '@fontsource-variable/source-sans-3/wght.css';
 import '../styles/global.css';
-import { site, type NavId } from '../site.config';
+import { site } from '../site.config';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import NewsBar from '../components/sideskall/NewsBar.astro';
+import MainNav from '../components/sideskall/MainNav.astro';
+import MobileMenu from '../components/sideskall/MobileMenu.astro';
+import Footer from '../components/sideskall/Footer.astro';
+import { getHeim } from '../lib/content';
 // ?url gir en egen fil med hash i navnet, som nettleseren kan mellomlagre.
 // Logoen legges ikke inn i HTML-en på hver side.
 import logoUrl from '../assets/site/logo.svg?url';
@@ -14,15 +19,12 @@ interface Props {
   description?: string;
   /** Språk for selve innholdet på siden. Gir riktig uttale i skjermlesere. */
   lang?: 'nb' | 'nn';
-  /** Hvilken nav-lenke som er aktiv. */
-  section?: NavId;
   /** Hold siden utenfor søkemotorer (f.eks. stilguiden). */
   noindex?: boolean;
 }
 
-const { title, description = site.description, lang = site.lang, section, noindex = false } = Astro.props;
-
-const nav = site.nav;
+const { title, description = site.description, lang = site.lang, noindex = false } = Astro.props;
+const heim = await getHeim();
 ---
 
 <!doctype html>
@@ -60,20 +62,17 @@ const nav = site.nav;
   <body>
     <a class="skip-link" href="#innhald">Hopp til innhaldet</a>
 
-    <header class="site-header">
+    <NewsBar />
+
+    <header class="site-header" id="toppen">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, til framsida`}>
-          <span class="brand__logo" role="img" aria-label={site.name} style={`--logo-url: url('${logoUrl}')`}></span>
-        </a>
-        <nav class="nav" aria-label="Hovudmeny">
-          {
-            nav.map((n) => (
-              <a href={n.href} aria-current={section === n.id ? 'page' : undefined}>
-                {n.label}
-              </a>
-            ))
-          }
-        </nav>
+        <div class="brand-wrap">
+          <a class="brand" href="/" aria-label={`${site.name}, til framsida`}>
+            <span class="brand__logo" role="img" aria-label={site.name} style={`--logo-url: url('${logoUrl}')`}></span>
+          </a>
+          {heim.jubileumsmerke && <a class="badge-25" href="/jubileum/">25 år</a>}
+        </div>
+        <MainNav />
         <div class="tools">
           {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
           <form class="header-search" role="search" aria-label="Søk i toppmenyen" action="/sok/" method="get">
@@ -87,6 +86,8 @@ const nav = site.nav;
             </button>
           </form>
           <ThemeSwitcher />
+          <a class="btn btn--small header-cta" href={site.bliMedlem.href}>{site.bliMedlem.label}</a>
+          <MobileMenu />
         </div>
       </div>
     </header>
@@ -95,22 +96,6 @@ const nav = site.nav;
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-top">
-          <div>
-            <p class="footer-top__name">{site.name}</p>
-            <p>Vi tek vare på og formidlar diktinga og livet til Per Sivle.</p>
-          </div>
-        </div>
-        <nav aria-label="Bunnmeny">
-          <ul class="footer-links">
-            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-            <li><a href="/sok/">Søk</a></li>
-          </ul>
-        </nav>
-        <p class="footer-fine">{site.name} · Innhaldet er førebels eksempelmateriale.</p>
-      </div>
-    </footer>
+    <Footer />
   </body>
 </html>

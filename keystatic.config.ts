@@ -1,4 +1,4 @@
-import { config, collection, fields } from '@keystatic/core';
+import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, lagBlokker } from './src/lib/blokker';
 
 /**
@@ -41,7 +41,61 @@ export default config({
   // miljøvariabel PUBLIC_KEYSTATIC_CLOUD_PROJECT på verten. Se DEPLOY.md.
   storage: import.meta.env.PROD ? { kind: 'cloud' } : { kind: 'local' },
   cloud: { project: import.meta.env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? 'SETT-INN/team-prosjekt' },
-  ui: { brand: { name: 'Sivle-laget' } },
+  ui: {
+    brand: { name: 'Sivle-laget' },
+    navigation: {
+      Innhald: ['artikler', 'tekster', 'utgivelser', 'sider'],
+      Framsida: ['heim', 'herobilete'],
+      Oppsett: ['innstillingar'],
+    },
+  },
+
+  singletons: {
+    heim: singleton({
+      label: 'Framsida og nyheitslinja',
+      path: 'src/content/heim',
+      format: { data: 'json' },
+      schema: {
+        nyheitslinje: fields.array(
+          fields.object({
+            tekst: fields.text({ label: 'Tekst', validation: { isRequired: true } }),
+            lenkje: fields.text({ label: 'Lenkje (valfri)', description: 'Til dømes /jubileum/ eller https://…' }),
+          }),
+          {
+            label: 'Faste punkt i nyheitslinja',
+            description: 'Nyaste artikkel vert lagd til automatisk først. Hald lista kort.',
+            itemLabel: (props) => props.fields.tekst.value || 'Punkt',
+          },
+        ),
+        jubileumsmerke: fields.checkbox({
+          label: 'Vis «25 år»-merket i toppmenyen',
+          description: 'Lenkjer til /jubileum/.',
+          defaultValue: false,
+        }),
+      },
+    }),
+    innstillingar: singleton({
+      label: 'Innstillingar',
+      path: 'src/content/innstillingar',
+      format: { data: 'json' },
+      schema: {
+        epost: fields.text({ label: 'E-post' }),
+        orgnr: fields.text({ label: 'Organisasjonsnummer' }),
+        ansvarlegRedaktor: fields.text({ label: 'Ansvarleg redaktør', description: 'Vert vist nedst i bunnteksten.' }),
+        nyheitsbrevUrl: fields.url({
+          label: 'Påmelding til nyheitsbrev (ekstern adresse)',
+          description: 'Knappen «Nyheitsbrev» vert berre vist når adressa er fylt ut.',
+        }),
+        innmeldingUrl: fields.url({
+          label: 'Innmelding (ekstern adresse, til dømes Zubarus)',
+          description: 'Brukt på sida «Bli medlem».',
+        }),
+        facebook: fields.url({ label: 'Facebook' }),
+        instagram: fields.url({ label: 'Instagram' }),
+        youtube: fields.url({ label: 'YouTube' }),
+      },
+    }),
+  },
 
   collections: {
     artikler: collection({
