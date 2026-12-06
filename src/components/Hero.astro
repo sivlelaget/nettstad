@@ -15,9 +15,11 @@ interface Props {
   /** Last bildet med en gang (forsiden) eller først når det kommer til syne. */
   eager?: boolean;
   class?: string;
+  /** Kort tekst om kvar biletet er teke, vist nedst til høgre i eit glasmerke. */
+  caption?: { text: string; lang?: string };
 }
 
-const { image, alt, eager = true, class: extra = '' } = Astro.props;
+const { image, alt, eager = true, class: extra = '', caption } = Astro.props;
 const hasPanel = Astro.slots.has('default');
 ---
 
@@ -32,6 +34,7 @@ const hasPanel = Astro.slots.has('default');
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
   />
+  {caption?.text && <p class="hero__caption" lang={caption.lang}>{caption.text}</p>}
   {
     hasPanel && (
       <div class="wrap">

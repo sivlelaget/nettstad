@@ -352,7 +352,7 @@ const sections = [
     <section class="sg-section" aria-labelledby="hero">
       <h2 id="hero">Hero med bilde</h2>
       <p class="meta"><code>src/components/Hero.astro</code> · glaskort (<code>--color-surface</code> 70 % + blur) over bildet, tynt lag i <code>--color-bg</code></p>
-      <Hero image={heroImage} alt="" eager={false} class="sg-hero">
+      <Hero image={heroImage} alt="" eager={false} class="sg-hero" caption={{ text: 'EKSEMPELTEKST. Stad for biletet' }}>
         <p class="eyebrow">EKSEMPELTEKST · eyebrow</p>
         <p class="sg-as-h1">EKSEMPELTEKST. Hovedtittel</p>
         <p class="hero__lead">EKSEMPELTEKST. Kort introduksjon.</p>

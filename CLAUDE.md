@@ -92,6 +92,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
+- Stad for herobildet vises nederst til høyre (`caption` på `Hero`). Teksten ligger foreløpig i
+  `site.config.ts` (`hero.stad`) med eget `lang` og engelsk utgave i `stad.en`. Ikke oversett eller
+  rett den uten at brukeren har gitt teksten.
 
 ## Sikkerhet
 

@@ -13,6 +13,19 @@ export const site = {
     { id: 'utgivelser', href: '/utgivelser/', label: 'Utgjevingar' },
     { id: 'om', href: '/om/', label: 'Om laget' },
   ],
+  /**
+   * Herobiletet på framsida. Vert flytta til Keystatic når «månadens bilete» vert bygd.
+   * stad.tekst: vist nedst til høgre på biletet. stad.lang: språket teksten er skriven på.
+   * stad.en: engelsk utgåve, til den engelske versjonen (stilguiden §10). Vert ikkje vist før han finst.
+   */
+  hero: {
+    alt: 'Utsikt over Nærøydalen',
+    stad: {
+      tekst: 'Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss',
+      lang: 'nn',
+      en: 'View towards Nærøydalen from Stalheim, Vossestrand, Voss',
+    },
+  },
 } as const;
 
 export type NavId = (typeof site.nav)[number]['id'] | 'sok';
