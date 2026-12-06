@@ -497,23 +497,57 @@ main {
   font-size: var(--fs-lead);
   color: var(--color-text-muted);
 }
-.hero__who {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+
+/* ---------- Band: seksjon i full breidd med vekslande bakgrunn (Band.astro, stilguiden §6) ---------- */
+.band {
+  padding-block: var(--section-pad);
+  background: var(--color-bg);
 }
-.hero__portrait {
-  width: 3rem;
-  height: 3rem;
+/* Annakvar Band får --color-surface-alt. Eldre nettlesarar utan «of»-syntaks får same bakgrunn på alle. */
+.band:nth-child(even of .band) {
+  background: var(--color-surface-alt);
+}
+/* Ingen luke mellom siste Band og botnen */
+main:has(> .band:last-child) {
+  padding-bottom: 0;
+}
+
+/* ---------- Intro om Per Sivle på framsida ---------- */
+.intro .wrap {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+@media (min-width: 48rem) {
+  .intro .wrap {
+    grid-template-columns: auto minmax(0, 38rem);
+    gap: var(--space-7);
+    justify-content: start;
+  }
+}
+.intro__portrait {
+  width: 8rem;
+  height: 8rem;
   border-radius: 50%;
-  border: 1.5px solid var(--color-link);
+  border: 2px solid var(--color-link);
   object-fit: cover;
   background: var(--color-surface);
 }
-.hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+.intro__text {
+  display: grid;
+  gap: var(--space-4);
+}
+.intro__text > * {
+  margin: 0;
+}
+.intro h1 {
+  font-size: var(--fs-hero);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.intro__lead {
+  font-size: var(--fs-lead);
+  color: var(--color-text-muted);
 }
 
 /* ---------- Seksjoner ---------- */
@@ -1024,4 +1058,13 @@ mark {
 }
 .sg-logo {
   color: var(--color-text);
+}
+
+.sg-bands {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.sg-bands .band {
+  padding-block: var(--space-5);
 }

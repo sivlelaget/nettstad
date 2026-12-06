@@ -12,6 +12,7 @@ import ArticleCard from '../components/ArticleCard.astro';
 import Poem from '../components/Poem.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
+import Band from '../components/Band.astro';
 import heroImage from '../assets/site/hero-naeroydalen.jpg';
 import logoUrl from '../assets/site/logo.svg?url';
 import css from '../styles/global.css?raw';
@@ -72,6 +73,7 @@ const sections = [
   ['dikt', 'Poem'],
   ['seksjon', 'Seksjonshode'],
   ['hero', 'Hero med bilde'],
+  ['band', 'Band (seksjonar)'],
   ['treff', 'Søketreff'],
   ['avvik', 'Avvik å rydde'],
 ] as const;
@@ -355,6 +357,17 @@ const sections = [
         <p class="sg-as-h1">EKSEMPELTEKST. Hovedtittel</p>
         <p class="hero__lead">EKSEMPELTEKST. Kort introduksjon.</p>
       </Hero>
+    </section>
+
+    <!-- Band -->
+    <section class="sg-section" aria-labelledby="band">
+      <h2 id="band">Band (seksjonar)</h2>
+      <p class="meta"><code>src/components/Band.astro</code> · full breidd, <code>--section-pad</code>. Bakgrunnen vekslar av seg sjølv: <code>--color-bg</code> ↔ <code>--color-surface-alt</code>. På framsida står Band-ane rett i <code>&lt;main&gt;</code>.</p>
+      <div class="sg-bands">
+        <Band><p>EKSEMPELTEKST. Første Band: <code>--color-bg</code></p></Band>
+        <Band><p>EKSEMPELTEKST. Andre Band: <code>--color-surface-alt</code></p></Band>
+        <Band><p>EKSEMPELTEKST. Tredje Band: <code>--color-bg</code></p></Band>
+      </div>
     </section>
 
     <!-- Søketreff -->

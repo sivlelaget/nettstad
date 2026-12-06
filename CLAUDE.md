@@ -75,6 +75,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
+- Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
+  `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Temavelgeren (`ThemeSwitcher.astro`) lagrer bare etter et aktivt valg, aldri standardverdier,
@@ -88,7 +90,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
-- Hero på forsiden lages med `Hero.astro` (glaskort over bildet, stilguiden §7.2).
+- Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
+  søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 
 ## Sikkerhet
 
