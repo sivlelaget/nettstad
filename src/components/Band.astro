@@ -1,0 +1,22 @@
+---
+/**
+ * Seksjon i full breidd med eigen bakgrunn (stilguiden §6: «Sections separated by background change
+ * (--color-bg ↔ --color-surface-alt)»).
+ *
+ * Bakgrunnen vekslar automatisk: første Band blant søskena får --color-bg, andre --color-surface-alt,
+ * og så vidare. Legg Band-ar etter kvarandre direkte i <main> (eller same forelder), så går vekslinga av seg sjølv.
+ */
+interface Props {
+  /** id på overskrifta i seksjonen, for aria-labelledby. */
+  labelledby?: string;
+  class?: string;
+}
+
+const { labelledby, class: extra = '' } = Astro.props;
+---
+
+<section class={`band ${extra}`.trim()} aria-labelledby={labelledby}>
+  <div class="wrap">
+    <slot />
+  </div>
+</section>
