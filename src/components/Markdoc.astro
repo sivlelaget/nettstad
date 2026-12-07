@@ -28,10 +28,13 @@ const einaBilete = (t: Tag) =>
     ? t.children[0]
     : undefined;
 const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
-/** Berre trygge lenkjer: http(s), mailto, tel og interne adresser. */
+/**
+ * Only safe links: http(s), mailto, tel, internal addresses (/path, #anchor, ./ and ../).
+ * «//host» and «/\host» are rejected: browsers treat both as links to another site.
+ */
 const tryggHref = (v: unknown) => {
   const h = str(v)?.trim();
-  return h && /^(https?:|mailto:|tel:|\/|#|\.{0,2}\/)/i.test(h) ? h : undefined;
+  return h && /^(https?:|mailto:|tel:|\/(?![\/\\])|#|\.{1,2}\/)/i.test(h) ? h : undefined;
 };
 const JUSTERING = new Set(['left', 'center', 'right']);
 // Tillatne vanlege element. Alt anna vert hoppa over.

@@ -5,9 +5,9 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Sikkerhetshoder for hele nettstedet. Disse bryter verken sidene eller Keystatic-admin.
-# Content-Security-Policy er bevisst utelatt til den kan testes mot en ekte deployering
-# (søk trenger WebAssembly, admin trenger kall til Keystatic Cloud og GitHub).
+# Security headers for the whole site. They break neither the pages nor the Keystatic admin.
+# The Content-Security-Policy is generated at build time by scripts/csp.mjs into dist/_headers,
+# because it contains hashes of the inline scripts. It currently runs in report-only mode.
 [[headers]]
   for = "/*"
   [headers.values]
