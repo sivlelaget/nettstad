@@ -7,13 +7,14 @@
  * - Blokkert lagring (privat modus o.l.) betyr bare «ikke husket», aldri en ødelagt side.
  */
 
-export type Palette = 'klassisk' | 'natur' | 'poetisk' | 'poetisk2';
+import { erPalette, STANDARD_PALETTE, TEMA_MAKS_ALDER, TEMA_NOKKEL, type Palette } from '../lib/tema';
+
+export type { Palette };
 export type Mode = 'light' | 'dark';
 type Stored = { palette?: Palette; mode?: Mode; savedAt: string };
 
-const KEY = 'sivle-tema';
-const MAX_AGE = 365 * 864e5;
-const PALETTES: Palette[] = ['klassisk', 'natur', 'poetisk', 'poetisk2'];
+const KEY = TEMA_NOKKEL;
+const MAX_AGE = TEMA_MAKS_ALDER;
 const root = document.documentElement;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -31,7 +32,7 @@ export function getStored(): Stored | null {
       return null;
     }
     const out: Stored = { savedAt: t.savedAt };
-    if (PALETTES.includes(t.palette)) out.palette = t.palette;
+    if (erPalette(t.palette)) out.palette = t.palette;
     if (t.mode === 'light' || t.mode === 'dark') out.mode = t.mode;
     return out.palette || out.mode ? out : null;
   } catch {
@@ -46,7 +47,7 @@ export function hasStored(): boolean {
 function write(patch: Partial<Omit<Stored, 'savedAt'>>): void {
   const next: Partial<Stored> = { ...(getStored() ?? {}), ...patch };
   delete next.savedAt;
-  if (next.palette === 'klassisk') delete next.palette; // standard lagres ikke
+  if (next.palette === STANDARD_PALETTE) delete next.palette; // standard lagres ikke
   try {
     if (!next.palette && !next.mode) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, JSON.stringify({ ...next, savedAt: today() }));
@@ -82,7 +83,7 @@ export function reset(): void {
   } catch {
     /* ingenting å slette */
   }
-  root.dataset.palette = 'klassisk';
+  root.dataset.palette = STANDARD_PALETTE;
   root.dataset.mode = osMode();
   updateThemeColor();
 }
@@ -99,8 +100,8 @@ export function followSystem(onChange: () => void): void {
 }
 
 export function currentPalette(): Palette {
-  const p = root.dataset.palette as Palette;
-  return PALETTES.includes(p) ? p : 'klassisk';
+  const p = root.dataset.palette;
+  return erPalette(p) ? p : STANDARD_PALETTE;
 }
 
 export function currentMode(): Mode {

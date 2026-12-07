@@ -11,6 +11,7 @@ import MainNav from '../components/sideskall/MainNav.astro';
 import MobileMenu from '../components/sideskall/MobileMenu.astro';
 import Footer from '../components/sideskall/Footer.astro';
 import { getHeim } from '../lib/content';
+import { PALETTES, STANDARD_PALETTE, TEMA_MAKS_ALDER, TEMA_NOKKEL } from '../lib/tema';
 // ?url gir en egen fil med hash i navnet, som nettleseren kan mellomlagre.
 // Logoen legges ikke inn i HTML-en på hver side.
 import logoUrl from '../assets/site/logo.svg?url';
@@ -48,15 +49,19 @@ const bli = lenkjePaa(site.bliMedlem, locale);
 ---
 
 <!doctype html>
-<html lang={lang} data-palette="klassisk">
+<html lang={lang} data-palette={STANDARD_PALETTE}>
   <head>
     <!--
       Første ting i <head>: setter tema før siden tegnes, så det ikke blinker feil tema (stilguiden §3.2).
-      Leser bare et lagret valg; skriver aldri noe.
+      Leser bare et lagret valg; skriver aldri noe. Temalista og lagringsinnstillingane kjem frå
+      src/lib/tema.ts (define:vars), så dei står berre éin stad.
     -->
-    <script is:inline>
+    <script
+      is:inline
+      define:vars={{ PALETTES, STANDARD: STANDARD_PALETTE, KEY: TEMA_NOKKEL, MAX: TEMA_MAKS_ALDER }}
+    >
       (function () {
-        var d = document.documentElement, t = null, KEY = 'sivle-tema', MAX = 365 * 864e5;
+        var d = document.documentElement, t = null;
         d.classList.add('js');
         try {
           t = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -65,7 +70,7 @@ const bli = lenkjePaa(site.bliMedlem, locale);
           }
         } catch (e) { t = null; }
         var p = t && t.palette, m = t && t.mode;
-        d.dataset.palette = (p === 'natur' || p === 'poetisk' || p === 'poetisk2') ? p : 'klassisk';
+        d.dataset.palette = PALETTES.indexOf(p) >= 0 ? p : STANDARD;
         d.dataset.mode = (m === 'dark' || m === 'light') ? m
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
