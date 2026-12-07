@@ -161,8 +161,14 @@ export default config({
       slugField: 'title',
       path: 'src/content/artikler/*',
       format: { contentField: 'content' },
+      columns: ['title', 'publiserFraa', 'publishedAt'],
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
+        publiserFraa: fields.date({
+          label: 'Publiser frå',
+          description:
+            'Planlagd publisering: artikkelen vert synleg på nettstaden natt til denne datoen. Tomt: synleg med ein gong. Alle planlagde i datorekkjefølgje: klikk éin gong på kolonnen «Publiser frå» i artikkellista.',
+        }),
         publishedAt: fields.date({
           label: 'Opprinnelig publisert',
           description: 'Faktisk publiseringsdato. Ikke dagens dato ved migrering.',
