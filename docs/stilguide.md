@@ -304,6 +304,7 @@ Fargetema
 - Latest article and next event filled automatically from collections; static items editable.
 
 ### 6.2 `Header.astro` (sticky)
+- **Endra (avvik frå v2.2):** «Verka ▾» heiter «Bibliotek ▾» med undermenyen Bibliografi · Digitalt Bibliotek · Sitat · Musikk · Lydklipp · Film & Video · Bilete · Andre referansar. «Sitat» er flytta frå «Per Sivle». «Per Sivle på andre språk» er fjerna frå menyen.
 - **Endra (avvik frå v2.2):** glas med skugge (`--shadow-header`), gøymer seg ved rulling nedover og kjem att ved rulling oppover. Språkval som to små flagg mellom søkefeltet og modusknappen. Hamburgarmeny under 1152px.
 - Background `--color-bg` at 92 % + blur; 1px bottom border.
 - **Left:** wordmark "Sivle-laget" in display font, `--color-accent`; small pill badge "25 år" (`--color-border` outline) linking to the jubilee page — badge visibility controlled by Keystatic toggle.
