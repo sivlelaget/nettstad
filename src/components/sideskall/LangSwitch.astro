@@ -28,12 +28,28 @@ const items = [
             <path d="M7 0h2v16H7zM0 7h22v2H0z" fill="var(--flag-no-blue)" />
           </svg>
         ) : (
+          // Engelsk: USA og Storbritannia delt på skrå (USA øvst til venstre, Storbritannia nedst til høgre).
           <svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-            <rect width="60" height="30" fill="var(--flag-uk-blue)" />
-            <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-white)" stroke-width="6" />
-            <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-uk-red)" stroke-width="2" />
-            <path d="M30 0v30M0 15h60" stroke="var(--flag-white)" stroke-width="10" />
-            <path d="M30 0v30M0 15h60" stroke="var(--flag-uk-red)" stroke-width="6" />
+            <defs>
+              <clipPath id="flagg-us"><path d="M0 0H60L0 30Z" /></clipPath>
+              <clipPath id="flagg-uk"><path d="M60 0V30H0Z" /></clipPath>
+            </defs>
+            <g clip-path="url(#flagg-us)">
+              <rect width="60" height="30" fill="var(--flag-white)" />
+              {[0, 2, 4, 6, 8, 10, 12].map((i) => (
+                <rect y={(i * 30) / 13} width="60" height={30 / 13} fill="var(--flag-us-red)" />
+              ))}
+              <rect width="26" height={(7 * 30) / 13} fill="var(--flag-us-blue)" />
+              {[4, 10, 16, 22].flatMap((x) => [3.5, 8, 12.5].map((y) => <circle cx={x} cy={y} r="1" fill="var(--flag-white)" />))}
+            </g>
+            <g clip-path="url(#flagg-uk)">
+              <rect width="60" height="30" fill="var(--flag-uk-blue)" />
+              <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-white)" stroke-width="6" />
+              <path d="M0 0l60 30M60 0L0 30" stroke="var(--flag-uk-red)" stroke-width="2" />
+              <path d="M30 0v30M0 15h60" stroke="var(--flag-white)" stroke-width="10" />
+              <path d="M30 0v30M0 15h60" stroke="var(--flag-uk-red)" stroke-width="6" />
+            </g>
+            <path d="M0 30L60 0" stroke="var(--flag-white)" stroke-width="1.2" />
           </svg>
         );
       return i.code === locale ? (
