@@ -298,7 +298,7 @@ Fargetema
 ## 6. Global components
 
 ### 6.1 `NewsBar.astro` (top strip, above header)
-- **Endra (avvik frå v2.2):** ingen nyheitslinje. I staden ei fane «Nytt frå laget» øvst til venstre på heroen som opnar eit glaskort (`NyhendeKort.astro`).
+- **Endra (avvik frå v2.2):** ingen nyheitslinje. I staden ei sidefane øvst til venstre på heroen (`SideFane.astro`): lukka berre ei pil, open eit glaspanel med «Nytt frå laget» og «Aktuelt» som kvar kan ekspanderast. «Aktuelt ▾» er flytta frå toppmenyen hit.
 - Height `--newsbar-h`, background `--color-surface-alt`, `--fs-micro`, horizontally scrollable on mobile (no auto-scroll/marquee).
 - Content from Keystatic (`heim.newsBar`): eyebrow "NYTT FRÅ LAGET" · latest article "[dato] · [Tittel] →" · "Neste arrangement: [dato] [arrangement]" · "Sivle-laget 25 år · Jubileumsåret 2027 →" · "Tema: [[Tema]]".
 - Latest article and next event filled automatically from collections; static items editable.

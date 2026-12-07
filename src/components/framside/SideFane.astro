@@ -1,0 +1,83 @@
+---
+/**
+ * Sidefane øvst til venstre på heroen (erstattar nyheitslinja i stilguiden §6.1 og «Aktuelt» i toppmenyen).
+ * Lukka: berre ei pil inn. Open: eit glaspanel til høgre med to val som kvar kan ekspanderast:
+ *  - «Nytt frå laget»: nyaste artikkel, neste arrangement og faste punkt frå Keystatic («Framsida og nyhende»).
+ *  - «Aktuelt»: lenkjene frå menygruppa «Aktuelt» i site.config.ts.
+ * Byggd på <details>, så alt verkar utan JavaScript. src/scripts/meny.ts lukkar fana ved Escape og klikk
+ * utanfor (data-dropdown). Dei to vala er eit eksklusivt trekkspel (name), så berre eitt er ope om gongen.
+ */
+import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
+import { site } from '../../site.config';
+
+const [nyaste] = await getArtikler();
+const { komande } = await getArrangement();
+const [neste] = komande;
+const heim = await getHeim();
+const nytt = [
+  ...(nyaste
+    ? [{ merke: 'Artikkel', tekst: nyaste.title, dato: formatDate(nyaste.publishedAt), lenkje: `/artikler/${nyaste.slug}/` }]
+    : []),
+  ...(neste
+    ? [{ merke: 'Neste arrangement', tekst: neste.tittel, dato: formatDate(neste.dato), lenkje: `/aktuelt/kalender/#${neste.id}` }]
+    : []),
+  ...heim.nyheitslinje.map((p) => ({ merke: '', tekst: p.tekst, dato: '', lenkje: p.lenkje || '' })),
+];
+const aktuelt = site.meny.find((g) => g.id === 'aktuelt')?.lenkjer ?? [];
+---
+
+<details class="sidefane" data-dropdown data-pagefind-ignore>
+  <summary class="sidefane__fane">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+    <span class="visually-hidden">Nytt frå laget og aktuelt</span>
+  </summary>
+  <div class="sidefane__panel">
+    {
+      nytt.length > 0 && (
+        <details class="sidefane__val" name="sidefane">
+          <summary>
+            Nytt frå laget
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <ul class="sidefane__liste">
+            {nytt.map((p) => (
+              <li>
+                {(p.merke || p.dato) && (
+                  <p class="sidefane__meta">
+                    {p.merke}
+                    {p.merke && p.dato && ' · '}
+                    {p.dato}
+                  </p>
+                )}
+                {p.lenkje ? <a href={p.lenkje}>{p.tekst}</a> : <span>{p.tekst}</span>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+    {
+      aktuelt.length > 0 && (
+        <details class="sidefane__val" name="sidefane">
+          <summary>
+            Aktuelt
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </summary>
+          <ul class="sidefane__liste sidefane__liste--lenkjer">
+            {aktuelt.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</details>
