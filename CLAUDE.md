@@ -86,7 +86,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Nytt tema: tokens i `tokens.css`, id i `theme.ts` (`PALETTES`), `ThemeSwitcher.astro`, skriptet i
   `Base.astro`, `stilguide.astro` og navn i `src/i18n/ui.ts`. Kontroller kontrast før det legges inn.
 - Skrifter: Playfair Display (overskrifter, dikt) og Source Sans 3 (brødtekst), selvhostet via Fontsource.
-  Ingen skrifter fra CDN.
+  I tillegg Parisienne (håndskrift, bare teksten midt på herobildet, `@fontsource/parisienne`, godkjent av
+  brukeren). Ingen skrifter fra CDN.
 - Avstander bare via `--space-1` … `--space-9`, skriftstørrelser bare via `--fs-*`. Ingen nye faste
   rem-verdier i `margin`, `padding`, `gap` eller `font-size`.
 - Ingen eksterne komponent- eller stilrammeverk (Lumos, Tailwind o.l.).
@@ -144,6 +145,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
+- «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
+  skygge (`--hero-vers-farge`, `--hero-vers-skugge`). Linjeskift fra editoren bevares. Teksten er bevisst
+  utenfor fargepalettene, siden den alltid ligger på et foto.
 
 ## Sikkerhet
 

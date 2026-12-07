@@ -639,6 +639,31 @@ main {
   z-index: 1;
   background: color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent);
 }
+/* Tekst midt på herobiletet (Hero.astro, prop vers). Parisienne finst berre i normal vekt;
+   strekken (text-stroke) gjer ho kraftigare, som fet skrift. */
+.hero__vers-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: var(--space-7) var(--gutter);
+  pointer-events: none;
+}
+.hero__vers {
+  margin: 0;
+  max-width: 22ch;
+  font-family: 'Parisienne', cursive;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 7.5vw, 6rem);
+  line-height: 1.15;
+  text-align: center;
+  color: var(--hero-vers-farge);
+  -webkit-text-stroke: 0.025em var(--hero-vers-farge);
+  paint-order: stroke fill;
+  text-shadow: var(--hero-vers-skugge);
+}
+
 /* Stad-merke nedst til høgre på biletet (stilguiden §7.2, «caption pill») */
 .hero__caption {
   position: absolute;

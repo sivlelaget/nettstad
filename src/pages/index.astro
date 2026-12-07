@@ -35,6 +35,7 @@ const manadensDikt = await getManadensDikt();
         image={hero.image}
         alt={hero.alt}
         caption={{ text: hero.stad, lang: hero.stadLang, fotograf: hero.fotograf }}
+        vers={hero.tekstPaaBiletet}
         data-seksjon="hero"
         data-herobilete={hero.slug}
         data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}

@@ -322,6 +322,11 @@ export default config({
           description: 'Til den engelske versjonen av nettstaden (ikkje bygd enno).',
         }),
         fotograf: fields.text({ label: 'Fotograf', description: 'Valfritt. Vert vist som «Foto: …».' }),
+        tekstPaaBiletet: fields.text({
+          label: 'Tekst på biletet (valfri)',
+          description: 'Vert vist stort og sentrert midt på biletet, i handskrift. Enter gir linjeskift. Tomt: ingen tekst.',
+          multiline: true,
+        }),
       },
     }),
 
