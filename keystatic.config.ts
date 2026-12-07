@@ -332,7 +332,13 @@ export default config({
       format: { data: 'json' },
       schema: {
         namn: fields.slug({ name: { label: 'Namn', description: 'Berre til bruk i Keystatic.' } }),
-        tekst: fields.text({ label: 'Sitat', multiline: true, validation: { isRequired: true } }),
+        tekst: fields.text({
+          label: 'Sitat',
+          description:
+            'Enter gir linjeskift alltid. Skriv | der linja skal brytast berre på mobil, til dømes «Mannen kan siga, | med Merket det må,».',
+          multiline: true,
+          validation: { isRequired: true },
+        }),
         kjeldeTekst: fields.text({ label: 'Kjelde', description: 'Til dømes «Frå «Tord Foleson»».' }),
         kjelde: fields.relationship({
           label: 'Teksten sitatet er henta frå',

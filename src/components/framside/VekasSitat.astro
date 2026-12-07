@@ -5,7 +5,13 @@ import { getVekasSitat } from '../../lib/content';
 
 const sitat = await getVekasSitat();
 // Linjeskift som redaktøren skriv i feltet «Sitat», vert viste som linjeskift (<br>).
-const linjer = (sitat?.tekst ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
+// «|» inne i ei linje er eit brot berre på smale skjermar (mobil); elles vert det eit mellomrom.
+const linjer = (sitat?.tekst ?? '')
+  .replace(/\r\n?/g, '\n')
+  .split('\n')
+  .map((l) => l.trim())
+  .filter(Boolean)
+  .map((l) => l.split('|').map((d) => d.trim()).filter(Boolean));
 ---
 
 {
@@ -16,10 +22,20 @@ const linjer = (sitat?.tekst ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) 
         <blockquote>
           <p>
             «
-            {linjer.map((l, i) => (
+            {linjer.map((delar, i) => (
               <>
                 {i > 0 && <br />}
-                {l}
+                {delar.map((d, j) => (
+                  <>
+                    {j > 0 && (
+                      <>
+                        {' '}
+                        <br class="berre-mobil" />
+                      </>
+                    )}
+                    {d}
+                  </>
+                ))}
               </>
             ))}
             »
