@@ -91,7 +91,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
-- Menyen endres bare i `site.config.ts`. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
+- Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
+  «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), og «Sitat»
+  er flyttet dit fra «Per Sivle». Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
