@@ -1,20 +1,20 @@
-# Byggjer nettstaden på nytt kvar natt: herobilete og Månadens dikt (ny månad), Vekas sitat og Smakebit
-# (ny veke), aktivitetskalenderen og planlagde artiklar. Utvalet skjer i src/lib/content.ts, etter dato
-# i norsk tid. Sjå docs/framside.md.
+# Rebuilds the site every night: hero image and Månadens dikt (new month), Vekas sitat and Smakebit
+# (new week), the activity calendar and scheduled articles. The selection happens in src/lib/content.ts,
+# by date in Norwegian time. See docs/framside.md.
 #
-# Krev GitHub-secret NETLIFY_BUILD_HOOK (adressa til ein build hook i Netlify).
-# Adressa skal aldri stå i repoet: alle som har ho, kan starte byggingar.
+# Requires the GitHub secret NETLIFY_BUILD_HOOK (the address of a build hook in Netlify).
+# The address must never be in the repo: anyone who has it can start builds.
 #
-# Test utan å vente: Actions → «Planlagd bygging» → Run workflow.
-#  - Tomt felt: vanleg bygging, same som den nattlege.
-#  - Månad 1–12: framsida viser biletet for den månaden («testmånad»). Køyr på nytt med tomt felt
-#    etterpå for å gå tilbake til rett månad.
+# Test without waiting: Actions → «Planlagd bygging» → Run workflow.
+#  - Empty field: ordinary build, same as the nightly one.
+#  - Month 1–12: the front page shows the image for that month («test month»). Run again with an empty
+#    field afterwards to return to the correct month.
 name: Planlagd bygging
 
 on:
   schedule:
-    # Kvar natt 23:15 UTC = 00:15 (vinter) eller 01:15 (sommar) norsk tid. Dagleg, fordi kalenderen
-    # og planlagde artiklar skal oppdaterast kvar dag. Månads- og vekesskifte kjem med av seg sjølv.
+    # Every night 23:15 UTC = 00:15 (winter) or 01:15 (summer) Norwegian time. Daily, because the calendar
+    # and scheduled articles must update every day. Month and week changes follow automatically.
     - cron: '15 23 * * *'
   workflow_dispatch:
     inputs:
@@ -51,7 +51,7 @@ jobs:
           else
             BODY=""; TITTEL="Planlagd+bygging"
           fi
-          # Teksten i BODY kjem fram i bygginga som INCOMING_HOOK_BODY.
+          # The text in BODY reaches the build as INCOMING_HOOK_BODY.
           curl --fail --silent --show-error --max-time 30 -X POST \
             -H 'Content-Type: text/plain' --data-raw "$BODY" \
             "$HOOK?trigger_title=$TITTEL"

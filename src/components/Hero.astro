@@ -1,12 +1,12 @@
 ---
 /**
- * Hero med bakgrunnsbilde (stilguiden §7.2). Innhald i sloten vert lagt i eit glaskort oppå biletet.
- * Utan innhald vert berre biletet vist (slik framsida brukar han). Sløret er styrt av --hero-veil.
+ * Hero with a background image (style guide §7.2). Slot content is placed in a glass card on the image.
+ * Without content only the image is shown (as on the front page). The veil is controlled by --hero-veil.
  *
- * Bildet hentes fra src/assets/site/. Astro lager WebP i flere bredder ved bygging.
+ * Astro generates WebP in several widths at build time.
  */
 import { Image } from 'astro:assets';
-// Handskrift til teksten på biletet. Berre latin-delsettet (æ, ø, å er med), sjølvhosta via Fontsource.
+// Handwriting font for the text on the image. Latin subset only (includes æ, ø, å), self-hosted via Fontsource.
 import '@fontsource/parisienne/latin-400.css';
 import type { ImageMetadata } from 'astro';
 import Linjer from './Linjer.astro';
@@ -14,19 +14,19 @@ import { tekstlinjer } from '../lib/content';
 
 interface Props {
   image: ImageMetadata;
-  /** Beskrivelse av bildet. Tom streng hvis bildet bare er pynt. */
+  /** Image description. Empty string if the image is decorative. */
   alt: string;
-  /** Last bildet med en gang (forsiden) eller først når det kommer til syne. */
+  /** Load the image immediately (front page) or only when it scrolls into view. */
   eager?: boolean;
   class?: string;
-  /** Kort tekst om kvar biletet er teke, vist nedst til høgre i eit glasmerke. */
+  /** Short text about where the photo was taken, shown bottom right in a glass pill. */
   caption?: { text?: string; lang?: string; fotograf?: string; fotoLabel?: string };
-  /** Tekst stort og sentrert midt på biletet (handskrift, Parisienne). Linjeskift vert bevarte. */
+  /** Large text centred on the image (handwriting, Parisienne). Line breaks are kept. */
   vers?: string;
   versLang?: string;
-  /** Fast namn/id på seksjonen (docs/framside.md). */
+  /** Fixed section name/id (docs/framside.md). */
   id?: string;
-  /** Andre attributt (til dømes data-*) vert sette på <section>. */
+  /** Other attributes (e.g. data-*) are set on <section>. */
   [key: `data-${string}`]: string | number | undefined;
 }
 

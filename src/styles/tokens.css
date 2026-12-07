@@ -1,9 +1,9 @@
 /*
- * Fargetema og felles mål. Kopiert ordrett fra stilguiden v2.2, §2.3.
- * Dette er den ENESTE fila som kan inneholde fargekoder (hex).
- * Tema styres av data-palette (klassisk/natur/poetisk/poetisk2) og data-mode (light/dark) på <html>.
- * Avvik frå §2.3: Natur har nye fargar, og Poetisk 2 er nytt (brukarens val, desember 2026).
- * Komponenter bruker bare semantiske tokens (var(--color-accent) osv.).
+ * Colour themes and shared sizes. Copied verbatim from style guide v2.2, §2.3.
+ * This is the ONLY file that may contain colour codes (hex).
+ * The theme is set by data-palette (klassisk/natur/poetisk/poetisk2) and data-mode (light/dark) on <html>.
+ * Deviations from §2.3: Natur has new colours, and Poetisk 2 is new (the user's choice, December 2026).
+ * Components use semantic tokens only (var(--color-accent) etc.).
  */
 /* ================= Shared (non-colour) ================= */
 :root {
@@ -66,8 +66,8 @@
 }
 
 /* ================= NATUR =================
- * Endra frå stilguiden v2.2 (brukarens val): skoggrøn og fjordblå, ingen raud aksent,
- * så Natur skil seg tydeleg frå Klassisk. Kontrast kontrollert mot WCAG 2.1 AA. */
+ * Changed from style guide v2.2 (the user's choice): forest green and fjord blue, no red accent,
+ * so Natur is clearly different from Klassisk. Contrast checked against WCAG 2.1 AA. */
 [data-palette="natur"] {
   --color-bg: #F2F5F0;  --color-surface: #FFFFFF; --color-surface-alt: #E3EBE1; --color-tint: #DCE7DD;
   --color-feature: #1D4E6A; --color-on-feature: #FFFFFF;
@@ -101,9 +101,9 @@
   color-scheme: light;
 }
 /* ================= POETISK 2 =================
- * Lys modus etter brukarens palett (A978C9, D393D3, FCAEDD, F3BED6, E9CDCE) på flater og teikning.
- * Tekst, knappar og lenkjer er mørkare tonar av same kulørar, som WCAG 2.1 AA krev.
- * Mørk modus er den same som Poetisk (sjå under). */
+ * Light mode from the user's palette (A978C9, D393D3, FCAEDD, F3BED6, E9CDCE) on surfaces and drawings.
+ * Text, buttons and links are darker shades of the same hues, as WCAG 2.1 AA requires.
+ * Dark mode is the same as Poetisk (see below). */
 [data-palette="poetisk2"] {
   --color-bg: #FBF4F7;  --color-surface: #FFFFFF; --color-surface-alt: #F3BED6; --color-tint: #FCAEDD;
   --color-feature: #A978C9; --color-on-feature: #1E1230;
@@ -140,10 +140,10 @@
   :root { --dur: 0ms; --dur-fast: 0ms; }
 }
 
-/* ================= Tillegg for dette nettstedet =================
- * Ikke i stilguiden, men trengs av eksisterende komponenter.
- * Avleda av tema-tokens, så de følger tema og modus automatisk.
- * Sett på [data-palette] slik at forhåndsvisninger med eget tema (stilguiden) også får riktige verdier.
+/* ================= Additions for this site =================
+ * Not in the style guide, but needed by existing components.
+ * Derived from theme tokens, so they follow theme and mode automatically.
+ * Set on [data-palette] so previews with their own theme (style guide page) also get the right values.
  */
 :root,
 [data-palette] {
@@ -159,8 +159,8 @@
   --logo-height: 2rem;
 }
 
-/* Slør over herobildet: klart bilde i lys modus, slør på 40 % i mørk modus.
- * Avvik fra stilguiden §2.4 (der er sløret 30 % i begge modus), bestemt av brukeren. */
+/* Veil over the hero image: clear image in light mode, 40 % veil in dark mode.
+ * Deviation from style guide §2.4 (30 % in both modes there), decided by the user. */
 :root,
 [data-mode="light"] {
   --hero-veil: 0%;
@@ -174,18 +174,18 @@
   }
 }
 
-/* Flagg i språkvalet (fargar etter dei offisielle flagga) og skugge under toppmenyen. */
+/* Flags in the language switch (colours from the official flags) and the shadow under the header. */
 :root {
   --flag-no-red: #BA0C2F; --flag-no-blue: #00205B; --flag-white: #FFFFFF;
   --flag-uk-blue: #012169; --flag-uk-red: #C8102E;
   --flag-us-red: #BF0A30; --flag-us-blue: #002868;
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
-  /* RGB-ikonet på knappen for fargetema (ThemeSwitcher.astro), likt i alle tema */
+  /* The RGB icon on the colour-theme button (ThemeSwitcher.astro), the same in every theme */
   --icon-rgb-r: #E0352B; --icon-rgb-g: #2BA84A; --icon-rgb-b: #2F6FDB;
-  /* Teksten på herobiletet: kvit med mørk skugge, same i alle tema (ligg alltid på eit foto). */
+  /* The text on the hero image: white with a dark shadow, the same in every theme (always on a photo). */
   --hero-vers-farge: #FFFFFF;
   --hero-vers-skugge: 0 1px 2px rgba(0, 0, 0, .6), 0 3px 10px rgba(0, 0, 0, .5), 0 6px 30px rgba(0, 0, 0, .4);
-  /* Mjuk mørk flate bak teksten, så han er lesbar også mot lys himmel */
+  /* Soft dark backdrop behind the text, so it is readable against a bright sky too */
   --hero-vers-flate: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, .28) 55%, transparent);
 }
 [data-mode="dark"] {

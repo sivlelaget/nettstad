@@ -1,17 +1,17 @@
 /**
- * Blokker i redigeringsfeltet (Markdoc) i Keystatic: «+»-menyen i editoren.
+ * Blocks in the Keystatic rich-text field (Markdoc): the «+» menu in the editor.
  *
- * Innebygde i editoren (ikkje definerte her): overskrifter, lister, lenkjer, Bilete (med bilettekst),
- * Linje (skiljelinje), Tabell og Sitat (enkelt blokksitat).
- * Eigne blokker under: Tekst med bilete, Album, Sitat med kjelde, Kolonnar (2–3).
+ * Built into the editor (not defined here): headings, lists, links, Bilete (image with caption),
+ * Linje (divider), Tabell (table) and Sitat (plain block quote).
+ * Custom blocks below: Tekst med bilete, Album, Sitat med kjelde, Kolonnar (2–3).
  *
- * Kvar blokk har ein Astro-komponent i src/components/blokker/ som teiknar han på nettstaden.
- * Fila vert lasta både i Keystatic (nettlesaren) og ved bygging, så ho skal berre importere frå @keystatic/core.
+ * Each block has an Astro component in src/components/blokker/ that renders it on the site.
+ * This file is loaded both in Keystatic (the browser) and at build time, so it must only import from @keystatic/core.
  */
 import { fields } from '@keystatic/core';
 import { block, repeating, wrapper } from '@keystatic/core/content-components';
 
-/** Samlingane som har redigeringsfelt. Bilete vert lagra i src/assets/<samling>/<oppføring>/. */
+/** Collections with a rich-text field. Images are stored in src/assets/<collection>/<entry>/. */
 export type Samling = 'artikler' | 'sider';
 
 const bilete = (samling: Samling, label = 'Bilete') =>
@@ -91,7 +91,7 @@ export function lagBlokker(samling: Samling) {
   };
 }
 
-/** Innstillingar for det innebygde i editoren. Bilete vert lagra i src/assets/<samling>/, ikkje ved innhaldsfila. */
+/** Options for the editor's built-in features. Images are stored in src/assets/<collection>/, not next to the content file. */
 export function editorval(samling: Samling) {
   return {
     image: {

@@ -1,5 +1,5 @@
-# Kjører typekontroll og full bygging på hver push og pull request.
-# Stopper endringer (også AI-genererte) som ikke bygger, før de når nettstedet.
+# Runs type checking and a full build on every push and pull request.
+# Stops changes (including AI-generated ones) that do not build before they reach the site.
 name: Verifiser
 
 on:

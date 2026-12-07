@@ -1,8 +1,8 @@
 ---
 /**
- * Mellombels side for lenkjer i menyen som enno ikkje har eiga side (brukaren valde «alle lenkjer»).
- * Når det kjem ei ekte side for adressa (eigen fil i src/pages eller ei «Side» i Keystatic med same
- * adresse), vert ho ikkje laga her lenger. Sida er merkt noindex og vert ikkje søkt i.
+ * Temporary page for menu links that do not have a page of their own yet (the user chose «all links»).
+ * When a real page exists for the address (a file in src/pages or a «Side» in Keystatic with the same
+ * address), it is no longer generated here. The page is marked noindex and is not searchable.
  */
 import Base from '../layouts/Base.astro';
 import { alleLenkjer, gruppeFor } from '../site.config';

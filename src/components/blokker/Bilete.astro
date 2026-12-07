@@ -1,5 +1,5 @@
 ---
-/** Bilete i brødtekst, med valfri bilettekst. Brukt av det innebygde biletet i editoren og av Album. */
+/** Image in body text, with an optional caption. Used by the editor's built-in image and by Album. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -7,7 +7,7 @@ interface Props {
   src: ImageMetadata;
   alt?: string;
   tekst?: string;
-  /** Breidda biletet maksimalt vert vist i, for val av storleik. */
+  /** Maximum display width of the image, used to choose the generated size. */
   sizes?: string;
   class?: string;
 }

@@ -4,10 +4,10 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import { getArtikler, getPlanlagdeArtiklar } from '../../lib/content';
 
 const artikler = await getArtikler();
-// Planlagde artiklar vert ikkje bygde. Lista står i byggjeloggen (Netlify) som kontroll.
+// Scheduled articles are not built. The list is printed in the build log (Netlify) for checking.
 for (const a of await getPlanlagdeArtiklar()) console.info(`[planlagd] ${a.publiserFraa} · ${a.title}`);
 
-// Gruppér etter originalt publiseringsår, nyeste først.
+// Group by original publishing year, newest first.
 const perAar = new Map<string, typeof artikler>();
 for (const a of artikler) {
   const aar = a.publishedAt ? a.publishedAt.slice(0, 4) : 'Ukjend år';

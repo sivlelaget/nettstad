@@ -1,15 +1,15 @@
 ---
 /**
- * Seksjon i full breidd med eigen bakgrunn (stilguiden §6: «Sections separated by background change
+ * Full-width section with its own background (style guide §6: «Sections separated by background change
  * (--color-bg ↔ --color-surface-alt)»).
  *
- * Bakgrunnen vekslar automatisk: første Band blant søskena får --color-bg, andre --color-surface-alt,
- * og så vidare. Legg Band-ar etter kvarandre direkte i <main> (eller same forelder), så går vekslinga av seg sjølv.
+ * The background alternates automatically: the first Band among its siblings gets --color-bg, the second
+ * --color-surface-alt, and so on. Place Bands directly after each other in <main> (or the same parent).
  */
 interface Props {
-  /** id på overskrifta i seksjonen, for aria-labelledby. */
+  /** id of the section heading, for aria-labelledby. */
   labelledby?: string;
-  /** Fast namn på seksjonen (docs/framside.md). Vert id og data-seksjon, så ein kan vise til han og lenkje til /#namn. */
+  /** Fixed section name (docs/framside.md). Becomes id and data-seksjon, so it can be referred to and linked as /#name. */
   namn?: string;
   class?: string;
 }

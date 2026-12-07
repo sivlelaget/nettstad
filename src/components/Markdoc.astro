@@ -1,8 +1,8 @@
 ---
 /**
- * Teiknar Markdoc-innhald frå Keystatic utan set:html. Vanlege element (p, h2, lister, tabell …)
- * vert skrivne ut som dei er; blokkene i src/lib/blokker.ts får eigne komponentar i ./blokker/.
- * Tekst vert alltid escapa av Astro.
+ * Renders Markdoc content from Keystatic without set:html. Ordinary elements (p, h2, lists, tables …)
+ * are written out as they are; the blocks in src/lib/blokker.ts get their own components in ./blokker/.
+ * Text is always escaped by Astro.
  */
 import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
 import type { ImageMetadata } from 'astro';
@@ -22,7 +22,7 @@ const { node, ctx } = Astro.props;
 const nodes = Array.isArray(node) ? node : [node];
 const isTag = (n: RenderableTreeNode): n is Tag =>
   typeof n === 'object' && n !== null && !Array.isArray(n) && 'name' in n;
-/** Avsnitt som berre inneheld eitt bilete, vert til <figure> utan <p> rundt. */
+/** A paragraph containing only an image becomes a <figure> without a surrounding <p>. */
 const einaBilete = (t: Tag) =>
   t.name === 'p' && t.children.length === 1 && isTag(t.children[0]) && t.children[0].name === 'img'
     ? t.children[0]
@@ -37,7 +37,7 @@ const tryggHref = (v: unknown) => {
   return h && /^(https?:|mailto:|tel:|\/(?![\/\\])|#|\.{1,2}\/)/i.test(h) ? h : undefined;
 };
 const JUSTERING = new Set(['left', 'center', 'right']);
-// Tillatne vanlege element. Alt anna vert hoppa over.
+// Allowed ordinary elements. Anything else is skipped (its children are still rendered).
 const VANLEGE = new Set([
   'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'a', 'strong', 'em', 's', 'del', 'code', 'pre',
   'blockquote', 'hr', 'br', 'thead', 'tbody', 'tr', 'th', 'td', 'span',

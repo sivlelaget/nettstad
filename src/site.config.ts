@@ -1,20 +1,20 @@
 /**
- * Felles innstillinger for nettstedet. Endre navn, meny og standardspråk her,
- * ikke rundt om i malene. Grensesnittet er på nynorsk (stilguiden v2.2).
+ * Site-wide settings. Change the name, menu and default language here, not in the templates.
+ * The interface is in Nynorsk (style guide v2.2).
  *
- * Menyen følgjer stilguiden §6.2 (toppmeny med nedtrekk) og §6.4 (bunntekst med seks kolonnar).
- * Lenkjer til sider som ikkje finst enno, får ei mellombels side (src/pages/[...side].astro).
- * Når ei side vert laga, trengst ingen endring her.
+ * The menu follows style guide §6.2 (header with dropdowns) and §6.4 (footer with six columns).
+ * Links to pages that do not exist yet get a temporary page (src/pages/[...side].astro).
+ * When a page is created, nothing needs to change here.
  */
-/** label: nynorsk, en: engelsk (framlegg, stilguiden §10 for hovudpunkta). */
+/** label: Nynorsk, en: English (suggestions; style guide §10 for the main items). */
 export type Lenkje = { label: string; en?: string; href: string };
 export type Menygruppe = {
   id: string;
   label: string;
   en?: string;
-  /** Direkte lenkje i toppmenyen (utan nedtrekk), til dømes «For skular». */
+  /** Direct link in the header (no dropdown), e.g. «For skular». */
   href?: string;
-  /** false: ikkje i toppmenyen på store skjermar (men i hamburgarmenyen, bunnteksten og sidekartet). */
+  /** false: not in the header on large screens (but in the hamburger menu, footer and sitemap). */
   iToppmeny?: boolean;
   lenkjer: Lenkje[];
 };
@@ -55,7 +55,7 @@ const meny: Menygruppe[] = [
   },
   {
     id: 'aktuelt',
-    // Ligg i sidefana på heroen i staden for i toppmenyen (SideFane.astro).
+    // Shown in the side tab on the hero instead of the header (SideFane.astro).
     iToppmeny: false,
     label: 'Aktuelt', en: 'News',
     lenkjer: [
@@ -88,7 +88,7 @@ const meny: Menygruppe[] = [
   },
 ];
 
-/** Juridisk rad i bunnteksten (stilguiden §6.4). */
+/** Legal row in the footer (style guide §6.4). */
 const juridisk: Lenkje[] = [
   { label: 'Sidekart', en: 'Sitemap', href: '/sidekart/' },
   { label: 'Personvern', en: 'Privacy', href: '/personvern/' },
@@ -101,11 +101,11 @@ const juridisk: Lenkje[] = [
 export const site = {
   name: 'Sivle-laget',
   description: 'Vi tek vare på og formidlar diktinga og livet til Per Sivle.',
-  /** Standardspråk for sidene. Hver artikkel og tekst overstyrer dette. */
+  /** Default language of the pages. Each article and text overrides it. */
   lang: 'nn' as 'nb' | 'nn',
   meny,
   juridisk,
-  /** Ekstra sider som ikkje står i menyen, men som andre lenkjer peikar til. */
+  /** Extra pages not in the menu, but linked from elsewhere (they get temporary pages too). */
   andreSider: [
     { label: 'Sivle-laget 25 år', en: 'Sivle-laget 25 years', href: '/jubileum/' },
     { label: 'Familie og omgangskrets', en: 'Family and circle', href: '/per-sivle/familie-og-omgangskrets/' },
@@ -124,13 +124,13 @@ export const site = {
   bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
 };
 
-/** Alle lenkjer i menyen, bunnteksten og andre stader, utan duplikat. */
+/** All links in the menu, footer and elsewhere, without duplicates. */
 export function alleLenkjer(): Lenkje[] {
   const alle = [...site.meny.flatMap((g) => g.lenkjer), ...site.juridisk, ...site.andreSider];
   return [...new Map(alle.map((l) => [l.href, l])).values()];
 }
 
-/** Menygruppa som er aktiv for ei adresse (lengste treff vinn). */
+/** The menu group that is active for an address (longest match wins). */
 export function aktivGruppe(pathname: string): string | undefined {
   const p = pathname.endsWith('/') ? pathname : `${pathname}/`;
   let best: { id: string; len: number } | undefined;
@@ -154,7 +154,7 @@ export function gruppeFor(href: string): Menygruppe | undefined {
   return site.meny.find((g) => g.lenkjer.some((l) => l.href === href));
 }
 
-/** Etikett og adresse for eit menypunkt på eit gitt språk. */
+/** Label and address of a menu item in the given language. */
 export function lenkjePaa(l: { label: string; en?: string; href: string }, locale: 'nn' | 'en') {
   const href = locale === 'en' && l.href.startsWith('/') ? `/en${l.href}` : l.href;
   return { label: locale === 'en' ? (l.en ?? l.label) : l.label, href };

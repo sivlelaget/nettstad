@@ -1,11 +1,11 @@
 ---
 /**
- * Sidefane øvst til venstre på heroen (erstattar nyheitslinja i stilguiden §6.1 og «Aktuelt» i toppmenyen).
- * Lukka: berre ei pil inn. Open: eit glaspanel til høgre med to val som kvar kan ekspanderast:
- *  - «Nytt frå laget»: nyaste artikkel, neste arrangement og faste punkt frå Keystatic («Framsida og nyhende»).
- *  - «Aktuelt»: lenkjene frå menygruppa «Aktuelt» i site.config.ts.
- * Byggd på <details>, så alt verkar utan JavaScript. src/scripts/meny.ts lukkar fana ved Escape og klikk
- * utanfor (data-dropdown). Dei to vala er eit eksklusivt trekkspel (name), så berre eitt er ope om gongen.
+ * Side tab at the top left of the hero (replaces the news bar in style guide §6.1 and «Aktuelt» in the header).
+ * Closed: just an arrow. Open: a glass panel to the right with two items that each expand:
+ *  - «Nytt frå laget»: newest article, next event and fixed items from Keystatic («Framsida og nyhende»).
+ *  - «Aktuelt»: the links in the menu group «Aktuelt» in site.config.ts.
+ * Built on <details>, so everything works without JavaScript. src/scripts/meny.ts closes the tab on Escape
+ * and outside click (data-dropdown). The two items are an exclusive accordion (name), so only one is open.
  */
 import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
 import { site } from '../../site.config';

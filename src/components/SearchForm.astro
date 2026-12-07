@@ -1,19 +1,19 @@
 ---
 /**
- * Søkeskjema i full bredde (forside, søkeside, 404, stilguide).
- * Vanlig GET-skjema uten JavaScript som sender til /sok/?q=.
- * Søket i toppmenyen er eget mønster (.header-search) i Base.astro.
+ * Full-width search form (front page, search page, 404, style guide).
+ * Plain GET form without JavaScript that submits to /sok/?q=.
+ * The search in the header is a separate pattern (.header-search) in Base.astro.
  */
 interface Props {
-  /** id på søkefeltet. Må være unik på siden. */
+  /** id of the search field. Must be unique on the page. */
   inputId: string;
-  /** Skjult etikett for skjermlesere. */
+  /** Visually hidden label for screen readers. */
   label?: string;
   placeholder?: string;
-  /** id på selve skjemaet, når et skript trenger det (søkesiden). */
+  /** id of the form itself, when a script needs it (search page). */
   formId?: string;
   autocomplete?: 'on' | 'off';
-  /** Tekst på knappen og namn på skjemaet (engelsk under /en/). */
+  /** Button text and form name (English under /en/). */
   button?: string;
   formLabel?: string;
 }

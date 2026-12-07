@@ -1,8 +1,8 @@
 ---
 /**
- * Modusknapp og fargetema-velger i toppmenyen (stilguiden §3.1).
- * Skjult uten JavaScript (klassen no-js-hide); da gjelder Klassisk + systemets modus.
- * Lagring og logikk: src/scripts/theme.ts.
+ * Light/dark button and colour-theme picker in the header (style guide §3.1).
+ * Hidden without JavaScript (class no-js-hide); then Klassisk + the OS mode applies.
+ * Storage and logic: src/scripts/theme.ts.
  */
 import { t, type Locale } from '../i18n/ui';
 import { PALETTES } from '../lib/tema';
@@ -42,7 +42,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
     aria-expanded="false"
     aria-controls="theme-pop"
   >
-    {/* RGB-ikon: same storleik uansett kor mange fargetema det finst. */}
+    {/* RGB icon: same size however many colour themes there are. */}
     <svg class="rgb-ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="12" cy="8.5" r="5.5" fill="var(--icon-rgb-r)" fill-opacity=".9"></circle>
       <circle cx="8.5" cy="14.5" r="5.5" fill="var(--icon-rgb-g)" fill-opacity=".9"></circle>

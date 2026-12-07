@@ -169,6 +169,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 ## Språk
 
 - Grensesnittet er på **nynorsk**. Tekster i anførselstegn i stilguiden brukes ordrett.
+- **Kodekommentarer skrives på engelsk** (brukerens valg). Grensesnittekster, Keystatic-etiketter,
+  innhold og meldinger i byggeloggen er fortsatt på nynorsk. Navn på variabler og komponenter beholdes.
 - Innhold finnes på nynorsk, bokmål og eldre skrivemåter. Feltet `language` styrer `lang`-attributtet.
 - Brukerens nynorsknorm: «ynskje/ynskjer», ikke «ønskje/ønskjer».
 - Ikke moderniser stavemåten i Sivles tekster. Eldre former er tilsiktet.

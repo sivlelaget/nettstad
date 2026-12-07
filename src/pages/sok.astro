@@ -27,8 +27,8 @@ import SearchForm from '../components/SearchForm.astro';
   </noscript>
 
   <!--
-    Pagefind-indeksen lages etter `astro build` og ligger i /pagefind/.
-    Den finnes ikke i utviklingsmodus (npm run dev); test søk mot et ferdig bygg.
+    The Pagefind index is built after `astro build` and lives in /pagefind/.
+    It does not exist in dev mode (npm run dev); test search against a finished build.
   -->
   <script is:inline type="module">
     const input = document.getElementById('q');
@@ -131,7 +131,7 @@ import SearchForm from '../components/SearchForm.astro';
         e.preventDefault();
         run(input.value);
       });
-      // Fanger opp tekst som ble skrevet før indeksen var lastet.
+      // Picks up text typed before the index had loaded.
       if (!q && input.value) run(input.value);
       document.body.dataset.searchReady = 'true';
     })();

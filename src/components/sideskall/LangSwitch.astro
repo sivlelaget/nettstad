@@ -1,8 +1,8 @@
 ---
 /**
- * Språkval som små flagg i toppmenyen (mellom søk og modusknapp). Det aktive språket er markert;
- * det andre er ei lenkje til same side på det språket når ho finst, elles framsida for språket.
- * Flagga er pynt for synlege brukarar; skjermlesarar får språknamnet.
+ * Language switch as small flags in the header (between search and the mode button). The active language
+ * is marked; the other links to the same page in that language when it exists, otherwise its front page.
+ * The flags are decorative for sighted users; screen readers get the language name.
  */
 import { t, type Locale } from '../../i18n/ui';
 
@@ -28,7 +28,7 @@ const items = [
             <path d="M7 0h2v16H7zM0 7h22v2H0z" fill="var(--flag-no-blue)" />
           </svg>
         ) : (
-          // Engelsk: USA og Storbritannia delt på skrå (USA øvst til venstre, Storbritannia nedst til høgre).
+          // English: USA and UK split diagonally (USA top left, UK bottom right).
           <svg viewBox="0 0 60 30" aria-hidden="true" focusable="false" preserveAspectRatio="none">
             <defs>
               <clipPath id="flagg-us"><path d="M0 0H60L0 30Z" /></clipPath>

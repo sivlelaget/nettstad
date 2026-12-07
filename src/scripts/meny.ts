@@ -1,8 +1,9 @@
 /**
- * Meny (stilguiden §0: «mobile menu» er tillate JavaScript).
- *  - Nedtrekk (<details data-dropdown>): berre eitt ope om gongen; Escape og klikk utanfor lukkar.
- *  - Hamburgarmeny (<dialog id="meny-dialog">): opnar som modal; Escape lukkar (innebygd i <dialog>).
- * Utan JavaScript verkar nedtrekka som vanlege <details>, og menyen vert vist utan hamburgar.
+ * Menu script (style guide §0: «mobile menu» is allowed JavaScript).
+ *  - Dropdowns (<details data-dropdown>): only one open at a time; Escape and outside click close them.
+ *  - Hamburger menu (<dialog id="meny-dialog">): opens as a modal; Escape closes (built into <dialog>).
+ *  - The header hides when scrolling down and returns when scrolling up.
+ * Without JavaScript the dropdowns work as plain <details>, and the menu is shown without a hamburger.
  */
 const dropdowns = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-dropdown]'));
 
@@ -26,7 +27,7 @@ document.addEventListener('click', (e) => {
   for (const d of dropdowns) if (d.open && !d.contains(t)) d.open = false;
 });
 
-// Lukk nedtrekk når fokus går ut av det (Tab forbi siste lenkje).
+// Close a dropdown when focus leaves it (Tab past the last link).
 for (const d of dropdowns) {
   d.addEventListener('focusout', (e) => {
     const next = (e as FocusEvent).relatedTarget as Node | null;
@@ -42,17 +43,17 @@ openBtn?.addEventListener('click', () => {
 });
 dialog?.addEventListener('close', () => openBtn?.setAttribute('aria-expanded', 'false'));
 dialog?.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
-// Klikk på bakgrunnen utanfor innhaldet lukkar.
+// A click on the backdrop outside the content closes the dialog.
 dialog?.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
-// Lukk menyen når skjermen vert brei nok til vanleg meny.
+// Close the dialog when the screen becomes wide enough for the ordinary menu.
 matchMedia('(min-width: 72rem)').addEventListener('change', (m) => {
   if (m.matches && dialog?.open) dialog.close();
 });
 
-// Toppmenyen gøymer seg når ein rullar nedover, og kjem att når ein rullar oppover.
-// Vert verande synleg når noko i menyen er ope eller har fokus.
+// The header hides when scrolling down and comes back when scrolling up.
+// It stays visible while something in it is open or has focus.
 const header = document.querySelector<HTMLElement>('.site-header');
 if (header) {
   let sist = window.scrollY;

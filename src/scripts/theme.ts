@@ -1,10 +1,10 @@
 /**
- * Temavelger (stilguiden §3.2). All bruk av localStorage går gjennom denne fila.
+ * Theme switcher logic (style guide §3.2). All use of localStorage goes through this file.
  *
- * - Én nøkkel: `sivle-tema` = { palette?, mode?, savedAt }.
- * - Bare det brukeren faktisk har endret, lagres. Standard (Klassisk + systemets modus) lagres aldri.
- * - Oppføringer eldre enn 12 månader slettes ved lasting (gjøres også i skriptet i <head>).
- * - Blokkert lagring (privat modus o.l.) betyr bare «ikke husket», aldri en ødelagt side.
+ * - One key: `sivle-tema` = { palette?, mode?, savedAt } (see src/lib/tema.ts).
+ * - Only what the visitor actually changed is stored. The default (Klassisk + OS mode) is never stored.
+ * - Entries older than 12 months are deleted on load (also done by the script in <head>).
+ * - Blocked storage (private mode etc.) only means «not remembered», never a broken page.
  */
 
 import { erPalette, STANDARD_PALETTE, TEMA_MAKS_ALDER, TEMA_NOKKEL, type Palette } from '../lib/tema';
@@ -47,12 +47,12 @@ export function hasStored(): boolean {
 function write(patch: Partial<Omit<Stored, 'savedAt'>>): void {
   const next: Partial<Stored> = { ...(getStored() ?? {}), ...patch };
   delete next.savedAt;
-  if (next.palette === STANDARD_PALETTE) delete next.palette; // standard lagres ikke
+  if (next.palette === STANDARD_PALETTE) delete next.palette; // the default is not stored
   try {
     if (!next.palette && !next.mode) localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, JSON.stringify({ ...next, savedAt: today() }));
   } catch {
-    /* lagring blokkert: valget gjelder bare denne siden */
+    /* storage blocked: the choice applies to this page only */
   }
 }
 
@@ -81,14 +81,14 @@ export function reset(): void {
   try {
     localStorage.removeItem(KEY);
   } catch {
-    /* ingenting å slette */
+    /* nothing to delete */
   }
   root.dataset.palette = STANDARD_PALETTE;
   root.dataset.mode = osMode();
   updateThemeColor();
 }
 
-/** Følg systemets lys/mørk så lenge brukeren ikke har valgt modus selv. */
+/** Follow the OS light/dark setting as long as the visitor has not chosen a mode. */
 export function followSystem(onChange: () => void): void {
   darkQuery.addEventListener('change', () => {
     if (!getStored()?.mode) {
