@@ -294,6 +294,7 @@ Fargetema
 - Grids: CSS Grid. Breakpoints 640 / 900 / 1200 px, mobile-first.
 - Cards: `--color-surface`, 1px `--color-border`, `--radius-card`, `--shadow-card`. Image/illustration area at top in `--color-surface-alt`.
 - Motion: fade-up 12px on first view (IntersectionObserver); hover lifts card 2px. No carousels, no parallax.
+  - **Endra (avvik frå v2.2):** teksten midt på herobiletet har parallakse (rein CSS, av ved redusert rørsle), etter ynske frå brukaren.
 
 ---
 

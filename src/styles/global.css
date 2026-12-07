@@ -666,13 +666,34 @@ main {
   max-width: 22ch;
   font-family: 'Parisienne', cursive;
   font-weight: 400;
-  font-size: clamp(2.75rem, 7.5vw, 6rem);
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
   line-height: 1.15;
   text-align: center;
   color: var(--hero-vers-farge);
   -webkit-text-stroke: 0.03em var(--hero-vers-farge);
   paint-order: stroke fill;
   text-shadow: var(--hero-vers-skugge);
+}
+
+/* Parallakse (test, avvik frå stilguiden §6 «no parallax», etter ynske frå brukaren):
+   teksten og den mørke flata rullar raskare opp enn biletet. Rein CSS (scroll-driven animations),
+   ingen JavaScript. Nettlesarar utan støtte, og alle som har valt redusert rørsle, får teksten i ro. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Berre longhands: «animation»-shorthand kan ikkje ha tidslinje, og minifiseringa slår elles saman feil. */
+    .hero__vers-wrap {
+      animation-name: hero-vers-parallakse;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes hero-vers-parallakse {
+  to {
+    transform: translateY(-45vh);
+  }
 }
 
 /* Stad-merke nedst til høgre på biletet (stilguiden §7.2, «caption pill») */
