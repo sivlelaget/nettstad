@@ -1,0 +1,65 @@
+---
+/**
+ * Seksjon «forfattarskap»: Utforsk forfattarskapet. Rutenett: Månadens dikt (høgt kort til venstre),
+ * kategorikorta frå Keystatic («Framsida og nyhende» → forfattarskapKort) og Smakebit nedst til høgre.
+ */
+import Band from '../Band.astro';
+import BentoKort from './BentoKort.astro';
+import { getHeim, getManadensDikt, getSmakebit, LANG_ATTR } from '../../lib/content';
+
+const heim = await getHeim();
+const kort = ((heim as any).forfattarskapKort ?? []).filter((k: any) => k.merke || k.tittel);
+const dikt = await getManadensDikt();
+const smakebit = await getSmakebit();
+---
+
+<Band labelledby="h-forfattarskap" namn="forfattarskap">
+  <div class="section__head">
+    <h2 id="h-forfattarskap">Utforsk forfattarskapet</h2>
+    <a href="/dikt/">Til Digitalt Bibliotek</a>
+  </div>
+  <div class="bento">
+    {
+      dikt && (
+        <article class="bento__kort bento__kort--dikt">
+          <p class="eyebrow">Månadens dikt · {dikt.manadsnamn}</p>
+          <h3>
+            <a href={`/dikt/${dikt.slug}/`}>{dikt.title}</a>
+          </h3>
+          <p class="bento__strofe" lang={LANG_ATTR[dikt.language]}>
+            {dikt.forsteStrofe.map((l, i) => (
+              <>
+                {i > 0 && <br />}
+                {l}
+              </>
+            ))}
+          </p>
+          <p class="bento__lenkje">
+            <a class="more" href={`/dikt/${dikt.slug}/`}>Les diktet</a>
+          </p>
+        </article>
+      )
+    }
+    {kort.map((k: any) => <BentoKort {...k} />)}
+    {
+      smakebit && (
+        <article class="bento__kort bento__kort--smakebit">
+          <p class="eyebrow">Smakebit</p>
+          <p class="bento__strofe" lang={LANG_ATTR[smakebit.language]}>
+            {smakebit.linjer.map((l, i) => (
+              <>
+                {i > 0 && <br />}
+                {l}
+              </>
+            ))}
+            …
+          </p>
+          <p class="meta">Frå «{smakebit.title}»</p>
+          <p class="bento__lenkje">
+            <a class="more" href={`/dikt/${smakebit.slug}/`}>Les heile teksten</a>
+          </p>
+        </article>
+      )
+    }
+  </div>
+</Band>

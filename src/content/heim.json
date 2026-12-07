@@ -11,24 +11,58 @@
     "tekst": "170 år sidan han vart fødd · 2027"
   },
   "manadensDikt": null,
-  "oppdag": {
-    "livOgVirke": {
+  "oppdagKort": [
+    {
+      "merke": "Liv og virke",
       "tittel": "Frå Flåm til heile landet",
-      "tekst": "Biografien i korte kapittel, med bilete og kjelder."
+      "tekst": "Biografien i korte kapittel, med bilete og kjelder.",
+      "lenkje": "/per-sivle/liv-og-virke/"
     },
-    "skrivebordet": {
-      "tittel": "Set deg ved pulten hans",
-      "tekst": "Klikk deg inn i liv, brev og gjenstandar."
-    },
-    "biblioteket": {
-      "tittel": "Les tekstane frå A til Å",
-      "tekst": "Dikt og forteljingar i original, med søk."
-    },
-    "video": {
+    {
+      "merke": "Familie og omgangskrets",
       "tittel": "",
-      "url": null
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/per-sivle/familie-og-omgangskrets/"
+    },
+    {
+      "merke": "Omtalar og minneord",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/per-sivle/omtalar/"
     }
-  },
+  ],
+  "forfattarskapKort": [
+    {
+      "merke": "Vossastubbar",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/dikt/"
+    },
+    {
+      "merke": "Noveller og forteljingar",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/dikt/"
+    },
+    {
+      "merke": "Nasjonale dikt",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/dikt/"
+    },
+    {
+      "merke": "Arbeidarromanen",
+      "tittel": "Streik",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/dikt/"
+    },
+    {
+      "merke": "Norrøne dikt",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/dikt/"
+    }
+  ],
   "skular": {
     "tittel": "UnderVis med Per Sivle",
     "tekst": "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.",

@@ -106,7 +106,12 @@ export const site = {
   meny,
   juridisk,
   /** Ekstra sider som ikkje står i menyen, men som andre lenkjer peikar til. */
-  andreSider: [{ label: 'Sivle-laget 25 år', en: 'Sivle-laget 25 years', href: '/jubileum/' }] as Lenkje[],
+  andreSider: [
+    { label: 'Sivle-laget 25 år', en: 'Sivle-laget 25 years', href: '/jubileum/' },
+    { label: 'Familie og omgangskrets', en: 'Family and circle', href: '/per-sivle/familie-og-omgangskrets/' },
+    { label: 'Dikta: topp 10', en: 'Poems: top 10', href: '/dikt/topp-10/' },
+    { label: 'Dikta: topp 20', en: 'Poems: top 20', href: '/dikt/topp-20/' },
+  ] as Lenkje[],
   bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
 };
 

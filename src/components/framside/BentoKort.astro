@@ -1,0 +1,26 @@
+---
+/**
+ * Kort i rutenettet på framsida (seksjonane oppdag og forfattarskap), redigert i Keystatic
+ * («Framsida og nyhende»). Heile kortet er klikkbart. Med tittel: «merke» er liten overskrift over;
+ * utan tittel: «merke» er sjølve overskrifta.
+ */
+interface Props {
+  merke?: string;
+  tittel?: string;
+  tekst?: string;
+  lenkje?: string;
+  /** Overskriftsnivå: 3 under ei h2 (standard), 2 rett under sidas h1 (seksjon oppdag). */
+  niva?: 2 | 3;
+}
+const { merke, tittel, tekst, lenkje, niva = 3 } = Astro.props;
+const H = niva === 2 ? 'h2' : 'h3';
+const overskrift = tittel || merke || '';
+---
+
+<article class="bento__kort">
+  {tittel && merke && <p class="eyebrow">{merke}</p>}
+  <H class={`bento__overskrift ${tittel ? '' : 'bento__overskrift--merke'}`.trim()}>
+    {lenkje ? <a href={lenkje} class="bento__stretch">{overskrift}</a> : overskrift}
+  </H>
+  {tekst && <p>{tekst}</p>}
+</article>

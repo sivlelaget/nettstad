@@ -77,27 +77,38 @@ export default config({
             vis: fields.checkbox({ label: 'Vis merket i introen om Per Sivle', defaultValue: false }),
             tekst: fields.text({ label: 'Tekst', defaultValue: '170 år sidan han vart fødd · 2027' }),
           },
-          { label: 'Merke i introen (seksjon per-sivle)' },
+          { label: 'Merke i introen (seksjon oppdag)' },
         ),
         manadensDikt: fields.relationship({
           label: 'Månadens dikt (fest)',
           description: 'Tomt: vel automatisk kvar månad blant tekstane «Med i utvalet til framsida».',
           collection: 'tekster',
         }),
-        oppdag: fields.object(
+        oppdagKort: fields.array(
+          fields.object({
+            merke: fields.text({ label: 'Overskrift med store bokstavar', description: 'Til dømes «Liv og virke».' }),
+            tittel: fields.text({ label: 'Tittel (valfri)' }),
+            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /per-sivle/liv-og-virke/' }),
+          }),
           {
-            livOgVirke: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Liv og virke' }),
-            skrivebordet: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Skrivebordet' }),
-            biblioteket: fields.object({ tittel: fields.text({ label: 'Tittel' }), tekst: fields.text({ label: 'Tekst' }) }, { label: 'Kort: Biblioteket' }),
-            video: fields.object(
-              {
-                tittel: fields.text({ label: 'Tittel', description: 'Kortet «Vekas video» vert berre vist når tittel og adresse er fylte ut.' }),
-                url: fields.url({ label: 'Adresse til videoen (opnar hos YouTube o.l.)' }),
-              },
-              { label: 'Kort: Vekas video' },
-            ),
+            label: 'Seksjon oppdag: korta til høgre for introen',
+            description: 'Vert viste i rekkjefølgja her. Tre kort passar best på éi rad.',
+            itemLabel: (props) => props.fields.merke.value || 'Kort',
           },
-          { label: 'Seksjon oppdag: tekstar på korta' },
+        ),
+        forfattarskapKort: fields.array(
+          fields.object({
+            merke: fields.text({ label: 'Overskrift med store bokstavar', description: 'Til dømes «Vossastubbar».' }),
+            tittel: fields.text({ label: 'Tittel (valfri)', description: 'Til dømes «Streik».' }),
+            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /dikt/' }),
+          }),
+          {
+            label: 'Seksjon forfattarskap: kategorikort',
+            description: 'Kort mellom Månadens dikt og Smakebit. Fem kort fyller rutenettet.',
+            itemLabel: (props) => props.fields.merke.value || 'Kort',
+          },
         ),
         skular: fields.object(
           {

@@ -1,0 +1,54 @@
+---
+/**
+ * Seksjon «oppdag»: Oppdag diktaren og nasjonalskalden (brukarens skisse, desember 2026).
+ * Rutenett: introkort til venstre (portrett, tittel, ingress, lenkjer), tre kort frå Keystatic
+ * («Framsida og nyhende» → oppdagKort) og søkekortet «Gjer di eiga oppdagingsreise» under dei.
+ * Tekstane i introkortet er frå stilguiden §7.2; lenkjene etter skissa.
+ */
+import { Image } from 'astro:assets';
+import Band from '../Band.astro';
+import BentoKort from './BentoKort.astro';
+import SearchForm from '../SearchForm.astro';
+import portrait from '../../assets/site/portrett-sivle.png';
+import { getHeim } from '../../lib/content';
+
+const heim = await getHeim();
+const pille = (heim as any).jubileumPille;
+const kort = ((heim as any).oppdagKort ?? []).filter((k: any) => k.merke || k.tittel);
+const lenkjer = [
+  { tekst: 'Utforsk hans liv og virke', href: '/per-sivle/liv-og-virke/' },
+  { tekst: 'Utforsk dikta – Topp 10', href: '/dikt/topp-10/' },
+  { tekst: 'Utforsk dikta – Topp 20', href: '/dikt/topp-20/' },
+  { tekst: 'Utforsk minnesmerka', href: '/minnesmerke/' },
+];
+---
+
+<Band labelledby="h-oppdag" namn="oppdag" class="oppdag">
+  <h2 id="h-oppdag" class="oppdag__tittel">Oppdag diktaren og nasjonalskalden</h2>
+  <div class="oppdag__rutenett">
+    <article class="oppdag__intro">
+      <Image class="intro__portrait" src={portrait} alt="Portrett av Per Sivle" width={128} height={128} format="webp" />
+      <p class="eyebrow">Diktar · forteljar · 1857–1904</p>
+      {pille?.vis && pille.tekst && <p class="pille">{pille.tekst}</p>}
+      <h1 id="h-sivle">Per Sivle</h1>
+      <p class="oppdag__lead">
+        Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare.
+      </p>
+      <ul class="oppdag__lenkjer">
+        {
+          lenkjer.map((l) => (
+            <li>
+              <a class="more" href={l.href}>{l.tekst}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+    {/* Sida si h1 er «Per Sivle» i introkortet, så korta og søket har h2. */}
+    {kort.map((k: any) => <BentoKort {...k} niva={2} />)}
+    <div class="bento__kort oppdag__sok">
+      <h2 id="h-oppdagingsreise">Gjer di eiga oppdagingsreise</h2>
+      <SearchForm inputId="q-hero" />
+    </div>
+  </div>
+</Band>
