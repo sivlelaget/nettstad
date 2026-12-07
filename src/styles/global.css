@@ -859,6 +859,14 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
+/* Rad med like kort (seksjon quiz) */
+.kort-rad {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  margin-top: var(--space-5);
+}
+
 /* oppdag: introkort, tre kort og søk (OppdagSivle.astro) */
 .oppdag__tittel {
   margin: 0 0 var(--space-5);

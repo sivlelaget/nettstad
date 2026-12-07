@@ -18,7 +18,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 5 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og fortellinger («Med i utvalet») | `framside/Forfattarskap.astro` |
 | 6 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 7 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
-| 8 | `quiz` | Sivle-quiz | (plasshaldar, innhald kjem seinare) | `index.astro` |
+| 8 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
 | 9 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
 | 10 | `tal` | (tal) | Framsida og nyhende (medlemstal); resten vert talt | `framside/Tal.astro` |
 | 11 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyhende, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |

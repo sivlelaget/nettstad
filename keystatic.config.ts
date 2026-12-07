@@ -110,6 +110,19 @@ export default config({
             itemLabel: (props) => props.fields.merke.value || 'Kort',
           },
         ),
+        quizKort: fields.array(
+          fields.object({
+            merke: fields.text({ label: 'Overskrift med store bokstavar' }),
+            tittel: fields.text({ label: 'Tittel (valfri)' }),
+            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /quiz/tidslinje-forfattarskap/' }),
+          }),
+          {
+            label: 'Seksjon quiz: kort',
+            description: 'Tre kort fyller éi rad.',
+            itemLabel: (props) => props.fields.merke.value || 'Kort',
+          },
+        ),
         skular: fields.object(
           {
             tittel: fields.text({ label: 'Overskrift' }),

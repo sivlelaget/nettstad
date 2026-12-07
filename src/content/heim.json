@@ -63,6 +63,26 @@
       "lenkje": "/dikt/"
     }
   ],
+  "quizKort": [
+    {
+      "merke": "Tidslinje – forfattarskap",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/quiz/tidslinje-forfattarskap/"
+    },
+    {
+      "merke": "Tidslinje – liv og virke",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/quiz/tidslinje-liv-og-virke/"
+    },
+    {
+      "merke": "Utgjeving vs. tekstar",
+      "tittel": "",
+      "tekst": "EKSEMPELTEKST.",
+      "lenkje": "/quiz/utgjeving-og-tekstar/"
+    }
+  ],
   "skular": {
     "tittel": "UnderVis med Per Sivle",
     "tekst": "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.",
