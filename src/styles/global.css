@@ -780,6 +780,15 @@ main:has(> .band:last-child) {
   line-height: 1.3;
   color: var(--color-accent);
 }
+/* «|» i sitatet: linjebrot berre på smale skjermar */
+.berre-mobil {
+  display: none;
+}
+@media (max-width: 36rem) {
+  .berre-mobil {
+    display: inline;
+  }
+}
 .vekas-sitat figcaption {
   color: var(--color-text-muted);
 }
