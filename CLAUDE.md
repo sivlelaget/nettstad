@@ -28,7 +28,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
 | `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), bunntekst |
-| `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny, nyhetskortet og toppmenyen som skjuler seg ved rulling |
+| `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny, sidefanen og toppmenyen som skjuler seg ved rulling |
 | `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
 | `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
 | `src/pages/[...side].astro` | Midlertidig side (EKSEMPELTEKST) for menylenker som ikke har egen side ennå |
@@ -92,8 +92,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   stilguiden, før det tas i bruk på andre sider.
 - Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
-  «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), og «Sitat»
-  er flyttet dit fra «Per Sivle». Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
+  «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
+  er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til sidefanen på heroen. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
@@ -105,9 +105,12 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
 - Språkvalget er to små flagg mellom søkefeltet og modusknappen (`LangSwitch.astro`). Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
-- Nyheitslinja fra stilguiden §6.1 er erstattet av fanen «Nytt frå laget» øverst til venstre på heroen,
-  som åpner et glasskort (`NyhendeKort.astro`, `<details>`). Innhold: nyeste artikkel, neste arrangement
-  og faste punkt fra singletonen «Framsida og nyhende». Bunnteksten henter kontaktopplysninger fra «Innstillingar».
+- Nyheitslinja fra stilguiden §6.1 er erstattet av en sidefane øverst til venstre på heroen (`SideFane.astro`,
+  `<details>`): lukket er den bare en pil; åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,
+  neste arrangement og faste punkt fra singletonen «Framsida og nyhende») og «Aktuelt» (lenkene i menygruppen
+  `aktuelt`). Hvert valg ekspanderes med pil ned. Gruppen `aktuelt` har `iToppmeny: false`: den vises ikke i
+  toppmenyen på store skjermer, men i hamburgermenyen, bunnteksten og sidekartet. Bunnteksten henter
+  kontaktopplysninger fra «Innstillingar».
 - Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.

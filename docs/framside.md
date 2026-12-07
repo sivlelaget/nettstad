@@ -8,7 +8,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
-| 1 | `hero` | (biletet, med fana «Nytt frå laget») | Herobilete; nyhende: Framsida og nyhende, Artikler, Arrangement | `Hero.astro`, `framside/NyhendeKort.astro` |
+| 1 | `hero` | (biletet, med sidefana: «Nytt frå laget» og «Aktuelt») | Herobilete; nyhende: Framsida og nyhende, Artikler, Arrangement; Aktuelt-lenkjer: `site.config.ts` | `Hero.astro`, `framside/SideFane.astro` |
 | 2 | `per-sivle` | Per Sivle | Framsida og nyhende (merke «170 år», fest Månadens dikt) | `index.astro` |
 | 3 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 4 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |

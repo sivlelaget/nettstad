@@ -14,6 +14,8 @@ export type Menygruppe = {
   en?: string;
   /** Direkte lenkje i toppmenyen (utan nedtrekk), til dømes «For skular». */
   href?: string;
+  /** false: ikkje i toppmenyen på store skjermar (men i hamburgarmenyen, bunnteksten og sidekartet). */
+  iToppmeny?: boolean;
   lenkjer: Lenkje[];
 };
 
@@ -53,6 +55,8 @@ const meny: Menygruppe[] = [
   },
   {
     id: 'aktuelt',
+    // Ligg i sidefana på heroen i staden for i toppmenyen (SideFane.astro).
+    iToppmeny: false,
     label: 'Aktuelt', en: 'News',
     lenkjer: [
       { label: 'Nyheiter og artiklar', en: 'News and articles', href: '/artikler/' },

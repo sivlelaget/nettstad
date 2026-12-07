@@ -17,7 +17,7 @@ const aktiv = aktivGruppe(here.replace(/^\/en(?=\/)/, ''));
 <nav class="nav" aria-label={t(locale, 'nav.main')}>
   <ul class="nav__list">
     {
-      site.meny.map((g) => {
+      site.meny.filter((g) => g.iToppmeny !== false).map((g) => {
         const top = lenkjePaa({ label: g.label, en: g.en, href: g.href ?? '' }, locale);
         return g.href ? (
           <li>
