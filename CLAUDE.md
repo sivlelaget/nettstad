@@ -146,7 +146,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
-  skygge (`--hero-vers-farge`, `--hero-vers-skugge`). Linjeskift fra editoren bevares. Teksten er bevisst
+  skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto.
 
 ## Sikkerhet

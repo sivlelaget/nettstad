@@ -650,7 +650,18 @@ main {
   padding: var(--space-7) var(--gutter);
   pointer-events: none;
 }
+.hero__vers-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(64rem, 100%);
+  height: min(26rem, 80%);
+  transform: translate(-50%, -50%);
+  background: var(--hero-vers-flate);
+}
 .hero__vers {
+  position: relative;
   margin: 0;
   max-width: 22ch;
   font-family: 'Parisienne', cursive;
@@ -659,7 +670,7 @@ main {
   line-height: 1.15;
   text-align: center;
   color: var(--hero-vers-farge);
-  -webkit-text-stroke: 0.025em var(--hero-vers-farge);
+  -webkit-text-stroke: 0.03em var(--hero-vers-farge);
   paint-order: stroke fill;
   text-shadow: var(--hero-vers-skugge);
 }
