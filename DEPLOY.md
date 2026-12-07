@@ -36,11 +36,12 @@ Koden ligger allerede i `fgaltung/testsiteai` på GitHub. Ingenting å gjøre he
    Mangler variabelen, stopper bygget med en feilmelding i stedet for å publisere en admin som ikke virker.
 4. Deployer. Åpne `<ditt-navn>.netlify.app` og deretter `/keystatic`.
 
-### 4. Planlagd bygging (den 1. kvar månad og kvar måndag)
+### 4. Planlagd bygging (kvar natt)
 
 Framsida viser biletet som er valt for månaden i Keystatic (Herobilete). Sidan nettstaden er statisk,
-må han byggjast på nytt når månaden skiftar. Det gjer GitHub Action-en «Planlagd bygging», som òg køyrer
-kvar måndag for Vekas sitat og Smakebit (sjå `docs/framside.md`).
+må han byggjast på nytt når dato, veke eller månad skiftar. Det gjer GitHub Action-en «Planlagd bygging»,
+som køyrer kvar natt kl. 00.15 (vinter) / 01.15 (sommar): herobilete, Vekas sitat, Smakebit, Månadens dikt,
+aktivitetskalenderen og planlagde artiklar (sjå `docs/framside.md`).
 
 1. Netlify: **Site configuration → Build & deploy → Build hooks → Add build hook**.
    Namn: `Planlagd bygging`, grein: `main`. Kopier adressa.

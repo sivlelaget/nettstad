@@ -295,12 +295,78 @@ export async function getStader() {
   return { tal: alle.length, framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry })) };
 }
 
+// Arrangement: årlege arrangement vert gjentekne på same dato (29. februar vert 28. februar i vanlege år).
+export type Forekomst = {
+  slug: string;
+  id: string;
+  tittel: string;
+  dato: string;
+  sluttDato: string | null;
+  klokkeslett: string;
+  stad: string;
+  ingress: string;
+  bilete: string | null;
+  alt: string;
+  arleg: boolean;
+};
+
+const erSkotaar = (aar: number) => (aar % 4 === 0 && aar % 100 !== 0) || aar % 400 === 0;
+function flyttTilAar(dato: string, aar: number): string {
+  let md = dato.slice(5);
+  if (md === '02-29' && !erSkotaar(aar)) md = '02-28';
+  return `${aar}-${md}`;
+}
+function dagarMellom(a: string, b: string) {
+  return Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+}
+function leggTilDagar(dato: string, n: number) {
+  const d = new Date(`${dato}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Alle forekomstar mellom fra og til (begge med), sorterte etter dato. */
+export async function getForekomstar(fra: string, til: string): Promise<Forekomst[]> {
+  const alle = await reader.collections.arrangement.all();
+  const ut: Forekomst[] = [];
+  for (const { slug, entry: e } of alle) {
+    const lengd = e.slutt && e.slutt > e.start ? dagarMellom(e.start, e.slutt) : 0;
+    const arleg = e.gjentak === 'arleg';
+    const forsteAar = Number(e.start.slice(0, 4));
+    const aar = arleg
+      ? Array.from({ length: Number(til.slice(0, 4)) - forsteAar + 1 }, (_, i) => forsteAar + i).filter(
+          (y) => !e.gjentakTil || y <= e.gjentakTil,
+        )
+      : [forsteAar];
+    for (const y of aar) {
+      const dato = arleg ? flyttTilAar(e.start, y) : e.start;
+      const sluttDato = lengd ? leggTilDagar(dato, lengd) : null;
+      if ((sluttDato ?? dato) < fra || dato > til) continue;
+      ut.push({
+        slug,
+        id: `${slug}-${dato}`,
+        tittel: e.tittel,
+        dato,
+        sluttDato,
+        klokkeslett: e.klokkeslett ?? '',
+        stad: e.stad ?? '',
+        ingress: e.ingress ?? '',
+        bilete: e.bilete ?? null,
+        alt: e.alt ?? '',
+        arleg,
+      });
+    }
+  }
+  return ut.sort((a, b) => a.dato.localeCompare(b.dato) || a.tittel.localeCompare(b.tittel, 'nb'));
+}
+
+/** Komande arrangement (inkludert pågåande) dei neste 12 månadene, og forekomstar siste 12 månader. */
 export async function getArrangement() {
   const idag = idagOslo();
-  const alle = (await reader.collections.arrangement.all())
-    .map(({ slug, entry }) => ({ slug, ...entry }))
-    .sort((a, b) => a.start.localeCompare(b.start));
-  return { alle, komande: alle.filter((a) => a.start >= idag) };
+  const omEitAar = `${Number(idag.slice(0, 4)) + 1}${idag.slice(4)}`;
+  const eittAarSidan = `${Number(idag.slice(0, 4)) - 1}${idag.slice(4)}`;
+  const [komande, siste] = await Promise.all([getForekomstar(idag, omEitAar), getForekomstar(eittAarSidan, idag)]);
+  return { komande, siste: siste.filter((f) => f.dato <= idag) };
 }
 
 export async function getOpplegg() {
@@ -324,7 +390,7 @@ export async function getTal() {
     getArrangement(),
     reader.singletons.heim.read(),
   ]);
-  const siste = [...artiklar.map((a) => a.publishedAt), ...arr.alle.map((a) => a.start)].filter(
+  const siste = [...artiklar.map((a) => a.publishedAt), ...arr.siste.map((a) => a.dato)].filter(
     (d): d is string => Boolean(d) && d! >= eittAarSidan && d! <= idag,
   ).length;
   return { medlemer: heim?.medlemstal ?? null, tekstar: tekstar.length, stader: stader.length, siste };

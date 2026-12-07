@@ -379,10 +379,27 @@ export default config({
       slugField: 'tittel',
       path: 'src/content/arrangement/*',
       format: { data: 'json' },
-      columns: ['tittel', 'start'],
+      columns: ['tittel', 'start', 'gjentak'],
       schema: {
         tittel: fields.slug({ name: { label: 'Tittel' } }),
-        start: fields.date({ label: 'Dato', validation: { isRequired: true } }),
+        start: fields.date({
+          label: 'Dato',
+          description: 'For årlege arrangement: datoen første gong. Kalenderen reknar ut dei neste åra.',
+          validation: { isRequired: true },
+        }),
+        slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for arrangement over fleire dagar.' }),
+        gjentak: fields.select({
+          label: 'Gjentaking',
+          options: [
+            { label: 'Ingen (éin gong)', value: 'ingen' },
+            { label: 'Kvart år på same dato', value: 'arleg' },
+          ],
+          defaultValue: 'ingen',
+        }),
+        gjentakTil: fields.integer({
+          label: 'Gjenta til og med år (valfritt)',
+          description: 'Tomt: held fram kvart år.',
+        }),
         klokkeslett: fields.text({ label: 'Klokkeslett', description: 'Til dømes «19.00».' }),
         stad: fields.text({ label: 'Stad' }),
         ingress: fields.text({ label: 'Kort tekst', multiline: true }),

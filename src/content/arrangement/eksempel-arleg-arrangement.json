@@ -1,0 +1,12 @@
+{
+  "tittel": "Eksempel: årleg arrangement",
+  "start": "2024-04-26",
+  "slutt": "2024-04-27",
+  "gjentak": "arleg",
+  "gjentakTil": null,
+  "klokkeslett": "12.00",
+  "stad": "EKSEMPELSTAD",
+  "ingress": "EKSEMPELTEKST. Arrangement som går att kvart år på same dato.",
+  "bilete": null,
+  "alt": ""
+}

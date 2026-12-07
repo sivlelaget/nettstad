@@ -17,6 +17,7 @@ export async function getStaticPaths() {
     '/sok/',
     '/sidekart/',
     '/informasjonskapslar/',
+    '/aktuelt/kalender/',
     ...sider.map((s) => `/${s.slug}/`),
   ]);
   return alleLenkjer()

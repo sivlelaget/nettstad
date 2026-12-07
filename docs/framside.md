@@ -15,9 +15,10 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 5 | `oppdag` | Oppdag Per Sivle | Framsida og nyheitslinja (korta), Dikt og fortellinger («Med i utvalet») | `framside/Oppdag.astro` |
 | 6 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 7 | `skular` | UnderVis med Per Sivle | Framsida og nyheitslinja, Undervisningsopplegg | `framside/Skular.astro` |
-| 8 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
-| 9 | `tal` | (tal) | Framsida og nyheitslinja (medlemstal); resten vert talt | `framside/Tal.astro` |
-| 10 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyheitslinja, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |
+| 8 | `quiz` | Sivle-quiz | (plasshaldar, innhald kjem seinare) | `index.astro` |
+| 9 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
+| 10 | `tal` | (tal) | Framsida og nyheitslinja (medlemstal); resten vert talt | `framside/Tal.astro` |
+| 11 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyheitslinja, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |
 
 ## Kva som skiftar av seg sjølv
 
@@ -29,7 +30,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
 | Neste i kalenderen, tal | Ved kvar bygging | Ut frå dagens dato |
 
-Ny bygging skjer når redaktørar lagrar, og automatisk kvar måndag og den 1. i månaden
+Ny bygging skjer når redaktørar lagrar, og automatisk kvar natt
 (GitHub Action «Planlagd bygging», sjå `DEPLOY.md`).
 
 ## Bakgrunn

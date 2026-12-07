@@ -10,7 +10,7 @@ const { komande } = await getArrangement();
 const [neste] = komande;
 const innlegg = [
   artikkel && { type: 'Artikkel', dato: artikkel.publishedAt, tittel: artikkel.title, href: `/artikler/${artikkel.slug}/`, img: coverImage(artikkel.cover), alt: artikkel.coverAlt ?? '' },
-  neste && { type: 'Arrangement', dato: neste.start, tittel: neste.tittel, href: '/aktuelt/kalender/', img: seksjonsbilete(neste.bilete), alt: neste.alt ?? '' },
+  neste && { type: 'Arrangement', dato: neste.dato, tittel: neste.tittel, href: `/aktuelt/kalender/#${neste.id}`, img: seksjonsbilete(neste.bilete), alt: neste.alt ?? '' },
 ].filter(Boolean) as { type: string; dato: string; tittel: string; href: string; img?: any; alt: string }[];
 const kalender = komande.slice(0, 3);
 ---
@@ -47,11 +47,11 @@ const kalender = komande.slice(0, 3);
           <ol>
             {kalender.map((a) => (
               <li>
-                <span class="kalender__dag" aria-hidden="true">{a.start.slice(8, 10)}</span>
+                <span class="kalender__dag" aria-hidden="true">{a.dato.slice(8, 10)}</span>
                 <span>
-                  <span class="kalender__tittel">{a.tittel}</span>
+                  <a class="kalender__tittel" href={`/aktuelt/kalender/#${a.id}`}>{a.tittel}</a>
                   <span class="meta">
-                    {formatDate(a.start)}
+                    {formatDate(a.dato)}
                     {a.stad && ` · ${a.stad}`}
                     {a.klokkeslett && ` · ${a.klokkeslett}`}
                   </span>
