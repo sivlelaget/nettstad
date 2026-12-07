@@ -7,13 +7,13 @@
  * - Blokkert lagring (privat modus o.l.) betyr bare «ikke husket», aldri en ødelagt side.
  */
 
-export type Palette = 'klassisk' | 'natur' | 'poetisk';
+export type Palette = 'klassisk' | 'natur' | 'poetisk' | 'poetisk2';
 export type Mode = 'light' | 'dark';
 type Stored = { palette?: Palette; mode?: Mode; savedAt: string };
 
 const KEY = 'sivle-tema';
 const MAX_AGE = 365 * 864e5;
-const PALETTES: Palette[] = ['klassisk', 'natur', 'poetisk'];
+const PALETTES: Palette[] = ['klassisk', 'natur', 'poetisk', 'poetisk2'];
 const root = document.documentElement;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 

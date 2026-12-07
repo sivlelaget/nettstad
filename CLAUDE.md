@@ -78,9 +78,13 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Design
 
-- Tokens i `src/styles/tokens.css`, kopiert ordrett fra stilguiden §2.3. Endre dem der, ikke i komponenter.
-- Tre fargetema (Klassisk, Natur, Poetisk), hver i lys og mørk: `data-palette` og `data-mode` på `<html>`.
-  Alt nytt må testes i alle seks kombinasjoner (axe, WCAG 2.1 AA).
+- Tokens i `src/styles/tokens.css`, kopiert fra stilguiden §2.3. Endre dem der, ikke i komponenter.
+- Fire fargetema (Klassisk, Natur, Poetisk, Poetisk 2), hver i lys og mørk: `data-palette`
+  (`klassisk`/`natur`/`poetisk`/`poetisk2`) og `data-mode` på `<html>`. Alt nytt må testes i alle åtte
+  kombinasjoner (axe, WCAG 2.1 AA). Avvik fra stilguiden: Natur har egne farger (skoggrønn og fjordblå,
+  ingen rød), og Poetisk 2 har lys modus etter brukerens palett og samme mørke modus som Poetisk.
+  Nytt tema: tokens i `tokens.css`, id i `theme.ts` (`PALETTES`), `ThemeSwitcher.astro`, skriptet i
+  `Base.astro`, `stilguide.astro` og navn i `src/i18n/ui.ts`. Kontroller kontrast før det legges inn.
 - Skrifter: Playfair Display (overskrifter, dikt) og Source Sans 3 (brødtekst), selvhostet via Fontsource.
   Ingen skrifter fra CDN.
 - Avstander bare via `--space-1` … `--space-9`, skriftstørrelser bare via `--fs-*`. Ingen nye faste

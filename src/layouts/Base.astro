@@ -65,7 +65,7 @@ const bli = lenkjePaa(site.bliMedlem, locale);
           }
         } catch (e) { t = null; }
         var p = t && t.palette, m = t && t.mode;
-        d.dataset.palette = (p === 'natur' || p === 'poetisk') ? p : 'klassisk';
+        d.dataset.palette = (p === 'natur' || p === 'poetisk' || p === 'poetisk2') ? p : 'klassisk';
         d.dataset.mode = (m === 'dark' || m === 'light') ? m
           : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       })();
