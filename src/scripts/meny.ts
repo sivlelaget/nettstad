@@ -50,3 +50,35 @@ dialog?.addEventListener('click', (e) => {
 matchMedia('(min-width: 72rem)').addEventListener('change', (m) => {
   if (m.matches && dialog?.open) dialog.close();
 });
+
+// Toppmenyen gøymer seg når ein rullar nedover, og kjem att når ein rullar oppover.
+// Vert verande synleg når noko i menyen er ope eller har fokus.
+const header = document.querySelector<HTMLElement>('.site-header');
+if (header) {
+  let sist = window.scrollY;
+  let ventar = false;
+  const opeMeny = () =>
+    dropdowns.some((d) => d.open && header.contains(d)) ||
+    dialog?.open ||
+    header.contains(document.activeElement) ||
+    !document.getElementById('theme-pop')?.hidden;
+  const oppdater = () => {
+    ventar = false;
+    const y = window.scrollY;
+    const skilnad = y - sist;
+    if (y <= header.offsetHeight || skilnad < -4 || opeMeny()) header.classList.remove('site-header--skjult');
+    else if (skilnad > 4) header.classList.add('site-header--skjult');
+    if (Math.abs(skilnad) > 4) sist = y;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ventar) {
+        ventar = true;
+        requestAnimationFrame(oppdater);
+      }
+    },
+    { passive: true },
+  );
+  header.addEventListener('focusin', () => header.classList.remove('site-header--skjult'));
+}

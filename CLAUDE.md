@@ -27,8 +27,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
-| `src/components/sideskall/` | Nyheitslinje, hovedmeny med nedtrekk, hamburgermeny, bunntekst |
-| `src/scripts/meny.ts` | JavaScript for nedtrekk og hamburgermeny |
+| `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), bunntekst |
+| `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny, nyhetskortet og toppmenyen som skjuler seg ved rulling |
 | `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
 | `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
 | `src/pages/[...side].astro` | Midlertidig side (EKSEMPELTEKST) for menylenker som ikke har egen side ennå |
@@ -99,8 +99,13 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Arrangement». Årlige arrangement
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
-- Nyheitslinja og bunnteksten henter faste punkt og kontaktopplysninger fra Keystatic
-  (singletons «Framsida og nyheitslinja» og «Innstillingar»).
+- Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
+  nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
+- Språkvalget er to små flagg mellom søkefeltet og modusknappen (`LangSwitch.astro`). Flaggfargene er
+  tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
+- Nyheitslinja fra stilguiden §6.1 er erstattet av fanen «Nytt frå laget» øverst til venstre på heroen,
+  som åpner et glasskort (`NyhendeKort.astro`, `<details>`). Innhold: nyeste artikkel, neste arrangement
+  og faste punkt fra singletonen «Framsida og nyhende». Bunnteksten henter kontaktopplysninger fra «Innstillingar».
 - Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.

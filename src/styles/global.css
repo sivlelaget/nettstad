@@ -141,15 +141,23 @@ main {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
+  /* Glas: gjennomsiktig bakgrunn med uskarpheit og skugge. */
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  box-shadow: var(--shadow-header);
+  transition: transform var(--dur) var(--ease);
+}
+/* Gøymd når ein rullar nedover (src/scripts/meny.ts); kjem att ved rulling oppover. */
+.site-header--skjult {
+  transform: translateY(calc(-100% - var(--space-4)));
 }
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-2) var(--space-4);
   min-height: var(--header-h);
   padding-block: var(--space-2);
 }
@@ -207,7 +215,7 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-1) var(--space-3);
+  gap: var(--space-1) var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1512,79 +1520,115 @@ mark {
   padding: 0 0.1em;
 }
 
-/* ---------- Nyheitslinja (NewsBar.astro, stilguiden §6.1) ---------- */
-.newsbar {
-  background: var(--color-surface-alt);
-  font-size: var(--fs-micro);
+/* ---------- Nyhende på heroen (NyhendeKort.astro) ---------- */
+.nyhende {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-5);
+  left: 0;
+  max-width: calc(100% - var(--gutter));
 }
-.newsbar__inner {
-  display: flex;
+.nyhende__fane {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-4);
-  min-height: var(--newsbar-h);
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: thin;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--gutter);
+  list-style: none;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-border);
+  border-left: 0;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  box-shadow: var(--shadow-card);
 }
-.newsbar__eyebrow {
-  margin: 0;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.nyhende__fane::-webkit-details-marker {
+  display: none;
 }
-.newsbar__list {
-  display: flex;
-  gap: var(--space-4);
+.nyhende__fane svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.nyhende[open] .nyhende__fane svg {
+  transform: rotate(90deg);
+}
+.nyhende__kort {
+  width: min(24rem, calc(100vw - 2 * var(--gutter)));
+  margin: var(--space-2) 0 0 var(--gutter);
+  padding: var(--space-4) var(--space-5);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-header);
+}
+.nyhende__kort ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.newsbar__list li + li::before {
-  content: '·';
-  margin-right: var(--space-4);
+.nyhende__kort li {
+  padding-block: var(--space-3);
+}
+.nyhende__kort li + li {
+  border-top: 1px solid var(--color-border);
+}
+.nyhende__meta {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-text-muted);
 }
-.newsbar a {
+.nyhende__kort a {
   color: var(--color-text);
+  font-weight: 600;
   text-decoration: none;
 }
-.newsbar a::after {
+.nyhende__kort a::after {
   content: ' →';
 }
-.newsbar a:hover {
-  color: var(--color-link);
+.nyhende__kort a:hover {
+  text-decoration: underline;
 }
 
-/* Språkval «Nynorsk | English» (LangSwitch.astro) */
-.lang-switch {
+/* ---------- Språkval som flagg (LangSwitch.astro) ---------- */
+.flagg {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  white-space: nowrap;
+  gap: var(--space-1);
 }
-.lang-switch a {
-  color: inherit;
-  text-decoration: none;
+.flagg__item {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  opacity: 0.7;
 }
-.lang-switch a:hover {
-  text-decoration: underline;
+.flagg__item:hover {
+  opacity: 1;
+  background: var(--color-surface-alt);
 }
-.lang-switch__active {
-  color: var(--color-accent);
-  font-weight: 600;
+.flagg__item svg {
+  display: block;
+  width: 1.35rem;
+  height: 0.95rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--color-border);
 }
-.newsbar__lang {
-  margin-left: auto;
-  padding-left: var(--space-4);
-}
-.newsbar .lang-switch a::after {
-  content: none;
-}
-.site-footer .lang-switch__active {
-  color: var(--color-footer-text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.flagg__item--aktiv {
+  opacity: 1;
+  box-shadow: inset 0 -2px var(--color-accent);
+  border-radius: 0;
 }
 
 /* ---------- Bunntekst: alltid mørk (stilguiden §6.4) ---------- */
@@ -1723,7 +1767,10 @@ mark {
 /* Utan JavaScript under 1100px: menyen på eiga linje, nedtrekka som vanlege <details> */
 @media (min-width: 72rem) {
   .header-search input[type='search'] {
-    width: 7rem;
+    width: 5.5rem;
+  }
+  :root {
+    --logo-height: 1.75rem;
   }
 }
 @media (max-width: 71.99rem) {
@@ -1745,6 +1792,19 @@ mark {
   .list li > :last-child {
     grid-column: 2;
   }
+  :root {
+    --logo-height: 1.4rem;
+  }
+  .flagg__item {
+    width: 1.75rem;
+  }
+}
+
+/* Toppmenyen på smale skjermar: logo og knappar på første linje, søkefeltet under. */
+@media (max-width: 51.99rem) {
+  .site-header .wrap {
+    column-gap: var(--space-1);
+  }
   .header-search {
     order: 4;
     flex-basis: 100%;
@@ -1758,14 +1818,12 @@ mark {
   }
   .theme-menu,
   #mode-btn,
-  .menu-btn {
+  .menu-btn,
+  .flagg {
     order: 2;
   }
-  .brand {
+  .brand-wrap {
     margin-right: auto;
-  }
-  :root {
-    --logo-height: 1.6rem;
   }
 }
 

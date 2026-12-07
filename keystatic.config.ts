@@ -52,7 +52,7 @@ export default config({
 
   singletons: {
     heim: singleton({
-      label: 'Framsida og nyheitslinja',
+      label: 'Framsida og nyhende',
       path: 'src/content/heim',
       format: { data: 'json' },
       schema: {
@@ -62,8 +62,8 @@ export default config({
             lenkje: fields.text({ label: 'Lenkje (valfri)', description: 'Til dømes /jubileum/ eller https://…' }),
           }),
           {
-            label: 'Faste punkt i nyheitslinja',
-            description: 'Nyaste artikkel vert lagd til automatisk først. Hald lista kort.',
+            label: 'Faste punkt i nyhendekortet (fana «Nytt frå laget» på heroen)',
+            description: 'Nyaste artikkel og neste arrangement vert lagde til automatisk først. Hald lista kort.',
             itemLabel: (props) => props.fields.tekst.value || 'Punkt',
           },
         ),

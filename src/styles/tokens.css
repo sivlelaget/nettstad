@@ -155,3 +155,13 @@
     --hero-veil: 40%;
   }
 }
+
+/* Flagg i språkvalet (fargar etter dei offisielle flagga) og skugge under toppmenyen. */
+:root {
+  --flag-no-red: #BA0C2F; --flag-no-blue: #00205B; --flag-white: #FFFFFF;
+  --flag-uk-blue: #012169; --flag-uk-red: #C8102E;
+  --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
+}
+[data-mode="dark"] {
+  --shadow-header: 0 6px 24px rgba(0, 0, 0, .45);
+}
