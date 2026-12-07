@@ -54,8 +54,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 3. **Datoer er faste verdier** (`publishedAt`, `forstUtgittAr`, `ar`). Aldri fra filsystem, Git eller dagens dato.
    Ukjent dato er tomt felt, ikke en gjetning. Unntak: valg av herobilde etter måned ved bygging
    (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid. Det samme
-   gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon og tal (`idagOslo()`):
-   Vekas sitat, Månadens dikt, Smakebit, «Neste i kalenderen» og «siste 12 månader», og kalenderens
+   gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon (`idagOslo()`):
+   Vekas sitat, Månadens dikt, Smakebit og «Neste i kalenderen», og kalenderens
    utregning av årlige arrangement (`getForekomstar`). Planlagt publisering (`publiserFraa` på artikler)
    sammenlignes også med dagens dato i norsk tid.
 4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
@@ -121,7 +121,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.
 - Kort i rutenettene på framsida lages med `framside/BentoKort.astro` (merke, tittel, tekst, lenke), redigert
-  som lister i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`). I seksjonen `oppdag` er sidens h1
+  som lister i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`, `omLagetKort`). I seksjonen `oppdag` er sidens h1
   «Per Sivle» i introkortet, så kortene der har h2 (`niva={2}`).
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.

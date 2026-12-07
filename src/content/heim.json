@@ -88,15 +88,53 @@
     "tekst": "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.",
     "knapp": "Til undervisningsopplegga"
   },
-  "medlemstal": null,
+  "formaal": "EKSEMPELTEKST. Her skal formålsparagrafen frå vedtektene til Sivle-laget stå.",
+  "omLagetKort": [
+    {
+      "merke": "Vedtekter",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/sivle-laget/vedtekter/"
+    },
+    {
+      "merke": "Historia",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/sivle-laget/historia/"
+    },
+    {
+      "merke": "Arbeidsprogram",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/sivle-laget/arbeidsprogram/"
+    },
+    {
+      "merke": "Medlemsfordelar",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/sivle-laget/medlemsfordelar/"
+    },
+    {
+      "merke": "Presentasjonar",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/sivle-laget/presentasjonar/"
+    },
+    {
+      "merke": "Gje gåve",
+      "tittel": "",
+      "tekst": "",
+      "lenkje": "/stott-oss/"
+    }
+  ],
   "bliMedlem": {
     "tittel": "Bli medlem i Sivle-laget",
     "tekst": "Ver med og ta vare på arven etter Per Sivle. Medlemer får Gamla-Marta og invitasjon til arrangement.",
     "knapp": "Meld deg inn"
   },
   "nyheitsbrev": {
-    "tittel": "Få nyheitsbrevet",
-    "tekst": "Månadens dikt, nye artiklar og arrangement, rett i innboksen. Ingen spam.",
-    "knapp": "Meld på"
+    "tittel": "Følg med på laget",
+    "tekst": "Vil du følgje med utan å melde deg inn? Få e-post om arrangement og nytt frå laget, og nyheitsbrevet når det kjem ut.",
+    "knapp": "Abonner på nyheiter"
   }
 }

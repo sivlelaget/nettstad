@@ -392,23 +392,6 @@ export async function getOpplegg() {
 
 export const TRINN: Record<string, string> = { '1-4': '1.–4. trinn', '5-7': '5.–7. trinn', '8-10': '8.–10. trinn', vgs: 'Vidaregåande' };
 
-/** Tal til seksjonen «tal». Artiklar og arrangement siste 12 månader frå byggjedatoen. */
-export async function getTal() {
-  const idag = idagOslo();
-  const eittAarSidan = `${Number(idag.slice(0, 4)) - 1}${idag.slice(4)}`;
-  const [tekstar, stader, artiklar, arr, heim] = await Promise.all([
-    reader.collections.tekster.list(),
-    reader.collections.minnesmerke.list(),
-    getArtikler(),
-    getArrangement(),
-    reader.singletons.heim.read(),
-  ]);
-  const siste = [...artiklar.map((a) => a.publishedAt), ...arr.siste.map((a) => a.dato)].filter(
-    (d): d is string => Boolean(d) && d! >= eittAarSidan && d! <= idag,
-  ).length;
-  return { medlemer: heim?.medlemstal ?? null, tekstar: tekstar.length, stader: stader.length, siste };
-}
-
 export async function getSider() {
   const all = await reader.collections.sider.all();
   return all.map(({ slug, entry }) => ({ slug, ...entry }));

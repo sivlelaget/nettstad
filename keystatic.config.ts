@@ -131,10 +131,24 @@ export default config({
           },
           { label: 'Seksjon skular' },
         ),
-        medlemstal: fields.integer({
-          label: 'Tal på medlemer (seksjon tal)',
-          description: 'Tomt: talet vert ikkje vist.',
+        formaal: fields.text({
+          label: 'Seksjon om-laget: formålsparagrafen',
+          description: 'Vert vist i kortet «Formål» til venstre. Tom linje gir nytt avsnitt.',
+          multiline: true,
         }),
+        omLagetKort: fields.array(
+          fields.object({
+            merke: fields.text({ label: 'Overskrift med store bokstavar' }),
+            tittel: fields.text({ label: 'Tittel (valfri)' }),
+            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /sivle-laget/vedtekter/' }),
+          }),
+          {
+            label: 'Seksjon om-laget: kort',
+            description: 'Seks kort fyller to rader til høgre for «Formål».',
+            itemLabel: (props) => props.fields.merke.value || 'Kort',
+          },
+        ),
         bliMedlem: fields.object(
           {
             tittel: fields.text({ label: 'Overskrift' }),
@@ -150,8 +164,8 @@ export default config({
             knapp: fields.text({ label: 'Tekst på knappen' }),
           },
           {
-            label: 'Seksjon bli-medlem: kortet «Få nyheitsbrevet»',
-            description: 'Kortet vert vist når adressa til påmeldinga er sett i Innstillingar.',
+            label: 'Seksjon bli-medlem: kortet for nyheiter',
+            description: 'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
           },
         ),
       },
@@ -166,7 +180,7 @@ export default config({
         ansvarlegRedaktor: fields.text({ label: 'Ansvarleg redaktør', description: 'Vert vist nedst i bunnteksten.' }),
         nyheitsbrevUrl: fields.url({
           label: 'Påmelding til nyheitsbrev (ekstern adresse)',
-          description: 'Knappen «Nyheitsbrev» vert berre vist når adressa er fylt ut.',
+          description: 'Til dømes eit påmeldingsskjema hos Brevo. Knappen i bunnteksten vert berre vist når adressa er fylt ut.',
         }),
         innmeldingUrl: fields.url({
           label: 'Innmelding (ekstern adresse, til dømes Zubarus)',

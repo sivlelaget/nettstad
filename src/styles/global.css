@@ -940,7 +940,8 @@ main:has(> .band:last-child) {
   .bento {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .bento__kort--dikt {
+  .bento__kort--dikt,
+  .bento__kort--hoeg {
     grid-row: span 2;
   }
 }
@@ -1014,7 +1015,8 @@ main:has(> .band:last-child) {
   font-style: italic;
   line-height: 1.7;
 }
-.bento__kort--dikt {
+.bento__kort--dikt,
+.bento__kort--hoeg {
   background: var(--color-feature);
   border-color: transparent;
   color: var(--color-on-feature);
@@ -1022,8 +1024,15 @@ main:has(> .band:last-child) {
 .bento__kort--dikt h3 a,
 .bento__kort--dikt p,
 .bento__kort--dikt .eyebrow,
-.bento__kort--dikt .more {
+.bento__kort--dikt .more,
+.bento__kort--hoeg p,
+.bento__kort--hoeg .bento__overskrift {
   color: var(--color-on-feature);
+}
+.bento__formaal {
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
 }
 .bento__kort--dikt h3 {
   font-size: var(--fs-h2);
@@ -1214,30 +1223,6 @@ a.kalender__tittel:hover {
   .hending__bilete {
     grid-column: 2;
   }
-}
-
-/* tal */
-.tal {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: var(--space-5);
-  margin: 0;
-  padding: var(--space-5) 0 0;
-  list-style: none;
-  border-top: 1px solid var(--color-border);
-}
-.tal li {
-  display: grid;
-  gap: var(--space-1);
-}
-.tal__n {
-  font-family: var(--font-display);
-  font-size: var(--fs-stat);
-  line-height: 1.1;
-  color: var(--color-accent);
-}
-.tal__tekst {
-  color: var(--color-text-muted);
 }
 
 /* bli-medlem */

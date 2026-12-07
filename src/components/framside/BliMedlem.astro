@@ -1,5 +1,8 @@
 ---
-/** Seksjon «bli-medlem» (stilguiden §7.10). Nyheitsbrev-kortet vert vist når adressa er sett i Innstillingar. */
+/**
+ * Seksjon «bli-medlem» (stilguiden §7.10): «Bli medlem» og eit kort for dei som berre vil følgje med.
+ * Knappen for nyheiter går til påmeldingsadressa i Innstillingar (t.d. Brevo), elles til ei mellombels side.
+ */
 import Band from '../Band.astro';
 import { getHeim, getInnstillingar } from '../../lib/content';
 import { site } from '../../site.config';
@@ -11,21 +14,17 @@ const n = (heim as any).nyheitsbrev ?? {};
 ---
 
 <Band labelledby="h-bli-medlem" namn="bli-medlem">
-  <h2 id="h-bli-medlem" class="visually-hidden">Bli med</h2>
-  <div class={`cta-par ${inn.nyheitsbrevUrl ? '' : 'cta-par--ein'}`.trim()}>
+  <h2 id="h-bli-medlem" class="visually-hidden">Bli med eller følg med</h2>
+  <div class="cta-par">
     <div class="cta cta--feature">
       <h3>{b.tittel || 'Bli medlem i Sivle-laget'}</h3>
       {b.tekst && <p>{b.tekst}</p>}
       <a class="btn btn--on-feature" href={site.bliMedlem.href}>{b.knapp || 'Meld deg inn'}</a>
     </div>
-    {
-      inn.nyheitsbrevUrl && (
-        <div class="cta">
-          <h3>{n.tittel || 'Få nyheitsbrevet'}</h3>
-          {n.tekst && <p>{n.tekst}</p>}
-          <a class="btn" href={inn.nyheitsbrevUrl}>{n.knapp || 'Meld på'}</a>
-        </div>
-      )
-    }
+    <div class="cta">
+      <h3>{n.tittel || 'Følg med på laget'}</h3>
+      {n.tekst && <p>{n.tekst}</p>}
+      <a class="btn" href={inn.nyheitsbrevUrl || '/nyheitsbrev/'}>{n.knapp || 'Abonner på nyheiter'}</a>
+    </div>
   </div>
 </Band>
