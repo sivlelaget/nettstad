@@ -20,8 +20,8 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 7 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
 | 8 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
 | 9 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
-| 10 | `tal` | (tal) | Framsida og nyhende (medlemstal); resten vert talt | `framside/Tal.astro` |
-| 11 | `bli-medlem` | Bli medlem / Få nyheitsbrevet | Framsida og nyhende, Innstillingar (adresse til nyheitsbrev) | `framside/BliMedlem.astro` |
+| 10 | `om-laget` | Om Sivle-laget | Framsida og nyhende («formaal», «omLagetKort») | `framside/OmLaget.astro` |
+| 11 | `bli-medlem` | Bli medlem / Følg med på laget | Framsida og nyhende, Innstillingar (adresse til påmelding, t.d. Brevo) | `framside/BliMedlem.astro` |
 
 ## Kva som skiftar av seg sjølv
 
@@ -31,7 +31,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Vekas sitat | Kvar måndag | Etter vekenummer blant sitat «Med i vekesutvalet»; «Fest» overstyrer |
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
-| Neste i kalenderen, tal | Ved kvar bygging | Ut frå dagens dato |
+| Neste i kalenderen | Ved kvar bygging | Ut frå dagens dato |
 
 Ny bygging skjer når redaktørar lagrar, og automatisk kvar natt
 (GitHub Action «Planlagd bygging», sjå `DEPLOY.md`).

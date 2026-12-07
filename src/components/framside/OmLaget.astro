@@ -1,0 +1,48 @@
+---
+/**
+ * Seksjon «om-laget»: Om Sivle-laget. Same rutenett som «forfattarskap»: kortet «Formål» (høgt, til venstre)
+ * og korta frå Keystatic («Framsida og nyhende» → formaal, omLagetKort).
+ */
+import Band from '../Band.astro';
+import BentoKort from './BentoKort.astro';
+import { getHeim } from '../../lib/content';
+
+const heim = await getHeim();
+const formaal = (((heim as any).formaal ?? '') as string)
+  .split(/\n\s*\n/)
+  .map((a) => a.trim())
+  .filter(Boolean);
+const kort = ((heim as any).omLagetKort ?? []).filter((k: any) => k.merke || k.tittel);
+const vis = formaal.length > 0 || kort.length > 0;
+---
+
+{
+  vis && (
+    <Band labelledby="h-om-laget" namn="om-laget">
+      <div class="section__head">
+        <h2 id="h-om-laget">Om Sivle-laget</h2>
+        <a href="/om/">Meir om laget</a>
+      </div>
+      <div class="bento">
+        {formaal.length > 0 && (
+          <article class="bento__kort bento__kort--hoeg">
+            <h3 class="bento__overskrift bento__overskrift--merke">Formål</h3>
+            {formaal.map((a) => (
+              <p class="bento__formaal">
+                {a.split('\n').map((l, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {l}
+                  </>
+                ))}
+              </p>
+            ))}
+          </article>
+        )}
+        {kort.map((k: any) => (
+          <BentoKort {...k} />
+        ))}
+      </div>
+    </Band>
+  )
+}

@@ -114,6 +114,12 @@ export const site = {
     { label: 'Quiz: tidslinje – forfattarskap', en: 'Quiz: timeline – works', href: '/quiz/tidslinje-forfattarskap/' },
     { label: 'Quiz: tidslinje – liv og virke', en: 'Quiz: timeline – life and work', href: '/quiz/tidslinje-liv-og-virke/' },
     { label: 'Quiz: utgjeving vs. tekstar', en: 'Quiz: publications vs. texts', href: '/quiz/utgjeving-og-tekstar/' },
+    { label: 'Vedtekter', en: 'Statutes', href: '/sivle-laget/vedtekter/' },
+    { label: 'Historia til laget', en: 'History of the society', href: '/sivle-laget/historia/' },
+    { label: 'Arbeidsprogram', en: 'Work programme', href: '/sivle-laget/arbeidsprogram/' },
+    { label: 'Medlemsfordelar', en: 'Member benefits', href: '/sivle-laget/medlemsfordelar/' },
+    { label: 'Presentasjonar', en: 'Presentations', href: '/sivle-laget/presentasjonar/' },
+    { label: 'Følg med på laget', en: 'Follow the society', href: '/nyheitsbrev/' },
   ] as Lenkje[],
   bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
 };

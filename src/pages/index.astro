@@ -1,7 +1,7 @@
 ---
 /**
  * Framsida. Seksjonane har faste namn (id og data-seksjon); sjå docs/framside.md.
- * Rekkjefølgje: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, tal, bli-medlem.
+ * Rekkjefølgje: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, om-laget, bli-medlem.
  * Bakgrunnen vekslar av seg sjølv mellom Band-ane (Band.astro).
  */
 import Base from '../layouts/Base.astro';
@@ -13,7 +13,7 @@ import Forfattarskap from '../components/framside/Forfattarskap.astro';
 import Stader from '../components/framside/Stader.astro';
 import Skular from '../components/framside/Skular.astro';
 import Aktuelt from '../components/framside/Aktuelt.astro';
-import Tal from '../components/framside/Tal.astro';
+import OmLaget from '../components/framside/OmLaget.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
 import Quiz from '../components/framside/Quiz.astro';
 import SideFane from '../components/framside/SideFane.astro';
@@ -68,8 +68,8 @@ const hero = await getHerobilete();
   {/* aktuelt: nyaste artikkel, neste arrangement og kalender (Keystatic: Artikler, Arrangement). */}
   <Aktuelt />
 
-  {/* tal: medlemstal (Keystatic: Framsida) og tal som vert talde ved bygging. */}
-  <Tal />
+  {/* om-laget: Om Sivle-laget, formål og seks kort (Keystatic: Framsida og nyhende). */}
+  <OmLaget />
 
   {/* bli-medlem: Bli medlem og nyheitsbrev (Keystatic: Framsida, Innstillingar). */}
   <BliMedlem />
