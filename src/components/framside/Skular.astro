@@ -1,12 +1,11 @@
 ---
 /** Seksjon «skular»: For skular – UnderVis med Per Sivle (stilguiden §7.7). Ope innhald, ingen tilgangskode. */
-import { Image } from 'astro:assets';
 import Band from '../Band.astro';
-import Fjellteikning from './Fjellteikning.astro';
-import { getHeim, getOpplegg, seksjonsbilete, TRINN } from '../../lib/content';
+import MediaKort from '../MediaKort.astro';
+import { finnBilete, getHeim, getOpplegg, TRINN } from '../../lib/content';
 
 const heim = await getHeim();
-const s = (heim as any).skular ?? {};
+const s = heim.skular ?? { tittel: '', tekst: '', knapp: '' };
 const opplegg = await getOpplegg();
 ---
 
@@ -20,23 +19,22 @@ const opplegg = await getOpplegg();
   {
     opplegg.length > 0 && (
       <ul class="cards cards--3 skular__kort">
-        {opplegg.map((o, i) => {
-          const img = seksjonsbilete(o.bilete);
-          return (
-            <li class="card card--media">
-              <div class="card__media">
-                {img ? <Image src={img} alt={o.alt ?? ''} widths={[320, 640]} sizes="(max-width: 40rem) 100vw, 16rem" format="webp" /> : <Fjellteikning variant={i + 1} />}
-              </div>
-              <div class="card__body">
-                <p class="badge">{TRINN[o.trinn]}</p>
-                <h3>
-                  <a href="/for-skular/opplegg/" class="card__stretch">{o.tittel}</a>
-                </h3>
-                {o.skildring && <p>{o.skildring}</p>}
-              </div>
-            </li>
-          );
-        })}
+        {opplegg.map((o, i) => (
+          <MediaKort
+            tittel={o.tittel}
+            href="/for-skular/opplegg/"
+            bilete={finnBilete(o.bilete)}
+            alt={o.alt ?? ''}
+            widths={[320, 640]}
+            sizes="(max-width: 40rem) 100vw, 16rem"
+            fjell={i + 1}
+          >
+            <p class="badge" slot="over">
+              {TRINN[o.trinn]}
+            </p>
+            {o.skildring && <p>{o.skildring}</p>}
+          </MediaKort>
+        ))}
       </ul>
     )
   }

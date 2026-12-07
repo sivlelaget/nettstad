@@ -1,17 +1,33 @@
 ---
 /** Seksjon «aktuelt» (stilguiden §7.8): nyaste artikkel og neste arrangement + «Neste i kalenderen». */
-import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Band from '../Band.astro';
-import Fjellteikning from './Fjellteikning.astro';
-import { coverImage, formatDate, getArrangement, getArtikler, seksjonsbilete } from '../../lib/content';
+import MediaKort from '../MediaKort.astro';
+import { finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
 
 const [artikkel] = await getArtikler();
 const { komande } = await getArrangement();
 const [neste] = komande;
-const innlegg = [
-  artikkel && { type: 'Artikkel', dato: artikkel.publishedAt, tittel: artikkel.title, href: `/artikler/${artikkel.slug}/`, img: coverImage(artikkel.cover), alt: artikkel.coverAlt ?? '' },
-  neste && { type: 'Arrangement', dato: neste.dato, tittel: neste.tittel, href: `/aktuelt/kalender/#${neste.id}`, img: seksjonsbilete(neste.bilete), alt: neste.alt ?? '' },
-].filter(Boolean) as { type: string; dato: string; tittel: string; href: string; img?: any; alt: string }[];
+type Innlegg = { type: string; dato: string | null; tittel: string; href: string; img?: ImageMetadata; alt: string };
+const innlegg: Innlegg[] = [];
+if (artikkel)
+  innlegg.push({
+    type: 'Artikkel',
+    dato: artikkel.publishedAt,
+    tittel: artikkel.title,
+    href: `/artikler/${artikkel.slug}/`,
+    img: finnBilete(artikkel.cover),
+    alt: artikkel.coverAlt ?? '',
+  });
+if (neste)
+  innlegg.push({
+    type: 'Arrangement',
+    dato: neste.dato,
+    tittel: neste.tittel,
+    href: `/aktuelt/kalender/#${neste.id}`,
+    img: finnBilete(neste.bilete),
+    alt: neste.alt,
+  });
 const kalender = komande.slice(0, 3);
 ---
 
@@ -24,19 +40,19 @@ const kalender = komande.slice(0, 3);
     <ul class="cards cards--2">
       {
         innlegg.map((p, i) => (
-          <li class="card card--media">
-            <div class="card__media">
-              {p.img ? <Image src={p.img} alt={p.alt} widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 24rem" format="webp" /> : <Fjellteikning variant={i + 2} />}
-            </div>
-            <div class="card__body">
-              <p class="meta">
-                {p.type} · {formatDate(p.dato)}
-              </p>
-              <h3>
-                <a href={p.href} class="card__stretch">{p.tittel}</a>
-              </h3>
-            </div>
-          </li>
+          <MediaKort
+            tittel={p.tittel}
+            href={p.href}
+            bilete={p.img}
+            alt={p.alt}
+            widths={[400, 800]}
+            sizes="(max-width: 40rem) 100vw, 24rem"
+            fjell={i + 2}
+          >
+            <p class="meta" slot="over">
+              {p.type} · {formatDate(p.dato)}
+            </p>
+          </MediaKort>
         ))
       }
     </ul>

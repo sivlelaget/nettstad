@@ -9,22 +9,22 @@ import { site } from '../../site.config';
 
 const heim = await getHeim();
 const inn = await getInnstillingar();
-const b = (heim as any).bliMedlem ?? {};
-const n = (heim as any).nyheitsbrev ?? {};
+const b = heim.bliMedlem;
+const n = heim.nyheitsbrev;
 ---
 
 <Band labelledby="h-bli-medlem" namn="bli-medlem">
   <h2 id="h-bli-medlem" class="visually-hidden">Bli med eller følg med</h2>
   <div class="cta-par">
     <div class="cta cta--feature">
-      <h3>{b.tittel || 'Bli medlem i Sivle-laget'}</h3>
-      {b.tekst && <p>{b.tekst}</p>}
-      <a class="btn btn--on-feature" href={site.bliMedlem.href}>{b.knapp || 'Meld deg inn'}</a>
+      <h3>{b?.tittel || 'Bli medlem i Sivle-laget'}</h3>
+      {b?.tekst && <p>{b.tekst}</p>}
+      <a class="btn btn--on-feature" href={site.bliMedlem.href}>{b?.knapp || 'Meld deg inn'}</a>
     </div>
     <div class="cta">
-      <h3>{n.tittel || 'Følg med på laget'}</h3>
-      {n.tekst && <p>{n.tekst}</p>}
-      <a class="btn" href={inn.nyheitsbrevUrl || '/nyheitsbrev/'}>{n.knapp || 'Abonner på nyheiter'}</a>
+      <h3>{n?.tittel || 'Følg med på laget'}</h3>
+      {n?.tekst && <p>{n.tekst}</p>}
+      <a class="btn" href={inn.nyheitsbrevHref}>{n?.knapp || 'Abonner på nyheiter'}</a>
     </div>
   </div>
 </Band>

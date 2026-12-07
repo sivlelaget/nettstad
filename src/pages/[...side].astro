@@ -5,28 +5,27 @@
  * adresse), vert ho ikkje laga her lenger. Sida er merkt noindex og vert ikkje søkt i.
  */
 import Base from '../layouts/Base.astro';
-import { alleLenkjer, site } from '../site.config';
+import { alleLenkjer, gruppeFor } from '../site.config';
 import { getSider } from '../lib/content';
+import Lenkjeliste from '../components/Lenkjeliste.astro';
 
 export async function getStaticPaths() {
   const sider = await getSider();
-  const finst = new Set([
-    '/dikt/',
-    '/utgivelser/',
-    '/artikler/',
-    '/sok/',
-    '/sidekart/',
-    '/informasjonskapslar/',
-    '/aktuelt/kalender/',
-    ...sider.map((s) => `/${s.slug}/`),
-  ]);
+  // Addresses that already have a real page: every static file in src/pages (dynamic routes with
+  // [..] are skipped) and every «Side» in Keystatic. Derived automatically, so a new page in
+  // src/pages replaces its temporary page without editing this file.
+  const filsider = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
+    .filter((f) => !f.includes('['))
+    .map((f) => f.replace(/^\/src\/pages/, '').replace(/(index)?\.astro$/, ''))
+    .map((f) => (f.endsWith('/') ? f : `${f}/`));
+  const finst = new Set([...filsider, ...sider.map((s) => `/${s.slug}/`)]);
   return alleLenkjer()
     .filter((l) => l.href.startsWith('/') && !finst.has(l.href))
     .map((l) => ({ params: { side: l.href.replace(/^\/|\/$/g, '') }, props: { label: l.label, href: l.href } }));
 }
 
 const { label, href } = Astro.props;
-const gruppe = site.meny.find((g) => g.lenkjer.some((l) => l.href === href));
+const gruppe = gruppeFor(href);
 const naboar = gruppe?.lenkjer.filter((l) => l.href !== href) ?? [];
 ---
 
@@ -43,13 +42,7 @@ const naboar = gruppe?.lenkjer.filter((l) => l.href !== href) ?? [];
         naboar.length > 0 && (
           <>
             <h2>Andre sider under {gruppe!.label}</h2>
-            <ul>
-              {naboar.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
+            <Lenkjeliste lenkjer={naboar} />
           </>
         )
       }

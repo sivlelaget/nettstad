@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { coverImage, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
+import { finnBilete, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
 
 interface Props {
   slug: string;
@@ -11,7 +11,7 @@ interface Props {
   language: Spraakform;
 }
 const { slug, title, publishedAt, summary, cover, language } = Astro.props;
-const img = coverImage(cover);
+const img = finnBilete(cover);
 ---
 
 <li class="card">

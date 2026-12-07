@@ -10,11 +10,11 @@ import Band from '../Band.astro';
 import BentoKort from './BentoKort.astro';
 import SearchForm from '../SearchForm.astro';
 import portrait from '../../assets/site/portrett-sivle.png';
-import { getHeim } from '../../lib/content';
+import { getHeim, kortFraa } from '../../lib/content';
 
 const heim = await getHeim();
-const pille = (heim as any).jubileumPille;
-const kort = ((heim as any).oppdagKort ?? []).filter((k: any) => k.merke || k.tittel);
+const pille = heim.jubileumPille;
+const kort = kortFraa(heim.oppdagKort);
 const lenkjer = [
   { tekst: 'Utforsk hans liv og virke', href: '/per-sivle/liv-og-virke/' },
   { tekst: 'Utforsk dikta – Topp 10', href: '/dikt/topp-10/' },
@@ -45,7 +45,7 @@ const lenkjer = [
       </ul>
     </article>
     {/* Sida si h1 er «Per Sivle» i introkortet, så korta og søket har h2. */}
-    {kort.map((k: any) => <BentoKort {...k} niva={2} />)}
+    {kort.map((k) => <BentoKort {...k} niva={2} />)}
     <div class="bento__kort oppdag__sok">
       <h2 id="h-oppdagingsreise">Gjer di eiga oppdagingsreise</h2>
       <SearchForm inputId="q-hero" />

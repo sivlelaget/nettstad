@@ -1,6 +1,7 @@
 ---
 /** Bunnteksten (stilguiden §6.4): alltid mørk, seks lenkjekolonnar, juridisk rad og botnlinje. */
-import { site, lenkjePaa } from '../../site.config';
+import { site, lenkjePaa, gruppePaa } from '../../site.config';
+import Lenkjeliste from '../Lenkjeliste.astro';
 import { BYGGJEDATO, formatDate, getInnstillingar } from '../../lib/content';
 import { t, type Locale } from '../../i18n/ui';
 
@@ -29,7 +30,7 @@ const botn = [
       </div>
       <div class="footer-top__cta">
         <a class="btn" href={bli.href}>{bli.label}</a>
-        {inn.nyheitsbrevUrl && <a class="btn btn--outline" href={inn.nyheitsbrevUrl}>{t(locale, 'cta.newsletter')}</a>}
+        <a class="btn btn--outline" href={inn.nyheitsbrevHref}>{t(locale, 'cta.newsletter')}</a>
       </div>
     </div>
 
@@ -37,17 +38,8 @@ const botn = [
       {
         site.meny.map((g) => (
           <div>
-            <h2 class="footer-cols__title">{locale === 'en' ? (g.en ?? g.label) : g.label}</h2>
-            <ul>
-              {g.lenkjer.map((l) => {
-                const x = lenkjePaa(l, locale);
-                return (
-                  <li>
-                    <a href={x.href}>{x.label}</a>
-                  </li>
-                );
-              })}
-            </ul>
+            <h2 class="footer-cols__title">{gruppePaa(g, locale)}</h2>
+            <Lenkjeliste lenkjer={g.lenkjer} locale={locale} />
           </div>
         ))
       }
@@ -69,19 +61,9 @@ const botn = [
     </div>
 
     <nav class="footer-legal" aria-label={t(locale, 'nav.legal')}>
-      <ul>
-        {
-          site.juridisk.map((l) => {
-            const x = lenkjePaa(l, locale);
-            return (
-              <li>
-                <a href={x.href}>{x.label}</a>
-              </li>
-            );
-          })
-        }
+      <Lenkjeliste lenkjer={site.juridisk} locale={locale}>
         <li><a href="#toppen">{t(locale, 'footer.top')}</a></li>
-      </ul>
+      </Lenkjeliste>
     </nav>
 
     <p class="footer-fine">

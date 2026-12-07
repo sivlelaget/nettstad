@@ -2,10 +2,10 @@
 /** Seksjon «quiz»: Sivle-quiz. Korta er ei liste i Keystatic («Framsida og nyhende» → quizKort). */
 import Band from '../Band.astro';
 import BentoKort from './BentoKort.astro';
-import { getHeim } from '../../lib/content';
+import { getHeim, kortFraa } from '../../lib/content';
 
 const heim = await getHeim();
-const kort = ((heim as any).quizKort ?? []).filter((k: any) => k.merke || k.tittel);
+const kort = kortFraa(heim.quizKort);
 ---
 
 <Band labelledby="h-quiz" namn="quiz">
@@ -13,7 +13,7 @@ const kort = ((heim as any).quizKort ?? []).filter((k: any) => k.merke || k.titt
   {
     kort.length > 0 ? (
       <div class="kort-rad">
-        {kort.map((k: any) => (
+        {kort.map((k) => (
           <BentoKort {...k} />
         ))}
       </div>

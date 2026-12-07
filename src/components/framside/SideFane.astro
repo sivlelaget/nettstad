@@ -9,6 +9,7 @@
  */
 import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
 import { site } from '../../site.config';
+import Lenkjeliste from '../Lenkjeliste.astro';
 
 const [nyaste] = await getArtikler();
 const { komande } = await getArrangement();
@@ -21,7 +22,7 @@ const nytt = [
   ...(neste
     ? [{ merke: 'Neste arrangement', tekst: neste.tittel, dato: formatDate(neste.dato), lenkje: `/aktuelt/kalender/#${neste.id}` }]
     : []),
-  ...heim.nyheitslinje.map((p) => ({ merke: '', tekst: p.tekst, dato: '', lenkje: p.lenkje || '' })),
+  ...(heim.nyheitslinje ?? []).map((p) => ({ merke: '', tekst: p.tekst, dato: '', lenkje: p.lenkje || '' })),
 ];
 const aktuelt = site.meny.find((g) => g.id === 'aktuelt')?.lenkjer ?? [];
 ---
@@ -69,13 +70,7 @@ const aktuelt = site.meny.find((g) => g.id === 'aktuelt')?.lenkjer ?? [];
               <path d="M6 9l6 6 6-6" />
             </svg>
           </summary>
-          <ul class="sidefane__liste sidefane__liste--lenkjer">
-            {aktuelt.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))}
-          </ul>
+          <Lenkjeliste class="sidefane__liste sidefane__liste--lenkjer" lenkjer={aktuelt} />
         </details>
       )
     }

@@ -9,6 +9,8 @@ import { Image } from 'astro:assets';
 // Handskrift til teksten på biletet. Berre latin-delsettet (æ, ø, å er med), sjølvhosta via Fontsource.
 import '@fontsource/parisienne/latin-400.css';
 import type { ImageMetadata } from 'astro';
+import Linjer from './Linjer.astro';
+import { tekstlinjer } from '../lib/content';
 
 interface Props {
   image: ImageMetadata;
@@ -29,7 +31,7 @@ interface Props {
 }
 
 const { image, alt, eager = true, class: extra = '', caption, id, vers, versLang = 'nn', ...rest } = Astro.props;
-const versLinjer = (vers ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
+const versLinjer = tekstlinjer(vers);
 const visCaption = Boolean(caption?.text || caption?.fotograf);
 const hasOverlay = Astro.slots.has('overlay');
 const hasPanel = Astro.slots.has('default');
@@ -50,12 +52,7 @@ const hasPanel = Astro.slots.has('default');
     versLinjer.length > 0 && (
       <div class="hero__vers-wrap">
         <p class="hero__vers" lang={versLang}>
-          {versLinjer.map((l, i) => (
-            <>
-              {i > 0 && <br />}
-              {l}
-            </>
-          ))}
+          <Linjer linjer={versLinjer} />
         </p>
       </div>
     )
