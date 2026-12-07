@@ -67,6 +67,8 @@ Two independent axes set on `<html>`:
 
 ### 2.3 `src/styles/tokens.css`
 
+**Endra (avvik frå v2.2):** Natur har nye fargar (skoggrøn og fjordblå, ingen raud aksent), og eit fjerde tema, Poetisk 2, er lagt til (lys modus etter palett A978C9 · D393D3 · FCAEDD · F3BED6 · E9CDCE; mørk modus som Poetisk). Gjeldande verdiar står i `src/styles/tokens.css`.
+
 ```css
 /* ================= Shared (non-colour) ================= */
 :root {

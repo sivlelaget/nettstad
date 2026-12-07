@@ -36,12 +36,12 @@ const spaces = tokens.filter((t) => t.name.startsWith('--space-'));
 const textSizes = tokens.filter((t) => t.name.startsWith('--fs-'));
 const sizes = tokens.filter((t) => /^--(container|radius|gutter|section-pad|header-h)/.test(t.name));
 
-// --- Seks tema (stilguiden §2.1) --------------------------------------------------
-const themes = (['klassisk', 'natur', 'poetisk'] as const).flatMap((palette) =>
+// --- Åtte tema (fire fargepalettar i lys og mørk) --------------------------------------------------
+const themes = (['klassisk', 'natur', 'poetisk', 'poetisk2'] as const).flatMap((palette) =>
   (['light', 'dark'] as const).map((mode) => ({
     palette,
     mode,
-    name: { klassisk: 'Klassisk', natur: 'Natur', poetisk: 'Poetisk' }[palette],
+    name: { klassisk: 'Klassisk', natur: 'Natur', poetisk: 'Poetisk', poetisk2: 'Poetisk 2' }[palette],
   })),
 );
 const chips = [
@@ -115,10 +115,10 @@ const sections = [
 
     <!-- Farger -->
     <section class="sg-section" aria-labelledby="farger">
-      <h2 id="farger">Farger: seks tema</h2>
+      <h2 id="farger">Farger: åtte tema</h2>
       <p class="meta">
         Velges med <code>data-palette</code> og <code>data-mode</code> på <code>&lt;html&gt;</code>. Hver forhåndsvisning under har
-        eget tema, så alle seks vises samtidig. Bytt tema for hele siden med knappene i toppmenyen.
+        eget tema, så alle åtte vises samtidig. Bytt tema for hele siden med knappene i toppmenyen.
       </p>
       <div class="sg-themes">
         {

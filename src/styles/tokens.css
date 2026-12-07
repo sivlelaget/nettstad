@@ -1,7 +1,8 @@
 /*
  * Fargetema og felles mål. Kopiert ordrett fra stilguiden v2.2, §2.3.
  * Dette er den ENESTE fila som kan inneholde fargekoder (hex).
- * Tema styres av data-palette (klassisk/natur/poetisk) og data-mode (light/dark) på <html>.
+ * Tema styres av data-palette (klassisk/natur/poetisk/poetisk2) og data-mode (light/dark) på <html>.
+ * Avvik frå §2.3: Natur har nye fargar, og Poetisk 2 er nytt (brukarens val, desember 2026).
  * Komponenter bruker bare semantiske tokens (var(--color-accent) osv.).
  */
 /* ================= Shared (non-colour) ================= */
@@ -65,25 +66,27 @@
   color-scheme: dark;
 }
 
-/* ================= NATUR ================= */
+/* ================= NATUR =================
+ * Endra frå stilguiden v2.2 (brukarens val): skoggrøn og fjordblå, ingen raud aksent,
+ * så Natur skil seg tydeleg frå Klassisk. Kontrast kontrollert mot WCAG 2.1 AA. */
 [data-palette="natur"] {
-  --color-bg: #F4F6F5;  --color-surface: #FFFFFF; --color-surface-alt: #E7ECEF; --color-tint: #E2EAED;
-  --color-feature: #1E4C59; --color-on-feature: #FFFFFF;
-  --color-text: #1A252B; --color-text-muted: #56616A;
-  --color-accent: #A2302A; --color-accent-hover: #882722; --color-on-accent: #FFFFFF;
-  --color-link: #1E4C59; --color-border: #DCE3E6; --color-focus: #A2302A;
-  --color-footer-bg: #15222A; --color-footer-text: #F4F6F5; --color-footer-muted: #A3B1B8;
-  --illus-sky: #E2EAED; --illus-far: #C9D6DA; --illus-mid: #9FB4BC; --illus-near: #2F5D4A; --illus-sun: #F1EFE6;
+  --color-bg: #F2F5F0;  --color-surface: #FFFFFF; --color-surface-alt: #E3EBE1; --color-tint: #DCE7DD;
+  --color-feature: #1D4E6A; --color-on-feature: #FFFFFF;
+  --color-text: #18241D; --color-text-muted: #4F5E55;
+  --color-accent: #1F5F80; --color-accent-hover: #184D69; --color-on-accent: #FFFFFF;
+  --color-link: #2F5D46; --color-border: #D5DFD3; --color-focus: #1F5F80;
+  --color-footer-bg: #13231B; --color-footer-text: #F2F5F0; --color-footer-muted: #A5B6AB;
+  --illus-sky: #DCE9EE; --illus-far: #C2D6C6; --illus-mid: #8FB09C; --illus-near: #2F5D46; --illus-sun: #F1F0E2;
   color-scheme: light;
 }
 [data-palette="natur"][data-mode="dark"] {
-  --color-bg: #0E1619;  --color-surface: #182329; --color-surface-alt: #131C21; --color-tint: #111A21;
-  --color-feature: #16313A; --color-on-feature: #E7EBEC;
-  --color-text: #E7EBEC; --color-text-muted: #9AA7AD;
-  --color-accent: #DE705C; --color-accent-hover: #E7856F; --color-on-accent: #0E1619;
-  --color-link: #86BCCB; --color-border: #24333B; --color-focus: #DE705C;
-  --color-footer-bg: #091114; --color-footer-text: #E7EBEC; --color-footer-muted: #9AA7AD;
-  --illus-sky: #111A21; --illus-far: #1E2B33; --illus-mid: #263A43; --illus-near: #2E5A4C; --illus-sun: #26313A;
+  --color-bg: #0D1511;  --color-surface: #16211B; --color-surface-alt: #111B16; --color-tint: #101914;
+  --color-feature: #163545; --color-on-feature: #E5ECE6;
+  --color-text: #E5ECE6; --color-text-muted: #9AAAA0;
+  --color-accent: #7DC0DD; --color-accent-hover: #97CDE5; --color-on-accent: #0D1511;
+  --color-link: #8FCFA6; --color-border: #23322A; --color-focus: #7DC0DD;
+  --color-footer-bg: #08100C; --color-footer-text: #E5ECE6; --color-footer-muted: #9AAAA0;
+  --illus-sky: #101914; --illus-far: #1B2A22; --illus-mid: #24392E; --illus-near: #2F5D46; --illus-sun: #1E2A33;
   color-scheme: dark;
 }
 
@@ -98,7 +101,23 @@
   --illus-sky: #E4DFF3; --illus-far: #CFC5EC; --illus-mid: #A897DE; --illus-near: #4C1C94; --illus-sun: #F4F1FB;
   color-scheme: light;
 }
-[data-palette="poetisk"][data-mode="dark"] {
+/* ================= POETISK 2 =================
+ * Lys modus etter brukarens palett (A978C9, D393D3, FCAEDD, F3BED6, E9CDCE) på flater og teikning.
+ * Tekst, knappar og lenkjer er mørkare tonar av same kulørar, som WCAG 2.1 AA krev.
+ * Mørk modus er den same som Poetisk (sjå under). */
+[data-palette="poetisk2"] {
+  --color-bg: #FBF4F7;  --color-surface: #FFFFFF; --color-surface-alt: #F3BED6; --color-tint: #FCAEDD;
+  --color-feature: #A978C9; --color-on-feature: #1E1230;
+  --color-text: #24152F; --color-text-muted: #5B4366;
+  --color-accent: #6E3590; --color-accent-hover: #5B2B77; --color-on-accent: #FFFFFF;
+  --color-link: #7A2F7A; --color-border: #E9CDCE; --color-focus: #6E3590;
+  --color-footer-bg: #3A1F4C; --color-footer-text: #FBF4F7; --color-footer-muted: #E2C3E6;
+  --illus-sky: #FCE3EF; --illus-far: #F3BED6; --illus-mid: #D393D3; --illus-near: #A978C9; --illus-sun: #FCAEDD;
+  color-scheme: light;
+}
+
+[data-palette="poetisk"][data-mode="dark"],
+[data-palette="poetisk2"][data-mode="dark"] {
   --color-bg: #100D20;  --color-surface: #1B1531; --color-surface-alt: #161128; --color-tint: #191432;
   --color-feature: #231B40; --color-on-feature: #EDE9F7;
   --color-text: #EDE9F7; --color-text-muted: #A9A1C8;
