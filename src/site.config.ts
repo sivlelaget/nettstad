@@ -111,6 +111,9 @@ export const site = {
     { label: 'Familie og omgangskrets', en: 'Family and circle', href: '/per-sivle/familie-og-omgangskrets/' },
     { label: 'Dikta: topp 10', en: 'Poems: top 10', href: '/dikt/topp-10/' },
     { label: 'Dikta: topp 20', en: 'Poems: top 20', href: '/dikt/topp-20/' },
+    { label: 'Quiz: tidslinje – forfattarskap', en: 'Quiz: timeline – works', href: '/quiz/tidslinje-forfattarskap/' },
+    { label: 'Quiz: tidslinje – liv og virke', en: 'Quiz: timeline – life and work', href: '/quiz/tidslinje-liv-og-virke/' },
+    { label: 'Quiz: utgjeving vs. tekstar', en: 'Quiz: publications vs. texts', href: '/quiz/utgjeving-og-tekstar/' },
   ] as Lenkje[],
   bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
 };

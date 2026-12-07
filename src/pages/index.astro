@@ -15,6 +15,7 @@ import Skular from '../components/framside/Skular.astro';
 import Aktuelt from '../components/framside/Aktuelt.astro';
 import Tal from '../components/framside/Tal.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
+import Quiz from '../components/framside/Quiz.astro';
 import SideFane from '../components/framside/SideFane.astro';
 import { getHerobilete } from '../lib/content';
 
@@ -61,11 +62,8 @@ const hero = await getHerobilete();
   {/* skular: UnderVis med Per Sivle (Keystatic: Framsida, Undervisningsopplegg). */}
   <Skular />
 
-  {/* quiz: plasshaldar for Sivle-quiz; innhald kjem seinare. */}
-  <Band labelledby="h-quiz" namn="quiz" class="plasshaldar">
-    <h2 id="h-quiz">Sivle-quiz</h2>
-    <p>EKSEMPELTEKST. Innhaldet kjem seinare.</p>
-  </Band>
+  {/* quiz: Sivle-quiz, tre kort (Keystatic: Framsida og nyhende). */}
+  <Quiz />
 
   {/* aktuelt: nyaste artikkel, neste arrangement og kalender (Keystatic: Artikler, Arrangement). */}
   <Aktuelt />

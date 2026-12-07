@@ -121,7 +121,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.
 - Kort i rutenettene på framsida lages med `framside/BentoKort.astro` (merke, tittel, tekst, lenke), redigert
-  som lister i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`). I seksjonen `oppdag` er sidens h1
+  som lister i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`). I seksjonen `oppdag` er sidens h1
   «Per Sivle» i introkortet, så kortene der har h2 (`niva={2}`).
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
