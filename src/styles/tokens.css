@@ -53,6 +53,7 @@
   --color-link: #2C4A42; --color-border: #E2DFD6; --color-focus: #9D2A2B;
   --color-footer-bg: #1C232B; --color-footer-text: #F6F5F0; --color-footer-muted: #A9B0B5;
   --illus-sky: #E6EBE7; --illus-far: #C3D1C9; --illus-mid: #9DB3A8; --illus-near: #2C4A42; --illus-sun: #F3EFE4;
+  --color-sidefane: #2C4A42; --color-on-sidefane: #FFFFFF;
   color-scheme: light;
 }
 [data-palette="klassisk"][data-mode="dark"] {
@@ -63,6 +64,7 @@
   --color-link: #93BFA9; --color-border: #2A323B; --color-focus: #DF6A55;
   --color-footer-bg: #0F1217; --color-footer-text: #E9E5DF; --color-footer-muted: #A3A59F;
   --illus-sky: #161B21; --illus-far: #232C33; --illus-mid: #2E3B38; --illus-near: #3F6656; --illus-sun: #2A3036;
+  --color-sidefane: #93BFA9; --color-on-sidefane: #13161B;
   color-scheme: dark;
 }
 
@@ -77,6 +79,7 @@
   --color-link: #2F5D46; --color-border: #D5DFD3; --color-focus: #1F5F80;
   --color-footer-bg: #13231B; --color-footer-text: #F2F5F0; --color-footer-muted: #A5B6AB;
   --illus-sky: #DCE9EE; --illus-far: #C2D6C6; --illus-mid: #8FB09C; --illus-near: #2F5D46; --illus-sun: #F1F0E2;
+  --color-sidefane: #2F5D46; --color-on-sidefane: #FFFFFF;
   color-scheme: light;
 }
 [data-palette="natur"][data-mode="dark"] {
@@ -87,6 +90,7 @@
   --color-link: #8FCFA6; --color-border: #23322A; --color-focus: #7DC0DD;
   --color-footer-bg: #08100C; --color-footer-text: #E5ECE6; --color-footer-muted: #9AAAA0;
   --illus-sky: #101914; --illus-far: #1B2A22; --illus-mid: #24392E; --illus-near: #2F5D46; --illus-sun: #1E2A33;
+  --color-sidefane: #8FCFA6; --color-on-sidefane: #0D1511;
   color-scheme: dark;
 }
 
@@ -99,6 +103,7 @@
   --color-link: #4C1C94; --color-border: #E3DEF0; --color-focus: #6C27D8;
   --color-footer-bg: #2D1064; --color-footer-text: #F7F6FB; --color-footer-muted: #C4B5FB;
   --illus-sky: #E4DFF3; --illus-far: #CFC5EC; --illus-mid: #A897DE; --illus-near: #4C1C94; --illus-sun: #F4F1FB;
+  --color-sidefane: #2D1064; --color-on-sidefane: #FFFFFF;
   color-scheme: light;
 }
 /* ================= POETISK 2 =================
@@ -113,6 +118,7 @@
   --color-link: #7A2F7A; --color-border: #E9CDCE; --color-focus: #6E3590;
   --color-footer-bg: #3A1F4C; --color-footer-text: #FBF4F7; --color-footer-muted: #E2C3E6;
   --illus-sky: #FCE3EF; --illus-far: #F3BED6; --illus-mid: #D393D3; --illus-near: #A978C9; --illus-sun: #FCAEDD;
+  --color-sidefane: #D393D3; --color-on-sidefane: #24152F;
   color-scheme: light;
 }
 
@@ -125,6 +131,7 @@
   --color-link: #C4B5FB; --color-border: #2A2245; --color-focus: #A68AFA;
   --color-footer-bg: #20193A; --color-footer-text: #EDE9F7; --color-footer-muted: #A9A1C8;
   --illus-sky: #191432; --illus-far: #241C45; --illus-mid: #33285E; --illus-near: #5B3FB0; --illus-sun: #2A2348;
+  --color-sidefane: #EDE9F7; --color-on-sidefane: #100D20;
   color-scheme: dark;
 }
 
@@ -180,6 +187,8 @@
   --flag-no-red: #BA0C2F; --flag-no-blue: #00205B; --flag-white: #FFFFFF;
   --flag-uk-blue: #012169; --flag-uk-red: #C8102E;
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
+  /* RGB-ikonet på knappen for fargetema (ThemeSwitcher.astro), likt i alle tema */
+  --icon-rgb-r: #E0352B; --icon-rgb-g: #2BA84A; --icon-rgb-b: #2F6FDB;
 }
 [data-mode="dark"] {
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .45);

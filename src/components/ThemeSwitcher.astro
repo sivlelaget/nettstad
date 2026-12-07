@@ -46,9 +46,12 @@ const palettes = [
     aria-expanded="false"
     aria-controls="theme-pop"
   >
-    <span class="theme-dots" aria-hidden="true">
-      {palettes.map((p) => <i class="theme-dot" data-palette={p.id} data-mode="light"></i>)}
-    </span>
+    {/* RGB-ikon: same storleik uansett kor mange fargetema det finst. */}
+    <svg class="rgb-ikon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8.5" r="5.5" fill="var(--icon-rgb-r)" fill-opacity=".9"></circle>
+      <circle cx="8.5" cy="14.5" r="5.5" fill="var(--icon-rgb-g)" fill-opacity=".9"></circle>
+      <circle cx="15.5" cy="14.5" r="5.5" fill="var(--icon-rgb-b)" fill-opacity=".9"></circle>
+    </svg>
   </button>
   <div class="theme-pop" id="theme-pop" hidden>
     <p class="eyebrow theme-pop__label" id="theme-pop-label">{t(locale, 'theme.label')}</p>

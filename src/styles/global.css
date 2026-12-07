@@ -443,16 +443,9 @@ main {
   display: none;
 }
 
-.theme-dots {
-  display: flex;
-}
-.theme-dot {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-bg);
-  margin-left: -0.25rem;
-  background: var(--color-accent);
+.rgb-ikon {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .theme-menu {
@@ -1534,20 +1527,16 @@ mark {
   height: 2.75rem;
   list-style: none;
   cursor: pointer;
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-surface) 62%, transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
-  border-left: 0;
+  /* Eigen farge per tema (--color-sidefane), ikkje CTA-fargen, så pila er synleg på biletet. */
+  color: var(--color-on-sidefane);
+  background: var(--color-sidefane);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  opacity: 0.85;
-  transition: opacity var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+  box-shadow: var(--shadow-header);
+  transition: filter var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease);
 }
-.sidefane__fane:hover,
-.sidefane[open] .sidefane__fane {
-  opacity: 1;
-  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+.sidefane__fane:hover {
+  filter: brightness(1.12);
+  width: 2.5rem;
 }
 .sidefane__fane::-webkit-details-marker {
   display: none;
