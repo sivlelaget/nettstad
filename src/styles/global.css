@@ -859,6 +859,69 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
+/* oppdag: introkort, tre kort og søk (OppdagSivle.astro) */
+.oppdag__tittel {
+  margin: 0 0 var(--space-5);
+}
+.oppdag__rutenett {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+@media (min-width: 56.25rem) {
+  .oppdag__rutenett {
+    grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
+  }
+  .oppdag__intro {
+    grid-row: span 2;
+  }
+  .oppdag__sok {
+    grid-column: 2 / -1;
+  }
+}
+.oppdag__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.oppdag__intro > * {
+  margin: 0;
+}
+.oppdag__intro .intro__portrait {
+  width: 6rem;
+  height: 6rem;
+}
+.oppdag__intro h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+}
+.oppdag__lead {
+  color: var(--color-text-muted);
+}
+.oppdag__lenkjer {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-3) 0 0;
+  list-style: none;
+}
+.oppdag__sok {
+  justify-content: center;
+}
+.oppdag__sok h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
 /* oppdag: bento */
 .bento {
   display: grid;
@@ -887,11 +950,26 @@ main:has(> .band:last-child) {
 .bento__kort > * {
   margin: 0;
 }
-.bento__kort h3 a {
+.bento__overskrift {
+  font-size: var(--fs-h3);
+}
+.bento__overskrift--merke {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bento__overskrift--merke a {
+  color: var(--color-text-muted);
+}
+.bento__kort h3 a,
+.bento__overskrift a {
   color: var(--color-text);
   text-decoration: none;
 }
-.bento__kort h3 a:hover {
+.bento__kort h3 a:hover,
+.bento__overskrift a:hover {
   text-decoration: underline;
 }
 .bento__kort p {

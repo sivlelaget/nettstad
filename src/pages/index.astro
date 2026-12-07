@@ -1,29 +1,24 @@
 ---
 /**
  * Framsida. Seksjonane har faste namn (id og data-seksjon); sjå docs/framside.md.
- * Rekkjefølgje: hero, per-sivle, sitat, tidslinje, oppdag, stader, skular, quiz, aktuelt, tal, bli-medlem.
+ * Rekkjefølgje: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, tal, bli-medlem.
  * Bakgrunnen vekslar av seg sjølv mellom Band-ane (Band.astro).
  */
 import Base from '../layouts/Base.astro';
-import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
 import VekasSitat from '../components/framside/VekasSitat.astro';
-import Oppdag from '../components/framside/Oppdag.astro';
+import OppdagSivle from '../components/framside/OppdagSivle.astro';
+import Forfattarskap from '../components/framside/Forfattarskap.astro';
 import Stader from '../components/framside/Stader.astro';
 import Skular from '../components/framside/Skular.astro';
 import Aktuelt from '../components/framside/Aktuelt.astro';
 import Tal from '../components/framside/Tal.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
 import SideFane from '../components/framside/SideFane.astro';
-import portrait from '../assets/site/portrett-sivle.png';
-import { Image } from 'astro:assets';
-import { getHeim, getHerobilete, getManadensDikt } from '../lib/content';
+import { getHerobilete } from '../lib/content';
 
 const hero = await getHerobilete();
-const heim = await getHeim();
-const pille = (heim as any).jubileumPille;
-const manadensDikt = await getManadensDikt();
 ---
 
 <Base title="Framside">
@@ -45,23 +40,8 @@ const manadensDikt = await getManadensDikt();
     )
   }
 
-  {/* per-sivle: tekstane er ordrett frå stilguiden v2.2, §7.2. */}
-  <Band labelledby="h-sivle" namn="per-sivle" class="intro">
-    <Image class="intro__portrait" src={portrait} alt="Portrett av Per Sivle" width={128} height={128} format="webp" />
-    <div class="intro__text">
-      <p class="eyebrow">Diktar · forteljar · 1857–1904</p>
-      {pille?.vis && pille.tekst && <p class="pille">{pille.tekst}</p>}
-      <h1 id="h-sivle">Per Sivle</h1>
-      <p class="intro__lead">
-        Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare.
-      </p>
-      <SearchForm inputId="q-hero" />
-      <p class="intro__links">
-        <a class="more" href="/dikt/">Utforsk dikta og livet hans</a>
-        {manadensDikt && <a class="more" href={`/dikt/${manadensDikt.slug}/`}>Månadens dikt: {manadensDikt.title}</a>}
-      </p>
-    </div>
-  </Band>
+  {/* oppdag: Oppdag diktaren og nasjonalskalden: introkort, tre kort og søk (Keystatic: Framsida og nyhende). */}
+  <OppdagSivle />
 
   {/* sitat: Vekas sitat (Keystatic: Sitat). */}
   <VekasSitat />
@@ -72,8 +52,8 @@ const manadensDikt = await getManadensDikt();
     <p>Tidslinje kommer her</p>
   </Band>
 
-  {/* oppdag: Månadens dikt, faste kort, Vekas video, Smakebit (Keystatic: Framsida, Dikt og fortellinger). */}
-  <Oppdag />
+  {/* forfattarskap: Utforsk forfattarskapet: Månadens dikt, kategorikort og Smakebit (Keystatic: Framsida og nyhende, Dikt og fortellinger). */}
+  <Forfattarskap />
 
   {/* stader: minnesmerke merkte «Vis på framsida» (Keystatic: Minnesmerke og stader). */}
   <Stader />

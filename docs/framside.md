@@ -1,7 +1,10 @@
 # Framsida: seksjonar
 
 Kvar seksjon har eit fast **namn**. Bruk namnet når du vil endre noko («gjer overskrifta i `stader` mindre»,
-«flytt `tidslinje` under `oppdag`»). Namnet står som `id` og `data-seksjon` i HTML-en, så du kan lenkje til
+«flytt `tidslinje` under `forfattarskap`»).
+
+Namneendring desember 2026: den gamle seksjonen `per-sivle` heiter no `oppdag`, og den gamle `oppdag`
+heiter no `forfattarskap`. Namnet står som `id` og `data-seksjon` i HTML-en, så du kan lenkje til
 `/#namn`, og som kommentar over seksjonen i `src/pages/index.astro`.
 
 Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. Vis til namnet.
@@ -9,10 +12,10 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
 | 1 | `hero` | (biletet, med sidefana: «Nytt frå laget» og «Aktuelt») | Herobilete; nyhende: Framsida og nyhende, Artikler, Arrangement; Aktuelt-lenkjer: `site.config.ts` | `Hero.astro`, `framside/SideFane.astro` |
-| 2 | `per-sivle` | Per Sivle | Framsida og nyhende (merke «170 år», fest Månadens dikt) | `index.astro` |
+| 2 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 3 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 4 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |
-| 5 | `oppdag` | Oppdag Per Sivle | Framsida og nyhende (korta), Dikt og fortellinger («Med i utvalet») | `framside/Oppdag.astro` |
+| 5 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og fortellinger («Med i utvalet») | `framside/Forfattarskap.astro` |
 | 6 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 7 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
 | 8 | `quiz` | Sivle-quiz | (plasshaldar, innhald kjem seinare) | `index.astro` |
