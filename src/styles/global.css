@@ -450,6 +450,8 @@ main {
 
 .theme-menu {
   position: relative;
+  /* Modusknappen og fargeknappen står tett i lag, så avstanden mellom ikona vert lik resten av toppmenyen. */
+  margin-left: calc(-1 * var(--space-2));
 }
 .theme-pop {
   position: absolute;
@@ -550,6 +552,10 @@ main {
 }
 .js .no-js-hide {
   display: flex;
+}
+/* Ikonknappar skal ha ikonet midt i knappen (ikkje flex frå .no-js-hide). */
+.js .icon-btn.no-js-hide {
+  display: grid;
 }
 
 /* ---------- Knapper og skjema (stilguiden §6.5) ---------- */
@@ -1527,15 +1533,22 @@ mark {
   height: 2.75rem;
   list-style: none;
   cursor: pointer;
-  /* Eigen farge per tema (--color-sidefane), ikkje CTA-fargen, så pila er synleg på biletet. */
-  color: var(--color-on-sidefane);
-  background: var(--color-sidefane);
+  /* Same glas som toppmenyen (.site-header). */
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  border-left: 0;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   box-shadow: var(--shadow-header);
-  transition: filter var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease);
+  transition: background var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease);
+}
+.sidefane__fane:hover,
+.sidefane[open] .sidefane__fane {
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
 }
 .sidefane__fane:hover {
-  filter: brightness(1.12);
   width: 2.5rem;
 }
 .sidefane__fane::-webkit-details-marker {

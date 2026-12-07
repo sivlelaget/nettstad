@@ -84,8 +84,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   kombinasjoner (axe, WCAG 2.1 AA). Avvik fra stilguiden: Natur har egne farger (skoggrønn og fjordblå,
   ingen rød), og Poetisk 2 har lys modus etter brukerens palett og samme mørke modus som Poetisk.
   Nytt tema: tokens i `tokens.css`, id i `theme.ts` (`PALETTES`), `ThemeSwitcher.astro`, skriptet i
-  `Base.astro`, `stilguide.astro` og navn i `src/i18n/ui.ts`. Hvert tema trenger også `--color-sidefane` og
-  `--color-on-sidefane`. Kontroller kontrast før det legges inn.
+  `Base.astro`, `stilguide.astro` og navn i `src/i18n/ui.ts`. Kontroller kontrast før det legges inn.
 - Skrifter: Playfair Display (overskrifter, dikt) og Source Sans 3 (brødtekst), selvhostet via Fontsource.
   Ingen skrifter fra CDN.
 - Avstander bare via `--space-1` … `--space-9`, skriftstørrelser bare via `--fs-*`. Ingen nye faste
@@ -112,7 +111,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   et kombinert USA/Storbritannia-flagg delt på skrå. Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
 - Nyheitslinja fra stilguiden §6.1 er erstattet av en sidefane øverst til venstre på heroen (`SideFane.astro`,
-  `<details>`): lukket er den bare en pil i temaets egen farge (`--color-sidefane`, aldri CTA-fargen); åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,
+  `<details>`): lukket er den bare en pil med samme glassbakgrunn som toppmenyen; åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,
   neste arrangement og faste punkt fra singletonen «Framsida og nyhende») og «Aktuelt» (lenkene i menygruppen
   `aktuelt`). Hvert valg ekspanderes med pil ned. Gruppen `aktuelt` har `iToppmeny: false`: den vises ikke i
   toppmenyen på store skjermer, men i hamburgermenyen, bunnteksten og sidekartet. Bunnteksten henter
