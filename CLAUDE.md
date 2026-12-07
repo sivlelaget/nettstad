@@ -108,7 +108,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
-- Språkvalget er to små flagg mellom søkefeltet og modusknappen (`LangSwitch.astro`). Flaggfargene er
+- Språkvalget er to små flagg mellom søkefeltet og modusknappen (`LangSwitch.astro`): norsk, og for engelsk
+  et kombinert USA/Storbritannia-flagg delt på skrå. Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
 - Nyheitslinja fra stilguiden §6.1 er erstattet av en sidefane øverst til venstre på heroen (`SideFane.astro`,
   `<details>`): lukket er den bare en pil i temaets egen farge (`--color-sidefane`, aldri CTA-fargen); åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,

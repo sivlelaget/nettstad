@@ -186,6 +186,7 @@
 :root {
   --flag-no-red: #BA0C2F; --flag-no-blue: #00205B; --flag-white: #FFFFFF;
   --flag-uk-blue: #012169; --flag-uk-red: #C8102E;
+  --flag-us-red: #BF0A30; --flag-us-blue: #002868;
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
   /* RGB-ikonet på knappen for fargetema (ThemeSwitcher.astro), likt i alle tema */
   --icon-rgb-r: #E0352B; --icon-rgb-g: #2BA84A; --icon-rgb-b: #2F6FDB;
