@@ -4,6 +4,8 @@ import Band from '../Band.astro';
 import { getVekasSitat } from '../../lib/content';
 
 const sitat = await getVekasSitat();
+// Linjeskift som redaktøren skriv i feltet «Sitat», vert viste som linjeskift (<br>).
+const linjer = (sitat?.tekst ?? '').replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
 ---
 
 {
@@ -12,7 +14,16 @@ const sitat = await getVekasSitat();
       <figure>
         <p class="eyebrow" id="h-sitat">Vekas sitat</p>
         <blockquote>
-          <p>«{sitat.tekst}»</p>
+          <p>
+            «
+            {linjer.map((l, i) => (
+              <>
+                {i > 0 && <br />}
+                {l}
+              </>
+            ))}
+            »
+          </p>
         </blockquote>
         {(sitat.kjeldeTekst || sitat.kjelde) && (
           <figcaption>
