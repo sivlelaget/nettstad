@@ -1,4 +1,6 @@
-# testsiteai
+# nettstad
+
+Kjeldekoden til nettstaden til Sivle-laget (`github.com/sivlelaget/nettstad`).
 
 Nytt nettsted for Sivle-laget, bygget med [Astro](https://astro.build) og [Keystatic](https://keystatic.com).
 Startpunktet er en testet mockup med maler, design i lys modus og søk. **Alt innhold i `src/content/` er

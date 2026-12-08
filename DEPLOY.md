@@ -18,7 +18,8 @@ Testen koster ingenting hvis du holder deg innenfor gratisnivåene, og kan slett
 
 ### 1. GitHub-repo
 
-Koden ligger allerede i `fgaltung/testsiteai` på GitHub. Ingenting å gjøre her.
+Koden ligger i `sivlelaget/nettstad` på GitHub (flyttet fra `fgaltung/testsiteai` i desember 2026;
+GitHub videresender den gamle adressen). Organisasjonen `sivlelaget` skal ha minst to eiere.
 
 ### 2. Opprett prosjekt i Keystatic Cloud
 
