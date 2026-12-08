@@ -6,6 +6,7 @@ import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
 import { editorval, lagBlokker, type Samling } from './blokker';
 import { MANADSNAMN } from './manader';
+import { plattformNamn } from './plattformer';
 
 /** Reads the content editors have saved via Keystatic. Runs at build time only. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -236,11 +237,13 @@ export const getInnstillingar = eiGong(async () => {
     /** The newsletter button's target: the external sign-up page, or the temporary page. */
     nyheitsbrevHref: i?.nyheitsbrevUrl || NYHEITSBREV_MELLOMBELS,
     innmeldingUrl: i?.innmeldingUrl ?? null,
-    sosiale: [
-      { label: 'Facebook', href: i?.facebook ?? null },
-      { label: 'Instagram', href: i?.instagram ?? null },
-      { label: 'YouTube', href: i?.youtube ?? null },
-    ].filter((s): s is { label: string; href: string } => Boolean(s.href)),
+    /** Social-media profiles in editor order (section «folg-oss»); href is null until the address is set. */
+    profilar: (i?.sosialeMedium ?? []).map((p) => ({
+      plattformNamn: plattformNamn(p.plattform),
+      namn: p.namn,
+      tekst: p.tekst,
+      href: p.url || null,
+    })),
   };
 });
 

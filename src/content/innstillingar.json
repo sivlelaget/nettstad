@@ -1,5 +1,31 @@
 {
   "epost": "post@sivlelaget.no",
   "orgnr": "998320968",
-  "ansvarlegRedaktor": "Fredrik Galtung"
+  "ansvarlegRedaktor": "Fredrik Galtung",
+  "sosialeMedium": [
+    {
+      "plattform": "facebook",
+      "namn": "Per Sivle",
+      "tekst": "EKSEMPELTEKST.",
+      "url": ""
+    },
+    {
+      "plattform": "facebook",
+      "namn": "Gamla-Marta",
+      "tekst": "EKSEMPELTEKST.",
+      "url": ""
+    },
+    {
+      "plattform": "instagram",
+      "namn": "Sivle-laget",
+      "tekst": "EKSEMPELTEKST.",
+      "url": ""
+    },
+    {
+      "plattform": "linkedin",
+      "namn": "Sivle-laget",
+      "tekst": "EKSEMPELTEKST.",
+      "url": ""
+    }
+  ]
 }

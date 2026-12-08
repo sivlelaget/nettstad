@@ -13,6 +13,16 @@ const bli = lenkjePaa(site.bliMedlem, locale);
 const dato = locale === 'en' ? BYGGJEDATO : formatDate(BYGGJEDATO);
 
 const inn = await getInnstillingar();
+// Profiles with an address. Two profiles on the same platform are told apart by name.
+const sosiale = inn.profilar
+  .filter((p): p is typeof p & { href: string } => Boolean(p.href))
+  .map((p, _, alle) => ({
+    href: p.href,
+    etikett:
+      alle.filter((q) => q.plattformNamn === p.plattformNamn).length > 1 && p.namn
+        ? `${p.plattformNamn} (${p.namn})`
+        : p.plattformNamn,
+  }));
 const botn = [
   `${t(locale, 'footer.updated')} ${dato}`,
   inn.ansvarlegRedaktor && `${t(locale, 'footer.editor')}: ${inn.ansvarlegRedaktor}`,
@@ -47,12 +57,12 @@ const botn = [
 
     <div class="footer-row">
       {
-        inn.sosiale.length > 0 && (
+        sosiale.length > 0 && (
           <p class="footer-row__social">
             <span>{t(locale, 'footer.follow')}</span>
-            {inn.sosiale.map((s) => (
-              <a href={s.href} rel="noopener">
-                {s.label}
+            {sosiale.map((s) => (
+              <a href={s.href} rel="me noopener">
+                {s.etikett}
               </a>
             ))}
           </p>
