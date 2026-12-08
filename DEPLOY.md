@@ -54,7 +54,21 @@ aktivitetskalenderen og planlagde artiklar (sjå `docs/framside.md`).
      `data-manad` viser månaden (med «(test)» ved testmånad). Netlify-loggen viser same linje: `[herobilete] …`.
 4. Lokalt: `HERO_MANAD=3 npm run build && npm run preview`.
 
-### 5. Flere redaktører (valgfritt, senere)
+### 5. Content-Security-Policy (prøveperiode)
+
+`scripts/csp.mjs` lagar policyen ved kvar bygging (`dist/_headers`), med hash for inline-skripta.
+No står han i rapportmodus (`Content-Security-Policy-Report-Only`): nettlesaren blokkerer ingenting,
+men skriv brot i konsollen.
+
+Kontroll i prøveperioden:
+1. Opne nettstaden i Chrome eller Firefox, opne utviklarverktøya (F12) → Console.
+2. Gå gjennom framsida, eit dikt, ein artikkel, søket (søk etter noko) og `/keystatic`.
+3. Meldingar som byrjar med «[Report Only] Refused to …» er brot. Send teksten til utviklaren.
+
+Når prøveperioden har gått utan brot (Keystatic-admin kan krevje unntak), vert `MODE` i
+`scripts/csp.mjs` sett til `'enforce'` i ein eigen pull request.
+
+### 6. Flere redaktører (valgfritt, senere)
 
 Inviter en testperson som ikke er teknisk (helst den som faktisk skal redigere) til Keystatic Cloud-teamet.
 Personen skal ikke trenge GitHub-konto.

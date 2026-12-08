@@ -161,7 +161,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Ikke bruk `set:html`. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
   og trygge lenker (http(s), mailto, tel, interne).
 - Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
-- Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem.
+- Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem. Content-Security-Policy lages ved bygging av
+  `scripts/csp.mjs` (`dist/_headers`, hash for inline-skript), foreløpig i rapportmodus (se `DEPLOY.md`).
+  Nye inline-skript får hash automatisk; eksterne domener (skript, bilder, iframe) krever endring i policyen.
 - Pakkeoppdateringer kommer som Dependabot-PR og flettes bare når «Verifiser» er grønn.
 
 ## Språk
