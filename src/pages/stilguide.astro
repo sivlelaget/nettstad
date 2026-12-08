@@ -15,6 +15,7 @@ import Poem from '../components/Poem.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
 import Band from '../components/Band.astro';
+import ProfilKort from '../components/framside/ProfilKort.astro';
 import Bilete from '../components/blokker/Bilete.astro';
 import Tekstbilete from '../components/blokker/Tekstbilete.astro';
 import Album from '../components/blokker/Album.astro';
@@ -373,6 +374,16 @@ const sections = [
         <Band><p>EKSEMPELTEKST. Første Band: <code>--color-bg</code></p></Band>
         <Band><p>EKSEMPELTEKST. Andre Band: <code>--color-surface-alt</code></p></Band>
         <Band><p>EKSEMPELTEKST. Tredje Band: <code>--color-bg</code></p></Band>
+      </div>
+    </section>
+
+    <!-- Profile cards -->
+    <section class="sg-section" aria-labelledby="profilkort">
+      <h2 id="profilkort">Profilkort (sosiale medium)</h2>
+      <p class="meta"><code>src/components/framside/ProfilKort.astro</code> · seksjonen <code>folg-oss</code>. Berre vanlege lenkjer: ingen innebygde straumar, «lik»-knappar eller skript frå plattformene.</p>
+      <div class="kort-rad">
+        <ProfilKort plattform="Facebook" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST. Kva vi deler der." href="https://example.org/" />
+        <ProfilKort plattform="Instagram" namn="EKSEMPELTEKST. Utan adresse" tekst="EKSEMPELTEKST." />
       </div>
     </section>
 

@@ -1,0 +1,28 @@
+---
+/**
+ * Section «folg-oss»: Sivle-laget on social media. One card per profile, in the order of the list
+ * «Sosiale medium» in Keystatic (Innstillingar). Heading and lead text: «Framsida og nyhende» → folgOss.
+ * Hidden when the list is empty.
+ */
+import Band from '../Band.astro';
+import ProfilKort from './ProfilKort.astro';
+import { getHeim, getInnstillingar } from '../../lib/content';
+
+const heim = await getHeim();
+const { profilar } = await getInnstillingar();
+const f = heim.folgOss;
+---
+
+{
+  profilar.length > 0 && (
+    <Band labelledby="h-folg-oss" namn="folg-oss">
+      <h2 id="h-folg-oss">{f?.tittel || 'Følg oss i sosiale medium'}</h2>
+      {f?.tekst && <p class="lead">{f.tekst}</p>}
+      <div class="kort-rad">
+        {profilar.map((p) => (
+          <ProfilKort plattform={p.plattformNamn} namn={p.namn || p.plattformNamn} tekst={p.tekst} href={p.href} />
+        ))}
+      </div>
+    </Band>
+  )
+}

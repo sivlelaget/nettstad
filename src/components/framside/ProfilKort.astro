@@ -1,0 +1,33 @@
+---
+/**
+ * Card for one social-media profile (section «folg-oss»): platform as a small label, profile name,
+ * a short text about what is shared there, and a «follow» button that opens the profile.
+ *
+ * Plain links only: no embedded feeds, like buttons or platform scripts, so no cookies, no tracking
+ * and no change to the Content-Security-Policy. rel="me" tells search engines the profile belongs
+ * to this site's owner.
+ */
+interface Props {
+  plattform: string;
+  namn: string;
+  tekst?: string;
+  href?: string | null;
+}
+const { plattform, namn, tekst, href } = Astro.props;
+---
+
+<article class="cta cta--profil">
+  <p class="eyebrow">{plattform}</p>
+  <h3>{namn}</h3>
+  {tekst ? <p>{tekst}</p> : <p />}
+  {
+    href ? (
+      <a class="btn" href={href} rel="me noopener">
+        Følg på {plattform}
+        <span class="visually-hidden"> – {namn}</span>
+      </a>
+    ) : (
+      <p class="meta">EKSEMPELTEKST: adressa til profilen manglar (Innstillingar).</p>
+    )
+  }
+</article>

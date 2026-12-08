@@ -1211,6 +1211,11 @@ a.kalender__tittel:hover {
   }
 }
 
+/* folg-oss: profile cards (ProfilKort.astro); the button sits at the bottom so a row lines up */
+.cta--profil {
+  grid-template-rows: auto auto 1fr auto;
+}
+
 /* bli-medlem */
 .cta-par {
   display: grid;

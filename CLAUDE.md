@@ -127,6 +127,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   «Per Sivle» i introkortet, så kortene der har h2 (`niva={2}`).
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
+- Sosiale medium: lista «Sosiale medium» i «Innstillingar» (plattformer i `src/lib/plattformer.ts`) styrer seksjonen
+  `folg-oss` (`ProfilKort.astro`) og lenkjene i bunnteksten. Berre vanlege lenkjer, aldri innebygde straumar eller
+  plattformskript (informasjonskapslar, sporing og CSP).
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.

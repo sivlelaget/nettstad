@@ -1,6 +1,7 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, lagBlokker } from './src/lib/blokker';
 import { MANADSNAMN } from './src/lib/manader';
+import { PLATTFORMER } from './src/lib/plattformer';
 
 /**
  * Content model for the site. Field labels are in Nynorsk because editors see them in Keystatic.
@@ -134,6 +135,13 @@ export default config({
           '/sivle-laget/vedtekter/',
         ),
         bliMedlem: ctaKort('Seksjon bli-medlem: kortet «Bli medlem»'),
+        folgOss: fields.object(
+          {
+            tittel: fields.text({ label: 'Overskrift' }),
+            tekst: fields.text({ label: 'Ingress', multiline: true }),
+          },
+          { label: 'Seksjon folg-oss: overskrift og ingress', description: 'Profilane vert redigerte i Innstillingar.' },
+        ),
         nyheitsbrev: ctaKort(
           'Seksjon bli-medlem: kortet for nyheiter',
           'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
@@ -156,9 +164,24 @@ export default config({
           label: 'Innmelding (ekstern adresse, til dømes Zubarus)',
           description: 'Brukt på sida «Bli medlem».',
         }),
-        facebook: fields.url({ label: 'Facebook' }),
-        instagram: fields.url({ label: 'Instagram' }),
-        youtube: fields.url({ label: 'YouTube' }),
+        sosialeMedium: fields.array(
+          fields.object({
+            plattform: fields.select({
+              label: 'Plattform',
+              options: PLATTFORMER.map(({ value, label }) => ({ value, label })),
+              defaultValue: 'facebook',
+            }),
+            namn: fields.text({ label: 'Namn på profilen', description: 'Til dømes «Per Sivle».' }),
+            tekst: fields.text({ label: 'Kva de deler der (kort)', multiline: true }),
+            url: fields.url({ label: 'Adresse til profilen' }),
+          }),
+          {
+            label: 'Sosiale medium',
+            description:
+              'Vert viste i seksjonen «folg-oss» på framsida (i denne rekkjefølgja) og i bunnteksten. Profilar utan adresse vert ikkje viste i bunnteksten.',
+            itemLabel: (props) => `${props.fields.namn.value || 'Profil'} (${props.fields.plattform.value})`,
+          },
+        ),
       },
     }),
   },

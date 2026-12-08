@@ -1,7 +1,7 @@
 ---
 /**
  * Front page. The sections have fixed names (id and data-seksjon); see docs/framside.md.
- * Order: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, om-laget, bli-medlem.
+ * Order: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, om-laget, bli-medlem, folg-oss.
  * The background alternates automatically between the Bands (Band.astro).
  */
 import Base from '../layouts/Base.astro';
@@ -15,6 +15,7 @@ import Skular from '../components/framside/Skular.astro';
 import Aktuelt from '../components/framside/Aktuelt.astro';
 import OmLaget from '../components/framside/OmLaget.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
+import FolgOss from '../components/framside/FolgOss.astro';
 import Quiz from '../components/framside/Quiz.astro';
 import SideFane from '../components/framside/SideFane.astro';
 import { getHerobilete } from '../lib/content';
@@ -73,4 +74,6 @@ const hero = await getHerobilete();
 
   {/* bli-medlem: Bli medlem and newsletter (Keystatic: Framsida, Innstillingar). */}
   <BliMedlem />
+  {/* folg-oss: social-media profiles (Keystatic: Innstillingar → Sosiale medium; heading in Framsida og nyhende). */}
+  <FolgOss />
 </Base>
