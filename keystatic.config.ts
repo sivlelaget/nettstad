@@ -1,5 +1,6 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, lagBlokker } from './src/lib/blokker';
+import { MANADSNAMN } from './src/lib/manader';
 
 /**
  * Innholdsmodell for nettstedet. Fem samlinger:
@@ -18,10 +19,34 @@ import { editorval, lagBlokker } from './src/lib/blokker';
  * filsystemet eller Git.
  */
 
-const MANADER = [
-  'januar', 'februar', 'mars', 'april', 'mai', 'juni',
-  'juli', 'august', 'september', 'oktober', 'november', 'desember',
-].map((label, i) => ({ label, value: String(i + 1) }));
+const MANADER = MANADSNAMN.map((label, i) => ({ label, value: String(i + 1) }));
+
+/**
+ * List of front-page cards (BentoKort.astro) in the singleton «Framsida og nyhende».
+ * One definition for every card section, so the fields stay identical. `dome` gives the
+ * editor an example address for the link field.
+ */
+const kortliste = (label: string, description: string, dome: string) =>
+  fields.array(
+    fields.object({
+      merke: fields.text({ label: 'Overskrift med store bokstavar' }),
+      tittel: fields.text({ label: 'Tittel (valfri)' }),
+      tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+      lenkje: fields.text({ label: 'Lenkje', description: `Til dømes ${dome}` }),
+    }),
+    { label, description, itemLabel: (props) => props.fields.merke.value || 'Kort' },
+  );
+
+/** Call-to-action card (heading, text, button label) in «Framsida og nyhende». */
+const ctaKort = (label: string, description?: string) =>
+  fields.object(
+    {
+      tittel: fields.text({ label: 'Overskrift' }),
+      tekst: fields.text({ label: 'Tekst', multiline: true }),
+      knapp: fields.text({ label: 'Tekst på knappen' }),
+    },
+    { label, description },
+  );
 
 const spraakform = fields.select({
   label: 'Språkform',
@@ -84,89 +109,32 @@ export default config({
           description: 'Tomt: vel automatisk kvar månad blant tekstane «Med i utvalet til framsida».',
           collection: 'tekster',
         }),
-        oppdagKort: fields.array(
-          fields.object({
-            merke: fields.text({ label: 'Overskrift med store bokstavar', description: 'Til dømes «Liv og virke».' }),
-            tittel: fields.text({ label: 'Tittel (valfri)' }),
-            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
-            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /per-sivle/liv-og-virke/' }),
-          }),
-          {
-            label: 'Seksjon oppdag: korta til høgre for introen',
-            description: 'Vert viste i rekkjefølgja her. Tre kort passar best på éi rad.',
-            itemLabel: (props) => props.fields.merke.value || 'Kort',
-          },
+        oppdagKort: kortliste(
+          'Seksjon oppdag: korta til høgre for introen',
+          'Vert viste i rekkjefølgja her. Tre kort passar best på éi rad.',
+          '/per-sivle/liv-og-virke/',
         ),
-        forfattarskapKort: fields.array(
-          fields.object({
-            merke: fields.text({ label: 'Overskrift med store bokstavar', description: 'Til dømes «Vossastubbar».' }),
-            tittel: fields.text({ label: 'Tittel (valfri)', description: 'Til dømes «Streik».' }),
-            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
-            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /dikt/' }),
-          }),
-          {
-            label: 'Seksjon forfattarskap: kategorikort',
-            description: 'Kort mellom Månadens dikt og Smakebit. Fem kort fyller rutenettet.',
-            itemLabel: (props) => props.fields.merke.value || 'Kort',
-          },
+        forfattarskapKort: kortliste(
+          'Seksjon forfattarskap: kategorikort',
+          'Kort mellom Månadens dikt og Smakebit. Fem kort fyller rutenettet.',
+          '/dikt/',
         ),
-        quizKort: fields.array(
-          fields.object({
-            merke: fields.text({ label: 'Overskrift med store bokstavar' }),
-            tittel: fields.text({ label: 'Tittel (valfri)' }),
-            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
-            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /quiz/tidslinje-forfattarskap/' }),
-          }),
-          {
-            label: 'Seksjon quiz: kort',
-            description: 'Tre kort fyller éi rad.',
-            itemLabel: (props) => props.fields.merke.value || 'Kort',
-          },
-        ),
-        skular: fields.object(
-          {
-            tittel: fields.text({ label: 'Overskrift' }),
-            tekst: fields.text({ label: 'Tekst', multiline: true }),
-            knapp: fields.text({ label: 'Tekst på knappen' }),
-          },
-          { label: 'Seksjon skular' },
-        ),
+        quizKort: kortliste('Seksjon quiz: kort', 'Tre kort fyller éi rad.', '/quiz/tidslinje-forfattarskap/'),
+        skular: ctaKort('Seksjon skular'),
         formaal: fields.text({
           label: 'Seksjon om-laget: formålsparagrafen',
           description: 'Vert vist i kortet «Formål» til venstre. Tom linje gir nytt avsnitt.',
           multiline: true,
         }),
-        omLagetKort: fields.array(
-          fields.object({
-            merke: fields.text({ label: 'Overskrift med store bokstavar' }),
-            tittel: fields.text({ label: 'Tittel (valfri)' }),
-            tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
-            lenkje: fields.text({ label: 'Lenkje', description: 'Til dømes /sivle-laget/vedtekter/' }),
-          }),
-          {
-            label: 'Seksjon om-laget: kort',
-            description: 'Seks kort fyller to rader til høgre for «Formål».',
-            itemLabel: (props) => props.fields.merke.value || 'Kort',
-          },
+        omLagetKort: kortliste(
+          'Seksjon om-laget: kort',
+          'Seks kort fyller to rader til høgre for «Formål».',
+          '/sivle-laget/vedtekter/',
         ),
-        bliMedlem: fields.object(
-          {
-            tittel: fields.text({ label: 'Overskrift' }),
-            tekst: fields.text({ label: 'Tekst', multiline: true }),
-            knapp: fields.text({ label: 'Tekst på knappen' }),
-          },
-          { label: 'Seksjon bli-medlem: kortet «Bli medlem»' },
-        ),
-        nyheitsbrev: fields.object(
-          {
-            tittel: fields.text({ label: 'Overskrift' }),
-            tekst: fields.text({ label: 'Tekst', multiline: true }),
-            knapp: fields.text({ label: 'Tekst på knappen' }),
-          },
-          {
-            label: 'Seksjon bli-medlem: kortet for nyheiter',
-            description: 'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
-          },
+        bliMedlem: ctaKort('Seksjon bli-medlem: kortet «Bli medlem»'),
+        nyheitsbrev: ctaKort(
+          'Seksjon bli-medlem: kortet for nyheiter',
+          'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
         ),
       },
     }),
@@ -180,7 +148,7 @@ export default config({
         ansvarlegRedaktor: fields.text({ label: 'Ansvarleg redaktør', description: 'Vert vist nedst i bunnteksten.' }),
         nyheitsbrevUrl: fields.url({
           label: 'Påmelding til nyheitsbrev (ekstern adresse)',
-          description: 'Til dømes eit påmeldingsskjema hos Brevo. Knappen i bunnteksten vert berre vist når adressa er fylt ut.',
+          description: 'Til dømes eit påmeldingsskjema hos Brevo. Tomt: knappane går til ei mellombels side.',
         }),
         innmeldingUrl: fields.url({
           label: 'Innmelding (ekstern adresse, til dømes Zubarus)',

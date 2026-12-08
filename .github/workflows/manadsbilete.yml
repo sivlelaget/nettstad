@@ -6,7 +6,7 @@
 # Adressa skal aldri stå i repoet: alle som har ho, kan starte byggingar.
 #
 # Test utan å vente: Actions → «Planlagd bygging» → Run workflow.
-#  - Tomt felt: vanleg bygging, same som den månadlege.
+#  - Tomt felt: vanleg bygging, same som den nattlege.
 #  - Månad 1–12: framsida viser biletet for den månaden («testmånad»). Køyr på nytt med tomt felt
 #    etterpå for å gå tilbake til rett månad.
 name: Planlagd bygging
@@ -47,9 +47,9 @@ jobs:
             exit 1
           fi
           if [ -n "$MANAD" ]; then
-            BODY="manad=$MANAD"; TITTEL="Herobilete+testmanad+$MANAD"
+            BODY="manad=$MANAD"; TITTEL="Planlagd+bygging+testmanad+$MANAD"
           else
-            BODY=""; TITTEL="Herobilete+manadleg+bygging"
+            BODY=""; TITTEL="Planlagd+bygging"
           fi
           # Teksten i BODY kjem fram i bygginga som INCOMING_HOOK_BODY.
           curl --fail --silent --show-error --max-time 30 -X POST \

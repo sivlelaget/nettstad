@@ -1,0 +1,34 @@
+---
+/**
+ * Renders lines separated by <br>, for text where the editor's line breaks matter
+ * (hero text, quotes, poem excerpts, the «Formål» card). Text is escaped by Astro.
+ *
+ * mobilbrot: a «|» inside a line becomes a line break on narrow screens only (.berre-mobil),
+ * and a plain space elsewhere. Used by «Vekas sitat».
+ */
+interface Props {
+  linjer: string[];
+  mobilbrot?: boolean;
+}
+const { linjer, mobilbrot = false } = Astro.props;
+const delar = linjer.map((l) => (mobilbrot ? l.split('|').map((d) => d.trim()).filter(Boolean) : [l]));
+---
+
+{
+  delar.map((linje, i) => (
+    <>
+      {i > 0 && <br />}
+      {linje.map((d, j) => (
+        <>
+          {j > 0 && (
+            <>
+              {' '}
+              <br class="berre-mobil" />
+            </>
+          )}
+          {d}
+        </>
+      ))}
+    </>
+  ))
+}

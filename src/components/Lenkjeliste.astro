@@ -1,0 +1,29 @@
+---
+/**
+ * Plain list of links from site.config.ts (menu groups, legal row, neighbouring pages).
+ * With a locale, labels and addresses follow that language (lenkjePaa).
+ */
+import { lenkjePaa, type Lenkje } from '../site.config';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  lenkjer: Lenkje[];
+  locale?: Locale;
+  class?: string;
+}
+const { lenkjer, locale = 'nn', class: klasse } = Astro.props;
+---
+
+<ul class={klasse}>
+  {
+    lenkjer.map((l) => {
+      const x = lenkjePaa(l, locale);
+      return (
+        <li>
+          <a href={x.href}>{x.label}</a>
+        </li>
+      );
+    })
+  }
+  <slot />
+</ul>

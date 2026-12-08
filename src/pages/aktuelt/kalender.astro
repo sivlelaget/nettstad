@@ -6,10 +6,10 @@
  */
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import { formatDate, getArrangement, seksjonsbilete } from '../../lib/content';
+import { finnBilete, formatDate, getArrangement } from '../../lib/content';
+import { MANADSNAMN } from '../../lib/manader';
 
 const { komande } = await getArrangement();
-const MANAD = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 const grupper = new Map<string, typeof komande>();
 for (const f of komande) {
   const k = f.dato.slice(0, 7);
@@ -33,11 +33,11 @@ for (const f of komande) {
           {[...grupper].map(([k, liste]) => (
             <section aria-labelledby={`m-${k}`}>
               <h2 id={`m-${k}`}>
-                {MANAD[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)}
+                {MANADSNAMN[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)}
               </h2>
               <ol class="hending-liste">
                 {liste.map((f) => {
-                  const img = seksjonsbilete(f.bilete);
+                  const img = finnBilete(f.bilete);
                   return (
                     <li class="hending" id={f.id}>
                       <p class="hending__dato">

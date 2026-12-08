@@ -99,6 +99,7 @@ const VANLEGE = new Set([
         );
       default: {
         if (!VANLEGE.has(n.name)) return <Astro.self node={n.children} ctx={ctx} />;
+        // Dynamic tag name; safe because n.name is checked against the VANLEGE allow-list above.
         const El = n.name as any;
         const attrs: Record<string, string> = {};
         if (n.name === 'a' && tryggHref(a.href)) attrs.href = tryggHref(a.href)!;

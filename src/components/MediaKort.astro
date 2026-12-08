@@ -1,0 +1,38 @@
+---
+/**
+ * Card with an image on top (sections stader, skular and aktuelt). Without an image, a drawn
+ * mountain motif (Fjellteikning) is shown instead, so the cards keep the same height.
+ * The whole card is clickable via the title link (.card__stretch).
+ *
+ * Slots: «over» is placed above the title (badge, date line); the default slot below it.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Fjellteikning from './framside/Fjellteikning.astro';
+
+interface Props {
+  tittel: string;
+  href: string;
+  bilete?: ImageMetadata;
+  alt?: string;
+  /** Widths Astro generates, and the matching sizes attribute. */
+  widths: number[];
+  sizes: string;
+  /** Which mountain drawing to use when there is no image (varies the cards in a row). */
+  fjell: number;
+}
+const { tittel, href, bilete, alt = '', widths, sizes, fjell } = Astro.props;
+---
+
+<li class="card card--media">
+  <div class="card__media">
+    {bilete ? <Image src={bilete} alt={alt} widths={widths} sizes={sizes} format="webp" /> : <Fjellteikning variant={fjell} />}
+  </div>
+  <div class="card__body">
+    <slot name="over" />
+    <h3>
+      <a href={href} class="card__stretch">{tittel}</a>
+    </h3>
+    <slot />
+  </div>
+</li>

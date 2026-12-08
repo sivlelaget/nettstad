@@ -144,6 +144,16 @@ export function aktivGruppe(pathname: string): string | undefined {
   return best?.id;
 }
 
+/** Label of a menu group in the given language (English falls back to Nynorsk). */
+export function gruppePaa(g: Menygruppe, locale: 'nn' | 'en'): string {
+  return locale === 'en' ? (g.en ?? g.label) : g.label;
+}
+
+/** The menu group a link belongs to (used by the temporary pages for breadcrumbs and neighbours). */
+export function gruppeFor(href: string): Menygruppe | undefined {
+  return site.meny.find((g) => g.lenkjer.some((l) => l.href === href));
+}
+
 /** Etikett og adresse for eit menypunkt på eit gitt språk. */
 export function lenkjePaa(l: { label: string; en?: string; href: string }, locale: 'nn' | 'en') {
   const href = locale === 'en' && l.href.startsWith('/') ? `/en${l.href}` : l.href;

@@ -5,6 +5,7 @@ import { fields } from '@keystatic/core';
 import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
 import { editorval, lagBlokker, type Samling } from './blokker';
+import { MANADSNAMN } from './manader';
 
 /** Leser innholdet redaktørene har lagret via Keystatic. Kjører bare ved bygging. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -42,17 +43,24 @@ export function formatDate(iso: string | null | undefined): string {
 }
 
 // ---------------------------------------------------------------------------
-// Bilder: originalene ligger i src/assets/artikler (Keystatic legg nye i undermappe
-// per artikkel: artikler/<slug>/cover.jpg). Astro lager WebP-varianter
-// ved bygging, så originalene (JPEG) bevares uendret.
+// Images. One lookup table for every image Keystatic can reference: uploads in src/assets/<collection>/
+// and older inline images stored next to the content file in src/content/. Astro generates WebP
+// variants at build time; the originals are kept unchanged.
 // ---------------------------------------------------------------------------
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/artikler/**/*.{jpg,jpeg,png,webp}',
+const alleBilete = import.meta.glob<{ default: ImageMetadata }>(
+  ['/src/assets/**/*.{jpg,jpeg,png,webp,gif}', '/src/content/**/*.{jpg,jpeg,png,webp,gif}'],
   { eager: true },
 );
 
-export function coverImage(path: string | null | undefined): ImageMetadata | undefined {
-  return path ? images[path]?.default : undefined;
+/** Image metadata for a path stored by Keystatic (e.g. /src/assets/artikler/x/cover.jpg), or undefined. */
+export function finnBilete(path: string | null | undefined): ImageMetadata | undefined {
+  return path ? alleBilete[path]?.default : undefined;
+}
+
+/** Wraps an async loader so it runs once per build; later calls share the same promise. */
+function eiGong<T>(last: () => Promise<T>): () => Promise<T> {
+  let lova: Promise<T> | undefined;
+  return () => (lova ??= last());
 }
 
 // ---------------------------------------------------------------------------
@@ -83,10 +91,6 @@ export async function markdocTre(
 // Bilete inne i Markdoc-tekst. Nye ligg i src/assets/<samling>/<oppføring>/. Eldre bilete frå
 // det innebygde biletet i editoren ligg ved innhaldsfila: src/content/<samling>/<oppføring>/content/.
 export type BileteKontekst = { samling: Samling; slug: string };
-const innhaldsbileter = import.meta.glob<{ default: ImageMetadata }>(
-  ['/src/assets/{artikler,sider}/**/*.{jpg,jpeg,png,webp,gif}', '/src/content/**/*.{jpg,jpeg,png,webp,gif}'],
-  { eager: true },
-);
 
 export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): ImageMetadata | undefined {
   if (!src) return undefined;
@@ -94,8 +98,8 @@ export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): Im
     ? [src]
     : [`/src/content/${ctx.samling}/${ctx.slug}/content/${src}`, `/src/assets/${ctx.samling}/${ctx.slug}/${src}`];
   for (const k of kandidatar) {
-    const funne = innhaldsbileter[decodeURI(k)] ?? innhaldsbileter[k];
-    if (funne) return funne.default;
+    const funne = finnBilete(decodeURI(k)) ?? finnBilete(k);
+    if (funne) return funne;
   }
   console.warn(`[bilete] Fann ikkje biletet «${src}» i ${ctx.samling}/${ctx.slug}.`);
   return undefined;
@@ -104,10 +108,12 @@ export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): Im
 // ---------------------------------------------------------------------------
 // Samlinger
 // ---------------------------------------------------------------------------
+const alleArtiklar = eiGong(() => reader.collections.artikler.all());
+
 /** Publiserte artiklar: utan «Publiser frå», eller med datoen i dag eller tidlegare (norsk tid). */
 export async function getArtikler() {
   const idag = idagOslo();
-  const all = await reader.collections.artikler.all();
+  const all = await alleArtiklar();
   return all
     .filter(({ entry }) => !entry.publiserFraa || entry.publiserFraa <= idag)
     .map(({ slug, entry }) => ({ slug, ...entry }))
@@ -117,21 +123,25 @@ export async function getArtikler() {
 /** Planlagde artiklar (ikkje publiserte enno), sorterte etter publiseringsdato. Berre til bruk i byggjeloggen. */
 export async function getPlanlagdeArtiklar() {
   const idag = idagOslo();
-  return (await reader.collections.artikler.all())
+  return (await alleArtiklar())
     .filter(({ entry }) => entry.publiserFraa && entry.publiserFraa > idag)
     .map(({ slug, entry }) => ({ slug, title: entry.title, publiserFraa: entry.publiserFraa! }))
     .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
 }
 
-export async function getTekster() {
-  const all = await reader.collections.tekster.all();
-  return all
+const alleTekstar = eiGong(async () =>
+  (await reader.collections.tekster.all())
     .map(({ slug, entry }) => ({ slug, ...entry }))
     .sort(
       (a, b) =>
         (a.forstUtgittAr ?? 9999) - (b.forstUtgittAr ?? 9999) ||
         a.title.localeCompare(b.title, 'nb'),
-    );
+    ),
+);
+
+/** All texts, sorted by year first published, then title. Returns a fresh array (safe to sort/filter). */
+export async function getTekster() {
+  return [...(await alleTekstar())];
 }
 
 export async function getUtgivelser() {
@@ -142,16 +152,12 @@ export async function getUtgivelser() {
 // ---------------------------------------------------------------------------
 // Herobilete: biletet for månaden vert valt når nettstaden vert bygd.
 // Dette er visingslogikk, ikkje ein innhaldsdato (regel 3 i CLAUDE.md gjeld ikkje).
-// Ein planlagd GitHub Action byggjer nettstaden på nytt den 1. kvar månad.
+// The scheduled workflow «Planlagd bygging» (.github/workflows/manadsbilete.yml) rebuilds the site every night.
 //
-// Testmånad (overstyrer dagens månad):
-//  - lokalt:   HERO_MANAD=3 npm run build
-//  - Netlify:  build hook med teksten «manad=3» (GitHub Action «Månadens herobilete», køyr manuelt)
+// Test month (overrides the current month):
+//  - locally:  HERO_MANAD=3 npm run build
+//  - Netlify:  build hook with the body «manad=3» (run «Planlagd bygging» manually with a test month)
 // ---------------------------------------------------------------------------
-const herobilder = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/herobilete/**/*.{jpg,jpeg,png,webp}',
-  { eager: true },
-);
 
 function gyldigManad(v: string | undefined): number | undefined {
   return v && /^(?:[1-9]|1[0-2])$/.test(v.trim()) ? Number(v.trim()) : undefined;
@@ -173,7 +179,7 @@ export function aktivManad(now = new Date()): { manad: number; test: boolean } {
 export async function getHerobilete() {
   const { manad, test } = aktivManad();
   const all = (await reader.collections.herobilete.all())
-    .filter((e) => e.entry.bilete && herobilder[e.entry.bilete])
+    .filter((e) => finnBilete(e.entry.bilete))
     .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
   const forManad = all.filter((e) => e.entry.manader.includes(String(manad)));
   if (forManad.length > 1) {
@@ -188,7 +194,7 @@ export async function getHerobilete() {
     slug: valt.slug,
     manad,
     test,
-    image: herobilder[valt.entry.bilete!].default,
+    image: finnBilete(valt.entry.bilete)!,
     alt: valt.entry.alt,
     stad: valt.entry.stad,
     stadLang: valt.entry.stadLang,
@@ -201,17 +207,34 @@ export async function getHerobilete() {
 // ---------------------------------------------------------------------------
 // Singletons: framsida/nyheitslinja og innstillingar
 // ---------------------------------------------------------------------------
-export async function getHeim() {
-  return (await reader.singletons.heim.read()) ?? { nyheitslinje: [], jubileumsmerke: false };
+type Heim = NonNullable<Awaited<ReturnType<typeof reader.singletons.heim.read>>>;
+
+/**
+ * The singleton «Framsida og nyhende». Every field may be missing (e.g. before the first save in
+ * Keystatic), so callers use `?.` and `??` with a fallback.
+ */
+export const getHeim = eiGong(async (): Promise<Partial<Heim>> => (await reader.singletons.heim.read()) ?? {});
+
+/** A card in the front-page grids (BentoKort.astro), as edited in Keystatic. */
+export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string };
+
+/** Card list from Keystatic without empty rows (a row needs at least a label or a title). */
+export function kortFraa(liste: readonly Kort[] | null | undefined): Kort[] {
+  return (liste ?? []).filter((k) => k.merke || k.tittel);
 }
 
-export async function getInnstillingar() {
+/** Temporary page for «Abonner på nyheiter» until the external sign-up address (e.g. Brevo) is set. */
+const NYHEITSBREV_MELLOMBELS = '/nyheitsbrev/';
+
+/** The singleton «Innstillingar» with fallbacks, read once per build. */
+export const getInnstillingar = eiGong(async () => {
   const i = await reader.singletons.innstillingar.read();
   return {
     epost: i?.epost ?? '',
     orgnr: i?.orgnr ?? '',
     ansvarlegRedaktor: i?.ansvarlegRedaktor ?? '',
-    nyheitsbrevUrl: i?.nyheitsbrevUrl ?? null,
+    /** The newsletter button's target: the external sign-up page, or the temporary page. */
+    nyheitsbrevHref: i?.nyheitsbrevUrl || NYHEITSBREV_MELLOMBELS,
     innmeldingUrl: i?.innmeldingUrl ?? null,
     sosiale: [
       { label: 'Facebook', href: i?.facebook ?? null },
@@ -219,17 +242,15 @@ export async function getInnstillingar() {
       { label: 'YouTube', href: i?.youtube ?? null },
     ].filter((s): s is { label: string; href: string } => Boolean(s.href)),
   };
-}
+});
 
 /** Byggjedato for «Sist oppdatert» i bunnteksten (stilguiden §6.4). Visingslogikk, ikkje innhaldsdato. */
 export const BYGGJEDATO = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
-// Framsida: utval og rotasjon (stilguiden §9 «Rotation»). Vel ved bygging; planlagd bygging
-// kvar måndag og den 1. i månaden (.github/workflows/manadsbilete.yml). Visingslogikk, ikkje innhaldsdato.
+// Front page: selection and rotation (style guide §9 «Rotation»). Chosen at build time; the nightly
+// scheduled build («Planlagd bygging») picks up new weeks and months. Display logic, not a content date.
 // ---------------------------------------------------------------------------
-const MANADSNAMN = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
-
 /** Dagens dato i norsk tid som YYYY-MM-DD. */
 export function idagOslo(now = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(now);
@@ -261,18 +282,20 @@ async function rotasjonsTekstar() {
   return (valde.length ? valde : alle).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
 }
 
+/** «Månadens dikt»: the pinned poem, otherwise one from the rotation chosen by year and month. */
 export async function getManadensDikt() {
-  const heim = await reader.singletons.heim.read();
+  const heim = await getHeim();
   const idag = idagOslo();
   const manad = Number(idag.slice(5, 7));
   const tekstar = await rotasjonsTekstar();
   const dikt = tekstar.filter((t) => t.type === 'dikt');
-  const festa = heim?.manadensDikt ? (await getTekster()).find((t) => t.slug === heim.manadensDikt) : undefined;
+  const festa = heim.manadensDikt ? (await alleTekstar()).find((t) => t.slug === heim.manadensDikt) : undefined;
   const valt = festa ?? velFraa(dikt, Number(idag.slice(0, 4)) * 12 + manad);
   if (!valt) return undefined;
   return { ...valt, manadsnamn: MANADSNAMN[manad - 1], forsteStrofe: splitBlocks(valt.body)[0] ?? [] };
 }
 
+/** «Smakebit»: the first four lines of a text from the rotation, chosen by ISO week. */
 export async function getSmakebit() {
   const tekstar = await rotasjonsTekstar();
   const dikt = await getManadensDikt();
@@ -280,17 +303,11 @@ export async function getSmakebit() {
   const pool = tekstar.length > 1 ? tekstar.filter((t) => t.slug !== dikt?.slug) : tekstar;
   const valt = velFraa(pool, isoVeke(idagOslo()));
   if (!valt) return undefined;
-  const linjer = valt.body.replace(/\r\n/g, '\n').trim().split('\n').filter((l) => l.trim()).slice(0, 4);
+  const linjer = tekstlinjer(valt.body).slice(0, 4);
   // Fjern teikn på slutten av siste linje, så «…» ikkje vert «.…».
   if (linjer.length) linjer[linjer.length - 1] = linjer[linjer.length - 1].replace(/[\s.,;:!?–-]+$/, '');
   return { slug: valt.slug, title: valt.title, language: valt.language, linjer };
 }
-
-const blandaBilete = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/{minnesmerke,arrangement,opplegg}/**/*.{jpg,jpeg,png,webp}',
-  { eager: true },
-);
-export const seksjonsbilete = (path: string | null | undefined) => (path ? blandaBilete[path]?.default : undefined);
 
 export const MINNESMERKE_TYPE: Record<string, string> = {
   fodestad: 'Fødestaden',
@@ -373,13 +390,11 @@ export async function getForekomstar(fra: string, til: string): Promise<Forekoms
   return ut.sort((a, b) => a.dato.localeCompare(b.dato) || a.tittel.localeCompare(b.tittel, 'nb'));
 }
 
-/** Komande arrangement (inkludert pågåande) dei neste 12 månadene, og forekomstar siste 12 månader. */
+/** Upcoming events (including ongoing ones) for the next 12 months, sorted by date. */
 export async function getArrangement() {
   const idag = idagOslo();
   const omEitAar = `${Number(idag.slice(0, 4)) + 1}${idag.slice(4)}`;
-  const eittAarSidan = `${Number(idag.slice(0, 4)) - 1}${idag.slice(4)}`;
-  const [komande, siste] = await Promise.all([getForekomstar(idag, omEitAar), getForekomstar(eittAarSidan, idag)]);
-  return { komande, siste: siste.filter((f) => f.dato <= idag) };
+  return { komande: await getForekomstar(idag, omEitAar) };
 }
 
 export async function getOpplegg() {
@@ -409,11 +424,28 @@ export async function getInnholdIUtgivelse(utgivelseSlug: string) {
     .sort((a, b) => a.rekkefolge - b.rekkefolge);
 }
 
+/** Normalises line endings (CRLF/CR to LF) and trims the text. */
+const normaliser = (tekst: string) => tekst.replace(/\r\n?/g, '\n').trim();
+
 /** Deler en tekst i blokker (strofer/avsnitt) og linjer. Bevarer linjeskift i dikt. */
 export function splitBlocks(body: string): string[][] {
-  return body
-    .replace(/\r\n/g, '\n')
-    .trim()
+  return normaliser(body)
     .split(/\n{2,}/)
     .map((block) => block.split('\n'));
+}
+
+/** Non-empty, trimmed lines of a multi-line field (hero text, quote, card text). */
+export function tekstlinjer(tekst: string | null | undefined): string[] {
+  return normaliser(tekst ?? '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
+/** Paragraphs (separated by a blank line) of a multi-line field, each as its trimmed lines. */
+export function tekstavsnitt(tekst: string | null | undefined): string[][] {
+  return normaliser(tekst ?? '')
+    .split(/\n\s*\n/)
+    .map(tekstlinjer)
+    .filter((a) => a.length > 0);
 }

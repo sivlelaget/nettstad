@@ -2,6 +2,7 @@
 /** Sidekart (stilguiden §6.4, juridisk rad): alle lenkjer i menyen, gruppert. */
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
+import Lenkjeliste from '../components/Lenkjeliste.astro';
 ---
 
 <Base title="Sidekart" description="Oversikt over alle sidene på nettstaden.">
@@ -21,27 +22,13 @@ import { site } from '../site.config';
         site.meny.map((g) => (
           <section aria-labelledby={`sk-${g.id}`}>
             <h2 id={`sk-${g.id}`}>{g.label}</h2>
-            <ul>
-              {g.lenkjer.map((l) => (
-                <li>
-                  <a href={l.href}>{l.label}</a>
-                </li>
-              ))}
-            </ul>
+            <Lenkjeliste lenkjer={g.lenkjer} />
           </section>
         ))
       }
       <section aria-labelledby="sk-juridisk">
         <h2 id="sk-juridisk">Om nettstaden</h2>
-        <ul>
-          {
-            site.juridisk.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))
-          }
-        </ul>
+        <Lenkjeliste lenkjer={site.juridisk} />
       </section>
     </div>
   </article>

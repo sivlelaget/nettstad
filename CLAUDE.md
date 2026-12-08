@@ -24,6 +24,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
 | `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
+| `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
@@ -35,7 +36,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/styles/tokens.css` | Alle fargetema og felles mål (stilguiden §2.3). Eneste fil med fargekoder. |
 | `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
 | `src/scripts/theme.ts` | Temavelgeren: all bruk av `localStorage` (stilguiden §3.2) |
-| `src/components/` | Gjenbrukbare komponenter |
+| `src/components/` | Gjenbrukbare komponenter. Felles mønster: `MediaKort` (kort med bilete), `Linjer` (tekst med linjeskift), `Lenkjeliste` (lenkjer frå `site.config.ts`) |
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
@@ -121,7 +122,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.
 - Kort i rutenettene på framsida lages med `framside/BentoKort.astro` (merke, tittel, tekst, lenke), redigert
-  som lister i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`, `omLagetKort`). I seksjonen `oppdag` er sidens h1
+  som lister (hjelparen `kortliste` i `keystatic.config.ts`, henta med `kortFraa()`) i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`, `omLagetKort`). I seksjonen `oppdag` er sidens h1
   «Per Sivle» i introkortet, så kortene der har h2 (`niva={2}`).
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.

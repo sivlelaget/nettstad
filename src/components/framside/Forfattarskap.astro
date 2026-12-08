@@ -5,10 +5,11 @@
  */
 import Band from '../Band.astro';
 import BentoKort from './BentoKort.astro';
-import { getHeim, getManadensDikt, getSmakebit, LANG_ATTR } from '../../lib/content';
+import Linjer from '../Linjer.astro';
+import { getHeim, getManadensDikt, getSmakebit, kortFraa, LANG_ATTR } from '../../lib/content';
 
 const heim = await getHeim();
-const kort = ((heim as any).forfattarskapKort ?? []).filter((k: any) => k.merke || k.tittel);
+const kort = kortFraa(heim.forfattarskapKort);
 const dikt = await getManadensDikt();
 const smakebit = await getSmakebit();
 ---
@@ -27,12 +28,7 @@ const smakebit = await getSmakebit();
             <a href={`/dikt/${dikt.slug}/`}>{dikt.title}</a>
           </h3>
           <p class="bento__strofe" lang={LANG_ATTR[dikt.language]}>
-            {dikt.forsteStrofe.map((l, i) => (
-              <>
-                {i > 0 && <br />}
-                {l}
-              </>
-            ))}
+            <Linjer linjer={dikt.forsteStrofe} />
           </p>
           <p class="bento__lenkje">
             <a class="more" href={`/dikt/${dikt.slug}/`}>Les diktet</a>
@@ -40,18 +36,13 @@ const smakebit = await getSmakebit();
         </article>
       )
     }
-    {kort.map((k: any) => <BentoKort {...k} />)}
+    {kort.map((k) => <BentoKort {...k} />)}
     {
       smakebit && (
         <article class="bento__kort bento__kort--smakebit">
           <p class="eyebrow">Smakebit</p>
           <p class="bento__strofe" lang={LANG_ATTR[smakebit.language]}>
-            {smakebit.linjer.map((l, i) => (
-              <>
-                {i > 0 && <br />}
-                {l}
-              </>
-            ))}
+            <Linjer linjer={smakebit.linjer} />
             …
           </p>
           <p class="meta">Frå «{smakebit.title}»</p>

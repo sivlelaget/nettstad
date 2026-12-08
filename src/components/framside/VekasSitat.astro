@@ -1,17 +1,13 @@
 ---
 /** Seksjon «sitat»: Vekas sitat (stilguiden §7.3). Vel ved bygging etter vekenummer, eller festa sitat. */
 import Band from '../Band.astro';
-import { getVekasSitat } from '../../lib/content';
+import Linjer from '../Linjer.astro';
+import { getVekasSitat, tekstlinjer } from '../../lib/content';
 
 const sitat = await getVekasSitat();
-// Linjeskift som redaktøren skriv i feltet «Sitat», vert viste som linjeskift (<br>).
-// «|» inne i ei linje er eit brot berre på smale skjermar (mobil); elles vert det eit mellomrom.
-const linjer = (sitat?.tekst ?? '')
-  .replace(/\r\n?/g, '\n')
-  .split('\n')
-  .map((l) => l.trim())
-  .filter(Boolean)
-  .map((l) => l.split('|').map((d) => d.trim()).filter(Boolean));
+// Line breaks typed in the «Sitat» field are kept (<br>). A «|» inside a line breaks on narrow
+// screens only (mobile); elsewhere it becomes a space. See Linjer.astro (mobilbrot).
+const linjer = tekstlinjer(sitat?.tekst);
 ---
 
 {
@@ -22,22 +18,7 @@ const linjer = (sitat?.tekst ?? '')
         <blockquote>
           <p>
             «
-            {linjer.map((delar, i) => (
-              <>
-                {i > 0 && <br />}
-                {delar.map((d, j) => (
-                  <>
-                    {j > 0 && (
-                      <>
-                        {' '}
-                        <br class="berre-mobil" />
-                      </>
-                    )}
-                    {d}
-                  </>
-                ))}
-              </>
-            ))}
+            <Linjer linjer={linjer} mobilbrot />
             »
           </p>
         </blockquote>

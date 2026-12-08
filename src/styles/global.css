@@ -810,11 +810,6 @@ main:has(> .band:last-child) {
   font-size: var(--fs-micro);
   font-weight: 600;
 }
-.intro__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-}
 .section__lead {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
@@ -996,15 +991,6 @@ main:has(> .band:last-child) {
 }
 .bento__kort .bento__stretch:focus-visible {
   outline: none;
-}
-.bento__ikon {
-  width: 2rem;
-  height: 2rem;
-  color: var(--color-accent);
-}
-.bento__ikon svg {
-  width: 100%;
-  height: 100%;
 }
 .bento__lenkje {
   margin-top: auto;
@@ -1233,9 +1219,6 @@ a.kalender__tittel:hover {
 @media (min-width: 48rem) {
   .cta-par {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cta-par--ein {
-    grid-template-columns: minmax(0, 40rem);
   }
 }
 .cta {

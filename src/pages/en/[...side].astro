@@ -4,7 +4,7 @@
  * viser sida ei melding og lenkje til den norske sida. Merkt noindex.
  */
 import Base from '../../layouts/Base.astro';
-import { alleLenkjer, site, lenkjePaa } from '../../site.config';
+import { alleLenkjer, gruppeFor, gruppePaa, lenkjePaa } from '../../site.config';
 import { t } from '../../i18n/ui';
 
 export async function getStaticPaths() {
@@ -15,13 +15,13 @@ export async function getStaticPaths() {
 
 const { lenkje } = Astro.props;
 const en = lenkjePaa(lenkje, 'en');
-const gruppe = site.meny.find((g) => g.lenkjer.some((l) => l.href === lenkje.href));
+const gruppe = gruppeFor(lenkje.href);
 ---
 
 <Base title={en.label} noindex alternate={lenkje.href}>
   <article class="wrap page">
     <header class="page__head">
-      {gruppe && <p class="meta">{gruppe.en ?? gruppe.label}</p>}
+      {gruppe && <p class="meta">{gruppePaa(gruppe, 'en')}</p>}
       <h1>{en.label}</h1>
       <p class="lede">{t('en', 'en.missing')}</p>
     </header>

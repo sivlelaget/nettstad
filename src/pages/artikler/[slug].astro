@@ -5,7 +5,7 @@ import Markdoc from '../../components/Markdoc.astro';
 import {
   reader,
   getArtikler,
-  coverImage,
+  finnBilete,
   formatDate,
   markdocTre,
   LANG_ATTR,
@@ -22,7 +22,7 @@ const entry = await reader.collections.artikler.read(slug!);
 if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
 
 const tre = await markdocTre(entry.content, 'artikler');
-const img = coverImage(entry.cover);
+const img = finnBilete(entry.cover);
 const lang = LANG_ATTR[entry.language];
 ---
 
