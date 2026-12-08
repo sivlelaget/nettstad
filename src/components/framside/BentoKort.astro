@@ -1,15 +1,15 @@
 ---
 /**
- * Kort i rutenettet på framsida (seksjonane oppdag og forfattarskap), redigert i Keystatic
- * («Framsida og nyhende»). Heile kortet er klikkbart. Med tittel: «merke» er liten overskrift over;
- * utan tittel: «merke» er sjølve overskrifta.
+ * Card in the front-page grids (sections oppdag, forfattarskap, quiz, om-laget), edited in Keystatic
+ * («Framsida og nyhende»). The whole card is clickable. With a title, «merke» is a small label above it;
+ * without a title, «merke» is the heading itself.
  */
 interface Props {
   merke?: string;
   tittel?: string;
   tekst?: string;
   lenkje?: string;
-  /** Overskriftsnivå: 3 under ei h2 (standard), 2 rett under sidas h1 (seksjon oppdag). */
+  /** Heading level: 3 under an h2 (default), 2 directly under the page's h1 (section oppdag). */
   niva?: 2 | 3;
 }
 const { merke, tittel, tekst, lenkje, niva = 3 } = Astro.props;

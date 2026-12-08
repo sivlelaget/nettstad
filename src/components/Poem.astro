@@ -14,7 +14,7 @@ const blocks = splitBlocks(body);
     <div class="poem">
       {blocks.map((stanza) => (
         <p class="poem__stanza">
-          {/* Mellomrom etter hver linje: uten det klistrer søkeindeksen sammen siste og første ord. */}
+          {/* Space after each line: without it the search index glues the last and first words together. */}
           {stanza.map((line) => (
             <Fragment>
               <span class="poem__line">{line}</span>{' '}

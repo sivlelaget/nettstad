@@ -1,5 +1,5 @@
-# Ukentlige forslag om sikkerhetsoppdateringer av pakker, som pull requests.
-# Hver PR kjøres gjennom «Verifiser» før den kan flettes inn.
+# Weekly suggestions for package security updates, as pull requests.
+# Each PR runs through «Verifiser» before it can be merged.
 version: 2
 updates:
   - package-ecosystem: npm

@@ -7,11 +7,11 @@ import keystaticConfig from '../../keystatic.config';
 import { editorval, lagBlokker, type Samling } from './blokker';
 import { MANADSNAMN } from './manader';
 
-/** Leser innholdet redaktørene har lagret via Keystatic. Kjører bare ved bygging. */
+/** Reads the content editors have saved via Keystatic. Runs at build time only. */
 export const reader = createReader(process.cwd(), keystaticConfig);
 
 // ---------------------------------------------------------------------------
-// Språkform: Keystatic-verdi -> HTML lang-attributt og visningsnavn
+// Language form: Keystatic value -> HTML lang attribute and display name
 // ---------------------------------------------------------------------------
 export type Spraakform = 'nn' | 'nb' | 'riksmal-eldre' | 'nynorsk-eldre';
 
@@ -30,7 +30,7 @@ export const LANG_LABEL: Record<Spraakform, string> = {
 };
 
 // ---------------------------------------------------------------------------
-// Datoformat. Datoene er faste tekstverdier (ÅÅÅÅ-MM-DD), aldri filsystemdatoer.
+// Date format. Dates are fixed text values (YYYY-MM-DD), never file-system dates.
 // ---------------------------------------------------------------------------
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return '';
@@ -66,13 +66,13 @@ function eiGong<T>(last: () => Promise<T>): () => Promise<T> {
 // ---------------------------------------------------------------------------
 // Markdoc -> HTML
 // ---------------------------------------------------------------------------
-// Markdoc -> tre som src/components/Markdoc.astro teiknar (utan set:html).
+// Markdoc -> tree that src/components/Markdoc.astro renders (without set:html).
 const markdocConfig = (samling: Samling) => {
   const komponentar = lagBlokker(samling);
   return fields.markdoc.createMarkdocConfig({
     components: komponentar,
     options: editorval(samling),
-    // Gi kvar blokk namnet sitt i treet, så Markdoc.astro kjenner han att.
+    // Give each block its name in the tree, so Markdoc.astro can recognise it.
     render: { tags: Object.fromEntries(Object.keys(komponentar).map((k) => [k, k])) },
   });
 };
@@ -82,14 +82,14 @@ export async function markdocTre(
   samling: Samling,
 ): Promise<RenderableTreeNode[]> {
   const { node } = await content();
-  // Keystatic bruker sin egen kopi av Markdoc-typene, så vi må caste her.
+  // Keystatic uses its own copy of the Markdoc types, so a cast is needed here.
   const tre = Markdoc.transform(node as MarkdocNode, markdocConfig(samling) as never);
   if (tre && typeof tre === 'object' && !Array.isArray(tre) && 'children' in tre) return tre.children as RenderableTreeNode[];
   return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
 }
 
-// Bilete inne i Markdoc-tekst. Nye ligg i src/assets/<samling>/<oppføring>/. Eldre bilete frå
-// det innebygde biletet i editoren ligg ved innhaldsfila: src/content/<samling>/<oppføring>/content/.
+// Images inside Markdoc text. New ones are in src/assets/<collection>/<entry>/. Older images from the
+// editor's built-in image are stored next to the content file: src/content/<collection>/<entry>/content/.
 export type BileteKontekst = { samling: Samling; slug: string };
 
 export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): ImageMetadata | undefined {
@@ -106,11 +106,11 @@ export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): Im
 }
 
 // ---------------------------------------------------------------------------
-// Samlinger
+// Collections
 // ---------------------------------------------------------------------------
 const alleArtiklar = eiGong(() => reader.collections.artikler.all());
 
-/** Publiserte artiklar: utan «Publiser frå», eller med datoen i dag eller tidlegare (norsk tid). */
+/** Published articles: without «Publiser frå», or with that date today or earlier (Norwegian time). */
 export async function getArtikler() {
   const idag = idagOslo();
   const all = await alleArtiklar();
@@ -120,7 +120,7 @@ export async function getArtikler() {
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
-/** Planlagde artiklar (ikkje publiserte enno), sorterte etter publiseringsdato. Berre til bruk i byggjeloggen. */
+/** Scheduled articles (not yet published), sorted by publishing date. Only used in the build log. */
 export async function getPlanlagdeArtiklar() {
   const idag = idagOslo();
   return (await alleArtiklar())
@@ -150,8 +150,8 @@ export async function getUtgivelser() {
 }
 
 // ---------------------------------------------------------------------------
-// Herobilete: biletet for månaden vert valt når nettstaden vert bygd.
-// Dette er visingslogikk, ikkje ein innhaldsdato (regel 3 i CLAUDE.md gjeld ikkje).
+// Hero image: the image for the month is chosen when the site is built.
+// This is display logic, not a content date (rule 3 in CLAUDE.md does not apply).
 // The scheduled workflow «Planlagd bygging» (.github/workflows/manadsbilete.yml) rebuilds the site every night.
 //
 // Test month (overrides the current month):
@@ -168,7 +168,7 @@ export function aktivManad(now = new Date()): { manad: number; test: boolean } {
   try {
     hook = decodeURIComponent(hook.replace(/\+/g, ' '));
   } catch {
-    /* ugyldig koding: ignorer */
+    /* invalid encoding: ignore */
   }
   const test = gyldigManad(process.env.HERO_MANAD) ?? gyldigManad(/(?:^|[&\s])manad=(\d{1,2})\b/.exec(hook)?.[1]);
   if (test) return { manad: test, test: true };
@@ -205,7 +205,7 @@ export async function getHerobilete() {
 }
 
 // ---------------------------------------------------------------------------
-// Singletons: framsida/nyheitslinja og innstillingar
+// Singletons: front page («Framsida og nyhende») and settings («Innstillingar»)
 // ---------------------------------------------------------------------------
 type Heim = NonNullable<Awaited<ReturnType<typeof reader.singletons.heim.read>>>;
 
@@ -244,19 +244,19 @@ export const getInnstillingar = eiGong(async () => {
   };
 });
 
-/** Byggjedato for «Sist oppdatert» i bunnteksten (stilguiden §6.4). Visingslogikk, ikkje innhaldsdato. */
+/** Build date for «Sist oppdatert» in the footer (style guide §6.4). Display logic, not a content date. */
 export const BYGGJEDATO = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
 // Front page: selection and rotation (style guide §9 «Rotation»). Chosen at build time; the nightly
 // scheduled build («Planlagd bygging») picks up new weeks and months. Display logic, not a content date.
 // ---------------------------------------------------------------------------
-/** Dagens dato i norsk tid som YYYY-MM-DD. */
+/** Today's date in Norwegian time as YYYY-MM-DD. */
 export function idagOslo(now = new Date()): string {
   return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(now);
 }
 
-/** ISO-vekenummer for ein dato (YYYY-MM-DD). */
+/** ISO week number for a date (YYYY-MM-DD). */
 export function isoVeke(dato: string): number {
   const d = new Date(`${dato}T12:00:00Z`);
   const dag = (d.getUTCDay() + 6) % 7;
@@ -275,7 +275,7 @@ export async function getVekasSitat() {
   return valt ? { slug: valt.slug, ...valt.entry } : undefined;
 }
 
-/** Tekstar i utvalet til framsida; utan avkryssa tekstar vert alle brukte. */
+/** Texts in the front-page rotation; if none are ticked, all texts are used. */
 async function rotasjonsTekstar() {
   const alle = await getTekster();
   const valde = alle.filter((t) => t.iRotasjon);
@@ -299,12 +299,12 @@ export async function getManadensDikt() {
 export async function getSmakebit() {
   const tekstar = await rotasjonsTekstar();
   const dikt = await getManadensDikt();
-  // Ikkje same tekst som Månadens dikt når det finst andre.
+  // Not the same text as Månadens dikt when there are others.
   const pool = tekstar.length > 1 ? tekstar.filter((t) => t.slug !== dikt?.slug) : tekstar;
   const valt = velFraa(pool, isoVeke(idagOslo()));
   if (!valt) return undefined;
   const linjer = tekstlinjer(valt.body).slice(0, 4);
-  // Fjern teikn på slutten av siste linje, så «…» ikkje vert «.…».
+  // Strip punctuation at the end of the last line, so «…» does not become «.…».
   if (linjer.length) linjer[linjer.length - 1] = linjer[linjer.length - 1].replace(/[\s.,;:!?–-]+$/, '');
   return { slug: valt.slug, title: valt.title, language: valt.language, linjer };
 }
@@ -325,7 +325,7 @@ export async function getStader() {
   return { tal: alle.length, framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry })) };
 }
 
-// Arrangement: årlege arrangement vert gjentekne på same dato (29. februar vert 28. februar i vanlege år).
+// Events: annual events repeat on the same date (29 February becomes 28 February in common years).
 export type Forekomst = {
   slug: string;
   id: string;
@@ -355,7 +355,7 @@ function leggTilDagar(dato: string, n: number) {
   return d.toISOString().slice(0, 10);
 }
 
-/** Alle forekomstar mellom fra og til (begge med), sorterte etter dato. */
+/** All occurrences between fra and til (both inclusive), sorted by date. */
 export async function getForekomstar(fra: string, til: string): Promise<Forekomst[]> {
   const alle = await reader.collections.arrangement.all();
   const ut: Forekomst[] = [];
@@ -412,7 +412,7 @@ export async function getSider() {
   return all.map(({ slug, entry }) => ({ slug, ...entry }));
 }
 
-/** Innholdet i en utgivelse, i den rekkefølgen tekstene har i akkurat denne utgivelsen. */
+/** The contents of a publication, in the order the texts have in this particular publication. */
 export async function getInnholdIUtgivelse(utgivelseSlug: string) {
   const tekster = await getTekster();
   return tekster
@@ -427,7 +427,7 @@ export async function getInnholdIUtgivelse(utgivelseSlug: string) {
 /** Normalises line endings (CRLF/CR to LF) and trims the text. */
 const normaliser = (tekst: string) => tekst.replace(/\r\n?/g, '\n').trim();
 
-/** Deler en tekst i blokker (strofer/avsnitt) og linjer. Bevarer linjeskift i dikt. */
+/** Splits a text into blocks (stanzas/paragraphs) and lines. Keeps the line breaks in poems. */
 export function splitBlocks(body: string): string[][] {
   return normaliser(body)
     .split(/\n{2,}/)

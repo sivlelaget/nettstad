@@ -6,23 +6,23 @@ import netlify from '@astrojs/netlify';
 import { loadEnv } from 'vite';
 
 /**
- * Tre moduser:
+ * Three modes:
  *
- *  1. `npm run dev`            : Keystatic-admin på /keystatic, lagrer lokalt i filene.
- *  2. Bygg på Netlify (test)   : statiske sider + admin-ruter som serverfunksjoner.
- *                                Keystatic Cloud håndterer innlogging og lagrer i GitHub.
- *                                Netlify setter NETLIFY=true automatisk under bygging.
- *  3. Vanlig `npm run build`   : ren statisk HTML uten admin og uten React. Brukes
- *                                hvis siden senere hostes statisk et annet sted.
+ *  1. `npm run dev`            : Keystatic admin at /keystatic, saves locally to the files.
+ *  2. Build on Netlify         : static pages + admin routes as server functions.
+ *                                Keystatic Cloud handles login and saves to GitHub.
+ *                                Netlify sets NETLIFY=true automatically during the build.
+ *  3. Plain `npm run build`    : pure static HTML without admin and without React. Used
+ *                                if the site is later hosted statically elsewhere.
  *
- * Alle vanlige sider er forhåndsrendret i alle moduser. Bare /keystatic og
- * /api/keystatic kjøres på server (de er merket prerender = false av Keystatic).
+ * All ordinary pages are prerendered in every mode. Only /keystatic and
+ * /api/keystatic run on the server (Keystatic marks them prerender = false).
  */
 const isDev = process.argv.includes('dev');
 const withAdmin = process.env.NETLIFY === 'true' || process.env.KEYSTATIC_ADMIN === 'true';
 
-// Med admin må prosjektet i Keystatic Cloud være satt. Ellers bygger siden, men redigering
-// på nett virker ikke. Stopp heller bygget med en tydelig melding. Leser også .env lokalt.
+// With admin, the Keystatic Cloud project must be set. Otherwise the site builds but online editing
+// does not work, so stop the build with a clear message instead. Also reads .env locally.
 if (withAdmin) {
   const env = { ...loadEnv('production', process.cwd(), 'PUBLIC_'), ...process.env };
   const project = env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? '';
@@ -35,7 +35,7 @@ if (withAdmin) {
 }
 
 export default defineConfig({
-  // Full adresse til nettstaden (Netlify set URL ved bygging). Trengst for hreflang-lenkjer.
+  // Full site address (Netlify sets URL during the build). Needed for hreflang links.
   site: process.env.URL || undefined,
   output: 'static',
   adapter: withAdmin ? netlify() : undefined,

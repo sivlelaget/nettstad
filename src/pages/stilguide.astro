@@ -1,11 +1,11 @@
 ---
 /**
- * Stilguide: viser alle designtokens og komponenter slik de ser ut i dag.
- * Skjult fra menyen, ikke i søkeindeksen (ingen data-pagefind-body) og merket noindex.
+ * Style guide page: shows all design tokens and components as they look today.
+ * Hidden from the menu, not in the search index (no data-pagefind-body) and marked noindex.
  *
- * Tokens leses direkte fra tokens.css ved bygging, så siden er alltid i takt med CSS-en.
- * Nye visuelle mønstre legges til her før de tas i bruk på andre sider (se CLAUDE.md).
- * All tekst er plassholder (EKSEMPELTEKST) og handler ikke om Per Sivle.
+ * Tokens are read directly from tokens.css at build time, so the page always matches the CSS.
+ * New visual patterns are added here before they are used on other pages (see CLAUDE.md).
+ * All text is placeholder (EKSEMPELTEKST) and is not about Per Sivle.
  */
 import Base from '../layouts/Base.astro';
 import { t } from '../i18n/ui';
@@ -27,7 +27,7 @@ import logoUrl from '../assets/site/logo.svg?url';
 import css from '../styles/global.css?raw';
 import tokensCss from '../styles/tokens.css?raw';
 
-// --- Felles tokens fra første :root-blokk i tokens.css -------------------------
+// --- Shared tokens from the first :root block in tokens.css --------------------
 const rootBlock = tokensCss.match(/:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
 const tokens = [...rootBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => ({
   name,
@@ -38,7 +38,7 @@ const spaces = tokens.filter((t) => t.name.startsWith('--space-'));
 const textSizes = tokens.filter((t) => t.name.startsWith('--fs-'));
 const sizes = tokens.filter((t) => /^--(container|radius|gutter|section-pad|header-h)/.test(t.name));
 
-// --- Åtte tema (fire fargepalettar i lys og mørk) --------------------------------------------------
+// --- Eight themes (four palettes in light and dark) --------------------------------------------------
 const themes = PALETTES.flatMap((palette) =>
   (['light', 'dark'] as const).map((mode) => ({ palette, mode, name: t('nn', `theme.${palette}`) })),
 );
@@ -51,7 +51,7 @@ const chips = [
   ['footer', 'footer'],
 ] as const;
 
-// --- Faste farger utenfor tokens.css (bryter regel 8 i CLAUDE.md) --------------
+// --- Hard-coded colours outside tokens.css (breaks rule 8 in CLAUDE.md) --------
 const components = import.meta.glob('../components/*.astro', { query: '?raw', import: 'default', eager: true });
 const sources: [string, string][] = [['global.css', css], ...Object.entries(components).map(([f, c]) => [f.split('/').pop()!, String(c)] as [string, string])];
 const hardcoded = sources.flatMap(([file, src]) =>
@@ -102,7 +102,7 @@ const sections = [
       </ul>
     </nav>
 
-    <!-- Logo og favicon -->
+    <!-- Logo and favicon -->
     <section class="sg-section" aria-labelledby="bilder">
       <h2 id="bilder">Logo og favicon</h2>
       <p class="meta"><code>src/assets/site/logo.svg</code> · vises som maske fylt med <code>--color-text</code> (samme farge som teksten i toppmenyen), høyde <code>--logo-height</code></p>
@@ -111,7 +111,7 @@ const sections = [
       <img src="/apple-touch-icon.png" alt="Favicon" width="64" height="64" />
     </section>
 
-    <!-- Farger -->
+    <!-- Colours -->
     <section class="sg-section" aria-labelledby="farger">
       <h2 id="farger">Farger: åtte tema</h2>
       <p class="meta">
@@ -147,7 +147,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Typografi -->
+    <!-- Typography -->
     <section class="sg-section" aria-labelledby="typografi">
       <h2 id="typografi">Typografi</h2>
       <ul class="sg-tokens">
@@ -205,7 +205,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Avstander -->
+    <!-- Spacing -->
     <section class="sg-section" aria-labelledby="avstand">
       <h2 id="avstand">Avstander</h2>
       <p class="meta">Bruk bare disse trinnene til <code>margin</code>, <code>padding</code> og <code>gap</code>.</p>
@@ -222,7 +222,7 @@ const sections = [
       </ul>
     </section>
 
-    <!-- Mål -->
+    <!-- Sizes -->
     <section class="sg-section" aria-labelledby="mal">
       <h2 id="mal">Mål og radius</h2>
       <ul class="sg-tokens">
@@ -238,7 +238,7 @@ const sections = [
       </ul>
     </section>
 
-    <!-- Lenker og fokus -->
+    <!-- Links and focus -->
     <section class="sg-section" aria-labelledby="lenker">
       <h2 id="lenker">Lenker og fokus</h2>
       <p>
@@ -249,7 +249,7 @@ const sections = [
       </p>
     </section>
 
-    <!-- Knapper og skjema -->
+    <!-- Buttons and forms -->
     <section class="sg-section" aria-labelledby="knapper">
       <h2 id="knapper">Knapper og skjema</h2>
       <p class="sg-label meta">.btn</p>
@@ -273,7 +273,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Merker -->
+    <!-- Badges -->
     <section class="sg-section" aria-labelledby="merker">
       <h2 id="merker">Merker</h2>
       <p class="sg-row">
@@ -307,7 +307,7 @@ const sections = [
       </ul>
     </section>
 
-    <!-- Liste -->
+    <!-- List -->
     <section class="sg-section" aria-labelledby="liste">
       <h2 id="liste">Liste</h2>
       <p class="meta"><code>ul.list</code> · årstall, tittel, merke</p>
@@ -325,7 +325,7 @@ const sections = [
       </ul>
     </section>
 
-    <!-- Faktaboks -->
+    <!-- Fact box -->
     <section class="sg-section" aria-labelledby="fakta">
       <h2 id="fakta">Faktaboks</h2>
       <dl class="facts">
@@ -345,7 +345,7 @@ const sections = [
       <Poem body={prosaBody} type="fortelling" />
     </section>
 
-    <!-- Seksjonshode -->
+    <!-- Section header -->
     <section class="sg-section" aria-labelledby="seksjon">
       <h2 id="seksjon">Seksjonshode</h2>
       <div class="section__head">
@@ -354,7 +354,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Hero med bilde -->
+    <!-- Hero with image -->
     <section class="sg-section" aria-labelledby="hero">
       <h2 id="hero">Hero med bilde</h2>
       <p class="meta"><code>src/components/Hero.astro</code> · glaskort (<code>--color-surface</code> 70 % + blur) over bildet, tynt lag i <code>--color-bg</code></p>
@@ -376,7 +376,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Blokker -->
+    <!-- Content blocks -->
     <section class="sg-section" aria-labelledby="blokker">
       <h2 id="blokker">Blokker i brødtekst</h2>
       <p class="meta">
@@ -409,7 +409,7 @@ const sections = [
       </div>
     </section>
 
-    <!-- Søketreff -->
+    <!-- Search results -->
     <section class="sg-section" aria-labelledby="treff">
       <h2 id="treff">Søketreff</h2>
       <ol class="results">
@@ -421,7 +421,7 @@ const sections = [
       </ol>
     </section>
 
-    <!-- Avvik -->
+    <!-- Deviations -->
     <section class="sg-section" aria-labelledby="avvik">
       <h2 id="avvik">Avvik å rydde</h2>
       {

@@ -12,18 +12,18 @@ import MobileMenu from '../components/sideskall/MobileMenu.astro';
 import Footer from '../components/sideskall/Footer.astro';
 import { getHeim } from '../lib/content';
 import { PALETTES, STANDARD_PALETTE, TEMA_MAKS_ALDER, TEMA_NOKKEL } from '../lib/tema';
-// ?url gir en egen fil med hash i navnet, som nettleseren kan mellomlagre.
-// Logoen legges ikke inn i HTML-en på hver side.
+// ?url gives a separate file with a hash in its name, which the browser can cache.
+// The logo is not inlined into the HTML of every page.
 import logoUrl from '../assets/site/logo.svg?url';
 
 interface Props {
   title: string;
   description?: string;
-  /** Språk for selve innholdet på siden. Gir riktig uttale i skjermlesere. */
+  /** Language of the page content itself. Gives correct pronunciation in screen readers. */
   lang?: 'nb' | 'nn' | 'en';
-  /** Same side på det andre språket, når ho ikkje kan reknast ut frå menyen. */
+  /** The same page in the other language, when it cannot be derived from the menu. */
   alternate?: string;
-  /** Hold siden utenfor søkemotorer (f.eks. stilguiden). */
+  /** Keep the page out of search engines (e.g. the style guide). */
   noindex?: boolean;
 }
 
@@ -31,7 +31,7 @@ const locale = localeFromUrl(Astro.url);
 const { title, description = site.description, lang = locale === 'en' ? 'en' : site.lang, noindex = false } = Astro.props;
 const heim = await getHeim();
 
-// Språkval og hreflang: same side på det andre språket når ho finst (framsida og alle menylenkjer).
+// Language switch and hreflang: the same page in the other language when it exists (front page and all menu links).
 const nnPath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const finstBegge = new Set(['/', ...alleLenkjer().map((l) => l.href)]).has(nnPath);
 const alternate =
@@ -52,9 +52,9 @@ const bli = lenkjePaa(site.bliMedlem, locale);
 <html lang={lang} data-palette={STANDARD_PALETTE}>
   <head>
     <!--
-      Første ting i <head>: setter tema før siden tegnes, så det ikke blinker feil tema (stilguiden §3.2).
-      Leser bare et lagret valg; skriver aldri noe. Temalista og lagringsinnstillingane kjem frå
-      src/lib/tema.ts (define:vars), så dei står berre éin stad.
+      First thing in <head>: applies the theme before the page is painted, so the wrong theme never
+      flashes (style guide §3.2). Only reads a stored choice; never writes. The theme list and storage
+      settings come from src/lib/tema.ts (define:vars), so they are defined in one place.
     -->
     <script
       is:inline
@@ -98,7 +98,7 @@ const bli = lenkjePaa(site.bliMedlem, locale);
         </div>
         <MainNav locale={locale} />
         <div class="tools">
-          {/* Søk i toppmenyen: vanlig skjema uten JavaScript. Sender til /sok/?q=... */}
+          {/* Header search: plain form without JavaScript. Submits to /sok/?q=... */}
           <form class="header-search" role="search" aria-label={t(locale, 'search.region')} action="/sok/" method="get">
             <label for="header-q" class="visually-hidden">{t(locale, 'search.label')}</label>
             <input id="header-q" type="search" name="q" placeholder={t(locale, 'search.short')} autocomplete="off" />

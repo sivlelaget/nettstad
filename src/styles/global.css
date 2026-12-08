@@ -1,10 +1,10 @@
 /*
- * All styling for nettstedet. Farger, skrift og mål kommer fra tokens.css (stilguiden §2).
- * Ingen fargekoder her: bruk bare semantiske tokens, slik at alle seks tema virker.
+ * All styling for the site. Colours, type and sizes come from tokens.css (style guide §2).
+ * No colour codes here: use semantic tokens only, so every theme works.
  */
 @import './tokens.css';
 
-/* ---------- Grunnlag ---------- */
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -98,7 +98,7 @@ code {
   top: var(--space-4);
 }
 
-/* Liten overskrift over titler (stilguiden §4: eyebrow) */
+/* Small label above titles (style guide §4: eyebrow) */
 .eyebrow {
   font-size: var(--fs-micro);
   font-weight: 600;
@@ -108,7 +108,7 @@ code {
   margin: 0;
 }
 
-/* Lenke med pil (stilguiden §6.5) */
+/* Link with arrow (style guide §6.5) */
 .more {
   color: var(--color-link);
   font-weight: 600;
@@ -124,7 +124,7 @@ code {
   transform: translateX(3px);
 }
 
-/* ---------- Skall ---------- */
+/* ---------- Page shell ---------- */
 .wrap {
   width: 100%;
   max-width: var(--container);
@@ -136,12 +136,12 @@ main {
   padding-bottom: var(--space-8);
 }
 
-/* ---------- Toppmeny (stilguiden §6.2) ---------- */
+/* ---------- Header (style guide §6.2) ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  /* Glas: gjennomsiktig bakgrunn med uskarpheit og skugge. */
+  /* Glass: translucent background with blur and shadow. */
   background: color-mix(in srgb, var(--color-bg) 72%, transparent);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
   backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
@@ -149,7 +149,7 @@ main {
   box-shadow: var(--shadow-header);
   transition: transform var(--dur) var(--ease);
 }
-/* Gøymd når ein rullar nedover (src/scripts/meny.ts); kjem att ved rulling oppover. */
+/* Hidden when scrolling down (src/scripts/meny.ts); returns when scrolling up. */
 .site-header--skjult {
   transform: translateY(calc(-100% - var(--space-4)));
 }
@@ -162,7 +162,7 @@ main {
   padding-block: var(--space-2);
 }
 
-/* Logoen er en maske som fylles med tekstfargen i toppmenyen, så den følger temaet. */
+/* The logo is a mask filled with the header text colour, so it follows the theme. */
 .brand {
   display: block;
   line-height: 0;
@@ -189,7 +189,7 @@ main {
   align-items: center;
   gap: var(--space-3);
 }
-/* «25 år»-merket ved logoen (stilguiden §6.2), vist når det er slått på i Keystatic */
+/* The «25 år» badge next to the logo (style guide §6.2), shown when switched on in Keystatic */
 .badge-25 {
   padding: 0 var(--space-2);
   border: 1px solid var(--color-border);
@@ -205,7 +205,7 @@ main {
   border-color: var(--color-accent);
 }
 
-/* Hovudmeny med nedtrekk (MainNav.astro, stilguiden §6.2) */
+/* Main menu with dropdowns (MainNav.astro, style guide §6.2) */
 .nav {
   flex: 1;
   font-size: var(--fs-nav);
@@ -285,7 +285,7 @@ main {
   background: var(--color-surface-alt);
 }
 
-/* Hamburgarmeny (MobileMenu.astro): berre med JavaScript og under 1100px */
+/* Hamburger menu (MobileMenu.astro): only with JavaScript and below 72rem */
 .icon-btn.menu-btn {
   display: none;
 }
@@ -372,7 +372,7 @@ main {
   margin-left: auto;
 }
 
-/* Søk i toppmenyen: alltid synlig felt (CLAUDE.md), sender til /sok/?q= */
+/* Header search: always a visible field (CLAUDE.md), submits to /sok/?q= */
 .header-search {
   display: flex;
   align-items: center;
@@ -413,7 +413,7 @@ main {
   color: var(--color-accent);
 }
 
-/* Ikonknapper: modus og fargetema (stilguiden §3.1) */
+/* Icon buttons: mode and colour theme (style guide §3.1) */
 .icon-btn {
   position: relative;
   display: grid;
@@ -450,7 +450,7 @@ main {
 
 .theme-menu {
   position: relative;
-  /* Modusknappen og fargeknappen står tett i lag, så avstanden mellom ikona vert lik resten av toppmenyen. */
+  /* The mode and theme buttons sit close together, so the gap between the icons matches the rest of the header. */
   margin-left: calc(-1 * var(--space-2));
 }
 .theme-pop {
@@ -506,7 +506,7 @@ main {
   border-radius: 50%;
   background: var(--color-accent);
 }
-/* Fargeprøve: hvert felt har eget data-palette, så verdiene kommer fra tokens.css */
+/* Swatch: each one has its own data-palette, so the values come from tokens.css */
 .swatch {
   display: flex;
   margin-left: auto;
@@ -553,12 +553,12 @@ main {
 .js .no-js-hide {
   display: flex;
 }
-/* Ikonknappar skal ha ikonet midt i knappen (ikkje flex frå .no-js-hide). */
+/* Icon buttons keep the icon centred (not flex from .no-js-hide). */
 .js .icon-btn.no-js-hide {
   display: grid;
 }
 
-/* ---------- Knapper og skjema (stilguiden §6.5) ---------- */
+/* ---------- Buttons and forms (style guide §6.5) ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -613,7 +613,7 @@ main {
   color: var(--color-text);
 }
 
-/* ---------- Hero med bilde (Hero.astro, stilguiden §7.2) ---------- */
+/* ---------- Hero with image (Hero.astro, style guide §7.2) ---------- */
 .hero {
   position: relative;
   display: flex;
@@ -631,7 +631,7 @@ main {
   height: 100%;
   object-fit: cover;
 }
-/* Slør i bakgrunnsfargen over bildet: ingen i lys modus, svakt i mørk (--hero-veil, tokens.css) */
+/* Veil in the background colour over the image: none in light mode, faint in dark (--hero-veil, tokens.css) */
 .hero--image::before {
   content: '';
   position: absolute;
@@ -639,8 +639,8 @@ main {
   z-index: 1;
   background: color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent);
 }
-/* Tekst midt på herobiletet (Hero.astro, prop vers). Parisienne finst berre i normal vekt;
-   strekken (text-stroke) gjer ho kraftigare, som fet skrift. */
+/* Text in the middle of the hero image (Hero.astro, prop vers). Parisienne only exists in regular weight;
+   the stroke (text-stroke) makes it heavier, like bold. */
 .hero__vers-wrap {
   position: absolute;
   inset: 0;
@@ -675,12 +675,12 @@ main {
   text-shadow: var(--hero-vers-skugge);
 }
 
-/* Parallakse (test, avvik frå stilguiden §6 «no parallax», etter ynske frå brukaren):
-   teksten og den mørke flata rullar raskare opp enn biletet. Rein CSS (scroll-driven animations),
-   ingen JavaScript. Nettlesarar utan støtte, og alle som har valt redusert rørsle, får teksten i ro. */
+/* Parallax (deviation from style guide §6 «no parallax», at the user's request):
+   the text and the dark backdrop scroll up faster than the image. Pure CSS (scroll-driven animations),
+   no JavaScript. Browsers without support, and anyone who prefers reduced motion, get static text. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Berre longhands: «animation»-shorthand kan ikkje ha tidslinje, og minifiseringa slår elles saman feil. */
+    /* Longhands only: the «animation» shorthand cannot hold a timeline, and the minifier otherwise merges them wrongly. */
     .hero__vers-wrap {
       animation-name: hero-vers-parallakse;
       animation-timing-function: linear;
@@ -696,7 +696,7 @@ main {
   }
 }
 
-/* Stad-merke nedst til høgre på biletet (stilguiden §7.2, «caption pill») */
+/* Location pill bottom right on the image (style guide §7.2, «caption pill») */
 .hero__caption {
   position: absolute;
   z-index: 2;
@@ -748,21 +748,21 @@ main {
   color: var(--color-text-muted);
 }
 
-/* ---------- Band: seksjon i full breidd med vekslande bakgrunn (Band.astro, stilguiden §6) ---------- */
+/* ---------- Band: full-width section with alternating background (Band.astro, style guide §6) ---------- */
 .band {
   padding-block: var(--section-pad);
   background: var(--color-bg);
 }
-/* Annakvar Band får --color-surface-alt. Eldre nettlesarar utan «of»-syntaks får same bakgrunn på alle. */
+/* Every other Band gets --color-surface-alt. Older browsers without the «of» syntax get the same background on all. */
 .band:nth-child(even of .band) {
   background: var(--color-surface-alt);
 }
-/* Ingen luke mellom siste Band og botnen */
+/* No gap between the last Band and the footer */
 main:has(> .band:last-child) {
   padding-bottom: 0;
 }
 
-/* ---------- Intro om Per Sivle på framsida ---------- */
+/* ---------- Intro about Per Sivle (portrait, used in section oppdag and the English front page) ---------- */
 .intro .wrap {
   display: grid;
   gap: var(--space-5);
@@ -800,7 +800,7 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
-/* ---------- Framsideseksjonar (src/components/framside/, docs/framside.md) ---------- */
+/* ---------- Front-page sections (src/components/framside/, docs/framside.md) ---------- */
 .pille {
   justify-self: start;
   padding: var(--space-1) var(--space-3);
@@ -832,7 +832,7 @@ main:has(> .band:last-child) {
   line-height: 1.3;
   color: var(--color-accent);
 }
-/* «|» i sitatet: linjebrot berre på smale skjermar */
+/* «|» in the quote: line break on narrow screens only */
 .berre-mobil {
   display: none;
 }
@@ -845,7 +845,7 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
-/* plasshaldarseksjonar (tidslinje, quiz) */
+/* placeholder sections (tidslinje) */
 .plasshaldar h2 {
   margin-top: 0;
 }
@@ -854,7 +854,7 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
-/* Rad med like kort (seksjon quiz) */
+/* Row of equal cards (section quiz) */
 .kort-rad {
   display: grid;
   gap: var(--space-4);
@@ -862,7 +862,7 @@ main:has(> .band:last-child) {
   margin-top: var(--space-5);
 }
 
-/* oppdag: introkort, tre kort og søk (OppdagSivle.astro) */
+/* oppdag: intro card, three cards and search (OppdagSivle.astro) */
 .oppdag__tittel {
   margin: 0 0 var(--space-5);
 }
@@ -925,7 +925,7 @@ main:has(> .band:last-child) {
   color: var(--color-text-muted);
 }
 
-/* oppdag: bento */
+/* bento grid (BentoKort.astro; sections oppdag, forfattarskap, om-laget) */
 .bento {
   display: grid;
   gap: var(--space-4);
@@ -1024,7 +1024,7 @@ main:has(> .band:last-child) {
   font-size: var(--fs-h2);
 }
 
-/* kort med bilete/teikning øvst (stader, skular, aktuelt) */
+/* cards with an image/drawing on top (MediaKort.astro: stader, skular, aktuelt) */
 .cards--2,
 .cards--3,
 .cards--4 {
@@ -1152,7 +1152,7 @@ a.kalender__tittel:hover {
   text-decoration: underline;
 }
 
-/* Kalendersida (/aktuelt/kalender/) */
+/* Calendar page (/aktuelt/kalender/) */
 .kalender-side {
   max-width: var(--container-narrow);
 }
@@ -1252,7 +1252,7 @@ a.kalender__tittel:hover {
   color: var(--color-feature);
 }
 
-/* ---------- Seksjoner ---------- */
+/* ---------- Sections ---------- */
 .section {
   padding-top: var(--space-7);
 }
@@ -1277,7 +1277,7 @@ a.kalender__tittel:hover {
   content: ' →';
 }
 
-/* ---------- Kort og lister (stilguiden §5) ---------- */
+/* ---------- Cards and lists (style guide §5) ---------- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -1334,7 +1334,7 @@ a.kalender__tittel:hover {
   display: inline-block;
   font-size: var(--fs-micro);
   font-weight: 600;
-  padding: 0.1rem var(--space-2); /* Optisk unntak fra skalaen: merket skal være lavt. */
+  padding: 0.1rem var(--space-2); /* Optical exception to the scale: the badge should be low. */
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -1379,7 +1379,7 @@ a.kalender__tittel:hover {
   color: var(--color-accent);
 }
 
-/* ---------- Innholdssider ---------- */
+/* ---------- Content pages ---------- */
 .page {
   padding-top: var(--space-7);
 }
@@ -1392,7 +1392,7 @@ a.kalender__tittel:hover {
   color: var(--color-text-muted);
   margin: var(--space-2) 0 0;
 }
-/* Brødtekst: tekst i lesebreidd (--measure), album, kolonnar og tabellar kan bli breiare. */
+/* Body text at reading width (--measure); albums, columns and tables may be wider. */
 .prose {
   max-width: var(--container-narrow);
 }
@@ -1428,7 +1428,7 @@ a.kalender__tittel:hover {
   border-top: 1px solid var(--color-border);
 }
 
-/* ---------- Blokker i brødtekst (src/lib/blokker.ts, src/components/blokker/) ---------- */
+/* ---------- Blocks in body text (src/lib/blokker.ts, src/components/blokker/) ---------- */
 .bilete {
   margin: var(--space-5) 0;
 }
@@ -1444,7 +1444,7 @@ a.kalender__tittel:hover {
   color: var(--color-text-muted);
 }
 
-/* Tekst med bilete: biletet flyt til venstre eller høgre, teksten går rundt */
+/* Text with image: the image floats left or right, the text wraps around */
 .tekstbilete {
   margin: var(--space-5) 0;
 }
@@ -1473,7 +1473,7 @@ a.kalender__tittel:hover {
   margin-bottom: 0;
 }
 
-/* Album: murverk med CSS-spalter */
+/* Album: masonry with CSS columns */
 .album {
   margin: var(--space-6) 0;
   columns: 3 12rem;
@@ -1484,7 +1484,7 @@ a.kalender__tittel:hover {
   break-inside: avoid;
 }
 
-/* Sitat med kjelde */
+/* Quote with source */
 .sitat {
   margin: var(--space-6) 0;
   padding: var(--space-5) var(--space-6);
@@ -1508,7 +1508,7 @@ a.kalender__tittel:hover {
   color: var(--color-text-muted);
 }
 
-/* Kolonnar: 2–3 like breie, éin kolonne på smale skjermar */
+/* Columns: 2–3 of equal width, one column on narrow screens */
 .kolonnar {
   display: grid;
   gap: var(--space-5);
@@ -1526,7 +1526,7 @@ a.kalender__tittel:hover {
   margin-bottom: 0;
 }
 
-/* Tabell: kan rullast sidelengs på smale skjermar */
+/* Table: scrolls sideways on narrow screens */
 .tabell {
   margin: var(--space-5) 0;
   overflow-x: auto;
@@ -1563,7 +1563,7 @@ a.kalender__tittel:hover {
   margin-top: var(--space-2);
 }
 
-/* ---------- Dikt: linjeskift og strofer bevares (stilguiden §8 /verka/[slug]) ---------- */
+/* ---------- Poems: line breaks and stanzas are kept (style guide §8 /verka/[slug]) ---------- */
 .poem {
   max-width: var(--container-narrow);
   font-family: var(--font-display);
@@ -1598,7 +1598,7 @@ a.kalender__tittel:hover {
   margin: 0;
 }
 
-/* ---------- Søk ---------- */
+/* ---------- Search ---------- */
 .search-page .search-form {
   max-width: 40rem;
 }
@@ -1639,7 +1639,7 @@ mark {
   padding: 0 0.1em;
 }
 
-/* ---------- Sidefane på heroen (SideFane.astro) ---------- */
+/* ---------- Side tab on the hero (SideFane.astro) ---------- */
 .sidefane {
   position: absolute;
   z-index: 3;
@@ -1653,7 +1653,7 @@ mark {
   height: 2.75rem;
   list-style: none;
   cursor: pointer;
-  /* Same glas som toppmenyen (.site-header). */
+  /* Same glass as the header (.site-header). */
   color: var(--color-text);
   background: color-mix(in srgb, var(--color-bg) 72%, transparent);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
@@ -1682,7 +1682,7 @@ mark {
 .sidefane[open] .sidefane__fane svg {
   transform: rotate(180deg);
 }
-/* Panelet kjem fram til høgre for pila */
+/* The panel appears to the right of the arrow */
 .sidefane__panel {
   position: absolute;
   top: 0;
@@ -1763,7 +1763,7 @@ mark {
   text-decoration: underline;
 }
 
-/* ---------- Språkval som flagg (LangSwitch.astro) ---------- */
+/* ---------- Language switch as flags (LangSwitch.astro) ---------- */
 .flagg {
   display: flex;
   align-items: center;
@@ -1794,7 +1794,7 @@ mark {
   border-radius: 0;
 }
 
-/* ---------- Bunntekst: alltid mørk (stilguiden §6.4) ---------- */
+/* ---------- Footer: always dark (style guide §6.4) ---------- */
 .site-footer {
   background: var(--color-footer-bg);
   color: var(--color-footer-text);
@@ -1908,7 +1908,7 @@ mark {
   color: var(--color-footer-muted);
 }
 
-/* ---------- Sidekart ---------- */
+/* ---------- Sitemap ---------- */
 .sitemap {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
@@ -1926,8 +1926,8 @@ mark {
   padding-block: var(--space-1);
 }
 
-/* ---------- Smale skjermer ---------- */
-/* Utan JavaScript under 1100px: menyen på eiga linje, nedtrekka som vanlege <details> */
+/* ---------- Narrow screens ---------- */
+/* Wide screens: the full menu fits, so the search field and logo are slightly smaller. */
 @media (min-width: 72rem) {
   .header-search input[type='search'] {
     width: 9.5rem;
@@ -1936,6 +1936,7 @@ mark {
     --logo-height: 1.75rem;
   }
 }
+/* Below 72rem without JavaScript: the menu on its own line, dropdowns as plain <details>. */
 @media (max-width: 71.99rem) {
   .site-header .nav {
     order: 3;
@@ -1963,7 +1964,7 @@ mark {
   }
 }
 
-/* Toppmenyen på smale skjermar: logo og knappar på første linje, søkefeltet under. */
+/* Header on narrow screens: logo and buttons on the first line, the search field below. */
 @media (max-width: 51.99rem) {
   .site-header .wrap {
     column-gap: var(--space-1);
@@ -1997,7 +1998,7 @@ mark {
   }
 }
 
-/* ---------- Stilguide (/stilguide/) ---------- */
+/* ---------- Style guide page (/stilguide/) ---------- */
 .sg-toc ul {
   display: flex;
   flex-wrap: wrap;

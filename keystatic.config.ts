@@ -3,20 +3,22 @@ import { editorval, lagBlokker } from './src/lib/blokker';
 import { MANADSNAMN } from './src/lib/manader';
 
 /**
- * Innholdsmodell for nettstedet. Fem samlinger:
+ * Content model for the site. Field labels are in Nynorsk because editors see them in Keystatic.
  *
- *  - artikler    : tekstartikler (Markdoc) med original publiseringsdato og gammel adresse
- *  - tekster     : dikt og fortellinger, lagret som JSON så linjeskift bevares
- *  - utgivelser  : bøker og nyutgivelser
- *  - sider       : vanlige sider (Om, kontakt osv.)
- *  - herobilete  : bilete øvst på framsida. Byggjet vel biletet for månaden (src/lib/content.ts).
+ * Collections:
+ *  - artikler     : articles (Markdoc) with original publishing date, scheduled publishing and old address
+ *  - tekster      : poems and stories, stored as JSON so line breaks are kept
+ *  - utgivelser   : books and new editions
+ *  - sider        : ordinary pages (About, contact etc.)
+ *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
+ *  - sitat, minnesmerke, arrangement, opplegg : content for the front-page sections and the calendar
+ * Singletons: heim («Framsida og nyhende») and innstillingar («Innstillingar»).
  *
- * Tekst og utgivelse er holdt adskilt: `forstUtgittAr` på teksten er året den først
- * kom ut, mens `ar` på utgivelsen gjelder akkurat den utgaven. En tekst kan stå i
- * flere utgivelser, med egen rekkefølge i hver.
+ * Text and publication are kept apart: `forstUtgittAr` on the text is the year it first came out,
+ * while `ar` on the publication applies to that edition only. A text can appear in several
+ * publications, with its own order in each.
  *
- * Alle datoer er faste verdier som redaktøren fyller inn. Ingenting hentes fra
- * filsystemet eller Git.
+ * All dates are fixed values entered by the editor. Nothing is taken from the file system or Git.
  */
 
 const MANADER = MANADSNAMN.map((label, i) => ({ label, value: String(i + 1) }));
@@ -61,9 +63,9 @@ const spraakform = fields.select({
 });
 
 export default config({
-  // Lokal lagring under `npm run dev`, Keystatic Cloud i produksjonsbygg.
-  // Prosjektnavnet (team/prosjekt) opprettes på keystatic.cloud og settes som
-  // miljøvariabel PUBLIC_KEYSTATIC_CLOUD_PROJECT på verten. Se DEPLOY.md.
+  // Local storage during `npm run dev`, Keystatic Cloud in production builds.
+  // The project name (team/project) is created on keystatic.cloud and set as the
+  // environment variable PUBLIC_KEYSTATIC_CLOUD_PROJECT at the host. See DEPLOY.md.
   storage: import.meta.env.PROD ? { kind: 'cloud' } : { kind: 'local' },
   cloud: { project: import.meta.env.PUBLIC_KEYSTATIC_CLOUD_PROJECT ?? 'SETT-INN/team-prosjekt' },
   ui: {

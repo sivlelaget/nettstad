@@ -1,8 +1,8 @@
 ---
 /**
- * Framsida. Seksjonane har faste namn (id og data-seksjon); sjå docs/framside.md.
- * Rekkjefølgje: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, om-laget, bli-medlem.
- * Bakgrunnen vekslar av seg sjølv mellom Band-ane (Band.astro).
+ * Front page. The sections have fixed names (id and data-seksjon); see docs/framside.md.
+ * Order: hero, oppdag, sitat, tidslinje, forfattarskap, stader, skular, quiz, aktuelt, om-laget, bli-medlem.
+ * The background alternates automatically between the Bands (Band.astro).
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
@@ -23,7 +23,7 @@ const hero = await getHerobilete();
 ---
 
 <Base title="Framside">
-  {/* hero: biletet for månaden (Keystatic: Herobilete). data-* er til kontroll av byttet. */}
+  {/* hero: the image for the month (Keystatic: Herobilete). data-* is for checking the switch. */}
   {
     hero && (
       <Hero
@@ -41,36 +41,36 @@ const hero = await getHerobilete();
     )
   }
 
-  {/* oppdag: Oppdag diktaren og nasjonalskalden: introkort, tre kort og søk (Keystatic: Framsida og nyhende). */}
+  {/* oppdag: Oppdag diktaren og nasjonalskalden: intro card, three cards and search (Keystatic: Framsida og nyhende). */}
   <OppdagSivle />
 
   {/* sitat: Vekas sitat (Keystatic: Sitat). */}
   <VekasSitat />
 
-  {/* tidslinje: plasshaldar til tidslinja er klar. */}
+  {/* tidslinje: placeholder until the timeline is ready. */}
   <Band labelledby="h-tidslinje" namn="tidslinje" class="plasshaldar">
     <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
     <p>Tidslinje kommer her</p>
   </Band>
 
-  {/* forfattarskap: Utforsk forfattarskapet: Månadens dikt, kategorikort og Smakebit (Keystatic: Framsida og nyhende, Dikt og fortellinger). */}
+  {/* forfattarskap: Utforsk forfattarskapet: Månadens dikt, category cards and Smakebit (Keystatic: Framsida og nyhende, Dikt og fortellinger). */}
   <Forfattarskap />
 
-  {/* stader: minnesmerke merkte «Vis på framsida» (Keystatic: Minnesmerke og stader). */}
+  {/* stader: memorials marked «Vis på framsida» (Keystatic: Minnesmerke og stader). */}
   <Stader />
 
   {/* skular: UnderVis med Per Sivle (Keystatic: Framsida, Undervisningsopplegg). */}
   <Skular />
 
-  {/* quiz: Sivle-quiz, tre kort (Keystatic: Framsida og nyhende). */}
+  {/* quiz: Sivle-quiz, three cards (Keystatic: Framsida og nyhende). */}
   <Quiz />
 
-  {/* aktuelt: nyaste artikkel, neste arrangement og kalender (Keystatic: Artikler, Arrangement). */}
+  {/* aktuelt: newest article, next event and calendar (Keystatic: Artikler, Arrangement). */}
   <Aktuelt />
 
-  {/* om-laget: Om Sivle-laget, formål og seks kort (Keystatic: Framsida og nyhende). */}
+  {/* om-laget: Om Sivle-laget, purpose and six cards (Keystatic: Framsida og nyhende). */}
   <OmLaget />
 
-  {/* bli-medlem: Bli medlem og nyheitsbrev (Keystatic: Framsida, Innstillingar). */}
+  {/* bli-medlem: Bli medlem and newsletter (Keystatic: Framsida, Innstillingar). */}
   <BliMedlem />
 </Base>

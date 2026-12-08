@@ -1,10 +1,10 @@
 /**
- * Ordbok for grensesnittet (stilguiden §10). Nynorsk er standard; engelsk under /en/.
- * Nøklane frå stilguiden §10 er ordrette. Resten av dei engelske tekstane er framlegg og bør lesast
- * gjennom før den engelske versjonen vert lansert.
+ * Interface dictionary (style guide §10). Nynorsk is the default; English under /en/.
+ * The keys from style guide §10 are verbatim. The other English texts are suggestions and should be
+ * proofread before the English version launches.
  *
- * Innhald (artiklar, dikt, sider) vert ikkje omsett her. Engelske sider utan innhald viser ei melding
- * og lenkje til den norske sida.
+ * Content (articles, poems, pages) is not translated here. English pages without content show a message
+ * and a link to the Norwegian page.
  */
 export const LOCALES = ['nn', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -107,12 +107,12 @@ export function t(locale: Locale, key: UiKey): string {
   return ui[locale][key] || ui.nn[key];
 }
 
-/** Språket ut frå adressa: /en/… er engelsk, alt anna nynorsk. */
+/** Language from the address: /en/… is English, everything else Nynorsk. */
 export function localeFromUrl(url: URL): Locale {
   return url.pathname === '/en' || url.pathname.startsWith('/en/') ? 'en' : 'nn';
 }
 
-/** Adresse for same side på eit anna språk (utan omsetjing: framsida for språket). */
+/** Address of the same page in another language (the path is the same; only the /en prefix differs). */
 export function localizedPath(path: string, locale: Locale): string {
   const utan = path.replace(/^\/en(?=\/|$)/, '') || '/';
   return locale === 'en' ? (utan === '/' ? '/en/' : `/en${utan}`) : utan;
