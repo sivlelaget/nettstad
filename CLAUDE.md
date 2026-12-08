@@ -84,8 +84,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   (`klassisk`/`natur`/`poetisk`/`poetisk2`) og `data-mode` på `<html>`. Alt nytt må testes i alle åtte
   kombinasjoner (axe, WCAG 2.1 AA). Avvik fra stilguiden: Natur har egne farger (skoggrønn og fjordblå,
   ingen rød), og Poetisk 2 har lys modus etter brukerens palett og samme mørke modus som Poetisk.
-  Nytt tema: tokens i `tokens.css`, id i `theme.ts` (`PALETTES`), `ThemeSwitcher.astro`, skriptet i
-  `Base.astro`, `stilguide.astro` og navn i `src/i18n/ui.ts`. Kontroller kontrast før det legges inn.
+  Nytt tema: tokens i `tokens.css`, id i `src/lib/tema.ts` (`PALETTES`) og navn (`theme.<id>`) i
+  `src/i18n/ui.ts`. Temavelgeren, skriptet i `Base.astro` og stilguiden henter listen derfra.
+  Kontroller kontrast før det legges inn.
 - Skrifter: Playfair Display (overskrifter, dikt) og Source Sans 3 (brødtekst), selvhostet via Fontsource.
   I tillegg Parisienne (håndskrift, bare teksten midt på herobildet, `@fontsource/parisienne`, godkjent av
   brukeren). Ingen skrifter fra CDN.

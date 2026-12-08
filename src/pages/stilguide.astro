@@ -8,6 +8,8 @@
  * All tekst er plassholder (EKSEMPELTEKST) og handler ikke om Per Sivle.
  */
 import Base from '../layouts/Base.astro';
+import { t } from '../i18n/ui';
+import { PALETTES } from '../lib/tema';
 import ArticleCard from '../components/ArticleCard.astro';
 import Poem from '../components/Poem.astro';
 import SearchForm from '../components/SearchForm.astro';
@@ -37,12 +39,8 @@ const textSizes = tokens.filter((t) => t.name.startsWith('--fs-'));
 const sizes = tokens.filter((t) => /^--(container|radius|gutter|section-pad|header-h)/.test(t.name));
 
 // --- Åtte tema (fire fargepalettar i lys og mørk) --------------------------------------------------
-const themes = (['klassisk', 'natur', 'poetisk', 'poetisk2'] as const).flatMap((palette) =>
-  (['light', 'dark'] as const).map((mode) => ({
-    palette,
-    mode,
-    name: { klassisk: 'Klassisk', natur: 'Natur', poetisk: 'Poetisk', poetisk2: 'Poetisk 2' }[palette],
-  })),
+const themes = PALETTES.flatMap((palette) =>
+  (['light', 'dark'] as const).map((mode) => ({ palette, mode, name: t('nn', `theme.${palette}`) })),
 );
 const chips = [
   ['bg', 'bg'],
