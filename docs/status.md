@@ -66,7 +66,9 @@ Sist oppdatert: 9. desember 2026.
    må legges til for hånd, for eksempel i `netlify.toml`.
 3. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
 4. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
-5. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.
+5. Gjenstående `npm audit`-funn (tar, glob, minimatch) ligger i byggeverktøyet til `@astrojs/netlify` og når ikke
+   besøkende. `npm audit fix` er kjørt (desember 2026); resten krever `--force`, som nedgraderer adapteren til 6.x.
+   Vent på oppdatering fra Netlify (Dependabot).
 
 ## Domenebytte (januar 2027)
 
