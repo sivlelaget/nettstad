@@ -13,6 +13,8 @@ Sist oppdatert: 9. desember 2026.
 - Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
+- Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
+  «Bli medlem» og større logo. Sidefanen på heroen står inntil videre ved siden av bjella.
 - Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,
   kodekommentarer på engelsk.
 - Content-Security-Policy kjører i **rapportmodus** (`scripts/csp.mjs`). Prøveperioden pågår.
@@ -28,6 +30,9 @@ Sist oppdatert: 9. desember 2026.
 | Parallaksen på herobildet | Stopper nå på høyde med stad-merket (overlapper litt) · stoppe et stykke over | |
 | Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
+| Bjella: når lagres «sett» | Bare når bjella åpnes (bygget, ingen samtykke trengs) · automatisk ved første besøk (krever samtykkebanner) | Venter på brukerens bekreftelse |
+| Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |
+| Fjerne sidefanen på heroen | Når bjella har vært i bruk en stund | Bjella skal erstatte den |
 | Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |
 
 ## Venter på innhold fra brukeren eller redaktørene

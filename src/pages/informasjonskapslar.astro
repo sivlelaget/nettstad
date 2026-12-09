@@ -1,6 +1,7 @@
 ---
 /**
- * Cookies and storage. The text is verbatim from style guide §8.1.
+ * Cookies and storage. The text is verbatim from style guide §8.1, except the second item (the bell in
+ * the header, Varsel.astro), added in December 2026.
  * The style guide wants the text editable in Keystatic; that can be done later as a «Side».
  */
 import Base from '../layouts/Base.astro';
@@ -13,7 +14,7 @@ import Base from '../layouts/Base.astro';
     </header>
     <div class="prose">
       <p>Sivle-laget brukar ikkje informasjonskapslar til sporing, statistikk eller marknadsføring.</p>
-      <p>Vi lagrar éin ting i nettlesaren din, og berre dersom du sjølv vel det:</p>
+      <p>Vi lagrar to ting i nettlesaren din, og berre dersom du sjølv vel det:</p>
       <div class="tabell" role="region" aria-label="Lagring i nettlesaren" tabindex="0">
         <table>
           <thead>
@@ -24,6 +25,11 @@ import Base from '../layouts/Base.astro';
               <td><code>sivle-tema</code></td>
               <td>Hugsar fargetemaet og lys/mørk modus du har valt</td>
               <td>12 månader frå siste endring, eller til du vel «Tilbakestill til standard»</td>
+            </tr>
+            <tr>
+              <td><code>sivle-sett</code></td>
+              <td>Hugsar kva som var nytt sist du opna bjølla i toppmenyen, så vi kan vise kor mykje som har kome til sidan</td>
+              <td>12 månader frå sist du opna bjølla</td>
             </tr>
           </tbody>
         </table>

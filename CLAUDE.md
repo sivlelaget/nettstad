@@ -31,7 +31,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
-| `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), bunntekst |
+| `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), søkepanel (`HeaderSok`), bjella (`Varsel`), bunntekst |
 | `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny, sidefanen og toppmenyen som skjuler seg ved rulling |
 | `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
 | `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
@@ -66,8 +66,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
-7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren og menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`). Øvrige unntak er listet i
+7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
+   hamburgermeny, `src/scripts/meny.ts`) og telleren på bjella (`Varsel.astro`). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -100,7 +100,16 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   (skjult fra menyen) som viser alle tokens, alle seks tema og komponentene.
 - Bruk eksisterende komponenter. Et nytt visuelt mønster legges først til som komponent og vises på
   stilguiden, før det tas i bruk på andre sider.
-- Søkefeltet i toppmenyen (`Base.astro`) skal alltid finnes og sende til `/sok/?q=`.
+- Søket i toppmenyen er et forstørrelsesglass som åpner et bredt søkepanel (`HeaderSok.astro`, `<details>`,
+  virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
+  alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
+  plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
+- Bjella i toppmenyen (`Varsel.astro`) viser nytt på nettstedet (artikler, kommende arrangement, sider) og
+  en rød sirkel med antall nye siden sist. Den lagrer sette id-er i `localStorage` (`sivle-sett`) **bare når
+  besøkende åpner bjella** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved vanlig
+  sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
+- «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
+  På mobil vises bare flagget for det andre språket, så alle ikonene får plass på én linje.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
   «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til sidefanen på heroen. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
@@ -137,7 +146,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
 - Temavelgeren (`ThemeSwitcher.astro`) lagrer bare etter et aktivt valg, aldri standardverdier,
-  og bare i nøkkelen `sivle-tema`. Ingen informasjonskapsler.
+  og bare i nøkkelen `sivle-tema`. Ingen informasjonskapsler. Den eneste andre nøkkelen er `sivle-sett`
+  (bjella). Ny lagring skal også inn i tabellen på `/informasjonskapslar/`.
 
 ## Bilder
 
