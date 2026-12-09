@@ -23,6 +23,11 @@ Sist oppdatert: 9. desember 2026.
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
   kinesisk) har «Omsett av» og «Originalen» (lenkje begge vegar) og er ikkje med i rotasjonen på framsida.
   Omsetjar for den tyske og den kinesiske er ukjend. Artikkelen om det uekte femte verset venter på dato.
+- Artiklane er importerte (9.12.2026): 48 nyhendeartiklar frå det gamle nettstaden med bilete
+  (`scripts/importer-artiklar.mjs`), med opphavleg publiseringsdato og «Gammal adresse». Gamle adresser
+  (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
+  Språkform er gjetta, ingress og alternativ tekst manglar, bilete er krympte til maks 2400 px og strippa for EXIF/GPS.
+  Biletet i «Påskekrim frå virkeligheten» mangla i eksporten.
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
@@ -57,6 +62,9 @@ Sist oppdatert: 9. desember 2026.
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
 ## Neste tekniske steg (i anbefalt rekkefølge)
+
+0. Kontroll av importerte artiklar (redaktørene): språkform, ingress og alternativ tekst på bilete. Videoar
+   (Vimeo/YouTube) står som vanlege lenkjer til video-blokka er avgjord.
 
 1. Kontroll av importerte tekster (redaktørene): språkform er gjettet, strofeskille i Flaggsong,
    «Ivar Aasen (daa han døyde)» og «Eg har ei visa, eg» er rekonstruert, og innleiinga på «Den fyrste songen»
