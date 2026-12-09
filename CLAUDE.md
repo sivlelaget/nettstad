@@ -175,8 +175,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
-  (glir nedover i bildet) når man ruller, og stopper når undersiden av teksten er på høyde med undersiden av
-  stad-merket. Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er av ved «redusert
+  (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er
+  `--hero-caption-h`: én linje, to linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er av ved «redusert
   bevegelse» og i nettlesere uten støtte. Avvik fra stilguiden §6 («no parallax»), etter ønske fra brukeren.
 
 ## Sikkerhet
