@@ -22,3 +22,11 @@ export const TEMA_NOKKEL = 'sivle-tema';
 export const TEMA_MAKS_ALDER = 365 * 864e5;
 
 export const erPalette = (p: unknown): p is Palette => PALETTES.includes(p as Palette);
+
+/**
+ * The bell in the header (Varsel.astro): what the visitor has already seen, as a list of ids.
+ * Written only after the visitor opens the bell (an active choice), never on an ordinary page view.
+ */
+export const VARSEL_NOKKEL = 'sivle-sett';
+/** A stored list older than this is deleted, the same as the theme choice. */
+export const VARSEL_MAKS_ALDER = TEMA_MAKS_ALDER;

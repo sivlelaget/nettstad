@@ -159,3 +159,18 @@ export function lenkjePaa(l: { label: string; en?: string; href: string }, local
   const href = locale === 'en' && l.href.startsWith('/') ? `/en${l.href}` : l.href;
   return { label: locale === 'en' ? (l.en ?? l.label) : l.label, href };
 }
+
+/**
+ * Quick searches in the search panel in the header (HeaderSok.astro): two columns of links to /sok/?q=.
+ * PLACEHOLDER: the user's examples. Replace with the most used searches from Google Search Console
+ * once the site has access to it. The search term is used as the link text.
+ */
+export const hurtigsok: readonly string[] = [
+  'Den fyrste song',
+  'Mor si grav',
+  'Berre ein hund',
+  'Stiklestad',
+  'Tord Foleson',
+  'Askov',
+  'Wenche Sivle',
+];

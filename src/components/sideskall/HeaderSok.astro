@@ -1,0 +1,50 @@
+---
+/**
+ * Search in the header: a magnifier icon that opens a wide search panel.
+ * Left: a friendly heading and the search field. Right: two columns of quick searches (site.config.ts).
+ * Built on <details data-dropdown>, so it works without JavaScript. src/scripts/meny.ts closes it on
+ * Escape and outside click, and moves focus to the field when it opens.
+ * Submits to /sok/?q= (CLAUDE.md).
+ */
+import { hurtigsok } from '../../site.config';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'nn' } = Astro.props;
+---
+
+<details class="sokepanel" data-dropdown data-sokepanel data-pagefind-ignore>
+  <summary class="icon-btn sokepanel__knapp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <span class="visually-hidden">{t(locale, 'search.open')}</span>
+  </summary>
+  <div class="sokepanel__panel">
+    <form class="sokepanel__skjema" role="search" aria-labelledby="sokepanel-tittel" action="/sok/" method="get">
+      <p class="sokepanel__tittel" id="sokepanel-tittel">{t(locale, 'search.heading')}</p>
+      <label class="sokepanel__hint" for="header-q">{t(locale, 'search.hint')}</label>
+      <div class="sokepanel__felt">
+        <input id="header-q" type="search" name="q" placeholder={t(locale, 'search.examples')} autocomplete="off" />
+        <button class="btn" type="submit">{t(locale, 'search.short')}</button>
+      </div>
+    </form>
+    {
+      hurtigsok.length > 0 && (
+        <nav class="sokepanel__hurtig" aria-labelledby="hurtigsok-tittel">
+          <p class="eyebrow" id="hurtigsok-tittel">{t(locale, 'search.quick')}</p>
+          <ul>
+            {hurtigsok.map((q) => (
+              <li>
+                <a href={`/sok/?q=${encodeURIComponent(q)}`}>{q}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</details>

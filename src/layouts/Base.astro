@@ -9,6 +9,8 @@ import LangSwitch from '../components/sideskall/LangSwitch.astro';
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import MainNav from '../components/sideskall/MainNav.astro';
 import MobileMenu from '../components/sideskall/MobileMenu.astro';
+import HeaderSok from '../components/sideskall/HeaderSok.astro';
+import Varsel from '../components/sideskall/Varsel.astro';
 import Footer from '../components/sideskall/Footer.astro';
 import { getHeim } from '../lib/content';
 import { PALETTES, STANDARD_PALETTE, TEMA_MAKS_ALDER, TEMA_NOKKEL } from '../lib/tema';
@@ -98,20 +100,11 @@ const bli = lenkjePaa(site.bliMedlem, locale);
         </div>
         <MainNav locale={locale} />
         <div class="tools">
-          {/* Header search: plain form without JavaScript. Submits to /sok/?q=... */}
-          <form class="header-search" role="search" aria-label={t(locale, 'search.region')} action="/sok/" method="get">
-            <label for="header-q" class="visually-hidden">{t(locale, 'search.label')}</label>
-            <input id="header-q" type="search" name="q" placeholder={t(locale, 'search.short')} autocomplete="off" />
-            <button type="submit" class="header-search__btn" aria-label={t(locale, 'search.short')}>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5"></path>
-              </svg>
-            </button>
-          </form>
+          <HeaderSok locale={locale} />
+          <Varsel locale={locale} />
           <LangSwitch locale={locale} alternate={alternate} />
           <ThemeSwitcher locale={locale} />
-          <a class="btn btn--small header-cta" href={bli.href}>{bli.label}</a>
+          <a class="btn header-cta" href={bli.href}>{bli.label}</a>
           <MobileMenu locale={locale} />
         </div>
       </div>

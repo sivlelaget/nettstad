@@ -372,45 +372,179 @@ main {
   margin-left: auto;
 }
 
-/* Header search: always a visible field (CLAUDE.md), submits to /sok/?q= */
-.header-search {
+/* Header search (HeaderSok.astro): a magnifier icon that opens a wide panel below the header.
+ * The panel is positioned against .site-header (sticky, so it is the containing block). */
+.sokepanel > summary,
+.varsel > summary {
+  list-style: none;
+}
+.sokepanel > summary::-webkit-details-marker,
+.varsel > summary::-webkit-details-marker {
+  display: none;
+}
+.sokepanel[open] > summary,
+.varsel[open] > summary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+.sokepanel__panel {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: min(calc(var(--container) - 2 * var(--gutter)), calc(100vw - 2 * var(--gutter)));
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), var(--shadow-header);
+}
+.sokepanel__tittel {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-tight);
+}
+.sokepanel__hint {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+}
+.sokepanel__felt {
   display: flex;
-  align-items: center;
+  gap: var(--space-2);
+}
+.sokepanel__felt input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
   border: 1px solid var(--color-field-border);
   border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  overflow: hidden;
-}
-.header-search:focus-within {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-}
-.header-search input[type='search'] {
-  width: 10rem;
-  min-width: 0;
-  min-height: 2.5rem;
-  border: 0;
-  background: transparent;
+  background: var(--color-bg);
   color: var(--color-text);
   font: inherit;
+}
+.sokepanel__felt input[type='search']::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+.sokepanel__hurtig {
+  padding-left: var(--space-6);
+  border-left: 1px solid var(--color-border);
+}
+.sokepanel__hurtig ul {
+  columns: 2;
+  column-gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sokepanel__hurtig li {
+  break-inside: avoid;
+}
+.sokepanel__hurtig a {
+  display: block;
+  padding-block: var(--space-1);
+  color: var(--color-link);
+}
+@media (max-width: 51.99rem) {
+  .sokepanel__panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+  .sokepanel__hurtig {
+    padding-left: 0;
+    padding-top: var(--space-5);
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* The bell (Varsel.astro): news on the site, with a red badge for what is new since the last visit. */
+.varsel {
+  position: relative;
+}
+.varsel__tal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-badge);
+  color: var(--color-on-badge);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+}
+/* «Bli medlem» in the header: smaller than the ordinary button, so it does not outweigh the logo. */
+.header-cta {
+  min-height: 2.25rem;
+  padding: 0 var(--space-4);
   font-size: var(--fs-small);
-  padding: 0 var(--space-2) 0 var(--space-4);
 }
-.header-search input[type='search']:focus-visible {
-  outline: none;
+.varsel__tal[hidden] {
+  display: none;
 }
-.header-search__btn {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 0;
-  background: transparent;
+.varsel__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  z-index: 25;
+  width: min(22rem, calc(100vw - 2 * var(--gutter)));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  background: var(--color-surface);
   color: var(--color-text);
-  cursor: pointer;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card), var(--shadow-header);
 }
-.header-search__btn:hover {
-  color: var(--color-accent);
+.varsel__tom {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+}
+.varsel__liste {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.varsel__liste li {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+.varsel__liste li + li {
+  border-top: 1px solid var(--color-border);
+}
+.varsel__punkt--ny {
+  background: var(--color-mark);
+}
+.varsel__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-micro);
+}
+/* Muted grey is too faint on the marked background. */
+.varsel__punkt--ny .varsel__meta {
+  color: var(--color-text);
+}
+.varsel__ny {
+  color: var(--color-text);
+  font-weight: 700;
+}
+.varsel__liste a {
+  color: var(--color-link);
 }
 
 /* Icon buttons: mode and colour theme (style guide §3.1) */
@@ -1954,15 +2088,6 @@ mark {
 }
 
 /* ---------- Narrow screens ---------- */
-/* Wide screens: the full menu fits, so the search field and logo are slightly smaller. */
-@media (min-width: 72rem) {
-  .header-search input[type='search'] {
-    width: 9.5rem;
-  }
-  :root {
-    --logo-height: 1.75rem;
-  }
-}
 /* Below 72rem without JavaScript: the menu on its own line, dropdowns as plain <details>. */
 @media (max-width: 71.99rem) {
   .site-header .nav {
@@ -1989,20 +2114,23 @@ mark {
   .flagg__item {
     width: 1.75rem;
   }
+  /* Phones: logo, search, bell, flag, mode, theme and menu must fit on one line.
+   * Only the flag for the other language is shown, and the icon buttons are slightly narrower. */
+  .flagg__item--aktiv {
+    display: none;
+  }
+  .site-header .icon-btn {
+    width: 2.125rem;
+  }
+  .theme-menu {
+    margin-left: 0;
+  }
 }
 
-/* Header on narrow screens: logo and buttons on the first line, the search field below. */
+/* Header on narrow screens: logo and buttons on one line. */
 @media (max-width: 51.99rem) {
   .site-header .wrap {
     column-gap: var(--space-1);
-  }
-  .header-search {
-    order: 4;
-    flex-basis: 100%;
-  }
-  .header-search input[type='search'] {
-    flex: 1;
-    width: auto;
   }
   .tools {
     display: contents;
@@ -2010,11 +2138,33 @@ mark {
   .theme-menu,
   #mode-btn,
   .menu-btn,
-  .flagg {
+  .flagg,
+  .sokepanel,
+  .varsel {
     order: 2;
+  }
+  /* The bell panel is placed against the header, so it never runs off the left edge. */
+  .varsel {
+    position: static;
+  }
+  .varsel__panel {
+    right: var(--gutter);
+  }
+  .varsel > summary {
+    position: relative;
   }
   .brand-wrap {
     margin-right: auto;
+  }
+}
+
+/* The smallest phones (360px): no gap between the icons, and a slightly smaller logo, so they still fit on one line. */
+@media (max-width: 24rem) {
+  .site-header .wrap {
+    column-gap: 0;
+  }
+  :root {
+    --logo-height: 1.25rem;
   }
 }
 

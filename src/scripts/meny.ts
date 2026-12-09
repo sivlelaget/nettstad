@@ -2,6 +2,7 @@
  * Menu script (style guide §0: «mobile menu» is allowed JavaScript).
  *  - Dropdowns (<details data-dropdown>): only one open at a time; Escape and outside click close them.
  *  - Hamburger menu (<dialog id="meny-dialog">): opens as a modal; Escape closes (built into <dialog>).
+ *  - The search panel in the header (<details data-sokepanel>): focus moves to the field when it opens.
  *  - The header hides when scrolling down and returns when scrolling up.
  * Without JavaScript the dropdowns work as plain <details>, and the menu is shown without a hamburger.
  */
@@ -25,6 +26,12 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => {
   const t = e.target as Node;
   for (const d of dropdowns) if (d.open && !d.contains(t)) d.open = false;
+});
+
+// The search panel: put the cursor in the field when it opens.
+const sokepanel = document.querySelector<HTMLDetailsElement>('details[data-sokepanel]');
+sokepanel?.addEventListener('toggle', () => {
+  if (sokepanel.open) sokepanel.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
 });
 
 // Close a dropdown when focus leaves it (Tab past the last link).

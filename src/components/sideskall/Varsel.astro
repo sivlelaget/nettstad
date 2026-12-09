@@ -1,0 +1,150 @@
+---
+/**
+ * The bell in the header: news on the site, with a red badge counting what is new since the last visit.
+ *
+ * Without JavaScript it is a plain <details> with the newest articles and the next events.
+ * With JavaScript (script below) it compares the ids on the page with the ids the visitor has seen:
+ *  - Nothing is stored on an ordinary page view. The list of seen ids is written to localStorage
+ *    (VARSEL_NOKKEL) only when the visitor opens the bell, which is an active choice (ekomloven 2025:
+ *    storage the visitor has asked for needs no consent).
+ *  - On later visits the badge shows how many ids are new, and new items are marked in the list.
+ *    New items outside the default list (older articles, pages) are shown too.
+ * Ids: a:<slug> article, k:<slug> event, s:<slug> page (Keystatic «Sider»). No dates are needed.
+ * Planned to replace the side tab on the hero (SideFane.astro).
+ */
+import { formatDate, getArrangement, getArtikler, getSider } from '../../lib/content';
+import { VARSEL_MAKS_ALDER, VARSEL_NOKKEL } from '../../lib/tema';
+import { t, type Locale } from '../../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'nn' } = Astro.props;
+
+const VIS_ARTIKLAR = 5;
+const VIS_ARRANGEMENT = 3;
+
+const artiklar = await getArtikler();
+const { komande } = await getArrangement();
+const sider = await getSider();
+
+type Punkt = { id: string; merke: string; tekst: string; dato: string; href: string; synleg: boolean };
+const sett = new Set<string>();
+const punkt: Punkt[] = [];
+const legg = (p: Punkt) => {
+  if (sett.has(p.id)) return;
+  sett.add(p.id);
+  punkt.push(p);
+};
+artiklar.forEach((a, i) =>
+  legg({
+    id: `a:${a.slug}`,
+    merke: t(locale, 'bell.article'),
+    tekst: a.title,
+    dato: formatDate(a.publishedAt),
+    href: `/artikler/${a.slug}/`,
+    synleg: i < VIS_ARTIKLAR,
+  }),
+);
+// Annual events have one occurrence per year; the first (next) one represents the event.
+let arrangement = 0;
+for (const k of komande) {
+  if (sett.has(`k:${k.slug}`)) continue;
+  legg({
+    id: `k:${k.slug}`,
+    merke: t(locale, 'bell.event'),
+    tekst: k.tittel,
+    dato: formatDate(k.dato),
+    href: `/aktuelt/kalender/#${k.id}`,
+    synleg: arrangement++ < VIS_ARRANGEMENT,
+  });
+}
+for (const s of sider) {
+  legg({ id: `s:${s.slug}`, merke: t(locale, 'bell.page'), tekst: s.title, dato: '', href: `/${s.slug}/`, synleg: false });
+}
+const synlege = punkt.filter((p) => p.synleg).length;
+---
+
+<details class="varsel" data-dropdown data-varsel data-pagefind-ignore>
+  <summary class="icon-btn varsel__knapp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+    </svg>
+    <span class="visually-hidden">{t(locale, 'bell.label')}</span>
+    <span class="varsel__tal" data-varsel-tal hidden aria-hidden="true"></span>
+    <span class="visually-hidden" data-varsel-sr data-tekst={t(locale, 'bell.count')}></span>
+  </summary>
+  <div class="varsel__panel">
+    <p class="eyebrow varsel__tittel">{t(locale, 'bell.heading')}</p>
+    {synlege === 0 && <p class="varsel__tom" data-varsel-tom>{t(locale, 'bell.empty')}</p>}
+    <ul class="varsel__liste">
+      {
+        punkt.map((p) => (
+          <li data-id={p.id} hidden={!p.synleg} data-berre-ny={p.synleg ? undefined : ''}>
+            <p class="varsel__meta">
+              <span class="varsel__ny" hidden>
+                {t(locale, 'bell.new')}
+                {' · '}
+              </span>
+              {p.merke}
+              {p.dato && ` · ${p.dato}`}
+            </p>
+            <a href={p.href}>{p.tekst}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>
+
+<script define:vars={{ KEY: VARSEL_NOKKEL, MAX: VARSEL_MAKS_ALDER }}>
+  // Inline (define:vars) so the storage settings come from src/lib/tema.ts. The CSP hash is added at build.
+  (function () {
+    var el = document.querySelector('[data-varsel]');
+    if (!el) return;
+    var items = Array.prototype.slice.call(el.querySelectorAll('li[data-id]'));
+    var ids = items.map(function (li) { return li.getAttribute('data-id'); });
+    var lagra = null;
+    try {
+      lagra = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (lagra && (!lagra.savedAt || Date.now() - new Date(lagra.savedAt).getTime() > MAX || !Array.isArray(lagra.ids))) {
+        localStorage.removeItem(KEY);
+        lagra = null;
+      }
+    } catch (e) { lagra = null; }
+
+    var tal = el.querySelector('[data-varsel-tal]');
+    var sr = el.querySelector('[data-varsel-sr]');
+    if (lagra) {
+      var sette = {};
+      lagra.ids.forEach(function (id) { sette[id] = true; });
+      var nye = 0;
+      items.forEach(function (li) {
+        if (sette[li.getAttribute('data-id')]) return;
+        nye++;
+        li.hidden = false;
+        li.classList.add('varsel__punkt--ny');
+        var merke = li.querySelector('.varsel__ny');
+        if (merke) merke.hidden = false;
+      });
+      if (nye > 0) {
+        var tom = el.querySelector('[data-varsel-tom]');
+        if (tom) tom.hidden = true;
+        tal.textContent = nye > 99 ? '99+' : String(nye);
+        tal.hidden = false;
+        sr.textContent = ', ' + nye + ' ' + sr.getAttribute('data-tekst');
+      }
+    }
+
+    // Opening the bell is the active choice that stores what has been seen.
+    el.addEventListener('toggle', function () {
+      if (!el.open) return;
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ ids: ids, savedAt: new Date().toISOString() }));
+      } catch (e) { /* storage blocked: the bell still works, just without a count */ }
+      tal.hidden = true;
+      sr.textContent = '';
+    });
+  })();
+</script>

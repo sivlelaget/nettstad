@@ -156,7 +156,7 @@
   --measure: 65ch;
   --radius-sm: .5rem;
   --fs-nav: .9375rem;
-  --logo-height: 2rem;
+  --logo-height: 2.375rem;
 }
 
 /* Veil over the hero image: clear image in light mode, 40 % veil in dark mode.
@@ -181,6 +181,8 @@
   --flag-us-red: #BF0A30; --flag-us-blue: #002868;
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
   /* The RGB icon on the colour-theme button (ThemeSwitcher.astro), the same in every theme */
+  /* The badge on the bell (Varsel.astro): notification red, the same in every theme (also Natur). */
+  --color-badge: #C8102E; --color-on-badge: #FFFFFF;
   --icon-rgb-r: #E0352B; --icon-rgb-g: #2BA84A; --icon-rgb-b: #2F6FDB;
   /* The text on the hero image: white with a dark shadow, the same in every theme (always on a photo). */
   --hero-vers-farge: #FFFFFF;
