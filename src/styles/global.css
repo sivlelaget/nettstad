@@ -215,7 +215,8 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-1) var(--space-2);
+  /* Generous space between the items, so the menu does not read as one sentence. */
+  gap: var(--space-1) var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -230,8 +231,10 @@ main {
   white-space: nowrap;
   cursor: pointer;
 }
+/* Hover: accent colour on every item, links and dropdowns alike (the same as the logo). */
 .nav__top:hover {
-  box-shadow: inset 0 -2px var(--color-border);
+  color: var(--color-accent);
+  box-shadow: inset 0 -2px var(--color-accent);
 }
 .nav__top[aria-current='page'],
 .nav__top[data-active] {
@@ -384,7 +387,7 @@ main {
 }
 .sokepanel[open] > summary,
 .varsel[open] > summary {
-  border-color: var(--color-border);
+  border-color: var(--color-accent);
   background: var(--color-surface);
 }
 .sokepanel__panel {
@@ -573,7 +576,7 @@ main {
   cursor: pointer;
 }
 .icon-btn:hover {
-  border-color: var(--color-border);
+  border-color: var(--color-accent);
 }
 .icon-btn svg {
   width: 1.15rem;
@@ -1940,18 +1943,6 @@ mark {
   align-items: center;
   gap: var(--space-1);
 }
-.flagg__item {
-  display: grid;
-  place-items: center;
-  /* The same size as the icon buttons, since only one flag is shown. */
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-pill);
-}
-.flagg__item:hover {
-  opacity: 1;
-  background: var(--color-surface-alt);
-}
 .flagg__item svg {
   display: block;
   width: 1.35rem;
@@ -2117,8 +2108,7 @@ mark {
     --logo-height: 1.4rem;
   }
   /* Phones: logo, bell, search, mode, flag, theme and menu must fit on one line, so the buttons are slightly narrower. */
-  .site-header .icon-btn,
-  .flagg__item {
+  .site-header .icon-btn {
     width: 2.125rem;
   }
 }

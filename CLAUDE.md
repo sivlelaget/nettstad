@@ -114,6 +114,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
+  Flagget er en `.icon-btn` som de andre ikonene. Ved mus over får ikonene en ring i aksentfargen, og alle
+  menypunktene (lenker og nedtrekk) får aksentfarge og strek under, som logoen. Menypunktene har `--space-5` mellom seg.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
   «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til sidefanen på heroen. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
