@@ -1,0 +1,58 @@
+# Status og åpne avgjørelser
+
+Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les denne etter `CLAUDE.md`.
+Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
+Detaljert sjekkliste før lansering: `docs/lansering.md`.
+
+Sist oppdatert: 9. desember 2026.
+
+## Der vi står
+
+- Repoet er flyttet fra `fgaltung/testsiteai` til `sivlelaget/nettstad` (offentlig, eid av organisasjonen
+  `sivlelaget`). Netlify og Keystatic Cloud er koblet til det nye repoet; deploy preview virker på PR-er.
+- Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
+- Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
+- De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
+- Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,
+  kodekommentarer på engelsk.
+- Content-Security-Policy kjører i **rapportmodus** (`scripts/csp.mjs`). Prøveperioden pågår.
+- Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
+
+## Åpne avgjørelser (brukeren bestemmer)
+
+| Tema | Alternativer | Merknad |
+|---|---|---|
+| Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
+| Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
+| Plattformlogoer i `folg-oss` | Offisielle logofiler fra plattformene, lastet opp av brukeren | Logoene tegnes ikke selv |
+| Parallaksen på herobildet | Stopper nå på høyde med stad-merket (overlapper litt) · stoppe et stykke over | |
+| Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
+| Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
+| Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |
+
+## Venter på innhold fra brukeren eller redaktørene
+
+- Adressene til profilene i sosiale medium (Innstillingar → «Sosiale medium»), tekst om hver profil,
+  og bekreftet profilnavn for Instagram og LinkedIn.
+- Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
+- Eksport av forfatterskapet fra det gamle nettstedet som .md-filer. Send 2–3 eksempelfiler først, så
+  importskriptet kan lages etter det faktiske formatet.
+- Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
+
+## Neste tekniske steg (i anbefalt rekkefølge)
+
+1. Importskript for forfatterskapet (.md med frontmatter → `src/content/tekster/*.json`).
+   Avklar først om Obsidian-vaulten eller Keystatic skal være kilden etter importen.
+2. Videresending fra gamle adresser (`legacyUrl` → `_redirects`, 301), testet mot listen over gamle URL-er.
+3. `sitemap.xml`, `robots.txt`, canonical og Open Graph; deretter strukturert data (JSON-LD).
+4. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
+5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
+6. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.
+
+## Domenebytte (januar 2027)
+
+- Nå: verifiser `sivlelaget.no` i Google Search Console med en TXT-post hos Domeneshop.
+- Byttedagen: legg til `www.sivlelaget.no` i Netlify (www som primærdomene); hos Domeneshop
+  `www` CNAME → `<prosjekt>.netlify.app` og rotdomenet A → `75.2.60.5`. Ikke rør MX/SPF/DKIM.
+  Senk TTL 1–2 døgn før. Kontroller at innlogging i `/keystatic` virker på det nye domenet.
+- Ingen kodeendring trengs: nettstedets adresse hentes fra Netlifys `URL` ved bygging.
