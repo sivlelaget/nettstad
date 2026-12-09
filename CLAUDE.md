@@ -129,6 +129,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til bjellepanelet. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
+  En «Side» med feltet «Adresse» (f.eks. `/sivle-laget/vedtekter/`) bygges der av `[...side].astro`, ellers på `/<slug>/`.
+  Begge tegnes av `SideInnhald.astro`. Sider med tre eller flere h2 får innholdsliste (`Innhaldsliste.astro`,
+  anker fra `src/lib/kapittel.ts`).
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
   søk eller tall). Bruk alltid `getArtikler()`, aldri `reader.collections.artikler.all()` direkte i sider.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.

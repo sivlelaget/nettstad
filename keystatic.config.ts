@@ -567,6 +567,13 @@ export default config({
       format: { contentField: 'content' },
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
+        adresse: fields.text({
+          label: 'Adresse (valfri)',
+          description:
+            'Til dømes /sivle-laget/vedtekter/ for ei side under ein meny. Tom: adressa vert /<namnet i adressefeltet>/. ' +
+            'Berre små bokstavar, tal, bindestrek og skråstrek.',
+          validation: { pattern: { regex: /^$|^\/?[a-z0-9-]+(\/[a-z0-9-]+)*\/?$/, message: 'Til dømes /sivle-laget/vedtekter/' } },
+        }),
         summary: fields.text({ label: 'Ingress', multiline: true }),
         content: fields.markdoc({
           label: 'Innhold',

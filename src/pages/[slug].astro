@@ -1,26 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import Markdoc from '../components/Markdoc.astro';
-import { reader, getSider, markdocTre } from '../lib/content';
+/** «Sider» from Keystatic at /<slug>/. Pages with their own address («Adresse») are built by [...side].astro. */
+import SideInnhald from '../components/SideInnhald.astro';
+import { getSider } from '../lib/content';
 
 export async function getStaticPaths() {
   const sider = await getSider();
-  return sider.map((s) => ({ params: { slug: s.slug } }));
+  return sider
+    .filter((s) => s.href === `/${s.slug}/`)
+    .map((s) => ({ params: { slug: s.slug }, props: { side: s } }));
 }
-
-const { slug } = Astro.params;
-const side = await reader.collections.sider.read(slug!);
-if (!side) throw new Error(`Fant ikke side: ${slug}`);
-const tre = await markdocTre(side.content, 'sider');
 ---
 
-<Base title={side.title} description={side.summary}>
-  <article class="wrap page" data-pagefind-body>
-    <meta data-pagefind-filter="type[content]" content="Side" />
-    <header class="page__head">
-      <h1>{side.title}</h1>
-      {side.summary && <p class="lede">{side.summary}</p>}
-    </header>
-    <div class="prose"><Markdoc node={tre} ctx={{ samling: 'sider', slug: slug! }} /></div>
-  </article>
-</Base>
+<SideInnhald side={Astro.props.side} />

@@ -7,6 +7,7 @@
 import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
 import type { ImageMetadata } from 'astro';
 import { innhaldsbilete, type BileteKontekst } from '../lib/content';
+import { anker, tekstAv } from '../lib/kapittel';
 import Bilete from './blokker/Bilete.astro';
 import Tekstbilete from './blokker/Tekstbilete.astro';
 import Album from './blokker/Album.astro';
@@ -109,6 +110,8 @@ const VANLEGE = new Set([
         if (n.name === 'a' && str(a.title)) attrs.title = a.title;
         if ((n.name === 'th' || n.name === 'td') && JUSTERING.has(a.align)) attrs.style = `text-align: ${a.align}`;
         if (n.name === 'ol' && typeof a.start === 'number') attrs.start = String(a.start);
+        // Chapter anchors, so the table of contents (SideInnhald.astro) and links like #oppvekst work.
+        if (n.name === 'h2' && anker(tekstAv(n.children))) attrs.id = anker(tekstAv(n.children));
         if (n.name === 'hr' || n.name === 'br') return <El />;
         return (
           <El {...attrs}>

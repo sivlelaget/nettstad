@@ -483,9 +483,16 @@ export async function getOpplegg() {
 
 export const TRINN: Record<string, string> = { '1-4': '1.–4. trinn', '5-7': '5.–7. trinn', '8-10': '8.–10. trinn', vgs: 'Vidaregåande' };
 
+/**
+ * «Sider» with their address: the field «Adresse» (e.g. /sivle-laget/vedtekter/) when set, otherwise /<slug>/.
+ * The address is normalised to start and end with "/".
+ */
 export async function getSider() {
   const all = await reader.collections.sider.all();
-  return all.map(({ slug, entry }) => ({ slug, ...entry }));
+  return all.map(({ slug, entry }) => {
+    const sti = (entry.adresse ?? '').trim().replace(/^\/+|\/+$/g, '');
+    return { slug, ...entry, href: sti ? `/${sti}/` : `/${slug}/` };
+  });
 }
 
 /** The contents of a publication, in the order the texts have in this particular publication. */

@@ -1,6 +1,8 @@
 ---
 /**
- * Temporary page for menu links that do not have a page of their own yet (the user chose «all links»).
+ * Two kinds of pages at nested addresses:
+ *  1. «Sider» from Keystatic with their own «Adresse» (e.g. /sivle-laget/vedtekter/), via SideInnhald.astro.
+ *  2. Temporary page for menu links that do not have a page of their own yet (the user chose «all links»).
  * When a real page exists for the address (a file in src/pages or a «Side» in Keystatic with the same
  * address), it is no longer generated here. The page is marked noindex and is not searchable.
  */
@@ -8,6 +10,7 @@ import Base from '../layouts/Base.astro';
 import { alleLenkjer, gruppeFor } from '../site.config';
 import { getSider } from '../lib/content';
 import Lenkjeliste from '../components/Lenkjeliste.astro';
+import SideInnhald from '../components/SideInnhald.astro';
 
 export async function getStaticPaths() {
   const sider = await getSider();
@@ -18,17 +21,24 @@ export async function getStaticPaths() {
     .filter((f) => !f.includes('['))
     .map((f) => f.replace(/^\/src\/pages/, '').replace(/(index)?\.astro$/, ''))
     .map((f) => (f.endsWith('/') ? f : `${f}/`));
-  const finst = new Set([...filsider, ...sider.map((s) => `/${s.slug}/`)]);
-  return alleLenkjer()
+  const finst = new Set([...filsider, ...sider.map((s) => s.href)]);
+  const utanSlug = (href: string) => href.replace(/^\/|\/$/g, '');
+  const ekte = sider
+    .filter((s) => s.href !== `/${s.slug}/` && !filsider.includes(s.href))
+    .map((s) => ({ params: { side: utanSlug(s.href) }, props: { side: s, label: s.title, href: s.href } }));
+  const mellombels = alleLenkjer()
     .filter((l) => l.href.startsWith('/') && !finst.has(l.href))
-    .map((l) => ({ params: { side: l.href.replace(/^\/|\/$/g, '') }, props: { label: l.label, href: l.href } }));
+    .map((l) => ({ params: { side: utanSlug(l.href) }, props: { side: undefined, label: l.label, href: l.href } }));
+  return [...ekte, ...mellombels];
 }
 
-const { label, href } = Astro.props;
+const { side, label, href } = Astro.props;
 const gruppe = gruppeFor(href);
 const naboar = gruppe?.lenkjer.filter((l) => l.href !== href) ?? [];
 ---
 
+{side && <SideInnhald side={side} />}
+{!side && (
 <Base title={label} noindex>
   <article class="wrap page">
     <header class="page__head">
@@ -49,3 +59,4 @@ const naboar = gruppe?.lenkjer.filter((l) => l.href !== href) ?? [];
     </div>
   </article>
 </Base>
+)}
