@@ -34,7 +34,7 @@ export async function getVarselPunkt(): Promise<VarselPunkt[]> {
     legg({ id: `t:${t.slug}`, type: t.type === 'dikt' ? 'dikt' : 'fortelling', tittel: t.title, href: `/dikt/${t.slug}/`, dato: '' });
   }
   for (const s of await getSider()) {
-    legg({ id: `s:${s.slug}`, type: 'side', tittel: s.title, href: `/${s.slug}/`, dato: '' });
+    legg({ id: `s:${s.slug}`, type: 'side', tittel: s.title, href: s.href, dato: '' });
   }
   return ut;
 }

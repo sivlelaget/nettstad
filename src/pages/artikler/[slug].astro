@@ -11,6 +11,8 @@ import {
   LANG_ATTR,
   LANG_LABEL,
 } from '../../lib/content';
+import { getImage } from 'astro:assets';
+import { artikkel } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const artikler = await getArtikler();
@@ -24,6 +26,20 @@ if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
 const tre = await markdocTre(entry.content, 'artikler');
 const img = finnBilete(entry.cover);
 const lang = LANG_ATTR[entry.language];
+const ldBilete =
+  img && Astro.site
+    ? new URL((await getImage({ src: img, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, Astro.site).href
+    : undefined;
+const jsonLd = Astro.site && [
+  artikkel(Astro.site, {
+    sti: Astro.url.pathname,
+    tittel: entry.title,
+    samandrag: entry.summary,
+    publisert: entry.publishedAt ?? undefined,
+    bilete: ldBilete,
+    lang,
+  }),
+];
 ---
 
 <Base
@@ -34,6 +50,7 @@ const lang = LANG_ATTR[entry.language];
   image={img}
   imageAlt={img ? entry.coverAlt : undefined}
   publishedAt={entry.publishedAt ?? undefined}
+  jsonLd={jsonLd}
 >
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Artikkel" />

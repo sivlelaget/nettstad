@@ -48,6 +48,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
+| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler og tekster til ny side, bare når siden er bygget. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
@@ -128,6 +129,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til bjellepanelet. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
+  En «Side» med feltet «Adresse» (f.eks. `/sivle-laget/vedtekter/`) bygges der av `[...side].astro`, ellers på `/<slug>/`.
+  Begge tegnes av `SideInnhald.astro`. Sider med tre eller flere h2 får innholdsliste (`Innhaldsliste.astro`,
+  anker fra `src/lib/kapittel.ts`).
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
   søk eller tall). Bruk alltid `getArtikler()`, aldri `reader.collections.artikler.all()` direkte i sider.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.
@@ -164,6 +168,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   plattformskript (informasjonskapslar, sporing og CSP).
 - Deling og søkemotorer: `Base.astro` lager canonical, Open Graph og Twitter-kort. Delingsbilde er `image` (1200×630,
   artikler bruker hovedbildet), ellers månedens herobilde. Sider med `noindex` får ikke canonical og kommer ikke i `sitemap.xml`.
+  Strukturert data (JSON-LD, `src/lib/jsonld.ts`): organisasjon og nettsted på framsida, `Article`, dikt/forteljing
+  (`CreativeWork`) og `Book` (utgivelser). Bare felt fra innholdet, ingen opplysninger om Per Sivle utenfra.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
@@ -197,7 +203,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Sikkerhet
 
-- Ikke bruk `set:html`. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
+- Ikke bruk `set:html`. Eneste unntak: `src/components/seo/JsonLd.astro` (strukturert data), der inndata er et objekt
+  serialisert av `serialiser()` i `src/lib/jsonld.ts` med alle `<` escapet, aldri HTML. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
   og trygge lenker (http(s), mailto, tel, interne).
 - Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
 - Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem. Content-Security-Policy lages ved bygging av
@@ -224,7 +231,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Pagefind matcher regelmessige bøyningsformer, men ikke uregelmessige (mellomtittel/mellomtitler)
   eller ulike ord i nb/nn (bilde/bilete).
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
-- Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og JSON-LD er ikke bygget.
+- RSS er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).

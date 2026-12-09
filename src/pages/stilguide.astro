@@ -23,6 +23,7 @@ import Sitat from '../components/blokker/Sitat.astro';
 import Kolonnar from '../components/blokker/Kolonnar.astro';
 import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
 import Temaliste from '../components/bibliotek/Temaliste.astro';
+import Innhaldsliste from '../components/Innhaldsliste.astro';
 import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
 import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
 import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
@@ -77,7 +78,7 @@ const sections = [
   ['merker', 'Merker'],
   ['kort', 'ArticleCard'],
   ['liste', 'Liste'],
-  ['fakta', 'Faktaboks'],
+  ['fakta', 'Faktaboks'], ['innhald-sg', 'Innhaldsliste'],
   ['dikt', 'Poem'],
   ['seksjon', 'Seksjonshode'],
   ['hero', 'Hero med bilde'],
@@ -371,6 +372,13 @@ const sections = [
         <dt>Ukjent verdi</dt>
         <dd>Ukjent</dd>
       </dl>
+    </section>
+
+    <!-- Table of contents (pages with three chapters or more, SideInnhald.astro) -->
+    <section class="sg-section" aria-labelledby="innhald-sg">
+      <h2 id="innhald-sg">Innhaldsliste</h2>
+      <p>Visast automatisk på sider med tre kapittel (h2) eller fleire. Lenkjene går til ankera på overskriftene.</p>
+      <Innhaldsliste kapittel={[{ tittel: 'EKSEMPELTEKST kapittel 1', id: 'fakta' }, { tittel: 'EKSEMPELTEKST kapittel 2', id: 'dikt' }, { tittel: 'EKSEMPELTEKST kapittel 3', id: 'hero' }]} />
     </section>
 
     <!-- Poem -->

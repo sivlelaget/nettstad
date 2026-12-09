@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { reader, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
+import { utgjeving } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const utgivelser = await getUtgivelser();
@@ -12,9 +13,12 @@ const utg = await reader.collections.utgivelser.read(slug!);
 if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
 
 const innhold = await getInnholdIUtgivelse(slug!);
+const jsonLd = Astro.site && [
+  utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forlag: utg.forlag, redaktor: utg.redaktor }),
+];
 ---
 
-<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`}>
+<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`} jsonLd={jsonLd}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">

@@ -1,0 +1,33 @@
+---
+/**
+ * A «Side» from Keystatic: heading, lede, table of contents (three chapters or more) and body.
+ * Used by both routes for pages: /<slug>/ ([slug].astro) and nested addresses ([...side].astro).
+ */
+import Base from '../layouts/Base.astro';
+import Markdoc from './Markdoc.astro';
+import Innhaldsliste from './Innhaldsliste.astro';
+import { markdocTre, type getSider } from '../lib/content';
+import { kapittel } from '../lib/kapittel';
+import { gruppeFor } from '../site.config';
+
+interface Props {
+  side: Awaited<ReturnType<typeof getSider>>[number];
+}
+const { side } = Astro.props;
+const tre = await markdocTre(side.content, 'sider');
+const kap = kapittel(tre);
+const gruppe = gruppeFor(side.href);
+---
+
+<Base title={side.title} description={side.summary}>
+  <article class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Side" />
+    <header class="page__head">
+      {gruppe && <p class="meta">{gruppe.label}</p>}
+      <h1>{side.title}</h1>
+      {side.summary && <p class="lede">{side.summary}</p>}
+    </header>
+    {kap.length >= 3 && <Innhaldsliste kapittel={kap} />}
+    <div class="prose"><Markdoc node={tre} ctx={{ samling: 'sider', slug: side.slug }} /></div>
+  </article>
+</Base>

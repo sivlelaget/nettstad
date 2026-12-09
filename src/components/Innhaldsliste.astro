@@ -1,0 +1,18 @@
+---
+/**
+ * Table of contents for a page with chapters: links to the h2 headings (anchors from src/lib/kapittel.ts).
+ * Plain links, no JavaScript. Shown by SideInnhald.astro when a page has three chapters or more.
+ */
+interface Props {
+  kapittel: { tittel: string; id: string }[];
+  tittel?: string;
+}
+const { kapittel, tittel = 'Innhald' } = Astro.props;
+---
+
+<nav class="innhaldsliste" aria-labelledby="innhaldsliste-tittel">
+  <h2 class="innhaldsliste__tittel" id="innhaldsliste-tittel">{tittel}</h2>
+  <ol>
+    {kapittel.map((k) => <li><a href={`#${k.id}`}>{k.tittel}</a></li>)}
+  </ol>
+</nav>
