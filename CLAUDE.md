@@ -104,10 +104,13 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
   alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
   plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
-- Bjella i toppmenyen (`Varsel.astro`) viser nytt på nettstedet (artikler, kommende arrangement, sider) og
-  en rød sirkel med antall nye siden sist. Den lagrer sette id-er i `localStorage` (`sivle-sett`) **bare når
-  besøkende åpner bjella** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved vanlig
-  sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
+- Bjella i toppmenyen (`Varsel.astro`): første gang besøkende åpner den, blir alt på nettstedet
+  «nullstilt» (grunnlinje). Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
+  utgivelser, tekster, sider) som ikke var i grunnlinjen «nytt». Rød sirkel = nye som ikke er klikket
+  (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
+  klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
+  **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
+  vanlig sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
   På mobil vises bare flagget for det andre språket, så alle ikonene får plass på én linje.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter

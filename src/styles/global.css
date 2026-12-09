@@ -527,21 +527,33 @@ main {
 .varsel__liste li + li {
   border-top: 1px solid var(--color-border);
 }
-.varsel__punkt--ny {
-  background: var(--color-mark);
-}
 .varsel__meta {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--fs-micro);
 }
-/* Muted grey is too faint on the marked background. */
-.varsel__punkt--ny .varsel__meta {
-  color: var(--color-text);
+.varsel__tittel + .varsel__liste,
+.varsel__tom + .varsel__tittel {
+  margin-top: var(--space-3);
 }
-.varsel__ny {
-  color: var(--color-text);
-  font-weight: 700;
+/* Unread new item: a dot in the accent colour (the «Bli medlem» colour) before the link. */
+.varsel__punkt--ulesen a {
+  font-weight: 600;
+}
+.varsel__prikk {
+  display: inline-block;
+  width: .625em;
+  height: .625em;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: .05em;
+}
+@media (forced-colors: active) {
+  .varsel__prikk {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
 }
 .varsel__liste a {
   color: var(--color-link);
