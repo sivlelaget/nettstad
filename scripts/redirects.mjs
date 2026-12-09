@@ -4,8 +4,9 @@
  * new pages. Runs after `astro build` (see "build" in package.json). Netlify reads dist/_redirects in
  * addition to netlify.toml.
  *
- * Source: the field «Gammal adresse» (legacyUrl) on articles (/artikler/<slug>/) and texts
- * (/dikt/<slug>/). Only addresses on sivlelaget.no are used; placeholders such as example.org are
+ * Source: the field «Gammal adresse» (legacyUrl) on articles (/artikler/<slug>/), texts (/dikt/<slug>/),
+ * «Omtalar og minneord» (/per-sivle/omtalar/<slug>/) and «Sider» (their «Adresse», else /<slug>/), plus a
+ * few fixed rules for old pages that are not content (FASTE below). Only addresses on sivlelaget.no are used; placeholders such as example.org are
  * skipped. A rule is written only when the target page was actually built, so articles scheduled
  * for later never forward to a missing page.
  *
@@ -20,7 +21,11 @@ const GAMLE_VERTAR = new Set(['sivlelaget.no', 'www.sivlelaget.no']);
 const SAMLINGAR = [
   { mappe: 'src/content/artikler', prefiks: '/artikler/' },
   { mappe: 'src/content/tekster', prefiks: '/dikt/' },
+  { mappe: 'src/content/omtalar', prefiks: '/per-sivle/omtalar/' },
+  { mappe: 'src/content/sider', prefiks: '/' },
 ];
+/** Old pages that are lists or indexes rather than content entries: old path → new path. */
+const FASTE = [['/Per_Sivle/Omtalar_og_minneord_om_Per_Sivle', '/per-sivle/omtalar/']];
 
 /** @param {string} sti */
 const finst = (sti) => access(sti).then(() => true, () => false);
@@ -44,7 +49,9 @@ for (const { mappe, prefiks } of SAMLINGAR) {
       continue;
     }
     if (!GAMLE_VERTAR.has(gammal.hostname)) continue;
-    const ny = `${prefiks}${slug}/`;
+    // «Sider» may have their own address («Adresse»), e.g. /sivle-laget/vedtekter/.
+    const adresse = tekst.match(/^adresse:\s*"?([^"\n]+?)"?\s*$/m)?.[1].replace(/^\/+|\/+$/g, '');
+    const ny = adresse ? `/${adresse}/` : `${prefiks}${slug}/`;
     if (!(await finst(join(DIST, ny, 'index.html')))) {
       hoppaOver++;
       continue;
@@ -62,6 +69,13 @@ for (const { mappe, prefiks } of SAMLINGAR) {
     // Keep the original spelling too: the old site used capitals (/Per_Sivle/Bibliotek/...).
     if (fraa !== smaa) reglar.set(fraa, ny);
   }
+}
+
+for (const [fraa, til] of FASTE) {
+  if (!(await finst(join(DIST, til, 'index.html')))) continue;
+  const smaa = fraa.toLowerCase();
+  if (!reglar.has(smaa)) reglar.set(smaa, til);
+  if (!reglar.has(fraa)) reglar.set(fraa, til);
 }
 
 const linjer = [...reglar].sort(([a], [b]) => a.localeCompare(b)).map(([fraa, til]) => `${fraa}  ${til}  301`);

@@ -1641,6 +1641,59 @@ a.kalender__tittel:hover {
   border-top: 1px solid var(--color-border);
 }
 
+/* The person behind a review or obituary (Forfattarpresentasjon.astro). */
+.forfattar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  max-width: var(--measure);
+}
+aside.forfattar {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+}
+.forfattar__bilete {
+  flex: none;
+  width: 6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--color-tint);
+  display: grid;
+  place-items: center;
+}
+.forfattar__bilete img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.forfattar__initialar {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--color-text-muted);
+}
+.forfattar__tittel {
+  font-size: var(--fs-h3);
+  margin: 0;
+}
+.forfattar__namn {
+  font-weight: 600;
+  margin: 0;
+}
+.forfattar__presentasjon {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+}
+.forfattarliste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
 /* Table of contents on pages with chapters (Innhaldsliste.astro). */
 .innhaldsliste {
   max-width: var(--measure);

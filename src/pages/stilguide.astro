@@ -24,6 +24,7 @@ import Kolonnar from '../components/blokker/Kolonnar.astro';
 import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
 import Temaliste from '../components/bibliotek/Temaliste.astro';
 import Innhaldsliste from '../components/Innhaldsliste.astro';
+import Forfattarpresentasjon from '../components/Forfattarpresentasjon.astro';
 import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
 import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
 import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
@@ -78,7 +79,7 @@ const sections = [
   ['merker', 'Merker'],
   ['kort', 'ArticleCard'],
   ['liste', 'Liste'],
-  ['fakta', 'Faktaboks'], ['innhald-sg', 'Innhaldsliste'],
+  ['fakta', 'Faktaboks'], ['innhald-sg', 'Innhaldsliste'], ['forfattar-sg', 'Forfattarpresentasjon'],
   ['dikt', 'Poem'],
   ['seksjon', 'Seksjonshode'],
   ['hero', 'Hero med bilde'],
@@ -379,6 +380,16 @@ const sections = [
       <h2 id="innhald-sg">Innhaldsliste</h2>
       <p>Visast automatisk på sider med tre kapittel (h2) eller fleire. Lenkjene går til ankera på overskriftene.</p>
       <Innhaldsliste kapittel={[{ tittel: 'EKSEMPELTEKST kapittel 1', id: 'fakta' }, { tittel: 'EKSEMPELTEKST kapittel 2', id: 'dikt' }, { tittel: 'EKSEMPELTEKST kapittel 3', id: 'hero' }]} />
+    </section>
+
+    <!-- The person behind a review or obituary (/per-sivle/omtalar/) -->
+    <section class="sg-section" aria-labelledby="forfattar-sg">
+      <h2 id="forfattar-sg">Forfattarpresentasjon</h2>
+      <p>Over teksten (utan lenkje) og som rad i lista over omtalar. Utan bilete vert initialane viste.</p>
+      <Forfattarpresentasjon namn="EKSEMPELTEKST Namn" presentasjon="EKSEMPELTEKST. Kort presentasjon av personen." bilete={eks1} alt="EKSEMPELTEKST" />
+      <ul class="forfattarliste">
+        <Forfattarpresentasjon namn="Ola Nordmann" presentasjon="EKSEMPELTEKST. Rad i lista, utan bilete." tittel="EKSEMPELTEKST tittel" href="#forfattar-sg" merke="Minneord" />
+      </ul>
     </section>
 
     <!-- Poem -->

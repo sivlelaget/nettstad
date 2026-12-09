@@ -560,6 +560,51 @@ export default config({
       },
     }),
 
+    omtalar: collection({
+      label: 'Omtalar og minneord',
+      slugField: 'title',
+      path: 'src/content/omtalar/*',
+      format: { contentField: 'content' },
+      columns: ['title', 'namn', 'rekkefolge'],
+      schema: {
+        title: fields.slug({ name: { label: 'Tittel' } }),
+        namn: fields.text({ label: 'Skrive av', description: 'Namnet på den som skreiv omtalen eller minneordet.', validation: { isRequired: true } }),
+        type: fields.select({
+          label: 'Type',
+          options: [
+            { label: 'Omtale', value: 'omtale' },
+            { label: 'Minneord', value: 'minneord' },
+            { label: 'Nekrolog', value: 'nekrolog' },
+            { label: 'Dikt', value: 'dikt' },
+          ],
+          defaultValue: 'omtale',
+        }),
+        presentasjon: fields.text({
+          label: 'Kort presentasjon av forfattaren',
+          description: 'Nokre setningar om kven personen var. Vert vist med biletet over teksten og i lista.',
+          multiline: true,
+        }),
+        bilete: fields.image({
+          label: 'Bilete av forfattaren (valfri)',
+          directory: 'src/assets/omtalar',
+          publicPath: '/src/assets/omtalar/',
+        }),
+        bileteAlt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        kjelde: fields.text({ label: 'Kjelde', description: 'Kvar teksten er henta frå, til dømes bok og år.', multiline: true }),
+        rekkefolge: fields.integer({ label: 'Plass i lista', description: 'Lågaste tal først. Tomt kjem sist.' }),
+        legacyUrl: fields.url({
+          label: 'Gammal adresse',
+          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+        }),
+        content: fields.markdoc({
+          label: 'Tekst',
+          description: 'Shift+Enter gir linjeskift i same strofe (dikt).',
+          options: editorval('omtalar'),
+          components: lagBlokker('omtalar'),
+        }),
+      },
+    }),
+
     sider: collection({
       label: 'Sider',
       slugField: 'title',
@@ -575,6 +620,10 @@ export default config({
           validation: { pattern: { regex: /^$|^\/?[a-z0-9-]+(\/[a-z0-9-]+)*\/?$/, message: 'Til dømes /sivle-laget/vedtekter/' } },
         }),
         summary: fields.text({ label: 'Ingress', multiline: true }),
+        legacyUrl: fields.url({
+          label: 'Gammal adresse (valfri)',
+          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+        }),
         content: fields.markdoc({
           label: 'Innhold',
           options: editorval('sider'),

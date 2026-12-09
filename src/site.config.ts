@@ -26,7 +26,6 @@ const meny: Menygruppe[] = [
     lenkjer: [
       { label: 'Liv og virke', en: 'Life and work', href: '/per-sivle/liv-og-virke/' },
       { label: 'Tidslinje', en: 'Timeline', href: '/per-sivle/tidslinje/' },
-      { label: 'Skrivebordet', en: 'The writing desk', href: '/per-sivle/skrivebordet/' },
       { label: 'Omtalar og minneord', en: 'Reviews and obituaries', href: '/per-sivle/omtalar/' },
     ],
   },

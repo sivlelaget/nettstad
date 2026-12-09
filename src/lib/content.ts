@@ -229,7 +229,8 @@ export function aktivManad(now = new Date()): { manad: number; test: boolean } {
   return { manad, test: false };
 }
 
-export async function getHerobilete() {
+/** The hero image for this month. Chosen once per build (Base.astro also uses it as the share image). */
+export const getHerobilete = eiGong(async () => {
   const { manad, test } = aktivManad();
   const all = (await reader.collections.herobilete.all())
     .filter((e) => finnBilete(e.entry.bilete))
@@ -256,7 +257,7 @@ export async function getHerobilete() {
     tekstPaaBiletet: valt.entry.tekstPaaBiletet ?? '',
     tekstPaaBiletetEn: valt.entry.tekstPaaBiletetEn ?? '',
   };
-}
+});
 
 // ---------------------------------------------------------------------------
 // Singletons: front page («Framsida og nyhende») and settings («Innstillingar»)
@@ -493,6 +494,14 @@ export async function getSider() {
     const sti = (entry.adresse ?? '').trim().replace(/^\/+|\/+$/g, '');
     return { slug, ...entry, href: sti ? `/${sti}/` : `/${slug}/` };
   });
+}
+
+/** «Omtalar og minneord» in the editors' order («Plass i lista»), then by title. */
+export async function getOmtalar() {
+  const all = await reader.collections.omtalar.all();
+  return all
+    .map(({ slug, entry }) => ({ slug, ...entry, href: `/per-sivle/omtalar/${slug}/` }))
+    .sort((a, b) => (a.rekkefolge ?? 1e9) - (b.rekkefolge ?? 1e9) || a.title.localeCompare(b.title, 'nb'));
 }
 
 /** The contents of a publication, in the order the texts have in this particular publication. */
