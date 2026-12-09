@@ -3,6 +3,9 @@
 Nettstedet til Sivle-laget, bygget med Astro (statisk HTML) og Keystatic (redigering).
 Denne filen leses av Claude og andre AI-verktøy før de endrer noe. Hold den kort og oppdatert.
 
+**Status, åpne avgjørelser og neste steg står i `docs/status.md`.** Les den ved start av en ny økt, og
+oppdater den i samme PR når en avgjørelse tas eller et punkt blir ferdig.
+
 **Utseende og struktur følger `docs/stilguide.md` (v2.2).** Ved motstrid gjelder denne fila for
 arbeidsmåte og sikkerhet, og stilguiden for utseende, tekster i grensesnittet og innhold på framsida.
 
