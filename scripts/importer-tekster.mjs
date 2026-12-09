@@ -60,7 +60,17 @@ function parseFrontMatter(text) {
   const fm = {};
   for (const line of m[1].split('\n')) {
     const kv = line.match(/^(\w+):\s*(.*)$/);
-    if (kv) fm[kv[1]] = kv[2].replace(/^"(.*)"$/, '$1');
+    if (!kv) continue;
+    // YAML double-quoted strings use the same escapes as JSON (\" and \\).
+    let v = kv[2];
+    if (/^".*"$/.test(v)) {
+      try {
+        v = JSON.parse(v);
+      } catch {
+        v = v.slice(1, -1);
+      }
+    }
+    fm[kv[1]] = v;
   }
   return { fm, rest: text.slice(m[0].length) };
 }
@@ -235,7 +245,8 @@ for (const file of files) {
     }
   }
 
-  const title = fm.title;
+  // Some old titles were wrapped in quotation marks («"Lista"»); the quotes are not part of the title.
+  const title = fm.title.replace(/^"(.*)"$/, '$1');
   const slug = slugify(title);
   const target = path.join(outDir, `${slug}.mdoc`);
   if (fs.existsSync(target) && !overwrite) {
