@@ -12,7 +12,7 @@ import { fields } from '@keystatic/core';
 import { block, repeating, wrapper } from '@keystatic/core/content-components';
 
 /** Collections with a rich-text field. Images are stored in src/assets/<collection>/<entry>/. */
-export type Samling = 'artikler' | 'sider';
+export type Samling = 'artikler' | 'sider' | 'omtalar';
 
 const bilete = (samling: Samling, label = 'Bilete') =>
   fields.image({

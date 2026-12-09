@@ -1,0 +1,34 @@
+---
+/** «Omtalar og minneord»: every text in the collection, each with the person who wrote it. */
+import Base from '../../../layouts/Base.astro';
+import Forfattarpresentasjon from '../../../components/Forfattarpresentasjon.astro';
+import { getOmtalar, finnBilete } from '../../../lib/content';
+import { OMTALE_TYPE } from '../../../lib/omtalar';
+
+const omtalar = await getOmtalar();
+---
+
+<Base title="Omtalar og minneord" description="Omtalar, minneord, nekrologar og dikt om Per Sivle, med presentasjon av dei som skreiv dei.">
+  <div class="wrap page" data-pagefind-body>
+    <header class="page__head">
+      <p class="meta">Per Sivle</p>
+      <h1>Omtalar og minneord</h1>
+      <p class="lede">Kva samtida og ettertida har skrive om Per Sivle.</p>
+    </header>
+    <ul class="forfattarliste">
+      {
+        omtalar.map((o) => (
+          <Forfattarpresentasjon
+            namn={o.namn}
+            presentasjon={o.presentasjon}
+            bilete={finnBilete(o.bilete)}
+            alt={o.bileteAlt}
+            tittel={o.title}
+            href={o.href}
+            merke={OMTALE_TYPE[o.type]}
+          />
+        ))
+      }
+    </ul>
+  </div>
+</Base>

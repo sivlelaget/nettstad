@@ -1,0 +1,50 @@
+---
+/**
+ * The person behind a review or obituary («Omtalar og minneord»): round portrait, name and a short
+ * presentation. Without a portrait, the initials are shown in a circle of the same size.
+ *
+ * With `tittel` and `href` it is a row in the list (/per-sivle/omtalar/), the title linking to the text;
+ * without, it is the presentation above the text itself.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  namn: string;
+  presentasjon?: string;
+  bilete?: ImageMetadata;
+  alt?: string;
+  /** Row in the list: the title of the text and its address. */
+  tittel?: string;
+  href?: string;
+  /** Small label above the title, e.g. «Minneord». */
+  merke?: string;
+}
+const { namn, presentasjon, bilete, alt, tittel, href, merke } = Astro.props;
+const initialar = namn
+  .split(/\s+/)
+  .filter((d) => /^\p{L}/u.test(d))
+  .map((d) => d[0])
+  .filter((_, i, a) => i === 0 || i === a.length - 1)
+  .join('')
+  .toUpperCase();
+const Tag = href ? 'li' : 'aside';
+---
+
+<Tag class:list={['forfattar', { 'forfattar--rad': href }]} aria-label={href ? undefined : `Om ${namn}`}>
+  <div class="forfattar__bilete">
+    {
+      bilete ? (
+        <Image src={bilete} alt={alt ?? namn} widths={[96, 192]} sizes="6rem" format="webp" />
+      ) : (
+        <span class="forfattar__initialar" aria-hidden="true">{initialar}</span>
+      )
+    }
+  </div>
+  <div class="forfattar__tekst">
+    {merke && <p class="meta">{merke}</p>}
+    {href && tittel && <h2 class="forfattar__tittel"><a href={href}>{tittel}</a></h2>}
+    <p class="forfattar__namn">{href ? `av ${namn}` : namn}</p>
+    {presentasjon && <p class="forfattar__presentasjon">{presentasjon}</p>}
+  </div>
+</Tag>

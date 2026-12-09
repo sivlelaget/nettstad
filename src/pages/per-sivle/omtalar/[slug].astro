@@ -1,0 +1,31 @@
+---
+/** One review, obituary or poem about Per Sivle: the person who wrote it, then the text. */
+import Base from '../../../layouts/Base.astro';
+import Markdoc from '../../../components/Markdoc.astro';
+import Forfattarpresentasjon from '../../../components/Forfattarpresentasjon.astro';
+import { getOmtalar, finnBilete, markdocTre } from '../../../lib/content';
+import { OMTALE_TYPE } from '../../../lib/omtalar';
+
+export async function getStaticPaths() {
+  const omtalar = await getOmtalar();
+  return omtalar.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+}
+
+const { o } = Astro.props;
+const tre = await markdocTre(o.content, 'omtalar');
+---
+
+<Base title={`${o.title} – ${o.namn}`} description={`${OMTALE_TYPE[o.type]} om Per Sivle av ${o.namn}.`} image={finnBilete(o.bilete)} imageAlt={o.bileteAlt || undefined}>
+  <article class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Omtale" />
+    <header class="page__head">
+      <p class="meta"><a href="/per-sivle/omtalar/">Omtalar og minneord</a> · {OMTALE_TYPE[o.type]}</p>
+      <h1>{o.title}</h1>
+    </header>
+    <Forfattarpresentasjon namn={o.namn} presentasjon={o.presentasjon} bilete={finnBilete(o.bilete)} alt={o.bileteAlt} />
+    <div class="prose">
+      <Markdoc node={tre} ctx={{ samling: 'omtalar', slug: o.slug }} />
+    </div>
+    {o.kjelde && <p class="meta">Kjelde: {o.kjelde}</p>}
+  </article>
+</Base>

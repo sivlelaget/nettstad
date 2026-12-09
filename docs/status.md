@@ -66,6 +66,9 @@ Sist oppdatert: 9. desember 2026.
    må legges til for hånd, for eksempel i `netlify.toml`.
 3. Ekte sider for resten av menylenkene (Bli medlem, Kontakt, Personvern o.l.). Om laget, Vedtekter, «Per Sivle på 2 minutt»
    og Liv og virke er laget fra det gamle nettstedet. Kapitlene i Liv og virke er EKSEMPELTEKST til teksten kommer.
+   Omtalar og minneord: 12 tekster importert; presentasjon og bilde av forfatterne mangler (EKSEMPELTEKST), unntatt
+   Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
+   Rettighetene til nyere tekster (Hauge, Sørebø, Fidjestøl, Theil) bør bekreftes før lansering.
 4. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
 5. Gjenstående `npm audit`-funn (tar, glob, minimatch) ligger i byggeverktøyet til `@astrojs/netlify` og når ikke
    besøkende. `npm audit fix` er kjørt (desember 2026); resten krever `--force`, som nedgraderer adapteren til 6.x.
