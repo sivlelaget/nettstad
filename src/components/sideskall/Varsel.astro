@@ -1,19 +1,21 @@
 ---
 /**
- * The bell in the header: news on the site, with a red badge counting what is new since the last visit.
+ * The bell in the header: what is new on the site since the visitor's baseline, with a red badge.
  *
- * Without JavaScript it is a plain <details> with the newest articles and the next events.
- * With JavaScript (script below) it compares the ids on the page with the ids the visitor has seen:
- *  - Nothing is stored on an ordinary page view. The list of seen ids is written to localStorage
- *    (VARSEL_NOKKEL) only when the visitor opens the bell, which is an active choice (ekomloven 2025:
- *    storage the visitor has asked for needs no consent).
- *  - On later visits the badge shows how many ids are new, and new items are marked in the list.
- *    New items outside the default list (older articles, pages) are shown too.
- * Ids: a:<slug> article, k:<slug> event, s:<slug> page (Keystatic «Sider»). No dates are needed.
+ * Without JavaScript (and before the bell has been opened) it is a plain <details> with the newest
+ * articles and the next events.
+ *
+ * With JavaScript (script below, storage in localStorage under VARSEL_NOKKEL):
+ *  - Nothing is stored on an ordinary page view. The first time the visitor opens the bell, everything on
+ *    the site at that moment becomes the baseline («nyheitsmessig nullstilt»). Opening the bell is an active
+ *    choice, so no consent is needed (ekomloven 2025).
+ *  - Later, everything in /nytt.json (src/lib/varsel.ts) that is not in the baseline is «new». The badge
+ *    counts new items not yet clicked (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
+ *  - The panel lists the new items, with a dot in the accent colour (the «Bli medlem» colour) next to
+ *    unread ones. Clicking an item removes its dot. Read items join the baseline after FALD_DAGAR days.
  * Planned to replace the side tab on the hero (SideFane.astro).
  */
-import { formatDate, getArrangement, getArtikler, getSider } from '../../lib/content';
-import { VARSEL_MAKS_ALDER, VARSEL_NOKKEL } from '../../lib/tema';
+import { formatDate, getArrangement, getArtikler } from '../../lib/content';
 import { t, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -21,51 +23,27 @@ interface Props {
 }
 const { locale = 'nn' } = Astro.props;
 
-const VIS_ARTIKLAR = 5;
-const VIS_ARRANGEMENT = 3;
-
-const artiklar = await getArtikler();
-const { komande } = await getArrangement();
-const sider = await getSider();
-
-type Punkt = { id: string; merke: string; tekst: string; dato: string; href: string; synleg: boolean };
-const sett = new Set<string>();
-const punkt: Punkt[] = [];
-const legg = (p: Punkt) => {
-  if (sett.has(p.id)) return;
-  sett.add(p.id);
-  punkt.push(p);
+const artiklar = (await getArtikler()).slice(0, 5);
+const komande: Awaited<ReturnType<typeof getArrangement>>['komande'] = [];
+for (const k of (await getArrangement()).komande) {
+  if (komande.length < 3 && !komande.some((x) => x.slug === k.slug)) komande.push(k);
+}
+const siste = [
+  ...artiklar.map((a) => ({ merke: t(locale, 'bell.article'), tekst: a.title, dato: formatDate(a.publishedAt), href: `/artikler/${a.slug}/` })),
+  ...komande.map((k) => ({ merke: t(locale, 'bell.event'), tekst: k.tittel, dato: formatDate(k.dato), href: `/aktuelt/kalender/#${k.id}` })),
+];
+// Labels for the item types in /nytt.json, read by the script.
+const merke = {
+  artikkel: t(locale, 'bell.article'),
+  arrangement: t(locale, 'bell.event'),
+  utgiving: t(locale, 'bell.publication'),
+  dikt: t(locale, 'bell.poem'),
+  fortelling: t(locale, 'bell.story'),
+  side: t(locale, 'bell.page'),
 };
-artiklar.forEach((a, i) =>
-  legg({
-    id: `a:${a.slug}`,
-    merke: t(locale, 'bell.article'),
-    tekst: a.title,
-    dato: formatDate(a.publishedAt),
-    href: `/artikler/${a.slug}/`,
-    synleg: i < VIS_ARTIKLAR,
-  }),
-);
-// Annual events have one occurrence per year; the first (next) one represents the event.
-let arrangement = 0;
-for (const k of komande) {
-  if (sett.has(`k:${k.slug}`)) continue;
-  legg({
-    id: `k:${k.slug}`,
-    merke: t(locale, 'bell.event'),
-    tekst: k.tittel,
-    dato: formatDate(k.dato),
-    href: `/aktuelt/kalender/#${k.id}`,
-    synleg: arrangement++ < VIS_ARRANGEMENT,
-  });
-}
-for (const s of sider) {
-  legg({ id: `s:${s.slug}`, merke: t(locale, 'bell.page'), tekst: s.title, dato: '', href: `/${s.slug}/`, synleg: false });
-}
-const synlege = punkt.filter((p) => p.synleg).length;
 ---
 
-<details class="varsel" data-dropdown data-varsel data-pagefind-ignore>
+<details class="varsel" data-dropdown data-varsel data-pagefind-ignore data-merke={JSON.stringify(merke)}>
   <summary class="icon-btn varsel__knapp">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
@@ -76,75 +54,153 @@ const synlege = punkt.filter((p) => p.synleg).length;
     <span class="visually-hidden" data-varsel-sr data-tekst={t(locale, 'bell.count')}></span>
   </summary>
   <div class="varsel__panel">
-    <p class="eyebrow varsel__tittel">{t(locale, 'bell.heading')}</p>
-    {synlege === 0 && <p class="varsel__tom" data-varsel-tom>{t(locale, 'bell.empty')}</p>}
-    <ul class="varsel__liste">
-      {
-        punkt.map((p) => (
-          <li data-id={p.id} hidden={!p.synleg} data-berre-ny={p.synleg ? undefined : ''}>
-            <p class="varsel__meta">
-              <span class="varsel__ny" hidden>
-                {t(locale, 'bell.new')}
-                {' · '}
-              </span>
-              {p.merke}
-              {p.dato && ` · ${p.dato}`}
-            </p>
-            <a href={p.href}>{p.tekst}</a>
-          </li>
-        ))
-      }
-    </ul>
+    <section data-varsel-nye hidden aria-labelledby="varsel-nye-tittel">
+      <p class="eyebrow varsel__tittel" id="varsel-nye-tittel">{t(locale, 'bell.sinceLast')}</p>
+      <ul class="varsel__liste" data-varsel-nyliste data-ulesen={t(locale, 'bell.unread')}></ul>
+    </section>
+    <section data-varsel-siste aria-labelledby="varsel-siste-tittel">
+      <p class="varsel__tom" data-varsel-ingenting hidden>{t(locale, 'bell.nothingNew')}</p>
+      <p class="eyebrow varsel__tittel" id="varsel-siste-tittel">{t(locale, 'bell.latest')}</p>
+      {siste.length === 0 && <p class="varsel__tom">{t(locale, 'bell.empty')}</p>}
+      <ul class="varsel__liste">
+        {
+          siste.map((p) => (
+            <li>
+              <p class="varsel__meta">
+                {p.merke}
+                {p.dato && ` · ${p.dato}`}
+              </p>
+              <a href={p.href}>{p.tekst}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </details>
 
-<script define:vars={{ KEY: VARSEL_NOKKEL, MAX: VARSEL_MAKS_ALDER }}>
-  // Inline (define:vars) so the storage settings come from src/lib/tema.ts. The CSP hash is added at build.
-  (function () {
-    var el = document.querySelector('[data-varsel]');
-    if (!el) return;
-    var items = Array.prototype.slice.call(el.querySelectorAll('li[data-id]'));
-    var ids = items.map(function (li) { return li.getAttribute('data-id'); });
-    var lagra = null;
-    try {
-      lagra = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (lagra && (!lagra.savedAt || Date.now() - new Date(lagra.savedAt).getTime() > MAX || !Array.isArray(lagra.ids))) {
-        localStorage.removeItem(KEY);
-        lagra = null;
-      }
-    } catch (e) { lagra = null; }
+<script>
+  import { VARSEL_MAKS_ALDER, VARSEL_NOKKEL } from '../../lib/tema';
+  import type { VarselPunkt } from '../../lib/varsel';
 
-    var tal = el.querySelector('[data-varsel-tal]');
-    var sr = el.querySelector('[data-varsel-sr]');
-    if (lagra) {
-      var sette = {};
-      lagra.ids.forEach(function (id) { sette[id] = true; });
-      var nye = 0;
-      items.forEach(function (li) {
-        if (sette[li.getAttribute('data-id')]) return;
-        nye++;
-        li.hidden = false;
-        li.classList.add('varsel__punkt--ny');
-        var merke = li.querySelector('.varsel__ny');
-        if (merke) merke.hidden = false;
-      });
-      if (nye > 0) {
-        var tom = el.querySelector('[data-varsel-tom]');
-        if (tom) tom.hidden = true;
-        tal.textContent = nye > 99 ? '99+' : String(nye);
-        tal.hidden = false;
-        sr.textContent = ', ' + nye + ' ' + sr.getAttribute('data-tekst');
+  /** The badge never shows more than this; above it shows «25+». */
+  const VIS_MAKS_TAL = 25;
+  /** The list shows at most this many new items. */
+  const VIS_MAKS_LISTE = 30;
+  /** A clicked item stays in the list (without a dot) this long, then joins the baseline. */
+  const FALD_DAGAR = 14;
+
+  type Lagra = { v: 2; kjende: string[]; lest: Record<string, string>; savedAt: string };
+
+  const el = document.querySelector<HTMLDetailsElement>('[data-varsel]')!;
+  const tal = el.querySelector<HTMLElement>('[data-varsel-tal]')!;
+  const sr = el.querySelector<HTMLElement>('[data-varsel-sr]')!;
+  const nyeBoks = el.querySelector<HTMLElement>('[data-varsel-nye]')!;
+  const nyListe = el.querySelector<HTMLUListElement>('[data-varsel-nyliste]')!;
+  const sisteBoks = el.querySelector<HTMLElement>('[data-varsel-siste]')!;
+  const ingenting = el.querySelector<HTMLElement>('[data-varsel-ingenting]')!;
+  const merke: Record<string, string> = JSON.parse(el.dataset.merke ?? '{}');
+
+  function les(): Lagra | null {
+    try {
+      const s = JSON.parse(localStorage.getItem(VARSEL_NOKKEL) ?? 'null');
+      const gyldig =
+        s && s.v === 2 && Array.isArray(s.kjende) && s.lest && typeof s.lest === 'object' &&
+        s.savedAt && Date.now() - new Date(s.savedAt).getTime() <= VARSEL_MAKS_ALDER;
+      if (s && !gyldig) localStorage.removeItem(VARSEL_NOKKEL);
+      return gyldig ? s : null;
+    } catch {
+      return null;
+    }
+  }
+  function skriv(s: Lagra) {
+    s.savedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(VARSEL_NOKKEL, JSON.stringify(s));
+    } catch {
+      /* storage blocked: the bell still lists the latest news, just without a count */
+    }
+  }
+
+  let punkt: Promise<VarselPunkt[]> | null = null;
+  const hent = () =>
+    (punkt ??= fetch('/nytt.json')
+      .then((r) => (r.ok ? r.json() : { punkt: [] }))
+      .then((d) => (Array.isArray(d.punkt) ? (d.punkt as VarselPunkt[]) : []))
+      .catch(() => []));
+
+  let tilstand = les();
+
+  function visTal(n: number) {
+    tal.hidden = n === 0;
+    tal.textContent = n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : String(n);
+    sr.textContent = n ? `, ${n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : n} ${sr.dataset.tekst}` : '';
+  }
+
+  function teikn(s: Lagra, alle: VarselPunkt[]) {
+    const finst = new Set(alle.map((p) => p.id));
+    // Forget what is no longer on the site, and move items read long ago into the baseline.
+    s.kjende = s.kjende.filter((id) => finst.has(id));
+    const grense = Date.now() - FALD_DAGAR * 864e5;
+    for (const [id, naar] of Object.entries(s.lest)) {
+      if (!finst.has(id)) delete s.lest[id];
+      else if (new Date(naar).getTime() < grense) {
+        s.kjende.push(id);
+        delete s.lest[id];
       }
     }
+    skriv(s);
 
-    // Opening the bell is the active choice that stores what has been seen.
-    el.addEventListener('toggle', function () {
-      if (!el.open) return;
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ ids: ids, savedAt: new Date().toISOString() }));
-      } catch (e) { /* storage blocked: the bell still works, just without a count */ }
-      tal.hidden = true;
-      sr.textContent = '';
-    });
-  })();
+    const kjende = new Set(s.kjende);
+    const nye = alle.filter((p) => !kjende.has(p.id));
+    const ulesne = () => nye.filter((p) => !s.lest[p.id]).length;
+    visTal(ulesne());
+
+    nyListe.replaceChildren();
+    for (const p of nye.slice(0, VIS_MAKS_LISTE)) {
+      const li = document.createElement('li');
+      const meta = document.createElement('p');
+      meta.className = 'varsel__meta';
+      meta.textContent = [merke[p.type] ?? '', p.dato].filter(Boolean).join(' · ');
+      const a = document.createElement('a');
+      a.href = p.href;
+      a.textContent = p.tittel;
+      if (!s.lest[p.id]) {
+        li.classList.add('varsel__punkt--ulesen');
+        const prikk = document.createElement('span');
+        prikk.className = 'varsel__prikk';
+        const skjult = document.createElement('span');
+        skjult.className = 'visually-hidden';
+        skjult.textContent = `${nyListe.dataset.ulesen}: `;
+        prikk.append(skjult);
+        a.prepend(prikk);
+      }
+      a.addEventListener('click', () => {
+        s.lest[p.id] = new Date().toISOString();
+        skriv(s);
+        li.classList.remove('varsel__punkt--ulesen');
+        a.querySelector('.varsel__prikk')?.remove();
+        visTal(ulesne());
+      });
+      li.append(meta, a);
+      nyListe.append(li);
+    }
+    nyeBoks.hidden = nye.length === 0;
+    sisteBoks.hidden = nye.length > 0;
+    ingenting.hidden = nye.length > 0;
+  }
+
+  if (tilstand) {
+    const s = tilstand;
+    hent().then((alle) => alle.length && teikn(s, alle));
+  }
+
+  // The first opening is the active choice: everything on the site now becomes the baseline.
+  el.addEventListener('toggle', async () => {
+    if (!el.open || tilstand) return;
+    const alle = await hent();
+    if (!alle.length || tilstand) return;
+    tilstand = { v: 2, kjende: alle.map((p) => p.id), lest: {}, savedAt: '' };
+    skriv(tilstand);
+  });
 </script>

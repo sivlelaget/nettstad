@@ -104,12 +104,16 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
   alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
   plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
-- Bjella i toppmenyen (`Varsel.astro`) viser nytt på nettstedet (artikler, kommende arrangement, sider) og
-  en rød sirkel med antall nye siden sist. Den lagrer sette id-er i `localStorage` (`sivle-sett`) **bare når
-  besøkende åpner bjella** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved vanlig
-  sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
+- Bjella i toppmenyen (`Varsel.astro`): første gang besøkende åpner den, blir alt på nettstedet
+  «nullstilt» (grunnlinje). Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
+  utgivelser, tekster, sider) som ikke var i grunnlinjen «nytt». Rød sirkel = nye som ikke er klikket
+  (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
+  klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
+  **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
+  vanlig sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
-  På mobil vises bare flagget for det andre språket, så alle ikonene får plass på én linje.
+- Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
+  `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
   «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til sidefanen på heroen. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
@@ -122,8 +126,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
-- Språkvalget er to små flagg mellom søkefeltet og modusknappen (`LangSwitch.astro`): norsk, og for engelsk
-  et kombinert USA/Storbritannia-flagg delt på skrå. Flaggfargene er
+- Språkvalget er ett flagg mellom modusknappen og fargetemaet (`LangSwitch.astro`): flagget for språket siden
+  *ikke* vises på. Norske sider viser et kombinert USA/Storbritannia-flagg delt på skrå, engelske sider det norske. Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
 - Nyheitslinja fra stilguiden §6.1 er erstattet av en sidefane øverst til venstre på heroen (`SideFane.astro`,
   `<details>`): lukket er den bare en pil med samme glassbakgrunn som toppmenyen; åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,

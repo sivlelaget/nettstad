@@ -9,11 +9,15 @@ import { PALETTES } from '../lib/tema';
 
 interface Props {
   locale?: Locale;
+  /** Which part to render. The header places the two parts apart (the flag sits between them);
+   *  the script is included once and finds both by id. */
+  vis?: 'begge' | 'modus' | 'tema';
 }
-const { locale = 'nn' } = Astro.props;
+const { locale = 'nn', vis = 'begge' } = Astro.props;
 const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }));
 ---
 
+{vis !== 'tema' && (
 <button
   class="icon-btn no-js-hide"
   id="mode-btn"
@@ -31,7 +35,9 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
   </svg>
 </button>
+)}
 
+{vis !== 'modus' && (
 <div class="theme-menu no-js-hide">
   <button
     class="icon-btn"
@@ -70,6 +76,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
   </div>
   <span class="visually-hidden" id="theme-live" aria-live="polite" data-done={t(locale, 'theme.resetDone')}></span>
 </div>
+)}
 
 <script>
   import {

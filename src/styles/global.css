@@ -527,21 +527,33 @@ main {
 .varsel__liste li + li {
   border-top: 1px solid var(--color-border);
 }
-.varsel__punkt--ny {
-  background: var(--color-mark);
-}
 .varsel__meta {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--fs-micro);
 }
-/* Muted grey is too faint on the marked background. */
-.varsel__punkt--ny .varsel__meta {
-  color: var(--color-text);
+.varsel__tittel + .varsel__liste,
+.varsel__tom + .varsel__tittel {
+  margin-top: var(--space-3);
 }
-.varsel__ny {
-  color: var(--color-text);
-  font-weight: 700;
+/* Unread new item: a dot in the accent colour (the «Bli medlem» colour) before the link. */
+.varsel__punkt--ulesen a {
+  font-weight: 600;
+}
+.varsel__prikk {
+  display: inline-block;
+  width: .625em;
+  height: .625em;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: .05em;
+}
+@media (forced-colors: active) {
+  .varsel__prikk {
+    background: LinkText;
+    forced-color-adjust: none;
+  }
 }
 .varsel__liste a {
   color: var(--color-link);
@@ -584,8 +596,6 @@ main {
 
 .theme-menu {
   position: relative;
-  /* The mode and theme buttons sit close together, so the gap between the icons matches the rest of the header. */
-  margin-left: calc(-1 * var(--space-2));
 }
 .theme-pop {
   position: absolute;
@@ -1933,10 +1943,10 @@ mark {
 .flagg__item {
   display: grid;
   place-items: center;
-  width: 1.85rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  opacity: 0.7;
+  /* The same size as the icon buttons, since only one flag is shown. */
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
 }
 .flagg__item:hover {
   opacity: 1;
@@ -1948,11 +1958,6 @@ mark {
   height: 0.95rem;
   border-radius: 2px;
   box-shadow: 0 0 0 1px var(--color-border);
-}
-.flagg__item--aktiv {
-  opacity: 1;
-  box-shadow: inset 0 -2px var(--color-accent);
-  border-radius: 0;
 }
 
 /* ---------- Footer: always dark (style guide §6.4) ---------- */
@@ -2111,19 +2116,10 @@ mark {
   :root {
     --logo-height: 1.4rem;
   }
+  /* Phones: logo, bell, search, mode, flag, theme and menu must fit on one line, so the buttons are slightly narrower. */
+  .site-header .icon-btn,
   .flagg__item {
-    width: 1.75rem;
-  }
-  /* Phones: logo, search, bell, flag, mode, theme and menu must fit on one line.
-   * Only the flag for the other language is shown, and the icon buttons are slightly narrower. */
-  .flagg__item--aktiv {
-    display: none;
-  }
-  .site-header .icon-btn {
     width: 2.125rem;
-  }
-  .theme-menu {
-    margin-left: 0;
   }
 }
 
