@@ -17,6 +17,7 @@ Sist oppdatert: 9. desember 2026.
   «Bli medlem» og større logo. Sidefanen på heroen står inntil videre ved siden av bjella.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
   krevd samtykkebanner); teller bare nye etter grunnlinjen, maks «25+»; prikk for uleste.
+- Parallaksen på herobildet (avgjort 9.12.2026): teksten stopper like over toppen av stad-merket.
 - Ikonrekkefølge i toppmenyen: bjelle, søk, lys/mørk, ett flagg (det andre språket), fargetema, «Bli medlem».
 - Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,
   kodekommentarer på engelsk.
@@ -30,7 +31,6 @@ Sist oppdatert: 9. desember 2026.
 | Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
 | Plattformlogoer i `folg-oss` | Offisielle logofiler fra plattformene, lastet opp av brukeren | Logoene tegnes ikke selv |
-| Parallaksen på herobildet | Stopper nå på høyde med stad-merket (overlapper litt) · stoppe et stykke over | |
 | Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |

@@ -828,11 +828,12 @@ main {
 }
 
 /* Parallax (deviation from style guide §6 «no parallax», at the user's request): when the page scrolls
-   down, the text and its backdrop lag behind the image (they move down within the hero) and stop when the
-   bottom of the text is level with the bottom of the location pill (.hero__caption).
-   How the stop is reached without knowing any heights:
+   down, the text and its backdrop lag behind the image (they move down within the hero) and stop just
+   above the top of the location pill (.hero__caption), so the text never slides behind it.
+   How the stop is reached without measuring anything:
      - the wrapper fills the hero, so translateY(50%) moves the text's centre to the hero's bottom edge;
-       «- var(--space-4)» lifts it to the pill's bottom (the pill sits var(--space-4) above the edge);
+       «- var(--space-4)» lifts it to the pill's bottom (the pill sits var(--space-4) above the edge),
+       «- var(--hero-caption-h)» to the pill's top, and «- var(--space-3)» leaves a small gap;
      - the text itself moves up by half its own height (translateY(-50%) is relative to the text),
        so its bottom, not its centre, ends on that line.
    Both run on the same scroll range, so they finish together. The hero has overflow: hidden.
@@ -858,7 +859,7 @@ main {
 }
 @keyframes hero-vers-heng {
   to {
-    transform: translateY(calc(50% - var(--space-4)));
+    transform: translateY(calc(50% - var(--space-4) - var(--hero-caption-h) - var(--space-3)));
   }
 }
 @keyframes hero-vers-heng-lyft {
@@ -867,7 +868,19 @@ main {
   }
 }
 
-/* Location pill bottom right on the image (style guide §7.2, «caption pill») */
+/* Location pill bottom right on the image (style guide §7.2, «caption pill»).
+   --hero-caption-h is its height (lines × line height + padding + border), used by the parallax stop above.
+   One line on wide screens; on phones (below about 34rem) a typical location text wraps to two lines.
+   A much longer text gives a third line, which then overlaps the text by one line. */
+.hero {
+  --hero-caption-linjer: 1;
+  --hero-caption-h: calc(var(--hero-caption-linjer) * 1.4 * var(--fs-small) + 2 * var(--space-2) + 2px);
+}
+@media (max-width: 33.99rem) {
+  .hero {
+    --hero-caption-linjer: 2;
+  }
+}
 .hero__caption {
   position: absolute;
   z-index: 2;
