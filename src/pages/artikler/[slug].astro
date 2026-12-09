@@ -26,7 +26,15 @@ const img = finnBilete(entry.cover);
 const lang = LANG_ATTR[entry.language];
 ---
 
-<Base title={entry.title} description={entry.summary} lang={lang}>
+<Base
+  title={entry.title}
+  description={entry.summary}
+  lang={lang}
+  type="article"
+  image={img}
+  imageAlt={img ? entry.coverAlt : undefined}
+  publishedAt={entry.publishedAt ?? undefined}
+>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Artikkel" />
     <header class="page__head">
