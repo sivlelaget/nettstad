@@ -17,6 +17,9 @@ Sist oppdatert: 9. desember 2026.
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
   krevd samtykkebanner); teller bare nye etter grunnlinjen, maks «25+»; prikk for uleste.
+  Hybrid (avgjort 9.12.2026): før første åpning viser telleren artikler fra de siste 14 dagene, uten lagring.
+  Bare artikler har publiseringsdato; dikt, utgivelser og sider telles først etter grunnlinjen.
+- Stad-merket nederst til høyre på herobildet er glass (9.12.2026).
 - Parallaksen på herobildet (avgjort 9.12.2026): teksten stopper like over toppen av stad-merket.
 - Ikonrekkefølge i toppmenyen: bjelle, søk, lys/mørk, ett flagg (det andre språket), fargetema, «Bli medlem».
 - Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,

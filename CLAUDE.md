@@ -104,8 +104,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
   alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
   plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
-- Bjella i toppmenyen (`Varsel.astro`): første gang besøkende åpner den, blir alt på nettstedet
-  «nullstilt» (grunnlinje). Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
+- Bjella i toppmenyen (`Varsel.astro`), hybrid: før besøkende har åpnet den, lagres ingenting, og telleren viser
+  artikler publisert de siste `bjelle.ferskeDagar` dagene (`site.config.ts`, 14), regnet ut i nettleseren.
+  Første gang den åpnes, blir alt på nettstedet unntatt disse artiklene «nullstilt» (grunnlinje), og artiklene
+  vises som nye og uleste, så tallet ikke hopper. Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
   utgivelser, tekster, sider) som ikke var i grunnlinjen «nytt». Rød sirkel = nye som ikke er klikket
   (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
   klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
@@ -170,7 +172,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
-  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`), med eget `lang` og
+  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`) på glass (`--hero-caption-tint`, valgt for AA over alle foto), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med

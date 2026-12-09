@@ -908,11 +908,19 @@ main {
   font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--color-text);
-  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-border);
+  /* Glass like the header. The tint (tokens.css) keeps the text at AA over any photo.
+     Browsers without backdrop-filter get a near-solid tint below. */
+  background: color-mix(in srgb, var(--color-surface) var(--hero-caption-tint), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
   border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-header);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hero__caption {
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  }
 }
 @media (max-width: 36rem) {
   .hero__caption {
