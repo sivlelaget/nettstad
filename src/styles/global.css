@@ -492,6 +492,8 @@ main {
 }
 /* «Bli medlem» in the header: smaller than the ordinary button, so it does not outweigh the logo. */
 .header-cta {
+  /* Same width in both languages («Bli medlem» / «Join us»), so the icons do not shift when switching. */
+  min-width: 7.75rem;
   min-height: 2.25rem;
   padding: 0 var(--space-4);
   font-size: var(--fs-small);

@@ -81,7 +81,7 @@ const meny: Menygruppe[] = [
     lenkjer: [
       { label: 'Om laget', en: 'About the society', href: '/om/' },
       { label: 'Styret og valnemnd', en: 'Board and nomination committee', href: '/sivle-laget/styret/' },
-      { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' },
+      { label: 'Bli medlem', en: 'Join us', href: '/bli-medlem/' },
       { label: 'Gje gåve og Grasrotandel', en: 'Donate and Grasrotandel', href: '/stott-oss/' },
       { label: 'Kontakt', en: 'Contact', href: '/sivle-laget/kontakt/' },
     ],
@@ -121,7 +121,7 @@ export const site = {
     { label: 'Presentasjonar', en: 'Presentations', href: '/sivle-laget/presentasjonar/' },
     { label: 'Følg med på laget', en: 'Follow the society', href: '/nyheitsbrev/' },
   ] as Lenkje[],
-  bliMedlem: { label: 'Bli medlem', en: 'Join', href: '/bli-medlem/' } as Lenkje,
+  bliMedlem: { label: 'Bli medlem', en: 'Join us', href: '/bli-medlem/' } as Lenkje,
 };
 
 /** All links in the menu, footer and elsewhere, without duplicates. */
