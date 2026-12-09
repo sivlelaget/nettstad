@@ -1,16 +1,13 @@
 ---
 /**
- * English front page (style guide §10). Framework: same hero and intro as the Norwegian one, with English
- * interface texts. The content sections follow when English content exists.
+ * English front page (style guide §10). Framework: same hero and «oppdag» section as the Norwegian one,
+ * with English texts. The content sections follow when English content exists.
  */
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Band from '../../components/Band.astro';
-import SearchForm from '../../components/SearchForm.astro';
-import portrait from '../../assets/site/portrett-sivle.png';
-import { Image } from 'astro:assets';
+import OppdagSivle from '../../components/framside/OppdagSivle.astro';
 import { getHerobilete } from '../../lib/content';
-import { t } from '../../i18n/ui';
 
 const hero = await getHerobilete();
 ---
@@ -28,23 +25,8 @@ const hero = await getHerobilete();
     )
   }
 
-  <Band labelledby="h-sivle" class="intro">
-    <Image class="intro__portrait" src={portrait} alt="Portrait of Per Sivle" width={128} height={128} format="webp" />
-    <div class="intro__text">
-      <p class="eyebrow">Poet · storyteller · 1857–1904</p>
-      <h1 id="h-sivle">Per Sivle</h1>
-      <p class="intro__lead">
-        Read his poems and stories, meet the man behind them, and find the places where his memory lives on.
-      </p>
-      <SearchForm
-        inputId="q-hero"
-        label={t('en', 'search.label')}
-        placeholder={t('en', 'search.placeholder')}
-        button={t('en', 'search.short')}
-        formLabel={t('en', 'search.short')}
-      />
-    </div>
-  </Band>
+  {/* oppdag: the same section as on the Norwegian front page, with English texts. */}
+  <OppdagSivle locale="en" />
 
   <Band labelledby="h-en">
     <h2 id="h-en">The English version is being prepared</h2>

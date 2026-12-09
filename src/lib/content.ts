@@ -217,12 +217,31 @@ type Heim = NonNullable<Awaited<ReturnType<typeof reader.singletons.heim.read>>>
  */
 export const getHeim = eiGong(async (): Promise<Partial<Heim>> => (await reader.singletons.heim.read()) ?? {});
 
-/** A card in the front-page grids (BentoKort.astro), as edited in Keystatic. */
-export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string };
+/** A card in the front-page grids (BentoKort.astro), as edited in Keystatic (optional English texts). */
+type KortRad = {
+  merke?: string; tittel?: string; tekst?: string; lenkje?: string;
+  merkeEn?: string; tittelEn?: string; tekstEn?: string;
+};
+/** A card ready for BentoKort. lang is set when the English page falls back to the Norwegian text. */
+export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string; lang?: 'nn' };
 
-/** Card list from Keystatic without empty rows (a row needs at least a label or a title). */
-export function kortFraa(liste: readonly Kort[] | null | undefined): Kort[] {
-  return (liste ?? []).filter((k) => k.merke || k.tittel);
+/**
+ * Card list from Keystatic without empty rows (a row needs at least a label or a title).
+ * In English, each card uses its English texts when it has any, otherwise the Norwegian ones (marked lang="nn").
+ */
+export function kortFraa(liste: readonly KortRad[] | null | undefined, locale: 'nn' | 'en' = 'nn'): Kort[] {
+  return (liste ?? [])
+    .filter((k) => k.merke || k.tittel)
+    .map((k) => {
+      const en = locale === 'en' && Boolean(k.merkeEn || k.tittelEn);
+      return {
+        merke: en ? k.merkeEn : k.merke,
+        tittel: en ? k.tittelEn : k.tittel,
+        tekst: en ? k.tekstEn || k.tekst : k.tekst,
+        lenkje: k.lenkje,
+        lang: locale === 'en' && !en ? ('nn' as const) : undefined,
+      };
+    });
 }
 
 /** Temporary page for «Abonner på nyheiter» until the external sign-up address (e.g. Brevo) is set. */

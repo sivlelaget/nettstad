@@ -11,13 +11,15 @@ interface Props {
   lenkje?: string;
   /** Heading level: 3 under an h2 (default), 2 directly under the page's h1 (section oppdag). */
   niva?: 2 | 3;
+  /** Language of the card text when it differs from the page (Norwegian fallback on English pages). */
+  lang?: 'nn';
 }
-const { merke, tittel, tekst, lenkje, niva = 3 } = Astro.props;
+const { merke, tittel, tekst, lenkje, niva = 3, lang } = Astro.props;
 const H = niva === 2 ? 'h2' : 'h3';
 const overskrift = tittel || merke || '';
 ---
 
-<article class="bento__kort">
+<article class="bento__kort" lang={lang}>
   {tittel && merke && <p class="eyebrow">{merke}</p>}
   <H class={`bento__overskrift ${tittel ? '' : 'bento__overskrift--merke'}`.trim()}>
     {lenkje ? <a href={lenkje} class="bento__stretch">{overskrift}</a> : overskrift}

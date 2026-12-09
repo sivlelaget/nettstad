@@ -36,6 +36,9 @@ const kortliste = (label: string, description: string, dome: string) =>
       tittel: fields.text({ label: 'Tittel (valfri)' }),
       tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
       lenkje: fields.text({ label: 'Lenkje', description: `Til dømes ${dome}` }),
+      merkeEn: fields.text({ label: 'Overskrift på engelsk (valfri)', description: 'Til den engelske framsida. Tomt: den norske teksten.' }),
+      tittelEn: fields.text({ label: 'Tittel på engelsk (valfri)' }),
+      tekstEn: fields.text({ label: 'Tekst på engelsk (valfri)', multiline: true }),
     }),
     { label, description, itemLabel: (props) => props.fields.merke.value || 'Kort' },
   );
