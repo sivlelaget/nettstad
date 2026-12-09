@@ -358,6 +358,11 @@ export default config({
           description: 'Vert vist stort og sentrert midt på biletet, i handskrift. Enter gir linjeskift. Tomt: ingen tekst.',
           multiline: true,
         }),
+        tekstPaaBiletetEn: fields.text({
+          label: 'Tekst på biletet på engelsk (valfri)',
+          description: 'Til den engelske framsida. Tomt: den norske teksten vert vist.',
+          multiline: true,
+        }),
       },
     }),
 

@@ -22,7 +22,8 @@ const hero = await getHerobilete();
         image={hero.image}
         alt={hero.alt}
         caption={{ text: hero.stadEn || hero.stad, lang: hero.stadEn ? 'en' : hero.stadLang, fotograf: hero.fotograf, fotoLabel: 'Photo' }}
-        vers={hero.tekstPaaBiletet}
+        vers={hero.tekstPaaBiletetEn || hero.tekstPaaBiletet}
+        versLang={hero.tekstPaaBiletetEn ? 'en' : 'nn'}
       />
     )
   }
