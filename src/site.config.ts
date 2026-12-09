@@ -55,7 +55,7 @@ const meny: Menygruppe[] = [
   },
   {
     id: 'aktuelt',
-    // Shown in the side tab on the hero instead of the header (SideFane.astro).
+    // Not in the header on large screens: shown in the bell panel (Varsel.astro), the hamburger menu and the footer.
     iToppmeny: false,
     label: 'Aktuelt', en: 'News',
     lenkjer: [

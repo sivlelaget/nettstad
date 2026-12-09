@@ -32,7 +32,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
 | `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), søkepanel (`HeaderSok`), bjella (`Varsel`), bunntekst |
-| `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny, sidefanen og toppmenyen som skjuler seg ved rulling |
+| `src/scripts/meny.ts` | JavaScript for nedtrekk, hamburgermeny og toppmenyen som skjuler seg ved rulling |
 | `src/i18n/ui.ts` | Ordbok for grensesnittet (nynorsk/engelsk) og språkhjelpere |
 | `src/pages/en/` | Engelsk framside og engelske sider for menylenkene |
 | `src/pages/[...side].astro` | Midlertidig side (EKSEMPELTEKST) for menylenker som ikke har egen side ennå |
@@ -110,7 +110,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
   klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
   **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
-  vanlig sidevisning. Ingen informasjonskapsler. Skal senere erstatte sidefanen på heroen.
+  vanlig sidevisning. Ingen informasjonskapsler.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
@@ -118,7 +118,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   menypunktene (lenker og nedtrekk) får aksentfarge og strek under, som logoen. Menypunktene har `--space-5` mellom seg.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
   «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
-  er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til sidefanen på heroen. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
+  er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til bjellepanelet. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
@@ -131,12 +131,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Språkvalget er ett flagg mellom modusknappen og fargetemaet (`LangSwitch.astro`): flagget for språket siden
   *ikke* vises på. Norske sider viser et kombinert USA/Storbritannia-flagg delt på skrå, engelske sider det norske. Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
-- Nyheitslinja fra stilguiden §6.1 er erstattet av en sidefane øverst til venstre på heroen (`SideFane.astro`,
-  `<details>`): lukket er den bare en pil med samme glassbakgrunn som toppmenyen; åpen viser den et glasspanel med «Nytt frå laget» (nyeste artikkel,
-  neste arrangement og faste punkt fra singletonen «Framsida og nyhende») og «Aktuelt» (lenkene i menygruppen
-  `aktuelt`). Hvert valg ekspanderes med pil ned. Gruppen `aktuelt` har `iToppmeny: false`: den vises ikke i
-  toppmenyen på store skjermer, men i hamburgermenyen, bunnteksten og sidekartet. Bunnteksten henter
-  kontaktopplysninger fra «Innstillingar».
+- Nyheitslinja fra stilguiden §6.1 er erstattet av bjella (`Varsel.astro`). Sidefanen på heroen er fjernet
+  (desember 2026). Bjellepanelet viser også faste punkt fra «Framsida og nyhende» (`nyheitslinje`) og lenkene i
+  menygruppen `aktuelt`. Gruppen har `iToppmeny: false`: den vises ikke i toppmenyen på store skjermer, men i
+  bjellepanelet, hamburgermenyen, bunnteksten og sidekartet. Bunnteksten henter kontaktopplysninger fra «Innstillingar».
+  Test av telleren: `?varsel-test=3` tar de tre nyeste ut av besøkendes grunnlinje; `?varsel-test=nullstill` sletter den.
 - Framsida: hver seksjon har et fast navn (`namn` på `Band`, `id` på `Hero`) som står i `docs/framside.md`.
   Brukeren viser til seksjoner med dette navnet. Ny seksjon: gi den navn, legg den i tabellen, og en
   kommentar med navnet over den i `index.astro`. Seksjoner uten innhold skal ikke vises.

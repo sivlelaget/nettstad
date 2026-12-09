@@ -11,7 +11,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
-| 1 | `hero` | (biletet, med sidefana: «Nytt frå laget» og «Aktuelt») | Herobilete; nyhende: Framsida og nyhende, Artikler, Arrangement; Aktuelt-lenkjer: `site.config.ts` | `Hero.astro`, `framside/SideFane.astro` |
+| 1 | `hero` | (biletet med tekst og stad) | Herobilete | `Hero.astro` |
 | 2 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 3 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 4 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |

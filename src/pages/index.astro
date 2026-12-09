@@ -17,7 +17,6 @@ import OmLaget from '../components/framside/OmLaget.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
 import FolgOss from '../components/framside/FolgOss.astro';
 import Quiz from '../components/framside/Quiz.astro';
-import SideFane from '../components/framside/SideFane.astro';
 import { getHerobilete } from '../lib/content';
 
 const hero = await getHerobilete();
@@ -36,9 +35,7 @@ const hero = await getHerobilete();
         data-seksjon="hero"
         data-herobilete={hero.slug}
         data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}
-      >
-        <SideFane slot="overlay" />
-      </Hero>
+      />
     )
   }
 
