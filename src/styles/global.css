@@ -2257,3 +2257,177 @@ mark {
 .sg-bands .band {
   padding-block: var(--space-5);
 }
+
+/* ---------- Digital library (/dikt/, components/bibliotek/) ---------- */
+.bibliotek-topp {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  margin-bottom: var(--space-6);
+}
+@media (min-width: 60rem) {
+  .bibliotek-topp {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+.bibliotek-topp__tittel {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-3);
+}
+.bibliotek-topp .search-form {
+  max-width: none;
+}
+
+.temaliste ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.temaliste a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+.temaliste a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.temaliste a[aria-current='page'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.temaliste__tal {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* Jump bar: sticks to the top, and moves below the header while the header is visible. */
+.bokstavnav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 calc(-1 * var(--gutter)) var(--space-5);
+  padding: var(--space-2) var(--gutter);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  border-block: 1px solid var(--color-border);
+  transition: top var(--dur) var(--ease);
+}
+body:has(.site-header:not(.site-header--skjult)) .bokstavnav {
+  top: var(--header-h);
+}
+.bokstavnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bokstavnav a,
+.bokstavnav span {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.bokstavnav a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.bokstavnav a:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.bokstavnav span {
+  color: var(--color-text-muted);
+  opacity: 0.45;
+}
+
+.bibliotek__gruppe {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 3.5rem; /* height of the jump bar; the header is in scroll-padding-top */
+}
+@media (min-width: 40rem) {
+  .bibliotek__gruppe {
+    grid-template-columns: 4rem 1fr;
+  }
+}
+.bibliotek__bokstav {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: 1;
+  color: var(--color-accent);
+}
+.bibliotek__liste {
+  columns: 16rem;
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bibliotek__liste li {
+  break-inside: avoid;
+  padding: var(--space-1) 0;
+}
+.bibliotek__liste li > a:first-child {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.bibliotek__liste li > a:first-child:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.bibliotek__liste .badge {
+  margin-inline-start: var(--space-1);
+  vertical-align: 0.1em;
+}
+a.bibliotek__omsetjing {
+  text-decoration: none;
+}
+a.bibliotek__omsetjing:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+/* Narrow screens: one scrollable row, so the sticky bar stays low. */
+@media (max-width: 47.99rem) {
+  .bokstavnav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Fade at the right edge hints that the row scrolls (a mask uses only alpha, so any opaque token works). */
+    -webkit-mask-image: linear-gradient(to right, var(--color-text) 85%, transparent);
+    mask-image: linear-gradient(to right, var(--color-text) 85%, transparent);
+  }
+  .bokstavnav li {
+    flex: none;
+  }
+}

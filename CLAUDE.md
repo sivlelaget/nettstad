@@ -25,8 +25,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | Sted | Innhold |
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
-| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, utgivelser, sider |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, tema, utgivelser, sider |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
+| `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
@@ -129,6 +130,12 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
   søk eller tall). Bruk alltid `getArtikler()`, aldri `reader.collections.artikler.all()` direkte i sider.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.
+- Digitalt bibliotek (`/dikt/`, menylenka «Digitalt Bibliotek» og «Til Digitalt Bibliotek» i `forfattarskap`): alle
+  dikt og forteljingar A–Å med hopp til forbokstav (`bibliotek/Bibliotekliste.astro`, klistrar seg under toppmenyen,
+  ren CSS), tema som brikker (`bibliotek/Temaliste.astro`), temasider `/dikt/tema/<tema>/` og `/dikt/forste-verselinje/`.
+  Tema er samlinga «Tema» i Keystatic; kvar tekst peikar på sine tema (`tema`, fleirval). «Dikt» og «Forteljingar»
+  er innebygde tema frå `type` (adressene `dikt` og `forteljingar` er reserverte). Tema utan tekstar vert ikkje viste.
+  Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Arrangement». Årlige arrangement
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller

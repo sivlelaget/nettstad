@@ -1,0 +1,39 @@
+---
+/**
+ * Theme chips for the digital library: links to the theme pages with the number of entries.
+ * Themes without entries are left out. `aktiv` marks the current theme page.
+ */
+interface Props {
+  tema: { slug: string; title: string; tal: number }[];
+  aktiv?: string;
+  /** Extra links after the themes, e.g. the first-line index. */
+  ekstra?: { href: string; title: string; aktiv?: boolean }[];
+  label?: string;
+}
+const { tema, aktiv, ekstra = [], label = 'Tema' } = Astro.props;
+---
+
+<nav class="temaliste" aria-label={label}>
+  <ul>
+    {
+      tema
+        .filter((t) => t.tal > 0)
+        .map((t) => (
+          <li>
+            <a href={`/dikt/tema/${t.slug}/`} aria-current={t.slug === aktiv ? 'page' : undefined}>
+              {t.title} <span class="temaliste__tal">{t.tal}</span>
+            </a>
+          </li>
+        ))
+    }
+    {
+      ekstra.map((e) => (
+        <li>
+          <a href={e.href} aria-current={e.aktiv ? 'page' : undefined}>
+            {e.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

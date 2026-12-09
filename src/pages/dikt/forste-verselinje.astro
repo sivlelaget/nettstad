@@ -1,0 +1,31 @@
+---
+/** First-line index: every poem by its first line, A–Å. Generated from the text, nothing to edit. */
+import Base from '../../layouts/Base.astro';
+import Bibliotekliste from '../../components/bibliotek/Bibliotekliste.astro';
+import Temaliste from '../../components/bibliotek/Temaliste.astro';
+import { getTekster } from '../../lib/content';
+import { forsteLinjer, getTema, talOppforingar } from '../../lib/bibliotek';
+
+const alle = await getTekster();
+const oppforingar = forsteLinjer(alle);
+const tema = (await getTema()).map((t) => ({ slug: t.slug, title: t.title, tal: talOppforingar(t, alle) }));
+---
+
+<Base title="Første verselinje – Digitalt bibliotek" description="Dikta til Per Sivle, ordna etter første verselinje.">
+  <div class="wrap page">
+    <header class="page__head">
+      <p class="meta"><a href="/dikt/">Digitalt bibliotek</a></p>
+      <h1>Første verselinje</h1>
+      <p class="lede">Finn eit dikt når du hugsar korleis det byrjar. {oppforingar.length} dikt.</p>
+    </header>
+
+    <div class="bibliotek-topp">
+      <section aria-labelledby="tema-overskrift">
+        <h2 id="tema-overskrift" class="bibliotek-topp__tittel">Tema</h2>
+        <Temaliste tema={tema} ekstra={[{ href: '/dikt/forste-verselinje/', title: 'Første verselinje', aktiv: true }]} />
+      </section>
+    </div>
+
+    <Bibliotekliste oppforingar={oppforingar} />
+  </div>
+</Base>

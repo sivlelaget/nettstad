@@ -1,0 +1,63 @@
+---
+/**
+ * Alphabetical library list with a jump bar (A–Å). Used on /dikt/, the theme pages and the
+ * first-line index. Plain HTML and CSS: the bar is a list of anchors, letters without entries are dimmed.
+ */
+import { ALFABET, bokstavId, grupper, type Oppforing } from '../../lib/bibliotek';
+
+interface Props {
+  oppforingar: Oppforing[];
+  /** Accessible name of the jump bar. */
+  navLabel?: string;
+}
+const { oppforingar, navLabel = 'Hopp til forbokstav' } = Astro.props;
+const grupperte = grupper(oppforingar);
+const har = new Set(grupperte.map((g) => g.bokstav));
+---
+
+<nav class="bokstavnav" aria-label={navLabel}>
+  <ul>
+    {
+      ALFABET.map((b) => (
+        <li>
+          {har.has(b) ? (
+            <a href={`#${bokstavId(b)}`} aria-label={b === '#' ? 'Tal' : undefined}>{b}</a>
+          ) : (
+            <span aria-hidden="true">{b}</span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<div class="bibliotek">
+  {
+    grupperte.map((g) => (
+      <section class="bibliotek__gruppe" aria-labelledby={g.id}>
+        <h2 id={g.id} class="bibliotek__bokstav">
+          {g.bokstav === '#' ? <span aria-label="Tal">#</span> : g.bokstav}
+        </h2>
+        <ul class="bibliotek__liste">
+          {g.oppforingar.map((o) => (
+            <li>
+              <a href={o.href} lang={o.lang}>{o.tittel}</a>
+              {o.merknad && (
+                <span class="meta" lang={o.merknadLang}>
+                  {' '}
+                  {o.merknad}
+                </span>
+              )}
+              {o.merke && <span class="badge">{o.merke}</span>}
+              {o.omsetjingar?.map((t) => (
+                <a class="badge bibliotek__omsetjing" href={t.href} title={t.namn} aria-label={t.namn}>
+                  {t.kode}
+                </a>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
