@@ -110,7 +110,7 @@ const ui = {
     'menu.close': 'Close menu',
     'news.label': 'News bar',
     'news.eyebrow': 'News',
-    'cta.join': 'Join',
+    'cta.join': 'Join us',
     'cta.newsletter': 'Newsletter',
     'footer.tagline': 'We preserve and share the writing and life of Per Sivle.',
     'footer.follow': 'Follow us',
