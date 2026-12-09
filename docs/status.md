@@ -61,10 +61,12 @@ Sist oppdatert: 9. desember 2026.
 1. Kontroll av importerte tekster (redaktørene): språkform er gjettet, strofeskille i Flaggsong,
    «Ivar Aasen (daa han døyde)» og «Eg har ei visa, eg» er rekonstruert, og innleiinga på «Den fyrste songen»
    viser til sider som ikke er importert. Alle står som «Ikkje kontrollert».
-2. Videresending fra gamle adresser (`legacyUrl` på artikler og tekster → `_redirects`, 301), testet mot listen over gamle URL-er.
-4. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
-5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
-6. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.
+2. Teste videresendingene (`scripts/redirects.mjs`, 182 gamle adresser fra importen) mot listen over gamle URL-er
+   fra Styreweb og Google Search Console. Gamle adresser som ikke er tekster eller artikler (forside, om laget o.l.)
+   må legges til for hånd, for eksempel i `netlify.toml`.
+3. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
+4. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
+5. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.
 
 ## Domenebytte (januar 2027)
 

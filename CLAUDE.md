@@ -48,6 +48,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
+| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler og tekster til ny side, bare når siden er bygget. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
@@ -227,7 +228,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Pagefind matcher regelmessige bøyningsformer, men ikke uregelmessige (mellomtittel/mellomtitler)
   eller ulike ord i nb/nn (bilde/bilete).
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
-- Omdirigeringer fra gamle adresser (`legacyUrl`) og RSS er ikke bygget.
+- RSS er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
