@@ -3,6 +3,13 @@ import { editorval, lagBlokker, tekstval } from './src/lib/blokker';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
 
+/** Year per publication slug, for the default sort in Keystatic's list (parseSlugForSort below). */
+const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
+  Object.entries(import.meta.glob<{ ar?: number }>('./src/content/utgivelser/*.json', { eager: true, import: 'default' })).map(
+    ([fil, data]) => [fil.replace(/^.*\/|\.json$/g, ''), data.ar],
+  ),
+);
+
 /**
  * Content model for the site. Field labels are in Nynorsk because editors see them in Keystatic.
  *
@@ -347,6 +354,11 @@ export default config({
       slugField: 'title',
       path: 'src/content/utgivelser/*',
       format: { data: 'json' },
+      // Year first after Keystatic's own Slug column (which is always leftmost and cannot be moved).
+      columns: ['ar', 'title'],
+      // Default order: oldest first. Keystatic only passes the slug here, so the year is looked up in a
+      // snapshot of the files taken when the admin is built; entries added since the last deploy go last.
+      parseSlugForSort: (slug) => `${String(UTGJEVINGSAR[slug] ?? 9999).padStart(4, '0')} ${slug}`,
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         ar: fields.integer({
