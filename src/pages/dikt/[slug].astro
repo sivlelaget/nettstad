@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Poem from '../../components/Poem.astro';
 import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL } from '../../lib/content';
+import { tekst as tekstLd } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
   const tekster = await getTekster();
@@ -26,9 +27,21 @@ const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
 const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
 const tre = await tekstTre(tekst.body);
 const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
+const jsonLd = Astro.site && [
+  tekstLd(Astro.site, {
+    sti: Astro.url.pathname,
+    tittel: tekst.title,
+    type: tekst.type,
+    forfattar: FORFATTAR[tekst.forfattar],
+    lang,
+    forstUtgitt: tekst.forstUtgittAr,
+    omsettAv: tekst.omsettAv,
+    originalSti: original ? `/dikt/${original.slug}/` : undefined,
+  }),
+];
 ---
 
-<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={sideLang}>
+<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={sideLang} jsonLd={jsonLd}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">

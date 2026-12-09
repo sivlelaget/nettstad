@@ -1,0 +1,18 @@
+---
+/**
+ * Writes structured data (JSON-LD) as a data block. Browsers do not run it as JavaScript.
+ *
+ * The ONLY permitted use of set:html in the project (CLAUDE.md, «Sikkerheit»): Astro HTML-escapes
+ * ordinary expressions, which turns the JSON's quotes into &quot; and breaks it. The input is never
+ * HTML: it is an object serialised by serialiser() in src/lib/jsonld.ts, which escapes every "<",
+ * so no content (titles etc.) can close the script element or inject markup.
+ */
+import { serialiser, type JsonLdObjekt } from '../../lib/jsonld';
+
+interface Props {
+  data: JsonLdObjekt[];
+}
+const json = serialiser(Astro.props.data);
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

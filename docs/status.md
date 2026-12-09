@@ -62,7 +62,6 @@ Sist oppdatert: 9. desember 2026.
    «Ivar Aasen (daa han døyde)» og «Eg har ei visa, eg» er rekonstruert, og innleiinga på «Den fyrste songen»
    viser til sider som ikke er importert. Alle står som «Ikkje kontrollert».
 2. Videresending fra gamle adresser (`legacyUrl` på artikler og tekster → `_redirects`, 301), testet mot listen over gamle URL-er.
-3. Strukturert data (JSON-LD). `sitemap.xml`, `robots.txt`, canonical og Open Graph er ferdig (`scripts/sitemap.mjs`, `Base.astro`).
 4. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
 6. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.

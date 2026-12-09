@@ -164,6 +164,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   plattformskript (informasjonskapslar, sporing og CSP).
 - Deling og søkemotorer: `Base.astro` lager canonical, Open Graph og Twitter-kort. Delingsbilde er `image` (1200×630,
   artikler bruker hovedbildet), ellers månedens herobilde. Sider med `noindex` får ikke canonical og kommer ikke i `sitemap.xml`.
+  Strukturert data (JSON-LD, `src/lib/jsonld.ts`): organisasjon og nettsted på framsida, `Article`, dikt/forteljing
+  (`CreativeWork`) og `Book` (utgivelser). Bare felt fra innholdet, ingen opplysninger om Per Sivle utenfra.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
@@ -197,7 +199,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 
 ## Sikkerhet
 
-- Ikke bruk `set:html`. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
+- Ikke bruk `set:html`. Eneste unntak: `src/components/seo/JsonLd.astro` (strukturert data), der inndata er et objekt
+  serialisert av `serialiser()` i `src/lib/jsonld.ts` med alle `<` escapet, aldri HTML. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
   og trygge lenker (http(s), mailto, tel, interne).
 - Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
 - Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem. Content-Security-Policy lages ved bygging av
@@ -224,7 +227,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Pagefind matcher regelmessige bøyningsformer, men ikke uregelmessige (mellomtittel/mellomtitler)
   eller ulike ord i nb/nn (bilde/bilete).
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
-- Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og JSON-LD er ikke bygget.
+- Omdirigeringer fra gamle adresser (`legacyUrl`) og RSS er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
