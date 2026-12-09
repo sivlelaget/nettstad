@@ -143,6 +143,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Kort i rutenettene på framsida lages med `framside/BentoKort.astro` (merke, tittel, tekst, lenke), redigert
   som lister (hjelparen `kortliste` i `keystatic.config.ts`, henta med `kortFraa()`) i «Framsida og nyhende» (`oppdagKort`, `forfattarskapKort`, `quizKort`, `omLagetKort`). I seksjonen `oppdag` er sidens h1
   «Per Sivle» i introkortet, så kortene der har h2 (`niva={2}`).
+  Kortene har valgfrie engelske felt (`merkeEn`, `tittelEn`, `tekstEn`); `kortFraa(liste, 'en')` bruker dem, ellers
+  den norske teksten med `lang="nn"`. Den engelske framsida viser seksjonen `oppdag` med `<OppdagSivle locale="en" />`.
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
 - Sosiale medium: lista «Sosiale medium» i «Innstillingar» (plattformer i `src/lib/plattformer.ts`) styrer seksjonen

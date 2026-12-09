@@ -3,7 +3,8 @@
  * Section «oppdag»: Oppdag diktaren og nasjonalskalden (the user's sketch, December 2026).
  * Grid: intro card on the left (portrait, title, lead, links), three cards from Keystatic
  * («Framsida og nyhende» → oppdagKort) and the search card «Gjer di eiga oppdagingsreise» below them.
- * The intro card texts are from style guide §7.2; the links follow the sketch.
+ * The intro card texts are from style guide §7.2; the links follow the sketch. «Intro på 2 minutt» is the
+ * user's wording (December 2026). English texts (locale="en", /en/) are suggestions to proofread.
  */
 import { Image } from 'astro:assets';
 import Band from '../Band.astro';
@@ -11,34 +12,61 @@ import BentoKort from './BentoKort.astro';
 import SearchForm from '../SearchForm.astro';
 import portrait from '../../assets/site/portrett-sivle.png';
 import { getHeim, kortFraa } from '../../lib/content';
+import { alleLenkjer } from '../../site.config';
+import { t, localizedPath, type Locale } from '../../i18n/ui';
+
+interface Props {
+  /** English under /en/: English texts, and links to English pages where they exist. */
+  locale?: Locale;
+}
+const { locale = 'nn' } = Astro.props;
+const en = locale === 'en';
 
 const heim = await getHeim();
 const pille = heim.jubileumPille;
-const kort = kortFraa(heim.oppdagKort);
+// Links on the English page go to the English page when one exists (menu links), otherwise to the Norwegian one.
+const medEngelsk = new Set(alleLenkjer().map((l) => l.href));
+const lenkjeTil = (href: string) => (en && medEngelsk.has(href) ? localizedPath(href, 'en') : href);
+const norsk = (href: string) => en && !medEngelsk.has(href);
+const kort = kortFraa(heim.oppdagKort, locale).map((k) => ({ ...k, lenkje: k.lenkje && lenkjeTil(k.lenkje) }));
+
+const tekst = en
+  ? {
+      tittel: 'Discover the poet and national bard',
+      alt: 'Portrait of Per Sivle',
+      merke: 'Poet · storyteller · 1857–1904',
+      lead: 'Read his poems and stories, meet the man behind them, and find the places where his memory lives on.',
+      sok: 'Start your own journey of discovery',
+    }
+  : {
+      tittel: 'Oppdag diktaren og nasjonalskalden',
+      alt: 'Portrett av Per Sivle',
+      merke: 'Diktar · forteljar · 1857–1904',
+      lead: 'Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare.',
+      sok: 'Gjer di eiga oppdagingsreise',
+    };
 const lenkjer = [
-  { tekst: 'Utforsk hans liv og virke', href: '/per-sivle/liv-og-virke/' },
-  { tekst: 'Utforsk dikta – Topp 10', href: '/dikt/topp-10/' },
-  { tekst: 'Utforsk dikta – Topp 20', href: '/dikt/topp-20/' },
-  { tekst: 'Utforsk minnesmerka', href: '/minnesmerke/' },
-];
+  { nn: 'Intro på 2 minutt', en: 'Introduction in 2 minutes', href: '/per-sivle/liv-og-virke/' },
+  { nn: 'Utforsk dikta – Topp 10', en: 'Explore the poems – Top 10', href: '/dikt/topp-10/' },
+  { nn: 'Utforsk dikta – Topp 20', en: 'Explore the poems – Top 20', href: '/dikt/topp-20/' },
+  { nn: 'Utforsk minnesmerka', en: 'Explore the memorials', href: '/minnesmerke/' },
+].map((l) => ({ tekst: en ? l.en : l.nn, href: lenkjeTil(l.href), norsk: norsk(l.href) }));
 ---
 
 <Band labelledby="h-oppdag" namn="oppdag" class="oppdag">
-  <h2 id="h-oppdag" class="oppdag__tittel">Oppdag diktaren og nasjonalskalden</h2>
+  <h2 id="h-oppdag" class="oppdag__tittel">{tekst.tittel}</h2>
   <div class="oppdag__rutenett">
     <article class="oppdag__intro">
-      <Image class="intro__portrait" src={portrait} alt="Portrett av Per Sivle" width={128} height={128} format="webp" />
-      <p class="eyebrow">Diktar · forteljar · 1857–1904</p>
-      {pille?.vis && pille.tekst && <p class="pille">{pille.tekst}</p>}
+      <Image class="intro__portrait" src={portrait} alt={tekst.alt} width={128} height={128} format="webp" />
+      <p class="eyebrow">{tekst.merke}</p>
+      {pille?.vis && pille.tekst && <p class="pille" lang={en ? 'nn' : undefined}>{pille.tekst}</p>}
       <h1 id="h-sivle">Per Sivle</h1>
-      <p class="oppdag__lead">
-        Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare.
-      </p>
+      <p class="oppdag__lead">{tekst.lead}</p>
       <ul class="oppdag__lenkjer">
         {
           lenkjer.map((l) => (
             <li>
-              <a class="more" href={l.href}>{l.tekst}</a>
+              <a class="more" href={l.href} hreflang={l.norsk ? 'nn' : undefined}>{l.tekst}</a>
             </li>
           ))
         }
@@ -47,8 +75,20 @@ const lenkjer = [
     {/* The page's h1 is «Per Sivle» in the intro card, so the cards and the search have h2. */}
     {kort.map((k) => <BentoKort {...k} niva={2} />)}
     <div class="bento__kort oppdag__sok">
-      <h2 id="h-oppdagingsreise">Gjer di eiga oppdagingsreise</h2>
-      <SearchForm inputId="q-hero" />
+      <h2 id="h-oppdagingsreise">{tekst.sok}</h2>
+      {
+        en ? (
+          <SearchForm
+            inputId="q-hero"
+            label={t('en', 'search.label')}
+            placeholder={t('en', 'search.placeholder')}
+            button={t('en', 'search.short')}
+            formLabel={t('en', 'search.short')}
+          />
+        ) : (
+          <SearchForm inputId="q-hero" />
+        )
+      }
     </div>
   </div>
 </Band>

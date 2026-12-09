@@ -16,19 +16,28 @@
       "merke": "Liv og virke",
       "tittel": "Frå Flåm til heile landet",
       "tekst": "Biografien i korte kapittel, med bilete og kjelder.",
-      "lenkje": "/per-sivle/liv-og-virke/"
+      "lenkje": "/per-sivle/liv-og-virke/",
+      "merkeEn": "Life and work",
+      "tittelEn": "From Flåm to the whole country",
+      "tekstEn": "The biography in short chapters, with pictures and sources."
     },
     {
       "merke": "Familie og omgangskrets",
       "tittel": "",
       "tekst": "EKSEMPELTEKST.",
-      "lenkje": "/per-sivle/familie-og-omgangskrets/"
+      "lenkje": "/per-sivle/familie-og-omgangskrets/",
+      "merkeEn": "Family and circle of friends",
+      "tittelEn": "",
+      "tekstEn": ""
     },
     {
       "merke": "Omtalar og minneord",
       "tittel": "",
       "tekst": "EKSEMPELTEKST.",
-      "lenkje": "/per-sivle/omtalar/"
+      "lenkje": "/per-sivle/omtalar/",
+      "merkeEn": "Reviews and obituaries",
+      "tittelEn": "",
+      "tekstEn": ""
     }
   ],
   "forfattarskapKort": [
