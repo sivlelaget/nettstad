@@ -1,54 +1,47 @@
 ---
+/**
+ * Digitalt bibliotek: all poems and stories A–Å with a first-letter jump bar, plus links to the
+ * theme pages (/dikt/tema/<tema>/) and the first-line index. Replaces the old /Per_Sivle/Bibliotek/.
+ */
 import Base from '../../layouts/Base.astro';
-import { getTekster, getUtgivelser, LANG_LABEL, LANG_ATTR } from '../../lib/content';
+import SearchForm from '../../components/SearchForm.astro';
+import Bibliotekliste from '../../components/bibliotek/Bibliotekliste.astro';
+import Temaliste from '../../components/bibliotek/Temaliste.astro';
+import { getTekster } from '../../lib/content';
+import { getTema, talOppforingar, tilOppforingar } from '../../lib/bibliotek';
 
-const tekster = await getTekster();
-const utgivelser = await getUtgivelser();
-const utgTittel = new Map(utgivelser.map((u) => [u.slug, u.title]));
-
-const dikt = tekster.filter((t) => t.type === 'dikt');
-const fortellinger = tekster.filter((t) => t.type === 'fortelling');
-
-const groups = [
-  { id: 'dikt', title: 'Dikt', items: dikt },
-  { id: 'forteljingar', title: 'Forteljingar', items: fortellinger },
-];
+const alle = await getTekster();
+const oppforingar = tilOppforingar(alle, alle);
+const tema = (await getTema()).map((t) => ({ slug: t.slug, title: t.title, tal: talOppforingar(t, alle) }));
 ---
 
-<Base title="Dikt og forteljingar" description="Alle dikt og forteljingar.">
+<Base title="Digitalt bibliotek" description="Dikt og forteljingar av Per Sivle, ordna alfabetisk og etter tema.">
   <div class="wrap page">
     <header class="page__head">
-      <h1>Dikt og forteljingar</h1>
-      <p class="lede">Sorterte etter året teksten først kom ut.</p>
+      <p class="meta">Bibliotek</p>
+      <h1>Digitalt bibliotek</h1>
+      <p class="lede">
+        Dikt og forteljingar av Per Sivle, {oppforingar.length} i alt. Vel ein forbokstav, eller opne eit tema.
+      </p>
     </header>
 
-    {
-      groups.map((g) => (
-        <section class="section" aria-labelledby={`g-${g.id}`}>
-          <div class="section__head">
-            <h2 id={`g-${g.id}`}>{g.title}</h2>
-          </div>
-          <ul class="list">
-            {g.items.map((t) => {
-              const hoved = t.utgivelser.find((u) => u.hovedkilde) ?? t.utgivelser[0];
-              return (
-                <li>
-                  <span class="year">{t.forstUtgittAr ?? '–'}</span>
-                  <span>
-                    <a href={`/dikt/${t.slug}/`} lang={LANG_ATTR[t.language]}>
-                      {t.title}
-                    </a>
-                    {hoved && (
-                      <span class="meta"> · frå «{utgTittel.get(hoved.utgivelse ?? '') ?? hoved.utgivelse}»</span>
-                    )}
-                  </span>
-                  <span class="badge">{LANG_LABEL[t.language]}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))
-    }
+    <div class="bibliotek-topp">
+      <section aria-labelledby="tema-overskrift">
+        <h2 id="tema-overskrift" class="bibliotek-topp__tittel">Tema</h2>
+        <Temaliste
+          tema={tema}
+          ekstra={[
+            { href: '/dikt/forste-verselinje/', title: 'Første verselinje' },
+            { href: '/utgivelser/', title: 'Utgjevingar' },
+          ]}
+        />
+      </section>
+      <section aria-labelledby="sok-overskrift">
+        <h2 id="sok-overskrift" class="bibliotek-topp__tittel">Søk i tekstane</h2>
+        <SearchForm inputId="bibliotek-sok" label="Søk i tekstane" placeholder="Ord eller verselinje" />
+      </section>
+    </div>
+
+    <Bibliotekliste oppforingar={oppforingar} />
   </div>
 </Base>

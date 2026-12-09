@@ -9,6 +9,7 @@ import { PLATTFORMER } from './src/lib/plattformer';
  * Collections:
  *  - artikler     : articles (Markdoc) with original publishing date, scheduled publishing and old address
  *  - tekster      : poems and stories (Markdoc: paragraph = stanza, hard break = line, bold/italic kept)
+ *  - tema         : themes for the digital library; texts point to them (`tema` on tekster, multi-relationship)
  *  - utgivelser   : books and new editions
  *  - sider        : ordinary pages (About, contact etc.)
  *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
@@ -78,7 +79,7 @@ export default config({
   ui: {
     brand: { name: 'Sivle-laget' },
     navigation: {
-      Innhald: ['artikler', 'tekster', 'utgivelser', 'sider'],
+      Innhald: ['artikler', 'tekster', 'tema', 'utgivelser', 'sider'],
       Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'arrangement', 'opplegg'],
       Oppsett: ['innstillingar'],
     },
@@ -247,6 +248,11 @@ export default config({
           ],
           defaultValue: 'dikt',
         }),
+        tema: fields.multiRelationship({
+          label: 'Tema',
+          description: 'Temasidene i Digitalt bibliotek. Ein tekst kan høyre til fleire tema.',
+          collection: 'tema',
+        }),
         forfattar: fields.select({
           label: 'Forfattar',
           options: [
@@ -306,6 +312,33 @@ export default config({
             itemLabel: (props) => props.fields.utgivelse.value ?? 'Utgivelse',
           },
         ),
+      },
+    }),
+
+    tema: collection({
+      label: 'Tema (Digitalt bibliotek)',
+      slugField: 'title',
+      path: 'src/content/tema/*',
+      format: { data: 'json' },
+      columns: ['title', 'rekkefolge'],
+      schema: {
+        title: fields.slug({
+          name: { label: 'Namn på temaet' },
+          slug: {
+            label: 'Adresse',
+            description: 'Del av adressa (/dikt/tema/…/). Endrar du ho, må tekstane som høyrer til temaet veljast på nytt.',
+          },
+        }),
+        titleEn: fields.text({ label: 'Namn på engelsk (valfri)' }),
+        beskriving: fields.text({
+          label: 'Kort skildring (valfri)',
+          description: 'Vert vist øvst på temasida.',
+          multiline: true,
+        }),
+        rekkefolge: fields.integer({
+          label: 'Plass i lista',
+          description: 'Låg verdi først. Tomt: etter dei med plass, alfabetisk.',
+        }),
       },
     }),
 

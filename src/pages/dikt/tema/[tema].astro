@@ -1,0 +1,48 @@
+---
+/** Theme page: the texts in one theme, A–Å. Themes are edited in Keystatic («Tema»). */
+import Base from '../../../layouts/Base.astro';
+import Bibliotekliste from '../../../components/bibliotek/Bibliotekliste.astro';
+import Temaliste from '../../../components/bibliotek/Temaliste.astro';
+import Linjer from '../../../components/Linjer.astro';
+import { getTekster, tekstlinjer } from '../../../lib/content';
+import { getTema, talOppforingar, tilOppforingar } from '../../../lib/bibliotek';
+
+export async function getStaticPaths() {
+  const alle = await getTekster();
+  // Themes without texts get no page (and are hidden in the theme list).
+  return (await getTema())
+    .filter((t) => talOppforingar(t, alle) > 0)
+    .map((t) => ({ params: { tema: t.slug } }));
+}
+
+const { tema: slug } = Astro.params;
+const alle = await getTekster();
+const allTema = await getTema();
+const tema = allTema.find((t) => t.slug === slug)!;
+const oppforingar = tilOppforingar(tema.tekstar, alle);
+const liste = allTema.map((t) => ({ slug: t.slug, title: t.title, tal: talOppforingar(t, alle) }));
+---
+
+<Base title={`${tema.title} – Digitalt bibliotek`} description={`Tekstar av Per Sivle under temaet «${tema.title}».`}>
+  <div class="wrap page">
+    <header class="page__head">
+      <p class="meta"><a href="/dikt/">Digitalt bibliotek</a> · Tema</p>
+      <h1>{tema.title}</h1>
+      {tema.beskriving && (
+        <p class="lede">
+          <Linjer linjer={tekstlinjer(tema.beskriving)} />
+        </p>
+      )}
+      <p class="lede">{oppforingar.length} {oppforingar.length === 1 ? 'tekst' : 'tekstar'}, ordna alfabetisk.</p>
+    </header>
+
+    <div class="bibliotek-topp">
+      <section aria-labelledby="tema-overskrift">
+        <h2 id="tema-overskrift" class="bibliotek-topp__tittel">Andre tema</h2>
+        <Temaliste tema={liste} aktiv={slug} ekstra={[{ href: '/dikt/forste-verselinje/', title: 'Første verselinje' }]} />
+      </section>
+    </div>
+
+    <Bibliotekliste oppforingar={oppforingar} />
+  </div>
+</Base>

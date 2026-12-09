@@ -13,6 +13,11 @@ Sist oppdatert: 9. desember 2026.
 - Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
+- Digitalt bibliotek (`/dikt/`, desember 2026): A–Å med hopp til forbokstav, temasider og «Første verselinje»,
+  erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
+  Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
+  og må gås gjennom av redaktørene. Temaene «Barn», «Natur», «Skaldedikt», «Danmarks-visene» og
+  «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,

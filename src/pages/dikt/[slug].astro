@@ -21,6 +21,8 @@ const sideLang = erOmsetjing ? 'nn' : lang;
 const tekstar = await getTekster();
 const original = tekst.original ? tekstar.find((t) => t.slug === tekst.original) : undefined;
 const omsetjingar = tekstar.filter((t) => t.original === slug);
+const temaNamn = new Map((await reader.collections.tema.all()).map(({ slug: s, entry }) => [s, entry.title]));
+const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
 const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
 const tre = await tekstTre(tekst.body);
 const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
@@ -83,6 +85,22 @@ const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').tr
                   </li>
                 ))}
               </ul>
+            </dd>
+          </Fragment>
+        )
+      }
+
+      {
+        tema.length > 0 && (
+          <Fragment>
+            <dt>Tema</dt>
+            <dd>
+              {tema.map((s, i) => (
+                <Fragment>
+                  {i > 0 && ', '}
+                  <a href={`/dikt/tema/${s}/`}>{temaNamn.get(s)}</a>
+                </Fragment>
+              ))}
             </dd>
           </Fragment>
         )

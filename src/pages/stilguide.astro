@@ -21,6 +21,8 @@ import Tekstbilete from '../components/blokker/Tekstbilete.astro';
 import Album from '../components/blokker/Album.astro';
 import Sitat from '../components/blokker/Sitat.astro';
 import Kolonnar from '../components/blokker/Kolonnar.astro';
+import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
+import Temaliste from '../components/bibliotek/Temaliste.astro';
 import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
 import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
 import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
@@ -326,6 +328,38 @@ const sections = [
           <span class="badge">Original</span>
         </li>
       </ul>
+    </section>
+
+    <!-- Digital library -->
+    <section class="sg-section" aria-labelledby="bibliotek-sg">
+      <h2 id="bibliotek-sg">Digitalt bibliotek</h2>
+      <p class="meta">
+        <code>bibliotek/Temaliste.astro</code> (tema med tal, gjeldande tema utheva) og
+        <code>bibliotek/Bibliotekliste.astro</code> (hopp til forbokstav, grupper A–Å, merke og omsetjingar)
+      </p>
+      <Temaliste
+        label="Tema (døme)"
+        aktiv="b"
+        tema={[
+          { slug: 'a', title: 'EKSEMPELTEKST. Tema', tal: 12 },
+          { slug: 'b', title: 'EKSEMPELTEKST. Gjeldande tema', tal: 3 },
+        ]}
+        ekstra={[{ href: '#bibliotek-sg', title: 'EKSEMPELTEKST. Ekstra lenkje' }]}
+      />
+      <Bibliotekliste
+        navLabel="Hopp til forbokstav (døme)"
+        oppforingar={[
+          { tittel: 'EKSEMPELTEKST. Dikt', href: '#bibliotek-sg', lang: 'nn' },
+          { tittel: 'EKSEMPELTEKST. Forteljing', href: '#bibliotek-sg', lang: 'nn', merke: 'Forteljing' },
+          {
+            tittel: 'Eksempel med omsetjing (EKSEMPELTEKST)',
+            href: '#bibliotek-sg',
+            lang: 'nn',
+            omsetjingar: [{ href: '#bibliotek-sg', kode: 'EN', namn: 'engelsk omsetjing', lang: 'en' }],
+          },
+          { tittel: 'Verselinje (EKSEMPELTEKST)', href: '#bibliotek-sg', lang: 'nn', merknad: '«Tittel»' },
+        ]}
+      />
     </section>
 
     <!-- Fact box -->
