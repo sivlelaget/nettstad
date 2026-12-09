@@ -202,6 +202,7 @@ export async function getHerobilete() {
     stadEn: valt.entry.stadEn,
     fotograf: valt.entry.fotograf,
     tekstPaaBiletet: valt.entry.tekstPaaBiletet ?? '',
+    tekstPaaBiletetEn: valt.entry.tekstPaaBiletetEn ?? '',
   };
 }
 
