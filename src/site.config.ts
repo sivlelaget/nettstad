@@ -174,3 +174,13 @@ export const hurtigsok: readonly string[] = [
   'Askov',
   'Wenche Sivle',
 ];
+
+/**
+ * The bell in the header (Varsel.astro).
+ * ferskeDagar: before a visitor has opened the bell (nothing stored yet), the badge counts the articles
+ * published in this many days, counting today. The first opening makes those articles «new» and
+ * everything else the baseline, so the count stays the same.
+ */
+export const bjelle = {
+  ferskeDagar: 14,
+};

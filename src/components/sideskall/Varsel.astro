@@ -6,9 +6,13 @@
  * articles and the next events.
  *
  * With JavaScript (script below, storage in localStorage under VARSEL_NOKKEL):
- *  - Nothing is stored on an ordinary page view. The first time the visitor opens the bell, everything on
- *    the site at that moment becomes the baseline («nyheitsmessig nullstilt»). Opening the bell is an active
- *    choice, so no consent is needed (ekomloven 2025).
+ *  - Nothing is stored on an ordinary page view. Until the visitor has opened the bell, the badge counts the
+ *    articles published in the last bjelle.ferskeDagar days (site.config.ts), worked out in the browser from
+ *    dates in the HTML, so everyone sees a count without anything being stored.
+ *  - The first time the visitor opens the bell, everything on the site at that moment except those recent
+ *    articles becomes the baseline («nyheitsmessig nullstilt»). The recent articles are listed as new and
+ *    unread, so the count does not jump. Opening the bell is an active choice, so no consent is needed
+ *    (ekomloven 2025).
  *  - Later, everything in /nytt.json (src/lib/varsel.ts) that is not in the baseline is «new». The badge
  *    counts new items not yet clicked (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
  *  - The panel lists the new items, with a dot in the accent colour (the «Bli medlem» colour) next to
@@ -21,7 +25,7 @@
  * stored baseline. It only changes the visitor's own browser, so it is harmless in production.
  */
 import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
-import { site } from '../../site.config';
+import { bjelle, site } from '../../site.config';
 import Lenkjeliste from '../Lenkjeliste.astro';
 import { t, type Locale } from '../../i18n/ui';
 
@@ -30,7 +34,15 @@ interface Props {
 }
 const { locale = 'nn' } = Astro.props;
 
-const artiklar = (await getArtikler()).slice(0, 5);
+const alleArtiklar = await getArtikler();
+const artiklar = alleArtiklar.slice(0, 5);
+// Recent articles for the count before the first opening: id and the date they appeared on the site
+// (the later of «Publisert» and «Publiser frå»). One more than the badge can show is enough.
+const ferske = alleArtiklar
+  .map((a) => ({ id: `a:${a.slug}`, dato: [a.publishedAt ?? '', a.publiserFraa ?? ''].sort().at(-1) ?? '' }))
+  .filter((a) => a.dato)
+  .sort((a, b) => b.dato.localeCompare(a.dato))
+  .slice(0, 26);
 const komande: Awaited<ReturnType<typeof getArrangement>>['komande'] = [];
 for (const k of (await getArrangement()).komande) {
   if (komande.length < 3 && !komande.some((x) => x.slug === k.slug)) komande.push(k);
@@ -53,7 +65,7 @@ const merke = {
 };
 ---
 
-<details class="varsel" data-dropdown data-varsel data-pagefind-ignore data-merke={JSON.stringify(merke)}>
+<details class="varsel" data-dropdown data-varsel data-pagefind-ignore data-merke={JSON.stringify(merke)} data-ferske={JSON.stringify(ferske)} data-ferske-dagar={bjelle.ferskeDagar}>
   <summary class="icon-btn varsel__knapp">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
@@ -121,6 +133,18 @@ const merke = {
   const sisteBoks = el.querySelector<HTMLElement>('[data-varsel-siste]')!;
   const ingenting = el.querySelector<HTMLElement>('[data-varsel-ingenting]')!;
   const merke: Record<string, string> = JSON.parse(el.dataset.merke ?? '{}');
+  const ferskeDagar = Math.max(parseInt(el.dataset.ferskeDagar ?? '', 10) || 0, 0);
+  const ferskeAlle: { id: string; dato: string }[] = JSON.parse(el.dataset.ferske ?? '[]');
+
+  /** Ids of articles that appeared on the site in the last ferskeDagar days, counting today (Norwegian time). */
+  function ferskeId(): string[] {
+    if (!ferskeDagar) return [];
+    const idag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(new Date());
+    const fraa = new Date(`${idag}T00:00:00Z`);
+    fraa.setUTCDate(fraa.getUTCDate() - (ferskeDagar - 1));
+    const grense = fraa.toISOString().slice(0, 10);
+    return ferskeAlle.filter((a) => a.dato >= grense && a.dato <= idag).map((a) => a.id);
+  }
 
   function les(): Lagra | null {
     try {
@@ -235,17 +259,20 @@ const merke = {
   }
 
   testKlar.then(() => {
-    if (!tilstand) return;
+    // Not opened yet: count recent articles, store nothing and fetch nothing.
+    if (!tilstand) return visTal(ferskeId().length);
     const s = tilstand;
     hent().then((alle) => alle.length && teikn(s, alle));
   });
 
-  // The first opening is the active choice: everything on the site now becomes the baseline.
+  // The first opening is the active choice: everything on the site now, except the recent articles the
+  // badge was counting, becomes the baseline. Those are listed as new and unread.
   el.addEventListener('toggle', async () => {
     if (!el.open || tilstand) return;
     const alle = await hent();
     if (!alle.length || tilstand) return;
-    tilstand = { v: 2, kjende: alle.map((p) => p.id), lest: {}, savedAt: '' };
-    skriv(tilstand);
+    const ferske = new Set(ferskeId());
+    tilstand = { v: 2, kjende: alle.map((p) => p.id).filter((id) => !ferske.has(id)), lest: {}, savedAt: '' };
+    teikn(tilstand, alle);
   });
 </script>
