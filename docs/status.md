@@ -62,7 +62,7 @@ Sist oppdatert: 9. desember 2026.
    «Ivar Aasen (daa han døyde)» og «Eg har ei visa, eg» er rekonstruert, og innleiinga på «Den fyrste songen»
    viser til sider som ikke er importert. Alle står som «Ikkje kontrollert».
 2. Videresending fra gamle adresser (`legacyUrl` på artikler og tekster → `_redirects`, 301), testet mot listen over gamle URL-er.
-3. `sitemap.xml`, `robots.txt`, canonical og Open Graph; deretter strukturert data (JSON-LD).
+3. Strukturert data (JSON-LD). `sitemap.xml`, `robots.txt`, canonical og Open Graph er ferdig (`scripts/sitemap.mjs`, `Base.astro`).
 4. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
 6. `npm audit fix` (uten `--force`) for sårbarheter i byggeverktøy.
@@ -73,4 +73,5 @@ Sist oppdatert: 9. desember 2026.
 - Byttedagen: legg til `www.sivlelaget.no` i Netlify (www som primærdomene); hos Domeneshop
   `www` CNAME → `<prosjekt>.netlify.app` og rotdomenet A → `75.2.60.5`. Ikke rør MX/SPF/DKIM.
   Senk TTL 1–2 døgn før. Kontroller at innlogging i `/keystatic` virker på det nye domenet.
-- Ingen kodeendring trengs: nettstedets adresse hentes fra Netlifys `URL` ved bygging.
+- Ingen kodeendring trengs: nettstedets adresse hentes fra Netlifys `URL` ved bygging (canonical, Open Graph,
+  `sitemap.xml`). Etter byttet: send inn `https://www.sivlelaget.no/sitemap.xml` i Google Search Console.

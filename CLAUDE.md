@@ -47,6 +47,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
+| `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
@@ -161,6 +162,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Sosiale medium: lista «Sosiale medium» i «Innstillingar» (plattformer i `src/lib/plattformer.ts`) styrer seksjonen
   `folg-oss` (`ProfilKort.astro`) og lenkjene i bunnteksten. Berre vanlege lenkjer, aldri innebygde straumar eller
   plattformskript (informasjonskapslar, sporing og CSP).
+- Deling og søkemotorer: `Base.astro` lager canonical, Open Graph og Twitter-kort. Delingsbilde er `image` (1200×630,
+  artikler bruker hovedbildet), ellers månedens herobilde. Sider med `noindex` får ikke canonical og kommer ikke i `sitemap.xml`.
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
@@ -221,7 +224,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Pagefind matcher regelmessige bøyningsformer, men ikke uregelmessige (mellomtittel/mellomtitler)
   eller ulike ord i nb/nn (bilde/bilete).
 - Keystatic viser årstall med tusenskille i skjemaet. Verdien lagres riktig.
-- Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og sitemap er ikke bygget.
+- Omdirigeringer fra gamle adresser (`legacyUrl`), RSS og JSON-LD er ikke bygget.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
