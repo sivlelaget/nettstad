@@ -83,6 +83,7 @@ const meny: Menygruppe[] = [
       { label: 'Bli medlem', en: 'Join us', href: '/bli-medlem/' },
       { label: 'Gje gåve og Grasrotandel', en: 'Donate and Grasrotandel', href: '/stott-oss/' },
       { label: 'Kontakt', en: 'Contact', href: '/sivle-laget/kontakt/' },
+      { label: 'Artiklar', en: 'Articles', href: '/artikler/' },
     ],
   },
 ];
