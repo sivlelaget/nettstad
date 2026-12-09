@@ -14,7 +14,7 @@ Sist oppdatert: 9. desember 2026.
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
-  «Bli medlem» og større logo. Sidefanen på heroen står inntil videre ved siden av bjella.
+  «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
   krevd samtykkebanner); teller bare nye etter grunnlinjen, maks «25+»; prikk for uleste.
 - Parallaksen på herobildet (avgjort 9.12.2026): teksten stopper like over toppen av stad-merket.
@@ -34,7 +34,6 @@ Sist oppdatert: 9. desember 2026.
 | Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |
-| Fjerne sidefanen på heroen | Når bjella har vært i bruk en stund | Bjella skal erstatte den |
 | Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |
 
 ## Venter på innhold fra brukeren eller redaktørene

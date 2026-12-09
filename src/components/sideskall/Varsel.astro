@@ -13,9 +13,16 @@
  *    counts new items not yet clicked (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
  *  - The panel lists the new items, with a dot in the accent colour (the «Bli medlem» colour) next to
  *    unread ones. Clicking an item removes its dot. Read items join the baseline after FALD_DAGAR days.
- * Planned to replace the side tab on the hero (SideFane.astro).
+ * Replaces the side tab that used to sit on the hero: the panel also shows the fixed items from «Framsida og
+ * nyhende» (nyheitslinje) and the links in the menu group «Aktuelt».
+ *
+ * Test switch (to check the badge without new content): open the site with ?varsel-test=3. The three newest
+ * items are taken out of the visitor's own baseline, so they count as new. ?varsel-test=nullstill deletes the
+ * stored baseline. It only changes the visitor's own browser, so it is harmless in production.
  */
-import { formatDate, getArrangement, getArtikler } from '../../lib/content';
+import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
+import { site } from '../../site.config';
+import Lenkjeliste from '../Lenkjeliste.astro';
 import { t, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -28,7 +35,10 @@ const komande: Awaited<ReturnType<typeof getArrangement>>['komande'] = [];
 for (const k of (await getArrangement()).komande) {
   if (komande.length < 3 && !komande.some((x) => x.slug === k.slug)) komande.push(k);
 }
+const faste = ((await getHeim()).nyheitslinje ?? []).filter((p) => p.tekst);
+const aktuelt = site.meny.find((g) => g.id === 'aktuelt');
 const siste = [
+  ...faste.map((p) => ({ merke: '', tekst: p.tekst, dato: '', href: p.lenkje || '' })),
   ...artiklar.map((a) => ({ merke: t(locale, 'bell.article'), tekst: a.title, dato: formatDate(a.publishedAt), href: `/artikler/${a.slug}/` })),
   ...komande.map((k) => ({ merke: t(locale, 'bell.event'), tekst: k.tittel, dato: formatDate(k.dato), href: `/aktuelt/kalender/#${k.id}` })),
 ];
@@ -66,16 +76,27 @@ const merke = {
         {
           siste.map((p) => (
             <li>
-              <p class="varsel__meta">
-                {p.merke}
-                {p.dato && ` · ${p.dato}`}
-              </p>
-              <a href={p.href}>{p.tekst}</a>
+              {(p.merke || p.dato) && (
+                <p class="varsel__meta">
+                  {p.merke}
+                  {p.merke && p.dato && ' · '}
+                  {p.dato}
+                </p>
+              )}
+              {p.href ? <a href={p.href}>{p.tekst}</a> : <span>{p.tekst}</span>}
             </li>
           ))
         }
       </ul>
     </section>
+    {
+      aktuelt && aktuelt.lenkjer.length > 0 && (
+        <nav class="varsel__aktuelt" aria-labelledby="varsel-aktuelt-tittel">
+          <p class="eyebrow varsel__tittel" id="varsel-aktuelt-tittel">{locale === 'en' ? (aktuelt.en ?? aktuelt.label) : aktuelt.label}</p>
+          <Lenkjeliste lenkjer={aktuelt.lenkjer} locale={locale} class="varsel__lenkjer" />
+        </nav>
+      )
+    }
   </div>
 </details>
 
@@ -130,6 +151,29 @@ const merke = {
       .catch(() => []));
 
   let tilstand = les();
+
+  // Test switch (?varsel-test=3 or ?varsel-test=nullstill), see the comment at the top of this file.
+  const url = new URL(location.href);
+  const test = url.searchParams.get('varsel-test');
+  const testKlar: Promise<void> = (async () => {
+    if (test === null) return;
+    url.searchParams.delete('varsel-test');
+    history.replaceState(null, '', url);
+    if (test === 'nullstill') {
+      localStorage.removeItem(VARSEL_NOKKEL);
+      tilstand = null;
+      return;
+    }
+    const n = Math.min(Math.max(parseInt(test, 10) || 0, 0), 99);
+    const alle = await hent();
+    if (!n || !alle.length) return;
+    const ta = new Set(alle.slice(0, n).map((p) => p.id));
+    const s: Lagra = tilstand ?? { v: 2, kjende: alle.map((p) => p.id), lest: {}, savedAt: '' };
+    s.kjende = s.kjende.filter((id) => !ta.has(id));
+    for (const id of ta) delete s.lest[id];
+    skriv(s);
+    tilstand = s;
+  })();
 
   function visTal(n: number) {
     tal.hidden = n === 0;
@@ -190,10 +234,11 @@ const merke = {
     ingenting.hidden = nye.length > 0;
   }
 
-  if (tilstand) {
+  testKlar.then(() => {
+    if (!tilstand) return;
     const s = tilstand;
     hent().then((alle) => alle.length && teikn(s, alle));
-  }
+  });
 
   // The first opening is the active choice: everything on the site now becomes the baseline.
   el.addEventListener('toggle', async () => {

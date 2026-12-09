@@ -516,6 +516,22 @@ main {
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card), var(--shadow-header);
 }
+/* «Aktuelt» links at the bottom of the bell panel (moved from the old side tab on the hero). */
+.varsel__aktuelt {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.varsel__lenkjer {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.varsel__lenkjer a {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-link);
+}
 .varsel__tom {
   margin: var(--space-3) 0 0;
   color: var(--color-text-muted);
@@ -1826,130 +1842,6 @@ mark {
   background: var(--color-mark);
   color: var(--color-text);
   padding: 0 0.1em;
-}
-
-/* ---------- Side tab on the hero (SideFane.astro) ---------- */
-.sidefane {
-  position: absolute;
-  z-index: 3;
-  top: var(--space-5);
-  left: 0;
-}
-.sidefane__fane {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.75rem;
-  list-style: none;
-  cursor: pointer;
-  /* Same glass as the header (.site-header). */
-  color: var(--color-text);
-  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
-  border-left: 0;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  box-shadow: var(--shadow-header);
-  transition: background var(--dur-fast) var(--ease), width var(--dur-fast) var(--ease);
-}
-.sidefane__fane:hover,
-.sidefane[open] .sidefane__fane {
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-}
-.sidefane__fane:hover {
-  width: 2.5rem;
-}
-.sidefane__fane::-webkit-details-marker {
-  display: none;
-}
-.sidefane__fane svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  transition: transform var(--dur-fast) var(--ease);
-}
-.sidefane[open] .sidefane__fane svg {
-  transform: rotate(180deg);
-}
-/* The panel appears to the right of the arrow */
-.sidefane__panel {
-  position: absolute;
-  top: 0;
-  left: calc(2.25rem + var(--space-2));
-  width: min(22rem, calc(100vw - 2.25rem - var(--space-2) - var(--gutter)));
-  padding: var(--space-2);
-  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-header);
-}
-.sidefane__val + .sidefane__val {
-  border-top: 1px solid var(--color-border);
-}
-.sidefane__val > summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  padding: var(--space-2) var(--space-3);
-  list-style: none;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-.sidefane__val > summary::-webkit-details-marker {
-  display: none;
-}
-.sidefane__val > summary:hover {
-  background: color-mix(in srgb, var(--color-surface-alt) 70%, transparent);
-}
-.sidefane__val > summary svg {
-  flex: none;
-  width: 1rem;
-  height: 1rem;
-  transition: transform var(--dur-fast) var(--ease);
-}
-.sidefane__val[open] > summary svg {
-  transform: rotate(180deg);
-}
-.sidefane__liste {
-  margin: 0;
-  padding: 0 var(--space-3) var(--space-2);
-  list-style: none;
-}
-.sidefane__liste li {
-  padding-block: var(--space-2);
-}
-.sidefane__liste li + li {
-  border-top: 1px solid var(--color-border);
-}
-.sidefane__liste--lenkjer li + li {
-  border-top: 0;
-}
-.sidefane__liste--lenkjer li {
-  padding-block: var(--space-1);
-}
-.sidefane__meta {
-  margin: 0 0 var(--space-1);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.sidefane__liste a {
-  color: var(--color-text);
-  text-decoration: none;
-}
-.sidefane__liste a::after {
-  content: ' →';
-}
-.sidefane__liste a:hover {
-  text-decoration: underline;
 }
 
 /* ---------- Language switch as flags (LangSwitch.astro) ---------- */
