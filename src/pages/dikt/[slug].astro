@@ -15,12 +15,18 @@ if (!tekst) throw new Error(`Fant ikke tekst: ${slug}`);
 const utgivelser = await getUtgivelser();
 const utg = new Map(utgivelser.map((u) => [u.slug, u]));
 const lang = LANG_ATTR[tekst.language];
+// Translations: the page (title, labels, intro) stays Norwegian; only the text gets the translation's lang.
+const erOmsetjing = !['nn', 'nb'].includes(lang);
+const sideLang = erOmsetjing ? 'nn' : lang;
+const tekstar = await getTekster();
+const original = tekst.original ? tekstar.find((t) => t.slug === tekst.original) : undefined;
+const omsetjingar = tekstar.filter((t) => t.original === slug);
 const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
 const tre = await tekstTre(tekst.body);
 const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
 ---
 
-<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={lang}>
+<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={sideLang}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">
@@ -38,11 +44,49 @@ const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').tr
       )
     }
 
-    <Poem tre={tre} type={tekst.type} slug={slug} />
+    <div lang={erOmsetjing ? lang : undefined}>
+      <Poem tre={tre} type={tekst.type} slug={slug} />
+    </div>
 
     <dl class="facts">
       <dt>Forfattar</dt>
       <dd>{FORFATTAR[tekst.forfattar]}</dd>
+
+      {
+        tekst.omsettAv && (
+          <Fragment>
+            <dt>Omsett av</dt>
+            <dd>{tekst.omsettAv}</dd>
+          </Fragment>
+        )
+      }
+      {
+        original && (
+          <Fragment>
+            <dt>Originalen</dt>
+            <dd>
+              <a href={`/dikt/${original.slug}/`} lang={LANG_ATTR[original.language]}>{original.title}</a>
+            </dd>
+          </Fragment>
+        )
+      }
+      {
+        omsetjingar.length > 0 && (
+          <Fragment>
+            <dt>Omsetjingar</dt>
+            <dd>
+              <ul style="margin: 0; padding-left: var(--space-4)">
+                {omsetjingar.map((o) => (
+                  <li>
+                    <a href={`/dikt/${o.slug}/`}>{o.title}</a>
+                    {o.omsettAv ? `, omsett av ${o.omsettAv}` : ''}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </Fragment>
+        )
+      }
 
       <dt>Først utgjeven</dt>
       <dd>{tekst.forstUtgittAr ?? 'Ukjend'}</dd>

@@ -15,8 +15,9 @@ Sist oppdatert: 9. desember 2026.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
-  Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Ikke importert ennå: seks omsetjingar
-  (engelsk, tysk, kinesisk) og artikkelen om det uekte femte verset i «Den fyrste songen».
+  Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
+  kinesisk) har «Omsett av» og «Originalen» (lenkje begge vegar) og er ikkje med i rotasjonen på framsida.
+  Omsetjar for den tyske og den kinesiske er ukjend. Artikkelen om det uekte femte verset venter på dato.
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville

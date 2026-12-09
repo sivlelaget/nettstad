@@ -26,8 +26,10 @@ if (!dir) {
 const overwrite = flags.includes('--overwrite');
 const outDir = path.resolve('src/content/tekster');
 
-// Files that are not Per Sivle texts in the original language. Imported later, if at all.
-const SKIP_LANGUAGES = new Set(['engelsk', 'tysk', 'kinesisk']);
+// Translations: `language` in the front matter → Keystatic language form. The original is the
+// file title without « (engelsk)» etc.; the translator comes from «tr. <name>» in the attribution line.
+const OMSETJING = { engelsk: 'en', tysk: 'de', kinesisk: 'zh' };
+// Not a text by Per Sivle (an article about a poem). Imported as an article by hand.
 const SKIP_FILES = new Set(['Det uekte femte verset til Den fyrste songen.md']);
 
 // Old-site pages where the stanza breaks were lost (every line separated by a blank line).
@@ -167,7 +169,7 @@ for (const file of files) {
     continue;
   }
   const { fm } = parsed;
-  if (SKIP_FILES.has(file) || SKIP_LANGUAGES.has(fm.language)) {
+  if (SKIP_FILES.has(file)) {
     report.skipped.push(file);
     continue;
   }
@@ -241,14 +243,24 @@ for (const file of files) {
     continue;
   }
 
-  const innleiing = introParts.filter(Boolean).join('\n\n');
+  const omsetjing = OMSETJING[fm.language];
+  const attribusjon = lines[ai].trim();
+  const omsettAv = attribusjon.match(/, tr\. ([^)]+)\)/)?.[1]?.trim();
+  // The intros on translation pages only linked to other old pages; the new fields replace them.
+  const innleiing = omsetjing ? '' : introParts.filter(Boolean).join('\n\n');
+  let source = 'Importert frå det gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.';
+  if (omsetjing === 'zh' && /based on the English translation by Finn Tømmerberg/.test(attribusjon)) {
+    source += ' Omsett til kinesisk etter den engelske omsetjinga til Finn Tømmerberg.';
+  }
   const data = {
     title,
     type,
     forfattar: 'per-sivle',
-    language: gjettSpraakform(inline(body)),
+    language: omsetjing ?? gjettSpraakform(inline(body)),
+    ...(omsetjing ? { original: slugify(title.replace(/ \((engelsk|tysk|kinesisk)\)$/, '')) } : {}),
+    ...(omsettAv ? { omsettAv } : {}),
     ...(innleiing ? { innleiing } : {}),
-    source: 'Importert frå det gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.',
+    source,
     verified: false,
     legacyUrl: fm.source_url,
     iRotasjon: false,

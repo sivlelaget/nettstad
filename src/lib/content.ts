@@ -14,13 +14,16 @@ export const reader = createReader(process.cwd(), keystaticConfig);
 // ---------------------------------------------------------------------------
 // Language form: Keystatic value -> HTML lang attribute and display name
 // ---------------------------------------------------------------------------
-export type Spraakform = 'nn' | 'nb' | 'riksmal-eldre' | 'nynorsk-eldre';
+export type Spraakform = 'nn' | 'nb' | 'riksmal-eldre' | 'nynorsk-eldre' | 'en' | 'de' | 'zh';
 
-export const LANG_ATTR: Record<Spraakform, 'nn' | 'nb'> = {
+export const LANG_ATTR: Record<Spraakform, 'nn' | 'nb' | 'en' | 'de' | 'zh'> = {
   nn: 'nn',
   nb: 'nb',
   'riksmal-eldre': 'nb',
   'nynorsk-eldre': 'nn',
+  en: 'en',
+  de: 'de',
+  zh: 'zh',
 };
 
 export const LANG_LABEL: Record<Spraakform, string> = {
@@ -28,6 +31,9 @@ export const LANG_LABEL: Record<Spraakform, string> = {
   nb: 'Bokmål',
   'riksmal-eldre': 'Eldre riksmål',
   'nynorsk-eldre': 'Eldre nynorsk',
+  en: 'Engelsk',
+  de: 'Tysk',
+  zh: 'Kinesisk',
 };
 
 /** Display names for the «Forfattar» field on poems and stories. */
@@ -346,7 +352,8 @@ export async function getVekasSitat() {
 
 /** Texts in the front-page rotation; if none are ticked, all texts are used. */
 async function rotasjonsTekstar() {
-  const alle = await getTekster();
+  // Translations are left out: the front page shows Sivle in the original language.
+  const alle = (await getTekster()).filter((t) => !t.original);
   const valde = alle.filter((t) => t.iRotasjon);
   return (valde.length ? valde : alle).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
 }

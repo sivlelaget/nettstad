@@ -62,6 +62,9 @@ const spraakform = fields.select({
     { label: 'Bokmål', value: 'nb' },
     { label: 'Eldre riksmål (før 1907)', value: 'riksmal-eldre' },
     { label: 'Eldre nynorsk/landsmål', value: 'nynorsk-eldre' },
+    { label: 'Engelsk', value: 'en' },
+    { label: 'Tysk', value: 'de' },
+    { label: 'Kinesisk', value: 'zh' },
   ],
   defaultValue: 'nn',
 });
@@ -251,6 +254,15 @@ export default config({
             { label: 'Wenche Sivle', value: 'wenche-sivle' },
           ],
           defaultValue: 'per-sivle',
+        }),
+        omsettAv: fields.text({
+          label: 'Omsett av (valfri)',
+          description: 'Namnet på omsetjaren, for omsetjingar.',
+        }),
+        original: fields.relationship({
+          label: 'Originalen (for omsetjingar)',
+          description: 'Diktet dette er ei omsetjing av. Vert lenkja til begge vegar.',
+          collection: 'tekster',
         }),
         forstUtgittAr: fields.integer({
           label: 'Først utgitt (år)',
