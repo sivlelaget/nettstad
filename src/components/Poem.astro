@@ -1,31 +1,67 @@
 ---
+/**
+ * A poem or story. Either a Markdoc tree from «Dikt og fortellinger» (`tre`, keeps bold and italic),
+ * or plain text (`body`, used by the style guide). In poems each paragraph is a stanza and each
+ * hard break (`br`) starts a new line.
+ */
+import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
+import Markdoc from './Markdoc.astro';
 import { splitBlocks } from '../lib/content';
 
 interface Props {
-  body: string;
   type: 'dikt' | 'fortelling';
+  body?: string;
+  tre?: RenderableTreeNode[];
+  slug?: string;
 }
-const { body, type } = Astro.props;
-const blocks = splitBlocks(body);
+const { body, tre, type, slug = '' } = Astro.props;
+const ctx = { samling: 'tekster' as const, slug };
+
+const isTag = (n: RenderableTreeNode): n is Tag =>
+  typeof n === 'object' && n !== null && !Array.isArray(n) && 'name' in n;
+
+/** Stanzas as lists of lines, each line a list of inline nodes (text, em, strong). */
+function strofer(nodes: RenderableTreeNode[]): RenderableTreeNode[][][] {
+  return nodes.filter(isTag).map((p) => {
+    const linjer: RenderableTreeNode[][] = [[]];
+    for (const c of p.children) {
+      if (isTag(c) && c.name === 'br') linjer.push([]);
+      else if (typeof c === 'string' && c.includes('\n')) {
+        // A soft line break inside a stanza is a new line too.
+        c.split('\n').forEach((del, i) => (i === 0 ? linjer[linjer.length - 1].push(del) : linjer.push([del])));
+      } else linjer[linjer.length - 1].push(c);
+    }
+    return linjer.filter((l) => l.some((n) => (typeof n === 'string' ? n.trim() : true)));
+  });
+}
+
+const tekstStrofer = body ? splitBlocks(body).map((s) => s.map((l) => [l] as RenderableTreeNode[])) : undefined;
+const diktStrofer = type === 'dikt' ? (tre ? strofer(tre) : tekstStrofer ?? []) : [];
 ---
 
 {
   type === 'dikt' ? (
     <div class="poem">
-      {blocks.map((stanza) => (
+      {diktStrofer.map((stanza) => (
         <p class="poem__stanza">
           {/* Space after each line: without it the search index glues the last and first words together. */}
           {stanza.map((line) => (
             <Fragment>
-              <span class="poem__line">{line}</span>{' '}
+              <span class="poem__line">
+                <Markdoc node={line} ctx={ctx} />
+              </span>{' '}
             </Fragment>
           ))}
         </p>
       ))}
     </div>
+  ) : tre ? (
+    <div class="prose">
+      <Markdoc node={tre} ctx={ctx} />
+    </div>
   ) : (
     <div class="prose">
-      {blocks.map((para) => (
+      {splitBlocks(body ?? '').map((para) => (
         <p>{para.join(' ')}</p>
       ))}
     </div>

@@ -1,5 +1,5 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
-import { editorval, lagBlokker } from './src/lib/blokker';
+import { editorval, lagBlokker, tekstval } from './src/lib/blokker';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
 
@@ -8,7 +8,7 @@ import { PLATTFORMER } from './src/lib/plattformer';
  *
  * Collections:
  *  - artikler     : articles (Markdoc) with original publishing date, scheduled publishing and old address
- *  - tekster      : poems and stories, stored as JSON so line breaks are kept
+ *  - tekster      : poems and stories (Markdoc: paragraph = stanza, hard break = line, bold/italic kept)
  *  - utgivelser   : books and new editions
  *  - sider        : ordinary pages (About, contact etc.)
  *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
@@ -232,7 +232,8 @@ export default config({
       label: 'Dikt og fortellinger',
       slugField: 'title',
       path: 'src/content/tekster/*',
-      format: { data: 'json' },
+      format: { contentField: 'body' },
+      columns: ['title', 'type', 'forfattar'],
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         type: fields.select({
@@ -243,19 +244,35 @@ export default config({
           ],
           defaultValue: 'dikt',
         }),
+        forfattar: fields.select({
+          label: 'Forfattar',
+          options: [
+            { label: 'Per Sivle', value: 'per-sivle' },
+            { label: 'Wenche Sivle', value: 'wenche-sivle' },
+          ],
+          defaultValue: 'per-sivle',
+        }),
         forstUtgittAr: fields.integer({
           label: 'Først utgitt (år)',
           description: 'Tomt hvis ukjent. Ikke gjett.',
         }),
         language: spraakform,
-        body: fields.text({
-          label: 'Tekst',
-          description: 'Linjeskift og blanke linjer (strofer/avsnitt) bevares.',
+        innleiing: fields.text({
+          label: 'Innleiing (valfri)',
+          description: 'Vert vist over teksten, til dømes bakgrunn eller melodi. Tom linje gir nytt avsnitt.',
           multiline: true,
-          validation: { isRequired: true },
+        }),
+        body: fields.markdoc({
+          label: 'Tekst',
+          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på.',
+          options: tekstval,
         }),
         source: fields.text({ label: 'Kilde', multiline: true }),
         verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
+        legacyUrl: fields.url({
+          label: 'Gammal adresse',
+          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+        }),
         iRotasjon: fields.checkbox({
           label: 'Med i utvalet til framsida',
           description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle brukte.',

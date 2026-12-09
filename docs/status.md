@@ -13,6 +13,10 @@ Sist oppdatert: 9. desember 2026.
 - Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
+- Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
+  (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
+  Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Ikke importert ennå: seks omsetjingar
+  (engelsk, tysk, kinesisk) og artikkelen om det uekte femte verset i «Den fyrste songen».
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
@@ -44,15 +48,14 @@ Sist oppdatert: 9. desember 2026.
 - Adressene til profilene i sosiale medium (Innstillingar → «Sosiale medium»), tekst om hver profil,
   og bekreftet profilnavn for Instagram og LinkedIn.
 - Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
-- Eksport av forfatterskapet fra det gamle nettstedet som .md-filer. Send 2–3 eksempelfiler først, så
-  importskriptet kan lages etter det faktiske formatet.
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
 ## Neste tekniske steg (i anbefalt rekkefølge)
 
-1. Importskript for forfatterskapet (.md med frontmatter → `src/content/tekster/*.json`).
-   Avklar først om Obsidian-vaulten eller Keystatic skal være kilden etter importen.
-2. Videresending fra gamle adresser (`legacyUrl` → `_redirects`, 301), testet mot listen over gamle URL-er.
+1. Kontroll av importerte tekster (redaktørene): språkform er gjettet, strofeskille i Flaggsong,
+   «Ivar Aasen (daa han døyde)» og «Eg har ei visa, eg» er rekonstruert, og innleiinga på «Den fyrste songen»
+   viser til sider som ikke er importert. Alle står som «Ikkje kontrollert».
+2. Videresending fra gamle adresser (`legacyUrl` på artikler og tekster → `_redirects`, 301), testet mot listen over gamle URL-er.
 3. `sitemap.xml`, `robots.txt`, canonical og Open Graph; deretter strukturert data (JSON-LD).
 4. Ekte sider for de viktigste menylenkene (Om laget, Vedtekter, Bli medlem, Kontakt, Personvern).
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.

@@ -45,6 +45,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
+| `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
@@ -62,7 +63,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Vekas sitat, Månadens dikt, Smakebit og «Neste i kalenderen», og kalenderens
    utregning av årlige arrangement (`getForekomstar`). Planlagt publisering (`publiserFraa` på artikler)
    sammenlignes også med dagens dato i norsk tid.
-4. **Linjeskift i dikt skal bevares.** Dikttekst lagres i `body` som ren tekst og vises via `Poem.astro`.
+4. **Linjeskift i dikt skal bevares.** Dikt og forteljingar lagres som Markdoc (`src/content/tekster/*.mdoc`):
+   avsnitt = strofe, `\` på slutten av linja = linjeskift (Shift+Enter i editoren). Feit og kursiv bevares.
+   Innrykk er hardt mellomrom (U+00A0). Vises via `Poem.astro`; ren tekst til framsida via `markdocStrofer()`.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.

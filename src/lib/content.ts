@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { fields } from '@keystatic/core';
 import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
-import { editorval, lagBlokker, type Samling } from './blokker';
+import { editorval, lagBlokker, tekstval, type Samling } from './blokker';
 import { MANADSNAMN } from './manader';
 import { plattformNamn } from './plattformer';
 
@@ -28,6 +28,12 @@ export const LANG_LABEL: Record<Spraakform, string> = {
   nb: 'Bokmål',
   'riksmal-eldre': 'Eldre riksmål',
   'nynorsk-eldre': 'Eldre nynorsk',
+};
+
+/** Display names for the «Forfattar» field on poems and stories. */
+export const FORFATTAR: Record<'per-sivle' | 'wenche-sivle', string> = {
+  'per-sivle': 'Per Sivle',
+  'wenche-sivle': 'Wenche Sivle',
 };
 
 // ---------------------------------------------------------------------------
@@ -89,9 +95,41 @@ export async function markdocTre(
   return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
 }
 
+// Poems and stories («tekster»): bold and italic only, no blocks.
+const tekstConfig = fields.markdoc.createMarkdocConfig({ options: tekstval });
+
+/** Render tree for a poem or story. Paragraph = stanza, `br` = line break inside a stanza. */
+export async function tekstTre(content: () => Promise<{ node: unknown }>): Promise<RenderableTreeNode[]> {
+  const { node } = await content();
+  const tre = Markdoc.transform(node as MarkdocNode, tekstConfig as never);
+  if (tre && typeof tre === 'object' && !Array.isArray(tre) && 'children' in tre) return tre.children as RenderableTreeNode[];
+  return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
+}
+
+/** Plain text of a Markdoc document as blocks (paragraphs/stanzas) of lines. Formatting is dropped. */
+export function markdocStrofer(node: unknown): string[][] {
+  const blokker: string[][] = [];
+  const gaa = (n: MarkdocNode, linjer: string[]) => {
+    if (n.type === 'text') linjer[linjer.length - 1] += String(n.attributes.content ?? '');
+    else if (n.type === 'hardbreak') linjer.push('');
+    else if (n.type === 'softbreak') linjer[linjer.length - 1] += ' ';
+    for (const c of n.children ?? []) gaa(c, linjer);
+  };
+  const finn = (n: MarkdocNode) => {
+    if (n.type === 'paragraph') {
+      const linjer = [''];
+      for (const c of n.children ?? []) gaa(c, linjer);
+      const reine = linjer.map((l) => l.replace(/\s+$/, '')).filter((l) => l.trim());
+      if (reine.length) blokker.push(reine);
+    } else for (const c of n.children ?? []) finn(c);
+  };
+  finn(node as MarkdocNode);
+  return blokker;
+}
+
 // Images inside Markdoc text. New ones are in src/assets/<collection>/<entry>/. Older images from the
 // editor's built-in image are stored next to the content file: src/content/<collection>/<entry>/content/.
-export type BileteKontekst = { samling: Samling; slug: string };
+export type BileteKontekst = { samling: Samling | 'tekster'; slug: string };
 
 export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): ImageMetadata | undefined {
   if (!src) return undefined;
@@ -131,8 +169,16 @@ export async function getPlanlagdeArtiklar() {
 }
 
 const alleTekstar = eiGong(async () =>
-  (await reader.collections.tekster.all())
-    .map(({ slug, entry }) => ({ slug, ...entry }))
+  (
+    await Promise.all(
+      (await reader.collections.tekster.all()).map(async ({ slug, entry }) => ({
+        slug,
+        ...entry,
+        // Plain stanzas for the front page (Månadens dikt, Smakebit). The page itself renders the Markdoc tree.
+        strofer: markdocStrofer((await entry.body()).node),
+      })),
+    )
+  )
     .sort(
       (a, b) =>
         (a.forstUtgittAr ?? 9999) - (b.forstUtgittAr ?? 9999) ||
@@ -315,7 +361,7 @@ export async function getManadensDikt() {
   const festa = heim.manadensDikt ? (await alleTekstar()).find((t) => t.slug === heim.manadensDikt) : undefined;
   const valt = festa ?? velFraa(dikt, Number(idag.slice(0, 4)) * 12 + manad);
   if (!valt) return undefined;
-  return { ...valt, manadsnamn: MANADSNAMN[manad - 1], forsteStrofe: splitBlocks(valt.body)[0] ?? [] };
+  return { ...valt, manadsnamn: MANADSNAMN[manad - 1], forsteStrofe: valt.strofer[0] ?? [] };
 }
 
 /** «Smakebit»: the first four lines of a text from the rotation, chosen by ISO week. */
@@ -326,7 +372,7 @@ export async function getSmakebit() {
   const pool = tekstar.length > 1 ? tekstar.filter((t) => t.slug !== dikt?.slug) : tekstar;
   const valt = velFraa(pool, isoVeke(idagOslo()));
   if (!valt) return undefined;
-  const linjer = tekstlinjer(valt.body).slice(0, 4);
+  const linjer = valt.strofer.flat().map((l) => l.trim()).filter(Boolean).slice(0, 4);
   // Strip punctuation at the end of the last line, so «…» does not become «.…».
   if (linjer.length) linjer[linjer.length - 1] = linjer[linjer.length - 1].replace(/[\s.,;:!?–-]+$/, '');
   return { slug: valt.slug, title: valt.title, language: valt.language, linjer };

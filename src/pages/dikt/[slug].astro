@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Poem from '../../components/Poem.astro';
-import { reader, getTekster, getUtgivelser, LANG_ATTR, LANG_LABEL } from '../../lib/content';
+import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL } from '../../lib/content';
 
 export async function getStaticPaths() {
   const tekster = await getTekster();
@@ -16,6 +16,8 @@ const utgivelser = await getUtgivelser();
 const utg = new Map(utgivelser.map((u) => [u.slug, u]));
 const lang = LANG_ATTR[tekst.language];
 const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
+const tre = await tekstTre(tekst.body);
+const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
 ---
 
 <Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={lang}>
@@ -26,9 +28,22 @@ const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
       <h1>{tekst.title}</h1>
     </header>
 
-    <Poem body={tekst.body} type={tekst.type} />
+    {
+      innleiing.length > 0 && (
+        <div class="prose tekst-innleiing">
+          {innleiing.map((avsnitt) => (
+            <p>{avsnitt.join(' ')}</p>
+          ))}
+        </div>
+      )
+    }
+
+    <Poem tre={tre} type={tekst.type} slug={slug} />
 
     <dl class="facts">
+      <dt>Forfattar</dt>
+      <dd>{FORFATTAR[tekst.forfattar]}</dd>
+
       <dt>Først utgjeven</dt>
       <dd>{tekst.forstUtgittAr ?? 'Ukjend'}</dd>
 

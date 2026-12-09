@@ -107,3 +107,23 @@ export function editorval(samling: Samling) {
     blockquote: true,
   };
 }
+
+/**
+ * Editor options for poems and stories («Dikt og fortellinger»): bold and italic only.
+ * Enter starts a new stanza (paragraph); Shift+Enter starts a new line (hard break).
+ */
+export const tekstval = {
+  bold: true,
+  italic: true,
+  strikethrough: false,
+  code: false,
+  heading: false,
+  blockquote: false,
+  orderedList: false,
+  unorderedList: false,
+  table: false,
+  link: false,
+  image: false,
+  divider: false,
+  codeBlock: false,
+} as const;
