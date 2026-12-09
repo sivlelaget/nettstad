@@ -47,8 +47,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, `omtalar/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
+| `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
-| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. |
+| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
