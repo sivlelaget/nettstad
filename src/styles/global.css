@@ -596,8 +596,6 @@ main {
 
 .theme-menu {
   position: relative;
-  /* The mode and theme buttons sit close together, so the gap between the icons matches the rest of the header. */
-  margin-left: calc(-1 * var(--space-2));
 }
 .theme-pop {
   position: absolute;
@@ -1945,10 +1943,10 @@ mark {
 .flagg__item {
   display: grid;
   place-items: center;
-  width: 1.85rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  opacity: 0.7;
+  /* The same size as the icon buttons, since only one flag is shown. */
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
 }
 .flagg__item:hover {
   opacity: 1;
@@ -1960,11 +1958,6 @@ mark {
   height: 0.95rem;
   border-radius: 2px;
   box-shadow: 0 0 0 1px var(--color-border);
-}
-.flagg__item--aktiv {
-  opacity: 1;
-  box-shadow: inset 0 -2px var(--color-accent);
-  border-radius: 0;
 }
 
 /* ---------- Footer: always dark (style guide §6.4) ---------- */
@@ -2123,19 +2116,10 @@ mark {
   :root {
     --logo-height: 1.4rem;
   }
+  /* Phones: logo, bell, search, mode, flag, theme and menu must fit on one line, so the buttons are slightly narrower. */
+  .site-header .icon-btn,
   .flagg__item {
-    width: 1.75rem;
-  }
-  /* Phones: logo, search, bell, flag, mode, theme and menu must fit on one line.
-   * Only the flag for the other language is shown, and the icon buttons are slightly narrower. */
-  .flagg__item--aktiv {
-    display: none;
-  }
-  .site-header .icon-btn {
     width: 2.125rem;
-  }
-  .theme-menu {
-    margin-left: 0;
   }
 }
 

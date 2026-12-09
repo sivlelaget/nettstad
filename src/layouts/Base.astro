@@ -100,10 +100,12 @@ const bli = lenkjePaa(site.bliMedlem, locale);
         </div>
         <MainNav locale={locale} />
         <div class="tools">
-          <HeaderSok locale={locale} />
+          {/* Order (the user's choice): bell, search, light/dark, flag for the other language, colour theme. */}
           <Varsel locale={locale} />
+          <HeaderSok locale={locale} />
+          <ThemeSwitcher locale={locale} vis="modus" />
           <LangSwitch locale={locale} alternate={alternate} />
-          <ThemeSwitcher locale={locale} />
+          <ThemeSwitcher locale={locale} vis="tema" />
           <a class="btn header-cta" href={bli.href}>{bli.label}</a>
           <MobileMenu locale={locale} />
         </div>
