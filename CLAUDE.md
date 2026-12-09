@@ -155,8 +155,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Teksten er bevisst
-  utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse (ruller raskere opp
-  enn bildet) med ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er av ved «redusert
+  utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
+  (glir nedover i bildet) når man ruller, og stopper når undersiden av teksten er på høyde med undersiden av
+  stad-merket. Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er av ved «redusert
   bevegelse» og i nettlesere uten støtte. Avvik fra stilguiden §6 («no parallax»), etter ønske fra brukeren.
 
 ## Sikkerhet

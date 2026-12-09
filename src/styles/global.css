@@ -650,18 +650,21 @@ main {
   padding: var(--space-7) var(--gutter);
   pointer-events: none;
 }
-.hero__vers-wrap::before {
+/* Soft dark backdrop centred on the text itself, so it follows the text when the text moves. */
+.hero__vers::before {
   content: '';
   position: absolute;
+  z-index: -1;
   left: 50%;
   top: 50%;
-  width: min(64rem, 100%);
-  height: min(26rem, 80%);
+  width: min(64rem, 100vw);
+  height: min(26rem, 56vh);
   transform: translate(-50%, -50%);
   background: var(--hero-vers-flate);
 }
 .hero__vers {
   position: relative;
+  isolation: isolate;
   margin: 0;
   max-width: 22ch;
   font-family: 'Parisienne', cursive;
@@ -675,24 +678,43 @@ main {
   text-shadow: var(--hero-vers-skugge);
 }
 
-/* Parallax (deviation from style guide §6 «no parallax», at the user's request):
-   the text and the dark backdrop scroll up faster than the image. Pure CSS (scroll-driven animations),
-   no JavaScript. Browsers without support, and anyone who prefers reduced motion, get static text. */
+/* Parallax (deviation from style guide §6 «no parallax», at the user's request): when the page scrolls
+   down, the text and its backdrop lag behind the image (they move down within the hero) and stop when the
+   bottom of the text is level with the bottom of the location pill (.hero__caption).
+   How the stop is reached without knowing any heights:
+     - the wrapper fills the hero, so translateY(50%) moves the text's centre to the hero's bottom edge;
+       «- var(--space-4)» lifts it to the pill's bottom (the pill sits var(--space-4) above the edge);
+     - the text itself moves up by half its own height (translateY(-50%) is relative to the text),
+       so its bottom, not its centre, ends on that line.
+   Both run on the same scroll range, so they finish together. The hero has overflow: hidden.
+   Pure CSS (scroll-driven animations), no JavaScript. Browsers without support, and anyone who prefers
+   reduced motion, get static text. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Longhands only: the «animation» shorthand cannot hold a timeline, and the minifier otherwise merges them wrongly. */
-    .hero__vers-wrap {
-      animation-name: hero-vers-parallakse;
+    .hero__vers-wrap,
+    .hero__vers {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: 0 100vh;
+      animation-range: 0 45vh;
+    }
+    .hero__vers-wrap {
+      animation-name: hero-vers-heng;
+    }
+    .hero__vers {
+      animation-name: hero-vers-heng-lyft;
     }
   }
 }
-@keyframes hero-vers-parallakse {
+@keyframes hero-vers-heng {
   to {
-    transform: translateY(-45vh);
+    transform: translateY(calc(50% - var(--space-4)));
+  }
+}
+@keyframes hero-vers-heng-lyft {
+  to {
+    transform: translateY(-50%);
   }
 }
 
