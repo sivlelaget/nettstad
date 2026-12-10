@@ -147,7 +147,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Aktivitetar» (nøkkel og mapper heter fortsatt `arrangement`). Årlige aktiviteter
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
-  nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
+  nedover, og kommer tilbake ved tydelig rulling oppover (48 px) eller fokus (`meny.ts`). Overrulling og adresselinja på mobil telles ikke. Uten JavaScript står den fast.
 - Språkvalget er ett flagg mellom modusknappen og fargetemaet (`LangSwitch.astro`): flagget for språket siden
   *ikke* vises på. Norske sider viser et kombinert USA/Storbritannia-flagg delt på skrå, engelske sider det norske. Flaggfargene er
   tokens i `tokens.css` (`--flag-*`). Skjermlesere får språknavnet.
@@ -201,7 +201,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
   (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er
-  `--hero-caption-h`: én linje, to linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er av ved «redusert
+  `--hero-caption-h`: én linje, to linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er bare på med mus eller styreflate
+  (`hover: hover` og `pointer: fine`), ikke på mobil og nettbrett der adresselinja får teksten til å hoppe. Den er av ved «redusert
   bevegelse» og i nettlesere uten støtte. Avvik fra stilguiden §6 («no parallax»), etter ønske fra brukeren.
 
 ## Sikkerhet
