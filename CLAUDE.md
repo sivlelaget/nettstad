@@ -194,7 +194,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
-  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`) på diskret glass (`--hero-caption-tint` 38 %/50 %, uskarphet og en myk glorie bak teksten), med eget `lang` og
+  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
