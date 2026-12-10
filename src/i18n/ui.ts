@@ -28,7 +28,7 @@ const ui = {
     'bell.heading': 'Nytt frå laget',
     'bell.count': 'nye, ulesne',
     'bell.article': 'Artikkel',
-    'bell.event': 'Arrangement',
+    'bell.event': 'Aktivitet',
     'bell.page': 'Side',
     'bell.publication': 'Utgiving',
     'bell.poem': 'Dikt',

@@ -12,7 +12,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
 | 1 | `hero` | (biletet med tekst og stad) | Herobilete | `Hero.astro` |
-| 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler, Arrangement | `framside/Aktuelt.astro` |
+| 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler, Aktivitetar | `framside/Aktuelt.astro` |
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 5 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |

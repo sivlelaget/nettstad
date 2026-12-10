@@ -1,9 +1,10 @@
 ---
-/** Section «aktuelt» (style guide §7.8): newest article and next event (or the two newest articles) + «Neste i kalenderen». */
+/** Section «aktuelt» (style guide §7.8): newest article and next activity (or the two newest articles) + «Neste i kalenderen». */
 import type { ImageMetadata } from 'astro';
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
 import { finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
+import { MANADSNAMN } from '../../lib/manader';
 
 const artiklar = await getArtikler();
 const { komande } = await getArrangement();
@@ -21,7 +22,7 @@ const somInnlegg = (a: (typeof artiklar)[number]): Innlegg => ({
 const innlegg: Innlegg[] = artiklar.slice(0, neste ? 1 : 2).map(somInnlegg);
 if (neste)
   innlegg.push({
-    type: 'Arrangement',
+    type: 'Aktivitet',
     dato: neste.dato,
     tittel: neste.tittel,
     href: `/aktuelt/kalender/#${neste.id}`,
@@ -63,7 +64,11 @@ const kalender = komande.slice(0, 3);
           <ol>
             {kalender.map((a) => (
               <li>
-                <span class="kalender__dag" aria-hidden="true">{a.dato.slice(8, 10)}</span>
+                {/* Day and short month (jan, feb …); the full date follows in .meta for screen readers. */}
+                <span class="kalender__dato" aria-hidden="true">
+                  <span class="kalender__dag">{a.dato.slice(8, 10)}</span>
+                  <span class="kalender__manad">{MANADSNAMN[Number(a.dato.slice(5, 7)) - 1].slice(0, 3)}</span>
+                </span>
                 <span>
                   <a class="kalender__tittel" href={`/aktuelt/kalender/#${a.id}`}>{a.tittel}</a>
                   <span class="meta">
@@ -76,7 +81,7 @@ const kalender = komande.slice(0, 3);
             ))}
           </ol>
         ) : (
-          <p class="meta">Ingen arrangement i kalenderen no.</p>
+          <p class="meta">Ingen aktivitetar i kalenderen no.</p>
         )
       }
     </aside>

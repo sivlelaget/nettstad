@@ -1327,6 +1327,17 @@ main:has(> .band:last-child) {
   padding-block: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
+.kalender__dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+.kalender__manad {
+  font-size: var(--fs-small);
+  line-height: 1;
+  color: var(--color-text-muted);
+}
 .kalender__dag {
   font-family: var(--font-display);
   font-size: var(--fs-h2);

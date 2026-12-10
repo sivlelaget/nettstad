@@ -1,7 +1,7 @@
 ---
 /**
  * Activity calendar (style guide §8: upcoming events grouped by month).
- * Events are edited in Keystatic (Arrangement). Annual events repeat automatically.
+ * Events are edited in Keystatic (Aktivitetar, collection key `arrangement`). Annual events repeat automatically.
  * The list is computed at build time; the nightly scheduled build removes events that are over.
  */
 import Base from '../../layouts/Base.astro';
@@ -17,17 +17,17 @@ for (const f of komande) {
 }
 ---
 
-<Base title="Aktivitetskalender" description="Komande arrangement i regi av og med Sivle-laget.">
+<Base title="Aktivitetskalender" description="Komande aktivitetar i regi av og med Sivle-laget.">
   <article class="wrap page" data-pagefind-body>
     <header class="page__head">
       <p class="meta">Aktuelt</p>
       <h1>Aktivitetskalender</h1>
-      <p class="lede">Komande arrangement dei neste tolv månadene.</p>
+      <p class="lede">Komande aktivitetar dei neste tolv månadene.</p>
     </header>
 
     {
       komande.length === 0 ? (
-        <p>Ingen arrangement i kalenderen no.</p>
+        <p>Ingen aktivitetar i kalenderen no.</p>
       ) : (
         <div class="kalender-side">
           {[...grupper].map(([k, liste]) => (

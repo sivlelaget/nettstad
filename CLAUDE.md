@@ -144,7 +144,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
-- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Arrangement». Årlige arrangement
+- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Aktivitetar» (nøkkel og mapper heter fortsatt `arrangement`). Årlige aktiviteter
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved rulling oppover eller fokus (`meny.ts`). Uten JavaScript står den fast.
