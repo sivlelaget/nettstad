@@ -105,7 +105,7 @@ export default config({
           }),
           {
             label: 'Faste punkt i nyhendekortet (fana «Nytt frå laget» på heroen)',
-            description: 'Nyaste artikkel og neste arrangement vert lagde til automatisk først. Hald lista kort.',
+            description: 'Nyaste artikkel og neste aktivitet vert lagde til automatisk først. Hald lista kort.',
             itemLabel: (props) => props.fields.tekst.value || 'Punkt',
           },
         ),
@@ -504,8 +504,9 @@ export default config({
       },
     }),
 
+    // Shown as «Aktivitetar»; the key, folder and image folder keep the name «arrangement» so content and links stay valid.
     arrangement: collection({
-      label: 'Arrangement',
+      label: 'Aktivitetar',
       slugField: 'tittel',
       path: 'src/content/arrangement/*',
       format: { data: 'json' },
@@ -514,10 +515,10 @@ export default config({
         tittel: fields.slug({ name: { label: 'Tittel' } }),
         start: fields.date({
           label: 'Dato',
-          description: 'For årlege arrangement: datoen første gong. Kalenderen reknar ut dei neste åra.',
+          description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra.',
           validation: { isRequired: true },
         }),
-        slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for arrangement over fleire dagar.' }),
+        slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for aktivitetar over fleire dagar.' }),
         gjentak: fields.select({
           label: 'Gjentaking',
           options: [
