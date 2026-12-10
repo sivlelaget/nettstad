@@ -12,14 +12,14 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
 | 1 | `hero` | (biletet med tekst og stad) | Herobilete | `Hero.astro` |
-| 2 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
-| 3 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
-| 4 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |
-| 5 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og fortellinger («Med i utvalet») | `framside/Forfattarskap.astro` |
-| 6 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
-| 7 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
-| 8 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
-| 9 | `aktuelt` | Aktuelt | Artikler, Arrangement | `framside/Aktuelt.astro` |
+| 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler, Arrangement | `framside/Aktuelt.astro` |
+| 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
+| 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
+| 5 | `tidslinje` | Livet på ei tidslinje | (plasshaldar) | `index.astro` |
+| 6 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og fortellinger («Med i utvalet») | `framside/Forfattarskap.astro` |
+| 7 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
+| 8 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
+| 9 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
 | 10 | `om-laget` | Om Sivle-laget | Framsida og nyhende («formaal», «omLagetKort») | `framside/OmLaget.astro` |
 | 11 | `bli-medlem` | Bli medlem / Følg med på laget | Framsida og nyhende, Innstillingar (adresse til påmelding, t.d. Brevo) | `framside/BliMedlem.astro` |
 | 12 | `folg-oss` | Følg oss i sosiale medium | Innstillingar («Sosiale medium»), Framsida og nyhende («folgOss») | `framside/FolgOss.astro` |
