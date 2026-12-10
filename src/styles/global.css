@@ -884,13 +884,13 @@ main {
   }
 }
 
-/* Location pill bottom right on the image (style guide §7.2, «caption pill»).
-   --hero-caption-h is its height (lines × line height + padding + border), used by the parallax stop above.
+/* Location text bottom right on the image (style guide §7.2 «caption pill», shown without the pill by the user's choice).
+   --hero-caption-h is its height (lines × line height + padding), used by the parallax stop above.
    One line on wide screens; on phones (below about 34rem) a typical location text wraps to two lines.
    A much longer text gives a third line, which then overlaps the text by one line. */
 .hero {
   --hero-caption-linjer: 1;
-  --hero-caption-h: calc(var(--hero-caption-linjer) * 1.4 * var(--fs-small) + 2 * var(--space-2) + 2px);
+  --hero-caption-h: calc(var(--hero-caption-linjer) * 1.4 * var(--fs-small) + 2 * var(--space-2));
 }
 @media (max-width: 33.99rem) {
   .hero {
@@ -907,26 +907,11 @@ main {
   padding: var(--space-2) var(--space-4);
   font-size: var(--fs-small);
   line-height: 1.4;
-  color: var(--color-text);
-  /* Subtle glass: a light tint (tokens.css) and blur, no shadow and a faint border.
-     A soft halo in the surface colour keeps the text readable where the photo is very light or dark.
-     Browsers without backdrop-filter get a near-solid tint below. */
-  background: color-mix(in srgb, var(--color-surface) var(--hero-caption-tint), transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
-  border: 1px solid color-mix(in srgb, var(--color-border) 35%, transparent);
-  border-radius: var(--radius-pill);
-  text-shadow: 0 0 .5em var(--color-surface), 0 0 .15em var(--color-surface);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hero__caption {
-    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
-  }
-}
-@media (max-width: 36rem) {
-  .hero__caption {
-    border-radius: var(--radius-card);
-  }
+  text-align: end;
+  /* No background (user's choice, December 2026): same white text and shadow as the text in the
+     middle of the image (.hero__vers), outside the colour themes since it always sits on a photo. */
+  color: var(--hero-vers-farge);
+  text-shadow: var(--hero-vers-skugge);
 }
 .hero .wrap {
   position: relative;
