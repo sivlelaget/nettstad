@@ -1,24 +1,24 @@
 ---
-/** Section «aktuelt» (style guide §7.8): newest article and next event + «Neste i kalenderen». */
+/** Section «aktuelt» (style guide §7.8): newest article and next event (or the two newest articles) + «Neste i kalenderen». */
 import type { ImageMetadata } from 'astro';
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
 import { finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
 
-const [artikkel] = await getArtikler();
+const artiklar = await getArtikler();
 const { komande } = await getArrangement();
 const [neste] = komande;
 type Innlegg = { type: string; dato: string | null; tittel: string; href: string; img?: ImageMetadata; alt: string };
-const innlegg: Innlegg[] = [];
-if (artikkel)
-  innlegg.push({
-    type: 'Artikkel',
-    dato: artikkel.publishedAt,
-    tittel: artikkel.title,
-    href: `/artikler/${artikkel.slug}/`,
-    img: finnBilete(artikkel.cover),
-    alt: artikkel.coverAlt ?? '',
-  });
+// Two cards: the newest article and the next event. Without an upcoming event, the two newest articles.
+const somInnlegg = (a: (typeof artiklar)[number]): Innlegg => ({
+  type: 'Artikkel',
+  dato: a.publishedAt,
+  tittel: a.title,
+  href: `/artikler/${a.slug}/`,
+  img: finnBilete(a.cover),
+  alt: a.coverAlt ?? '',
+});
+const innlegg: Innlegg[] = artiklar.slice(0, neste ? 1 : 2).map(somInnlegg);
 if (neste)
   innlegg.push({
     type: 'Arrangement',
