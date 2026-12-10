@@ -161,21 +161,22 @@
 
 /* Veil over the hero image: clear image in light mode, 40 % veil in dark mode.
  * Deviation from style guide §2.4 (30 % in both modes there), decided by the user.
- * --hero-caption-tint: how opaque the glass behind the location pill is. Chosen so the text keeps
- * WCAG AA (4.5:1) even over pure black or white in the photo, in every theme. */
+ * --hero-caption-tint: how opaque the glass behind the location pill is. Lowered in December 2026 at the
+ * user's request (subtler pill). Worst case (pure black/white behind the blur) no longer guarantees AA by the
+ * tint alone; the blur and the text halo in global.css (.hero__caption) carry legibility over real photos. */
 :root,
 [data-mode="light"] {
   --hero-veil: 0%;
-  --hero-caption-tint: 60%;
+  --hero-caption-tint: 38%;
 }
 [data-mode="dark"] {
   --hero-veil: 40%;
-  --hero-caption-tint: 75%;
+  --hero-caption-tint: 50%;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode]) {
     --hero-veil: 40%;
-    --hero-caption-tint: 75%;
+    --hero-caption-tint: 50%;
   }
 }
 

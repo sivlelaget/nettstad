@@ -908,14 +908,15 @@ main {
   font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--color-text);
-  /* Glass like the header. The tint (tokens.css) keeps the text at AA over any photo.
+  /* Subtle glass: a light tint (tokens.css) and blur, no shadow and a faint border.
+     A soft halo in the surface colour keeps the text readable where the photo is very light or dark.
      Browsers without backdrop-filter get a near-solid tint below. */
   background: color-mix(in srgb, var(--color-surface) var(--hero-caption-tint), transparent);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
-  border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
+  border: 1px solid color-mix(in srgb, var(--color-border) 35%, transparent);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-header);
+  text-shadow: 0 0 .5em var(--color-surface), 0 0 .15em var(--color-surface);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .hero__caption {
