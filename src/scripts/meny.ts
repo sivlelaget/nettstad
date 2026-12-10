@@ -61,9 +61,17 @@ matchMedia('(min-width: 72rem)').addEventListener('change', (m) => {
 
 // The header hides when scrolling down and comes back when scrolling up.
 // It stays visible while something in it is open or has focus.
+// Mobile browsers send small backward scroll steps that are not the user scrolling up: the
+// address bar collapsing (which resizes the viewport), momentum scrolling and the rubber-band
+// bounce at the top and bottom. So the header only returns after a deliberate upward scroll
+// (VIS_ETTER px in one go), positions outside the scroll range are ignored, and a resize
+// resets the reference point instead of counting as a scroll.
 const header = document.querySelector<HTMLElement>('.site-header');
 if (header) {
+  const GOYM_ETTER = 8;
+  const VIS_ETTER = 48;
   let sist = window.scrollY;
+  let opp = 0; // upward distance scrolled since the last downward step
   let ventar = false;
   const opeMeny = () =>
     dropdowns.some((d) => d.open && header.contains(d)) ||
@@ -73,10 +81,25 @@ if (header) {
   const oppdater = () => {
     ventar = false;
     const y = window.scrollY;
+    const maks = document.documentElement.scrollHeight - window.innerHeight;
+    if (y <= header.offsetHeight || opeMeny()) {
+      header.classList.remove('site-header--skjult');
+      sist = y;
+      opp = 0;
+      return;
+    }
+    // Rubber-band overscroll past the end of the page: not a real direction change.
+    if (y < 0 || y > maks) return;
     const skilnad = y - sist;
-    if (y <= header.offsetHeight || skilnad < -4 || opeMeny()) header.classList.remove('site-header--skjult');
-    else if (skilnad > 4) header.classList.add('site-header--skjult');
-    if (Math.abs(skilnad) > 4) sist = y;
+    if (skilnad > GOYM_ETTER) {
+      header.classList.add('site-header--skjult');
+      opp = 0;
+      sist = y;
+    } else if (skilnad < 0) {
+      opp -= skilnad;
+      sist = y;
+      if (opp >= VIS_ETTER) header.classList.remove('site-header--skjult');
+    }
   };
   window.addEventListener(
     'scroll',
@@ -88,5 +111,12 @@ if (header) {
     },
     { passive: true },
   );
+  // The address bar showing or hiding resizes the viewport and can shift scrollY: start afresh.
+  const nullstill = () => {
+    sist = window.scrollY;
+    opp = 0;
+  };
+  window.addEventListener('resize', nullstill, { passive: true });
+  window.visualViewport?.addEventListener('resize', nullstill, { passive: true });
   header.addEventListener('focusin', () => header.classList.remove('site-header--skjult'));
 }

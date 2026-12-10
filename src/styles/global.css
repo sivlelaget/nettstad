@@ -854,16 +854,19 @@ main {
        so its bottom, not its centre, ends on that line.
    Both run on the same scroll range, so they finish together. The hero has overflow: hidden.
    Pure CSS (scroll-driven animations), no JavaScript. Browsers without support, and anyone who prefers
-   reduced motion, get static text. */
+   reduced motion, get static text.
+   Only for devices with a mouse or trackpad (hover: hover): on phones and tablets the address bar moves
+   while scrolling, out of step with the scroll timeline, so the text jumped (December 2026). There the
+   text stays still in the middle of the image. svh: a viewport unit that does not change with the address bar. */
 @supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     /* Longhands only: the «animation» shorthand cannot hold a timeline, and the minifier otherwise merges them wrongly. */
     .hero__vers-wrap,
     .hero__vers {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll(root block);
-      animation-range: 0 45vh;
+      animation-range: 0 45svh;
     }
     .hero__vers-wrap {
       animation-name: hero-vers-heng;
