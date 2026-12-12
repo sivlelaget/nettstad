@@ -25,6 +25,7 @@ import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
 import Temaliste from '../components/bibliotek/Temaliste.astro';
 import Innhaldsliste from '../components/Innhaldsliste.astro';
 import Forfattarpresentasjon from '../components/Forfattarpresentasjon.astro';
+import Galleribilete from '../components/Galleribilete.astro';
 import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
 import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
 import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
@@ -439,6 +440,22 @@ const sections = [
       <div class="kort-rad">
         <ProfilKort plattform="Facebook" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST. Kva vi deler der." href="https://example.org/" />
         <ProfilKort plattform="Instagram" namn="EKSEMPELTEKST. Utan adresse" tekst="EKSEMPELTEKST." />
+      </div>
+    </section>
+
+    <!-- Image library -->
+    <section class="sg-section" aria-labelledby="galleri-sg">
+      <h2 id="galleri-sg">Bilete frå biletgalleriet</h2>
+      <p class="meta">
+        <code>src/components/Galleribilete.astro</code> · samlinga «Biletgalleri» i Keystatic. Alternativ tekst og
+        «Foto: …» kjem frå galleriet; <code>alt</code> overstyrer teksten berre der biletet er brukt.
+      </p>
+      <div class="prose">
+        <Galleribilete
+          bilete={{ slug: 'eksempel', image: eks1, alt: 'EKSEMPELTEKST. Alternativ tekst frå galleriet', foto: 'EKSEMPELTEKST. Fotograf' }}
+          tekst="EKSEMPELTEKST. Bilettekst"
+        />
+        <Galleribilete bilete={{ slug: 'eksempel-2', image: eks2, alt: 'EKSEMPELTEKST', foto: 'EKSEMPELTEKST. Fotograf' }} alt="EKSEMPELTEKST. Overstyrt alternativ tekst" />
       </div>
     </section>
 

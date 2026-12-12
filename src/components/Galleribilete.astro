@@ -1,0 +1,58 @@
+---
+/**
+ * Image from the image library («Biletgalleri» in Keystatic), with the library's alt text and credit.
+ * Pass `slug` (from a relationship field) or an already resolved `bilete` (getBilete in src/lib/content.ts).
+ * `alt` overrides the library's alt text for this use only. The credit is always shown when the library has one.
+ *
+ * No output format is forced: on Netlify the Image CDN picks AVIF or WebP per browser; local builds give WebP.
+ */
+import { Image } from 'astro:assets';
+import { getBilete, type GalleriBilete } from '../lib/content';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  slug?: string | null;
+  bilete?: GalleriBilete;
+  /** Alt text for this use only. Empty: the library's text. */
+  alt?: string | null;
+  /** Caption. The credit («Foto: …») follows it. */
+  tekst?: string;
+  locale?: Locale;
+  /** Maximum display width of the image, used to choose the generated size. */
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+const {
+  slug,
+  bilete: ferdig,
+  alt,
+  tekst,
+  locale = 'nn',
+  sizes = '(max-width: 45rem) 100vw, 45rem',
+  loading = 'lazy',
+  class: extra = '',
+} = Astro.props;
+
+const bilete = ferdig
+  ? { ...ferdig, alt: alt?.trim() || (locale === 'en' && ferdig.altEn) || ferdig.alt }
+  : await getBilete(slug, { altOverstyring: alt, locale });
+const widths = bilete ? [480, 800, 1200, 1600, 2400].filter((w) => w <= bilete.image.width) : [];
+// Keep at least one width for images narrower than 480 px.
+if (bilete && widths.length === 0) widths.push(bilete.image.width);
+---
+
+{
+  bilete && (
+    <figure class={`bilete ${extra}`.trim()}>
+      <Image src={bilete.image} alt={bilete.alt} widths={widths} sizes={sizes} loading={loading} />
+      {(tekst || bilete.foto) && (
+        <figcaption>
+          {tekst}
+          {tekst && bilete.foto && ' · '}
+          {bilete.foto && <span class="bilete-foto">{t(locale, 'bilete.foto')}: {bilete.foto}</span>}
+        </figcaption>
+      )}
+    </figure>
+  )
+}

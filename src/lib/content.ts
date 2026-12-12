@@ -229,6 +229,56 @@ export function aktivManad(now = new Date()): { manad: number; test: boolean } {
   return { manad, test: false };
 }
 
+// ---------------------------------------------------------------------------
+// Image library («Biletgalleri»). Content refers to an entry by slug (Keystatic relationship) and may
+// override the alt text there. The credit always comes from the library.
+// ---------------------------------------------------------------------------
+export type GalleriBilete = {
+  slug: string;
+  image: ImageMetadata;
+  alt: string;
+  altEn?: string;
+  foto?: string;
+  stad?: string;
+};
+
+const biletgalleri = eiGong(async (): Promise<Map<string, GalleriBilete>> => {
+  const alle = await reader.collections.bilete.all();
+  const kart = new Map<string, GalleriBilete>();
+  for (const { slug, entry } of alle) {
+    const image = finnBilete(entry.fil);
+    if (!image) {
+      console.warn(`[biletgalleri] Fann ikkje fila til «${slug}» (${entry.fil || 'tom'}).`);
+      continue;
+    }
+    kart.set(slug, { slug, image, alt: entry.alt, altEn: entry.altEn || undefined, foto: entry.foto || undefined, stad: entry.stad || undefined });
+  }
+  return kart;
+});
+
+/** All images in the library, sorted by name (nb). For a public gallery page. */
+export async function getBiletgalleri(): Promise<GalleriBilete[]> {
+  return [...(await biletgalleri()).values()].sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
+}
+
+/**
+ * One image from the library, with the alt text to use: the override from the content if it is set,
+ * otherwise the library's text (English if asked for and present). Warns once per missing reference.
+ */
+export async function getBilete(
+  slug: string | null | undefined,
+  { altOverstyring, locale = 'nn' }: { altOverstyring?: string | null; locale?: 'nn' | 'en' } = {},
+): Promise<GalleriBilete | undefined> {
+  if (!slug) return undefined;
+  const funne = (await biletgalleri()).get(slug);
+  if (!funne) {
+    console.warn(`[biletgalleri] Fann ikkje biletet «${slug}».`);
+    return undefined;
+  }
+  const alt = altOverstyring?.trim() || (locale === 'en' && funne.altEn) || funne.alt;
+  return { ...funne, alt };
+}
+
 /** The hero image for this month. Chosen once per build (Base.astro also uses it as the share image). */
 export const getHerobilete = eiGong(async () => {
   const { manad, test } = aktivManad();
