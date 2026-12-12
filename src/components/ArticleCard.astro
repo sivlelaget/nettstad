@@ -1,17 +1,20 @@
 ---
 import { Image } from 'astro:assets';
-import { finnBilete, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
+import { artikkelbilete, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
 
 interface Props {
   slug: string;
   title: string;
   publishedAt: string | null;
   summary: string;
-  cover: string | null;
+  /** Library image (slug); falls back to the older uploaded `cover`. */
+  hovudbilete?: string | null;
+  cover?: string | null;
   language: Spraakform;
 }
-const { slug, title, publishedAt, summary, cover, language } = Astro.props;
-const img = finnBilete(cover);
+const { slug, title, publishedAt, summary, hovudbilete, cover, language } = Astro.props;
+// Decorative in the card (alt=""): the title next to it says the same.
+const img = (await artikkelbilete({ hovudbilete, cover }))?.image;
 ---
 
 <li class="card">
@@ -23,7 +26,6 @@ const img = finnBilete(cover);
         alt=""
         widths={[320, 480, 640]}
         sizes="(max-width: 36rem) 100vw, 16rem"
-        format="webp"
         loading="lazy"
       />
     )

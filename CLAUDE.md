@@ -48,6 +48,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
+| `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
 | `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
@@ -186,16 +187,19 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Vis dem med `<Image>` fra `astro:assets`, så Astro lager WebP i flere bredder.
 - `public/` brukes bare til filer som må ha fast adresse og ikke skal behandles (favicon o.l.).
 - Biletgalleri: samlinga «Biletgalleri» (`bilete`, filer i `src/assets/bilete/`) har ett bilde per oppføring med
-  alternativ tekst (påkrevd), engelsk alt-tekst, «Foto: …», kilde og lisens. Nytt innhold skal peke på galleriet
+  alternativ tekst (skal fylles ut; byggeloggen lister bilder uten), engelsk alt-tekst, «Foto: …», kilde og lisens. Nytt innhold skal peke på galleriet
   (`fields.relationship({ collection: 'bilete' })` + valgfritt felt som overstyrer alt-teksten) i stedet for eget
   bildefelt. Vis med `Galleribilete.astro` (`slug` eller `bilete` fra `getBilete()` i `src/lib/content.ts`), som
   skriver «Foto: …» likt overalt. Tving ikke `format`: på Netlify velger Image CDN AVIF/WebP (adapterens `imageCDN`
   er på), så bildene lages ved visning og ikke ved bygging. Lagre nettutgaver (ca. 3200 px), ikke kameraoriginaler.
+  Artikler: `hovudbilete` (+ `hovudbileteAlt`), hentet med `artikkelbilete()`; `cover`/`coverAlt` er gamle felt som
+  fjernes i trinn 4. Blokkene «Bilete frå galleriet», «Tekst med bilete» og «Album» peker på galleriet. Keystatic viser
+  slug, ikke namn eller miniatyr, i velgeren: gi nye bilder en beskrivende slug, og ikke endre slug etter bruk.
 - Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
-- Bilder i brødtekst (innebygd bilde og blokkene) lagres i `src/assets/<samling>/<oppføring>/` og vises
-  med `<Image>` via `innhaldsbilete()` i `src/lib/content.ts`. Ny blokk: legg den i `src/lib/blokker.ts`,
+- Bilder i brødtekst går via galleriet (blokkene over). Redigererens innebygde bilde (lagres i
+  `src/assets/<samling>/<oppføring>/`, vises via `innhaldsbilete()`) finnes bare for eldre innhold. Ny blokk: legg den i `src/lib/blokker.ts`,
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.

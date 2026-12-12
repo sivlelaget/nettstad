@@ -245,13 +245,18 @@ export type GalleriBilete = {
 const biletgalleri = eiGong(async (): Promise<Map<string, GalleriBilete>> => {
   const alle = await reader.collections.bilete.all();
   const kart = new Map<string, GalleriBilete>();
+  const utanAlt: string[] = [];
   for (const { slug, entry } of alle) {
     const image = finnBilete(entry.fil);
     if (!image) {
       console.warn(`[biletgalleri] Fann ikkje fila til «${slug}» (${entry.fil || 'tom'}).`);
       continue;
     }
+    if (!entry.alt.trim()) utanAlt.push(slug);
     kart.set(slug, { slug, image, alt: entry.alt, altEn: entry.altEn || undefined, foto: entry.foto || undefined, stad: entry.stad || undefined });
+  }
+  if (utanAlt.length) {
+    console.warn(`[biletgalleri] ${utanAlt.length} av ${alle.length} bilete manglar alternativ tekst (vist med alt=""): ${utanAlt.join(', ')}`);
   }
   return kart;
 });
@@ -261,22 +266,48 @@ export async function getBiletgalleri(): Promise<GalleriBilete[]> {
   return [...(await biletgalleri()).values()].sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
 }
 
+/** The whole library by slug, loaded once per build. For components that look up many images (Markdoc.astro). */
+export const getBiletKart = biletgalleri;
+
+type BileteVal = { altOverstyring?: string | null; locale?: 'nn' | 'en' };
+
 /**
- * One image from the library, with the alt text to use: the override from the content if it is set,
- * otherwise the library's text (English if asked for and present). Warns once per missing reference.
+ * One image from an already loaded library, with the alt text to use: the override from the content if it is
+ * set, otherwise the library's text (English if asked for and present). Warns for a missing reference.
  */
-export async function getBilete(
+export function velBilete(
+  kart: Map<string, GalleriBilete>,
   slug: string | null | undefined,
-  { altOverstyring, locale = 'nn' }: { altOverstyring?: string | null; locale?: 'nn' | 'en' } = {},
-): Promise<GalleriBilete | undefined> {
+  { altOverstyring, locale = 'nn' }: BileteVal = {},
+): GalleriBilete | undefined {
   if (!slug) return undefined;
-  const funne = (await biletgalleri()).get(slug);
+  const funne = kart.get(slug);
   if (!funne) {
     console.warn(`[biletgalleri] Fann ikkje biletet «${slug}».`);
     return undefined;
   }
   const alt = altOverstyring?.trim() || (locale === 'en' && funne.altEn) || funne.alt;
   return { ...funne, alt };
+}
+
+/** One image from the library (see velBilete). */
+export async function getBilete(slug: string | null | undefined, val: BileteVal = {}): Promise<GalleriBilete | undefined> {
+  return slug ? velBilete(await biletgalleri(), slug, val) : undefined;
+}
+
+/**
+ * Main image of an article: the library image (`hovudbilete`) or, for older content, the uploaded file (`cover`).
+ * `foto` is only known for library images.
+ */
+export async function artikkelbilete(a: {
+  hovudbilete?: string | null;
+  hovudbileteAlt?: string | null;
+  cover?: string | null;
+  coverAlt?: string | null;
+}): Promise<{ image: ImageMetadata; alt: string; foto?: string } | undefined> {
+  if (a.hovudbilete) return getBilete(a.hovudbilete, { altOverstyring: a.hovudbileteAlt });
+  const image = finnBilete(a.cover);
+  return image ? { image, alt: a.coverAlt ?? '' } : undefined;
 }
 
 /** The hero image for this month. Chosen once per build (Base.astro also uses it as the share image). */

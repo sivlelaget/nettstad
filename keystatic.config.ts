@@ -216,7 +216,11 @@ export default config({
         title: fields.slug({
           name: {
             label: 'Namn',
-            description: 'Kva biletet viser, slik at det er lett å finne att i lista. Til dømes «Stalheim – utsikt mot Nærøydalen».',
+            description: 'Kva biletet viser, slik at det er lett å finne att i lista. Til dømes «Stalheim – utsikt mot Nærøydalen». Namnet kan endrast.',
+          },
+          slug: {
+            label: 'Adresse (slug)',
+            description: 'Andre sider peikar på biletet med denne. Ikkje endre ho etter at biletet er teke i bruk.',
           },
         }),
         fil: fields.image({
@@ -230,8 +234,7 @@ export default config({
         alt: fields.text({
           label: 'Alternativ tekst',
           description:
-            'Kva biletet viser, for skjermlesarar. Vert brukt overalt der biletet er sett inn, om ikkje teksten der overstyrer han.',
-          validation: { isRequired: true },
+            'Kva biletet viser, for skjermlesarar. Vert brukt overalt der biletet er sett inn, om ikkje teksten der overstyrer han. Skal fyllast ut (byggjeloggen listar bilete utan). Tomt berre om biletet er pynt.',
         }),
         altEn: fields.text({ label: 'Alternativ tekst på engelsk (valfri)', description: 'Til den engelske versjonen. Tomt: den norske.' }),
         foto: fields.text({
@@ -276,12 +279,22 @@ export default config({
         }),
         language: spraakform,
         summary: fields.text({ label: 'Ingress', multiline: true }),
+        hovudbilete: fields.relationship({
+          label: 'Hovudbilete',
+          description: 'Vel frå «Biletgalleri». Alternativ tekst og «Foto: …» kjem derifrå.',
+          collection: 'bilete',
+        }),
+        hovudbileteAlt: fields.text({
+          label: 'Alternativ tekst for hovudbiletet her (valfri)',
+          description: 'Tomt: teksten frå galleriet.',
+        }),
         cover: fields.image({
-          label: 'Hovedbilde',
+          label: 'Hovedbilde (gammalt felt)',
+          description: 'Berre for eldre artiklar. Bruk «Hovudbilete» over. Vert fjerna når alle bilete er flytte til galleriet.',
           directory: 'src/assets/artikler',
           publicPath: '/src/assets/artikler/',
         }),
-        coverAlt: fields.text({ label: 'Alternativ tekst for hovedbildet' }),
+        coverAlt: fields.text({ label: 'Alternativ tekst for hovedbildet (gammalt felt)' }),
         content: fields.markdoc({
           label: 'Innhold',
           options: editorval('artikler'),
