@@ -6,7 +6,7 @@
  */
 import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
 import type { ImageMetadata } from 'astro';
-import { innhaldsbilete, type BileteKontekst } from '../lib/content';
+import { getBiletKart, innhaldsbilete, velBilete, type BileteKontekst } from '../lib/content';
 import { anker, tekstAv } from '../lib/kapittel';
 import Bilete from './blokker/Bilete.astro';
 import Tekstbilete from './blokker/Tekstbilete.astro';
@@ -19,6 +19,8 @@ interface Props {
   ctx: BileteKontekst;
 }
 const { node, ctx } = Astro.props;
+// Image library, loaded once per build. Blocks refer to it by slug.
+const galleri = await getBiletKart();
 
 const nodes = Array.isArray(node) ? node : [node];
 const isTag = (n: RenderableTreeNode): n is Tag =>
@@ -61,17 +63,23 @@ const VANLEGE = new Set([
         const src = innhaldsbilete(str(a.src), ctx);
         return src ? <Bilete src={src} alt={str(a.alt)} tekst={str(a.title)} /> : null;
       }
-      case 'tekstbilete':
+      case 'galleribilete': {
+        const g = velBilete(galleri, str(a.bilete), { altOverstyring: str(a.alt) });
+        return g ? <Bilete src={g.image} alt={g.alt} tekst={str(a.bilettekst)} foto={g.foto} /> : null;
+      }
+      case 'tekstbilete': {
+        const g = velBilete(galleri, str(a.bilete), { altOverstyring: str(a.alt) });
         return (
-          <Tekstbilete src={innhaldsbilete(str(a.bilete), ctx)} alt={str(a.alt)} tekst={str(a.bilettekst)} plassering={a.plassering}>
+          <Tekstbilete src={g?.image} alt={g?.alt} tekst={str(a.bilettekst)} foto={g?.foto} plassering={a.plassering}>
             <Astro.self node={n.children} ctx={ctx} />
           </Tekstbilete>
         );
+      }
       case 'album': {
-        const liste: { src: ImageMetadata; alt?: string; tekst?: string }[] = [];
+        const liste: { src: ImageMetadata; alt?: string; tekst?: string; foto?: string }[] = [];
         for (const b of (Array.isArray(a.bilete) ? a.bilete : []) as { bilete?: string; alt?: string; tekst?: string }[]) {
-          const src = innhaldsbilete(b.bilete, ctx);
-          if (src) liste.push({ src, alt: b.alt, tekst: b.tekst });
+          const g = velBilete(galleri, b.bilete, { altOverstyring: b.alt });
+          if (g) liste.push({ src: g.image, alt: g.alt, tekst: b.tekst, foto: g.foto });
         }
         return <Album bilete={liste} />;
       }

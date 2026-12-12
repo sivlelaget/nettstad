@@ -7,12 +7,14 @@ interface Props {
   src?: ImageMetadata;
   alt?: string;
   tekst?: string;
+  /** Credit from the image library, shown as «Foto: …». */
+  foto?: string;
   plassering?: 'venstre' | 'hogre';
 }
-const { src, alt, tekst, plassering = 'venstre' } = Astro.props;
+const { src, alt, tekst, foto, plassering = 'venstre' } = Astro.props;
 ---
 
 <div class={`tekstbilete tekstbilete--${plassering === 'hogre' ? 'hogre' : 'venstre'}`}>
-  {src && <Bilete src={src} alt={alt} tekst={tekst} sizes="(max-width: 36rem) 100vw, 18rem" class="tekstbilete__bilete" />}
+  {src && <Bilete src={src} alt={alt} tekst={tekst} foto={foto} sizes="(max-width: 36rem) 100vw, 18rem" class="tekstbilete__bilete" />}
   <slot />
 </div>

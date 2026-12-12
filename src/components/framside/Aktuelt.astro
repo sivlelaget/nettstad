@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
+import { artikkelbilete, finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
 
 const artiklar = await getArtikler();
@@ -11,15 +11,11 @@ const { komande } = await getArrangement();
 const [neste] = komande;
 type Innlegg = { type: string; dato: string | null; tittel: string; href: string; img?: ImageMetadata; alt: string };
 // Two cards: the newest article and the next event. Without an upcoming event, the two newest articles.
-const somInnlegg = (a: (typeof artiklar)[number]): Innlegg => ({
-  type: 'Artikkel',
-  dato: a.publishedAt,
-  tittel: a.title,
-  href: `/artikler/${a.slug}/`,
-  img: finnBilete(a.cover),
-  alt: a.coverAlt ?? '',
-});
-const innlegg: Innlegg[] = artiklar.slice(0, neste ? 1 : 2).map(somInnlegg);
+const somInnlegg = async (a: (typeof artiklar)[number]): Promise<Innlegg> => {
+  const b = await artikkelbilete(a);
+  return { type: 'Artikkel', dato: a.publishedAt, tittel: a.title, href: `/artikler/${a.slug}/`, img: b?.image, alt: b?.alt ?? '' };
+};
+const innlegg: Innlegg[] = await Promise.all(artiklar.slice(0, neste ? 1 : 2).map(somInnlegg));
 if (neste)
   innlegg.push({
     type: 'Aktivitet',

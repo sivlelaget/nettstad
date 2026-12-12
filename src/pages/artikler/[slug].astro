@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Markdoc from '../../components/Markdoc.astro';
+import Bilete from '../../components/blokker/Bilete.astro';
 import {
   reader,
   getArtikler,
-  finnBilete,
+  artikkelbilete,
   formatDate,
   markdocTre,
   LANG_ATTR,
@@ -24,7 +24,8 @@ const entry = await reader.collections.artikler.read(slug!);
 if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
 
 const tre = await markdocTre(entry.content, 'artikler');
-const img = finnBilete(entry.cover);
+const hovud = await artikkelbilete(entry);
+const img = hovud?.image;
 const lang = LANG_ATTR[entry.language];
 const ldBilete =
   img && Astro.site
@@ -48,7 +49,7 @@ const jsonLd = Astro.site && [
   lang={lang}
   type="article"
   image={img}
-  imageAlt={img ? entry.coverAlt : undefined}
+  imageAlt={hovud?.alt}
   publishedAt={entry.publishedAt ?? undefined}
   jsonLd={jsonLd}
 >
@@ -63,17 +64,15 @@ const jsonLd = Astro.site && [
     </header>
 
     {
-      img && (
-        <figure class="hero-img">
-          <Image
-            src={img}
-            alt={entry.coverAlt}
-            widths={[480, 800, 1200]}
-            sizes="(max-width: 64rem) 100vw, 64rem"
-            format="webp"
-            loading="eager"
-          />
-        </figure>
+      hovud && img && (
+        <Bilete
+          src={img}
+          alt={hovud.alt}
+          foto={hovud.foto}
+          sizes="(max-width: 64rem) 100vw, 64rem"
+          loading="eager"
+          class="hero-img"
+        />
       )
     }
 
