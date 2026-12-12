@@ -2,7 +2,7 @@
 /** Section «skular»: For skular – UnderVis med Per Sivle (style guide §7.7). Open content, no access code. */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { finnBilete, getHeim, getOpplegg, TRINN } from '../../lib/content';
+import { getHeim, getOpplegg, TRINN } from '../../lib/content';
 
 const heim = await getHeim();
 const s = heim.skular ?? { tittel: '', tekst: '', knapp: '' };
@@ -23,8 +23,8 @@ const opplegg = await getOpplegg();
           <MediaKort
             tittel={o.tittel}
             href="/for-skular/opplegg/"
-            bilete={finnBilete(o.bilete)}
-            alt={o.alt ?? ''}
+            bilete={o.galleri?.image}
+            alt={o.galleri?.alt ?? ''}
             widths={[320, 640]}
             sizes="(max-width: 40rem) 100vw, 16rem"
             fjell={i + 1}

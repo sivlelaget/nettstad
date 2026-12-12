@@ -2,7 +2,7 @@
 /** «Omtalar og minneord»: every text in the collection, each with the person who wrote it. */
 import Base from '../../../layouts/Base.astro';
 import Forfattarpresentasjon from '../../../components/Forfattarpresentasjon.astro';
-import { getOmtalar, finnBilete } from '../../../lib/content';
+import { getOmtalar } from '../../../lib/content';
 import { OMTALE_TYPE } from '../../../lib/omtalar';
 
 const omtalar = await getOmtalar();
@@ -21,8 +21,8 @@ const omtalar = await getOmtalar();
           <Forfattarpresentasjon
             namn={o.namn}
             presentasjon={o.presentasjon}
-            bilete={finnBilete(o.bilete)}
-            alt={o.bileteAlt}
+            bilete={o.galleri?.image}
+            alt={o.galleri?.alt}
             tittel={o.title}
             href={o.href}
             merke={OMTALE_TYPE[o.type]}

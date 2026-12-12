@@ -34,6 +34,14 @@ const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
 
 const MANADER = MANADSNAMN.map((label, i) => ({ label, value: String(i + 1) }));
 
+/** Image from the image library («Biletgalleri»). Alt text and credit come from the library. */
+const galleriBilete = (label: string, description = 'Vel frå «Biletgalleri». Alternativ tekst og «Foto: …» kjem derifrå.', isRequired = false) =>
+  fields.relationship({ label, description, collection: 'bilete', validation: { isRequired } });
+
+/** Optional override of the library's alt text, for this use only. */
+const altOverstyring = (label = 'Alternativ tekst her (valfri)') =>
+  fields.text({ label, description: 'Tomt: teksten frå galleriet. Fyll ut berre om biletet skal skildrast annleis her.' });
+
 /**
  * List of front-page cards (BentoKort.astro) in the singleton «Framsida og nyhende».
  * One definition for every card section, so the fields stay identical. `dome` gives the
@@ -288,13 +296,6 @@ export default config({
           label: 'Alternativ tekst for hovudbiletet her (valfri)',
           description: 'Tomt: teksten frå galleriet.',
         }),
-        cover: fields.image({
-          label: 'Hovedbilde (gammalt felt)',
-          description: 'Berre for eldre artiklar. Bruk «Hovudbilete» over. Vert fjerna når alle bilete er flytte til galleriet.',
-          directory: 'src/assets/artikler',
-          publicPath: '/src/assets/artikler/',
-        }),
-        coverAlt: fields.text({ label: 'Alternativ tekst for hovedbildet (gammalt felt)' }),
         content: fields.markdoc({
           label: 'Innhold',
           options: editorval('artikler'),
@@ -454,18 +455,12 @@ export default config({
         title: fields.slug({
           name: { label: 'Namn', description: 'Berre til bruk her i Keystatic, til dømes «Nærøydalen».' },
         }),
-        bilete: fields.image({
-          label: 'Bilete',
-          description: 'Liggjande bilete, helst minst 2000 px breitt. Fjern GPS-data før opplasting.',
-          directory: 'src/assets/herobilete',
-          publicPath: '/src/assets/herobilete/',
-          validation: { isRequired: true },
-        }),
-        alt: fields.text({
-          label: 'Alternativ tekst',
-          description: 'Kva biletet viser, for skjermlesarar. Til dømes «Utsikt over Nærøydalen».',
-          validation: { isRequired: true },
-        }),
+        bilete: galleriBilete(
+          'Bilete',
+          'Vel frå «Biletgalleri». Liggjande bilete, helst minst 2400 px breitt. Alternativ tekst og «Foto: …» kjem frå galleriet.',
+          true,
+        ),
+        alt: altOverstyring(),
         manader: fields.multiselect({
           label: 'Vis i desse månadene',
           description: 'Biletet vert vist på framsida i dei valde månadene. Byttet skjer natt til den 1.',
@@ -493,7 +488,6 @@ export default config({
           label: 'Stad på engelsk',
           description: 'Til den engelske versjonen av nettstaden (ikkje bygd enno).',
         }),
-        fotograf: fields.text({ label: 'Fotograf', description: 'Valfritt. Vert vist som «Foto: …».' }),
         tekstPaaBiletet: fields.text({
           label: 'Tekst på biletet (valfri)',
           description: 'Vert vist stort og sentrert midt på biletet, i handskrift. Enter gir linjeskift. Tomt: ingen tekst.',
@@ -555,14 +549,8 @@ export default config({
           defaultValue: 'minnesmerke',
         }),
         kortTekst: fields.text({ label: 'Kort tekst', description: 'Vist på kortet på framsida.' }),
-        bilete: fields.image({
-          label: 'Bilete (valfritt)',
-          description: 'Utan bilete vert det vist ei teikning av fjell.',
-          directory: 'src/assets/minnesmerke',
-          publicPath: '/src/assets/minnesmerke/',
-        }),
-        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
-        kreditering: fields.text({ label: 'Foto' }),
+        bilete: galleriBilete('Bilete (valfritt)', 'Vel frå «Biletgalleri». Utan bilete vert det vist ei teikning av fjell.'),
+        alt: altOverstyring(),
         framheva: fields.checkbox({ label: 'Vis på framsida (seksjon stader)', defaultValue: false }),
         rekkjefolgje: fields.integer({ label: 'Rekkjefølgje på framsida', description: 'Lågaste først.' }),
       },
@@ -598,12 +586,8 @@ export default config({
         klokkeslett: fields.text({ label: 'Klokkeslett', description: 'Til dømes «19.00».' }),
         stad: fields.text({ label: 'Stad' }),
         ingress: fields.text({ label: 'Kort tekst', multiline: true }),
-        bilete: fields.image({
-          label: 'Bilete (valfritt)',
-          directory: 'src/assets/arrangement',
-          publicPath: '/src/assets/arrangement/',
-        }),
-        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        bilete: galleriBilete('Bilete (valfritt)'),
+        alt: altOverstyring(),
       },
     }),
 
@@ -626,12 +610,8 @@ export default config({
           defaultValue: '8-10',
         }),
         skildring: fields.text({ label: 'Kort skildring', multiline: true }),
-        bilete: fields.image({
-          label: 'Bilete (valfritt)',
-          directory: 'src/assets/opplegg',
-          publicPath: '/src/assets/opplegg/',
-        }),
-        alt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        bilete: galleriBilete('Bilete (valfritt)'),
+        alt: altOverstyring(),
         kahootUrl: fields.url({ label: 'Kahoot-lenkje (valfri)' }),
         framheva: fields.checkbox({ label: 'Vis på framsida (seksjon skular)', defaultValue: true }),
       },
@@ -661,12 +641,8 @@ export default config({
           description: 'Nokre setningar om kven personen var. Vert vist med biletet over teksten og i lista.',
           multiline: true,
         }),
-        bilete: fields.image({
-          label: 'Bilete av forfattaren (valfri)',
-          directory: 'src/assets/omtalar',
-          publicPath: '/src/assets/omtalar/',
-        }),
-        bileteAlt: fields.text({ label: 'Alternativ tekst for biletet' }),
+        bilete: galleriBilete('Bilete av forfattaren (valfri)'),
+        bileteAlt: altOverstyring(),
         kjelde: fields.text({ label: 'Kjelde', description: 'Kvar teksten er henta frå, til dømes bok og år.', multiline: true }),
         rekkefolge: fields.integer({ label: 'Plass i lista', description: 'Lågaste tal først. Tomt kjem sist.' }),
         legacyUrl: fields.url({

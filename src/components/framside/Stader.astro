@@ -2,7 +2,7 @@
 /** Section «stader»: Stader å besøkje (style guide §7.5). Memorials marked «Vis på framsida», at most four. */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { finnBilete, getStader, MINNESMERKE_TYPE } from '../../lib/content';
+import { getStader, MINNESMERKE_TYPE } from '../../lib/content';
 
 const { framheva } = await getStader();
 ---
@@ -22,8 +22,8 @@ const { framheva } = await getStader();
           <MediaKort
             tittel={m.namn}
             href="/minnesmerke/alle/"
-            bilete={finnBilete(m.bilete)}
-            alt={m.alt ?? ''}
+            bilete={m.galleri?.image}
+            alt={m.galleri?.alt ?? ''}
             widths={[320, 640]}
             sizes="(max-width: 40rem) 100vw, 18rem"
             fjell={i}
