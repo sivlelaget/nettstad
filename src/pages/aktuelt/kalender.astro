@@ -6,7 +6,7 @@
  */
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
-import { finnBilete, formatDate, getArrangement } from '../../lib/content';
+import { formatDate, getArrangement } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
 
 const { komande } = await getArrangement();
@@ -37,7 +37,7 @@ for (const f of komande) {
               </h2>
               <ol class="hending-liste">
                 {liste.map((f) => {
-                  const img = finnBilete(f.bilete);
+                  const img = f.galleri?.image;
                   return (
                     <li class="hending" id={f.id}>
                       <p class="hending__dato">
@@ -56,7 +56,7 @@ for (const f of komande) {
                         {f.ingress && <p>{f.ingress}</p>}
                       </div>
                       {img && (
-                        <Image class="hending__bilete" src={img} alt={f.alt} widths={[240, 480]} sizes="12rem" format="webp" />
+                        <Image class="hending__bilete" src={img} alt={f.galleri?.alt ?? ''} widths={[240, 480]} sizes="12rem" />
                       )}
                     </li>
                   );

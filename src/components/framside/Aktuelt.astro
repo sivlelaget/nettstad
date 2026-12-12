@@ -3,7 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { artikkelbilete, finnBilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
+import { artikkelbilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
 
 const artiklar = await getArtikler();
@@ -22,8 +22,8 @@ if (neste)
     dato: neste.dato,
     tittel: neste.tittel,
     href: `/aktuelt/kalender/#${neste.id}`,
-    img: finnBilete(neste.bilete),
-    alt: neste.alt,
+    img: neste.galleri?.image,
+    alt: neste.galleri?.alt ?? '',
   });
 const kalender = komande.slice(0, 3);
 ---

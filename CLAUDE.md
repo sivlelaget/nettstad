@@ -43,8 +43,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/components/` | Gjenbrukbare komponenter. Felles mønster: `MediaKort` (kort med bilete), `Linjer` (tekst med linjeskift), `Lenkjeliste` (lenkjer frå `site.config.ts`) |
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
-| `src/assets/site/` | Nettstedets egne bilder: logo, portrett. Eies av utviklingen. |
-| `src/assets/<samling>/` | Bilder lastet opp via Keystatic (`artikler/`, `herobilete/`, `omtalar/`, senere `tekster/`, `utgivelser/`, `minnesmerker/`, `sider/`). Keystatic legg dei i undermappe per oppføring. |
+| `src/assets/site/` | Nettstedets egne bilder: logo, portrett, eksempelbilder til stilguiden (`eksempel/`). Eies av utviklingen. |
+| `src/assets/bilete/` | Alle bilder i innholdet, lastet opp i «Biletgalleri» i Keystatic (undermappe per oppføring). |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
@@ -192,19 +192,21 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   bildefelt. Vis med `Galleribilete.astro` (`slug` eller `bilete` fra `getBilete()` i `src/lib/content.ts`), som
   skriver «Foto: …» likt overalt. Tving ikke `format`: på Netlify velger Image CDN AVIF/WebP (adapterens `imageCDN`
   er på), så bildene lages ved visning og ikke ved bygging. Lagre nettutgaver (ca. 3200 px), ikke kameraoriginaler.
-  Artikler: `hovudbilete` (+ `hovudbileteAlt`), hentet med `artikkelbilete()`; `cover`/`coverAlt` er gamle felt som
-  fjernes i trinn 4. Blokkene «Bilete frå galleriet», «Tekst med bilete» og «Album» peker på galleriet. Keystatic viser
+  Alle bildefelt i innholdet peker på galleriet (hjelperne `galleriBilete()` og `altOverstyring()` i
+  `keystatic.config.ts`): `hovudbilete` på artikler (`artikkelbilete()`), `bilete` + `alt` på herobilete, minnesmerke,
+  arrangement og opplegg, `bilete` + `bileteAlt` på omtalar. Hentefunksjonene i `content.ts` gir `galleri` (bilde,
+  alt, foto). Blokkene «Bilete frå galleriet», «Tekst med bilete» og «Album» peker på galleriet; editorens innebygde
+  bilde er slått av. Keystatic viser
   slug, ikke namn eller miniatyr, i velgeren: gi nye bilder en beskrivende slug, og ikke endre slug etter bruk.
-- Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
+- Nytt bildefelt: bruk `galleriBilete()`, aldri `fields.image` (unntatt `fil` i galleriet).
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
-- Bilder i brødtekst går via galleriet (blokkene over). Redigererens innebygde bilde (lagres i
-  `src/assets/<samling>/<oppføring>/`, vises via `innhaldsbilete()`) finnes bare for eldre innhold. Ny blokk: legg den i `src/lib/blokker.ts`,
+- Bilder i brødtekst går via galleriet (blokkene over). Ny blokk: legg den i `src/lib/blokker.ts`,
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Herobildene er en samling i Keystatic (`herobilete`). Byggingen velger bildet for måneden, ellers
-  standardbildet. Stad og fotograf vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
+- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Byggingen velger bildet for måneden, ellers
+  standardbildet. Stad og fotograf («Foto» i galleriet) vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med

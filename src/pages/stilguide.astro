@@ -26,9 +26,9 @@ import Temaliste from '../components/bibliotek/Temaliste.astro';
 import Innhaldsliste from '../components/Innhaldsliste.astro';
 import Forfattarpresentasjon from '../components/Forfattarpresentasjon.astro';
 import Galleribilete from '../components/Galleribilete.astro';
-import eks1 from '../assets/artikler/eksempelbilde-1.jpg';
-import eks2 from '../assets/artikler/eksempelbilde-2.jpg';
-import heroImage from '../assets/herobilete/naeroydalen/bilete.jpg';
+import eks1 from '../assets/site/eksempel/eksempelbilde-1.jpg';
+import eks2 from '../assets/site/eksempel/eksempelbilde-2.jpg';
+import heroImage from '../assets/bilete/naeroydalen/bilete.jpg';
 import logoUrl from '../assets/site/logo.svg?url';
 import css from '../styles/global.css?raw';
 import tokensCss from '../styles/tokens.css?raw';
@@ -301,7 +301,7 @@ const sections = [
           title="EKSEMPELTEKST. Kort med bilde"
           publishedAt="2000-01-01"
           summary="EKSEMPELTEKST. Kort sammendrag av artikkelen."
-          cover="/src/assets/artikler/eksempelbilde-1.jpg"
+          hovudbilete="naeroydalen"
           language="nb"
         />
         <ArticleCard
@@ -309,7 +309,7 @@ const sections = [
           title="EKSEMPELTEKST. Kort uten bilde"
           publishedAt={null}
           summary="EKSEMPELTEKST. Viser «Ukjend dato» når dato manglar."
-          cover={null}
+          hovudbilete={null}
           language="nn"
         />
       </ul>

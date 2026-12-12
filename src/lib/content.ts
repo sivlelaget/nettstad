@@ -65,7 +65,7 @@ const alleBilete = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-/** Image metadata for a path stored by Keystatic (e.g. /src/assets/artikler/x/cover.jpg), or undefined. */
+/** Image metadata for a path stored by Keystatic (e.g. /src/assets/bilete/x/fil.jpg), or undefined. */
 export function finnBilete(path: string | null | undefined): ImageMetadata | undefined {
   return path ? alleBilete[path]?.default : undefined;
 }
@@ -133,22 +133,8 @@ export function markdocStrofer(node: unknown): string[][] {
   return blokker;
 }
 
-// Images inside Markdoc text. New ones are in src/assets/<collection>/<entry>/. Older images from the
-// editor's built-in image are stored next to the content file: src/content/<collection>/<entry>/content/.
+// Context for Markdoc content (collection and entry). Images in the text come from the image library.
 export type BileteKontekst = { samling: Samling | 'tekster'; slug: string };
-
-export function innhaldsbilete(src: string | undefined, ctx: BileteKontekst): ImageMetadata | undefined {
-  if (!src) return undefined;
-  const kandidatar = src.startsWith('/')
-    ? [src]
-    : [`/src/content/${ctx.samling}/${ctx.slug}/content/${src}`, `/src/assets/${ctx.samling}/${ctx.slug}/${src}`];
-  for (const k of kandidatar) {
-    const funne = finnBilete(decodeURI(k)) ?? finnBilete(k);
-    if (funne) return funne;
-  }
-  console.warn(`[bilete] Fann ikkje biletet «${src}» i ${ctx.samling}/${ctx.slug}.`);
-  return undefined;
-}
 
 // ---------------------------------------------------------------------------
 // Collections
@@ -295,26 +281,18 @@ export async function getBilete(slug: string | null | undefined, val: BileteVal 
   return slug ? velBilete(await biletgalleri(), slug, val) : undefined;
 }
 
-/**
- * Main image of an article: the library image (`hovudbilete`) or, for older content, the uploaded file (`cover`).
- * `foto` is only known for library images.
- */
-export async function artikkelbilete(a: {
-  hovudbilete?: string | null;
-  hovudbileteAlt?: string | null;
-  cover?: string | null;
-  coverAlt?: string | null;
-}): Promise<{ image: ImageMetadata; alt: string; foto?: string } | undefined> {
-  if (a.hovudbilete) return getBilete(a.hovudbilete, { altOverstyring: a.hovudbileteAlt });
-  const image = finnBilete(a.cover);
-  return image ? { image, alt: a.coverAlt ?? '' } : undefined;
+/** Main image of an article (`hovudbilete` in the image library, with the optional alt override). */
+export async function artikkelbilete(a: { hovudbilete?: string | null; hovudbileteAlt?: string | null }) {
+  return getBilete(a.hovudbilete, { altOverstyring: a.hovudbileteAlt });
 }
 
 /** The hero image for this month. Chosen once per build (Base.astro also uses it as the share image). */
 export const getHerobilete = eiGong(async () => {
   const { manad, test } = aktivManad();
+  const kart = await biletgalleri();
   const all = (await reader.collections.herobilete.all())
-    .filter((e) => finnBilete(e.entry.bilete))
+    .map((e) => ({ ...e, galleri: velBilete(kart, e.entry.bilete, { altOverstyring: e.entry.alt }) }))
+    .filter((e) => e.galleri)
     .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
   const forManad = all.filter((e) => e.entry.manader.includes(String(manad)));
   if (forManad.length > 1) {
@@ -329,12 +307,12 @@ export const getHerobilete = eiGong(async () => {
     slug: valt.slug,
     manad,
     test,
-    image: finnBilete(valt.entry.bilete)!,
-    alt: valt.entry.alt,
+    image: valt.galleri!.image,
+    alt: valt.galleri!.alt,
     stad: valt.entry.stad,
     stadLang: valt.entry.stadLang,
     stadEn: valt.entry.stadEn,
-    fotograf: valt.entry.fotograf,
+    fotograf: valt.galleri!.foto,
     tekstPaaBiletet: valt.entry.tekstPaaBiletet ?? '',
     tekstPaaBiletetEn: valt.entry.tekstPaaBiletetEn ?? '',
   };
@@ -480,7 +458,11 @@ export async function getStader() {
     .filter((m) => m.entry.framheva)
     .sort((a, b) => (a.entry.rekkjefolgje ?? 999) - (b.entry.rekkjefolgje ?? 999) || a.slug.localeCompare(b.slug, 'nb'))
     .slice(0, 4);
-  return { tal: alle.length, framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry })) };
+  const kart = await biletgalleri();
+  return {
+    tal: alle.length,
+    framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry, galleri: velBilete(kart, m.entry.bilete, { altOverstyring: m.entry.alt }) })),
+  };
 }
 
 // Events: annual events repeat on the same date (29 February becomes 28 February in common years).
@@ -493,8 +475,8 @@ export type Forekomst = {
   klokkeslett: string;
   stad: string;
   ingress: string;
-  bilete: string | null;
-  alt: string;
+  /** Image from the image library, with alt text. */
+  galleri?: GalleriBilete;
   arleg: boolean;
 };
 
@@ -516,6 +498,7 @@ function leggTilDagar(dato: string, n: number) {
 /** All occurrences between fra and til (both inclusive), sorted by date. */
 export async function getForekomstar(fra: string, til: string): Promise<Forekomst[]> {
   const alle = await reader.collections.arrangement.all();
+  const kart = await biletgalleri();
   const ut: Forekomst[] = [];
   for (const { slug, entry: e } of alle) {
     const lengd = e.slutt && e.slutt > e.start ? dagarMellom(e.start, e.slutt) : 0;
@@ -539,8 +522,7 @@ export async function getForekomstar(fra: string, til: string): Promise<Forekoms
         klokkeslett: e.klokkeslett ?? '',
         stad: e.stad ?? '',
         ingress: e.ingress ?? '',
-        bilete: e.bilete ?? null,
-        alt: e.alt ?? '',
+        galleri: velBilete(kart, e.bilete, { altOverstyring: e.alt }),
         arleg,
       });
     }
@@ -556,11 +538,12 @@ export async function getArrangement() {
 }
 
 export async function getOpplegg() {
+  const kart = await biletgalleri();
   return (await reader.collections.opplegg.all())
     .filter((o) => o.entry.framheva)
     .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'))
     .slice(0, 3)
-    .map(({ slug, entry }) => ({ slug, ...entry }));
+    .map(({ slug, entry }) => ({ slug, ...entry, galleri: velBilete(kart, entry.bilete, { altOverstyring: entry.alt }) }));
 }
 
 export const TRINN: Record<string, string> = { '1-4': '1.–4. trinn', '5-7': '5.–7. trinn', '8-10': '8.–10. trinn', vgs: 'Vidaregåande' };
@@ -580,8 +563,14 @@ export async function getSider() {
 /** «Omtalar og minneord» in the editors' order («Plass i lista»), then by title. */
 export async function getOmtalar() {
   const all = await reader.collections.omtalar.all();
+  const kart = await biletgalleri();
   return all
-    .map(({ slug, entry }) => ({ slug, ...entry, href: `/per-sivle/omtalar/${slug}/` }))
+    .map(({ slug, entry }) => ({
+      slug,
+      ...entry,
+      href: `/per-sivle/omtalar/${slug}/`,
+      galleri: velBilete(kart, entry.bilete, { altOverstyring: entry.bileteAlt }),
+    }))
     .sort((a, b) => (a.rekkefolge ?? 1e9) - (b.rekkefolge ?? 1e9) || a.title.localeCompare(b.title, 'nb'));
 }
 

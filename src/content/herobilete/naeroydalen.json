@@ -1,13 +1,11 @@
 {
   "title": "Nærøydalen",
-  "bilete": "/src/assets/herobilete/naeroydalen/bilete.jpg",
-  "alt": "Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss",
+  "bilete": "naeroydalen",
   "manader": [],
   "standard": true,
   "stad": "Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss",
   "stadLang": "nn",
   "stadEn": "View towards Nærøydalen from Stalheim, Vossestrand, Voss",
-  "fotograf": "Fredrik Galtung",
   "tekstPaaBiletet": "Eg har ei visa, eg,\nog det er Noreg",
   "tekstPaaBiletetEn": "I have but one song,\nand that is Norway"
 }

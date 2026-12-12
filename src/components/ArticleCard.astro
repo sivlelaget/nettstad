@@ -7,14 +7,13 @@ interface Props {
   title: string;
   publishedAt: string | null;
   summary: string;
-  /** Library image (slug); falls back to the older uploaded `cover`. */
+  /** Main image: slug in the image library. */
   hovudbilete?: string | null;
-  cover?: string | null;
   language: Spraakform;
 }
-const { slug, title, publishedAt, summary, hovudbilete, cover, language } = Astro.props;
+const { slug, title, publishedAt, summary, hovudbilete, language } = Astro.props;
 // Decorative in the card (alt=""): the title next to it says the same.
-const img = (await artikkelbilete({ hovudbilete, cover }))?.image;
+const img = (await artikkelbilete({ hovudbilete }))?.image;
 ---
 
 <li class="card">

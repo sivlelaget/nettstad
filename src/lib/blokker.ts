@@ -104,23 +104,16 @@ export function lagBlokker(_samling: Samling) {
 }
 
 /**
- * Options for the editor's built-in features. The built-in image uploads to src/assets/<collection>/ and is kept
- * for older content only; new images go through «Bilete frå galleriet».
+ * Options for the editor's built-in features. The built-in image is off: images go through the blocks above,
+ * which point to the image library.
  */
-export function editorval(samling: Samling) {
+export function editorval(_samling: Samling) {
   return {
-    image: {
-      directory: `src/assets/${samling}`,
-      publicPath: `/src/assets/${samling}/`,
-      schema: {
-        alt: fields.text({ label: 'Alternativ tekst', description: 'Kva biletet viser, for skjermlesarar.' }),
-        title: fields.text({ label: 'Bilettekst (valfri)' }),
-      },
-    },
+    image: false,
     divider: true,
     table: true,
     blockquote: true,
-  };
+  } as const;
 }
 
 /**
