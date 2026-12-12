@@ -25,7 +25,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | Sted | Innhold |
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
-| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, tema, utgivelser, omtalar, sider |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, tema, utgivelser, omtalar, sider, biletgalleri |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
@@ -185,6 +185,12 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Bilder som skal optimaliseres (alt som vises på sidene) ligger i `src/assets/`, aldri i `public/`.
   Vis dem med `<Image>` fra `astro:assets`, så Astro lager WebP i flere bredder.
 - `public/` brukes bare til filer som må ha fast adresse og ikke skal behandles (favicon o.l.).
+- Biletgalleri: samlinga «Biletgalleri» (`bilete`, filer i `src/assets/bilete/`) har ett bilde per oppføring med
+  alternativ tekst (påkrevd), engelsk alt-tekst, «Foto: …», kilde og lisens. Nytt innhold skal peke på galleriet
+  (`fields.relationship({ collection: 'bilete' })` + valgfritt felt som overstyrer alt-teksten) i stedet for eget
+  bildefelt. Vis med `Galleribilete.astro` (`slug` eller `bilete` fra `getBilete()` i `src/lib/content.ts`), som
+  skriver «Foto: …» likt overalt. Tving ikke `format`: på Netlify velger Image CDN AVIF/WebP (adapterens `imageCDN`
+  er på), så bildene lages ved visning og ikke ved bygging. Lagre nettutgaver (ca. 3200 px), ikke kameraoriginaler.
 - Ny samling med bildefelt får egen mappe `src/assets/<samling>/`, satt i `keystatic.config.ts`.
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.

@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 9. desember 2026.
+Sist oppdatert: 12. desember 2026.
 
 ## Der vi står
 
@@ -40,6 +40,11 @@ Sist oppdatert: 9. desember 2026.
 - Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,
   kodekommentarer på engelsk.
 - Content-Security-Policy kjører i **rapportmodus** (`scripts/csp.mjs`). Prøveperioden pågår.
+- Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
+  Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
+  overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.
+  Netlify Image CDN lager størrelser og AVIF/WebP ved visning, ikke ved bygging. Trinn 1 (samling, komponent
+  `Galleribilete.astro`, stilguiden) er gjort. Trinn 2–5 under «Neste tekniske steg».
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)
@@ -77,7 +82,11 @@ Sist oppdatert: 9. desember 2026.
    Omtalar og minneord: 12 tekster importert; presentasjon og bilde av forfatterne mangler (EKSEMPELTEKST), unntatt
    Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
    Rettighetene til nyere tekster (Hauge, Sørebø, Fidjestøl, Theil) bør bekreftes før lansering.
-4. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
+4. Biletgalleri, trinn 2–5: (2) skript som lager galleri-oppføringer av de 89 bildene som finnes, gjør foto-PNG
+   om til JPEG og legger til valgfrie referansefelt (`cover` beholdes til alt er kontrollert); (3) blokka «Bilete frå
+   galleriet» i editoren; (4) fjerne gamle bildefelt når innholdet er flyttet; (5) redaktørene fyller inn alt-tekst
+   og «Foto» i galleriet. Herobildet (800×450) trenger en større kildefil.
+5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
 5. Gjenstående `npm audit`-funn (tar, glob, minimatch) ligger i byggeverktøyet til `@astrojs/netlify` og når ikke
    besøkende. `npm audit fix` er kjørt (desember 2026); resten krever `--force`, som nedgraderer adapteren til 6.x.
    Vent på oppdatering fra Netlify (Dependabot).

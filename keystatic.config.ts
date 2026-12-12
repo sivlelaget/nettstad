@@ -20,6 +20,8 @@ const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
  *  - utgivelser   : books and new editions
  *  - sider        : ordinary pages (About, contact etc.)
  *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
+ *  - bilete       : the image library («Biletgalleri»): one file with alt text, credit and source, reused by
+ *                   reference from other content (src/lib/content.ts: getBilete, Galleribilete.astro)
  *  - sitat, minnesmerke, arrangement, opplegg : content for the front-page sections and the calendar
  * Singletons: heim («Framsida og nyhende») and innstillingar («Innstillingar»).
  *
@@ -86,7 +88,7 @@ export default config({
   ui: {
     brand: { name: 'Sivle-laget' },
     navigation: {
-      Innhald: ['artikler', 'tekster', 'tema', 'utgivelser', 'sider'],
+      Innhald: ['artikler', 'tekster', 'tema', 'utgivelser', 'sider', 'bilete'],
       Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'arrangement', 'opplegg'],
       Oppsett: ['innstillingar'],
     },
@@ -201,6 +203,55 @@ export default config({
   },
 
   collections: {
+    // Image library. One entry per image; content refers to it by relationship instead of uploading the
+    // file again, so alt text, credit and source are written once. Store a web master (about 3200 px on
+    // the long edge, JPEG), not the camera original: every build clones the whole repository.
+    bilete: collection({
+      label: 'Biletgalleri',
+      slugField: 'title',
+      path: 'src/content/bilete/*',
+      format: { data: 'json' },
+      columns: ['title', 'foto'],
+      schema: {
+        title: fields.slug({
+          name: {
+            label: 'Namn',
+            description: 'Kva biletet viser, slik at det er lett å finne att i lista. Til dømes «Stalheim – utsikt mot Nærøydalen».',
+          },
+        }),
+        fil: fields.image({
+          label: 'Biletfil',
+          description:
+            'JPEG for fotografi, PNG berre for grafikk med skarpe kantar. Helst 2400–3200 px på den lengste sida. Fjern GPS-data før opplasting. Nettstaden lagar mindre utgåver og raske format (AVIF/WebP) sjølv.',
+          directory: 'src/assets/bilete',
+          publicPath: '/src/assets/bilete/',
+          validation: { isRequired: true },
+        }),
+        alt: fields.text({
+          label: 'Alternativ tekst',
+          description:
+            'Kva biletet viser, for skjermlesarar. Vert brukt overalt der biletet er sett inn, om ikkje teksten der overstyrer han.',
+          validation: { isRequired: true },
+        }),
+        altEn: fields.text({ label: 'Alternativ tekst på engelsk (valfri)', description: 'Til den engelske versjonen. Tomt: den norske.' }),
+        foto: fields.text({
+          label: 'Foto / opphav',
+          description: 'Vert vist som «Foto: …». Til dømes «Fredrik Galtung» eller «Ukjend / Nasjonalbiblioteket».',
+        }),
+        kjelde: fields.text({
+          label: 'Kjelde (valfri)',
+          description: 'Kvar biletet er henta frå, til dømes arkiv, bok eller nettadresse. Berre til bruk her i Keystatic.',
+        }),
+        loyve: fields.text({
+          label: 'Lisens eller løyve (valfri)',
+          description: 'Til dømes «CC BY 4.0» eller «Løyve frå fotografen 2026». Berre til bruk her i Keystatic.',
+        }),
+        stad: fields.text({ label: 'Stad (valfri)' }),
+        ar: fields.integer({ label: 'Årstal (valfritt)', description: 'Når biletet vart teke, om det er kjent. Ukjent: tomt.' }),
+        merknad: fields.text({ label: 'Merknad (valfri)', description: 'Intern merknad. Vert ikkje vist på nettstaden.', multiline: true }),
+      },
+    }),
+
     artikler: collection({
       label: 'Artikler',
       slugField: 'title',
