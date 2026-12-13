@@ -26,11 +26,19 @@ export type IndeksBilete = {
 
 // One fetch per page load, shared by every picker and block preview on the page.
 let indeks: Promise<IndeksBilete[]> | undefined;
+let lasta: IndeksBilete[] | undefined;
 export function hentIndeks(): Promise<IndeksBilete[]> {
   indeks ??= fetch('/bilete-indeks.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : []))
-    .catch(() => []);
+    .catch(() => [])
+    .then((l: IndeksBilete[]) => (lasta = l));
   return indeks;
+}
+
+/** Name of a gallery image if the index has loaded (for plain functions such as itemLabel, which cannot use hooks). */
+export function biletnamn(slug: string | null | undefined): string | undefined {
+  if (typeof window !== 'undefined') void hentIndeks();
+  return slug ? lasta?.find((b) => b.slug === slug)?.namn : undefined;
 }
 
 /** The image index for React components in the admin. `undefined` while loading. */

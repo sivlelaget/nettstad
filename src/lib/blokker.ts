@@ -7,13 +7,15 @@
  * Image blocks point to the image library («Biletgalleri», collection `bilete`) instead of uploading a file,
  * so alt text and credit are written once. `alt` in a block overrides the library's alt text for that use.
  *
+ * The image blocks have a preview in the editor (ContentView, src/components/keystatic/BlokkVisning.tsx).
  * Each block has an Astro component in src/components/blokker/ that renders it on the site.
  * This file is loaded both in Keystatic (the browser) and at build time, so it must only import from @keystatic/core
  * and the admin components in src/components/keystatic/.
  */
 import { fields } from '@keystatic/core';
 import { block, repeating, wrapper } from '@keystatic/core/content-components';
-import { galleriBileteFelt } from '../components/keystatic/BileteVeljar';
+import { biletnamn, galleriBileteFelt } from '../components/keystatic/BileteVeljar';
+import { AlbumVisning, GalleribileteVisning, TekstbileteVisning } from '../components/keystatic/BlokkVisning';
 
 /** Collections with a rich-text field. Images are stored in src/assets/<collection>/<entry>/. */
 export type Samling = 'artikler' | 'sider' | 'omtalar';
@@ -41,6 +43,7 @@ export function lagBlokker(_samling: Samling) {
         alt,
         bilettekst: fields.text({ label: 'Bilettekst (valfri)' }),
       },
+      ContentView: GalleribileteVisning,
     }),
 
     tekstbilete: wrapper({
@@ -59,6 +62,7 @@ export function lagBlokker(_samling: Samling) {
           defaultValue: 'venstre',
         }),
       },
+      ContentView: TekstbileteVisning,
     }),
 
     album: block({
@@ -73,11 +77,12 @@ export function lagBlokker(_samling: Samling) {
           }),
           {
             label: 'Bilete',
-            itemLabel: (props) => props.fields.bilete.value || 'Bilete',
+            itemLabel: (props) => biletnamn(props.fields.bilete.value) ?? (props.fields.bilete.value || 'Bilete'),
             validation: { length: { min: 2 } },
           },
         ),
       },
+      ContentView: AlbumVisning,
     }),
 
     sitat: wrapper({
