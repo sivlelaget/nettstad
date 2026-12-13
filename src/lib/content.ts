@@ -221,6 +221,10 @@ export function aktivManad(now = new Date()): { manad: number; test: boolean } {
 // ---------------------------------------------------------------------------
 export type GalleriBilete = {
   slug: string;
+  /** Name in Keystatic, for editors. */
+  namn: string;
+  /** File name of the original, for search in the image picker. */
+  fil: string;
   image: ImageMetadata;
   alt: string;
   altEn?: string;
@@ -239,7 +243,7 @@ const biletgalleri = eiGong(async (): Promise<Map<string, GalleriBilete>> => {
       continue;
     }
     if (!entry.alt.trim()) utanAlt.push(slug);
-    kart.set(slug, { slug, image, alt: entry.alt, altEn: entry.altEn || undefined, foto: entry.foto || undefined, stad: entry.stad || undefined });
+    kart.set(slug, { slug, namn: entry.title, fil: entry.fil.split('/').pop() ?? '', image, alt: entry.alt, altEn: entry.altEn || undefined, foto: entry.foto || undefined, stad: entry.stad || undefined });
   }
   if (utanAlt.length) {
     console.warn(`[biletgalleri] ${utanAlt.length} av ${alle.length} bilete manglar alternativ tekst (vist med alt=""): ${utanAlt.join(', ')}`);

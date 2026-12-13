@@ -27,7 +27,7 @@ try {
   console.warn('[biletgalleri] sharp manglar: PNG vert flytt utan konvertering.');
 }
 
-const tittelAv = (tekst) => (tekst.match(/^title:\s*"?(.*?)"?\s*$/m) ?? [])[1] ?? '';
+const tittelAv = (tekst) => ((tekst.match(/^title:\s*"?(.*?)"?\s*$/m) ?? [])[1] ?? '').replace(/\\"/g, '"');
 
 // 1. Every content file and the image paths it uses, in order.
 const filer = [];

@@ -40,6 +40,10 @@ Sist oppdatert: 12. desember 2026.
 - Kodegjennomgang er gjort (desember 2026): felles komponenter, temaliste i `src/lib/tema.ts`,
   kodekommentarer på engelsk.
 - Content-Security-Policy kjører i **rapportmodus** (`scripts/csp.mjs`). Prøveperioden pågår.
+- Redigeringsmiljø (avgjort 13.12.2026): vi blir på Keystatic og forbedrer redigeringen (bildevelger med miniatyrer
+  og søk, bilder synlige i blokkene, oversikt over bilder uten alt-tekst). Sanity er alternativet hvis en redaktørtest
+  viser at det ikke holder; Cloudinary vurderes ved ca. 800 bilder. Lansering kan vente til redigeringen fungerer.
+  Steg 1 (bildevelger med miniatyrer, søk og filter for manglende alt-tekst) er gjort.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.

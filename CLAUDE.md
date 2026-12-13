@@ -44,6 +44,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/pages/` | Ruter. Filnavn gir adresse. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett, eksempelbilder til stilguiden (`eksempel/`). Eies av utviklingen. |
+| `src/components/keystatic/` | Egne felt i Keystatic-editoren (bildevelgeren `BileteVeljar.tsx`). Lastes bare i `/keystatic`, aldri for besøkende. |
 | `src/assets/bilete/` | Alle bilder i innholdet, lastet opp i «Biletgalleri» i Keystatic (undermappe per oppføring). |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
@@ -196,8 +197,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   `keystatic.config.ts`): `hovudbilete` på artikler (`artikkelbilete()`), `bilete` + `alt` på herobilete, minnesmerke,
   arrangement og opplegg, `bilete` + `bileteAlt` på omtalar. Hentefunksjonene i `content.ts` gir `galleri` (bilde,
   alt, foto). Blokkene «Bilete frå galleriet», «Tekst med bilete» og «Album» peker på galleriet; editorens innebygde
-  bilde er slått av. Keystatic viser
-  slug, ikke namn eller miniatyr, i velgeren: gi nye bilder en beskrivende slug, og ikke endre slug etter bruk.
+  bilde er slått av. Velgeren er et eget felt (`galleriBileteFelt` i `src/components/keystatic/BileteVeljar.tsx`, lagrer
+  slug som `fields.relationship`): miniatyrer, søk i namn/slug/fil/alt/foto og filteret «Berre bilete utan alternativ
+  tekst». Oversikten kommer fra `/bilete-indeks.json` (`src/pages/bilete-indeks.json.ts`), som lages ved bygging: nye bilder
+  vises i velgeren etter neste bygging (slug kan skrives inn for hånd til da). Ikke endre slug etter bruk.
 - Nytt bildefelt: bruk `galleriBilete()`, aldri `fields.image` (unntatt `fil` i galleriet).
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
