@@ -11,7 +11,12 @@ Sist oppdatert: 12. desember 2026.
 - Repoet er flyttet fra `fgaltung/testsiteai` til `sivlelaget/nettstad` (offentlig, eid av organisasjonen
   `sivlelaget`). Netlify og Keystatic Cloud er koblet til det nye repoet; deploy preview virker på PR-er.
 - Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
-- Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (plassholder). Rekkefølge og navn: `docs/framside.md`.
+- Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (skjult til tidslinja finnes). `quiz` og `folg-oss`
+  skjules så lenge korta er EKSEMPELTEKST / profilene mangler adresse. Rekkefølge og navn: `docs/framside.md`.
+- Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
+  pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,
+  «Ikkje kontrollert mot kjelde» vises ikkje lenger for lesarar, færre midtprikkar (kalender, bunntekst).
+  Åpne forslag fra rapporten: færre kort og eyebrows på framsida, ny rekkefølge så h1 kommer høyere.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
 - Digitalt bibliotek (`/dikt/`, desember 2026): A–Å med hopp til forbokstav, temasider og «Første verselinje»,
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).

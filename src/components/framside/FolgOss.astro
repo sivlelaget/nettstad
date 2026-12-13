@@ -2,14 +2,14 @@
 /**
  * Section «folg-oss»: Sivle-laget on social media. One card per profile, in the order of the list
  * «Sosiale medium» in Keystatic (Innstillingar). Heading and lead text: «Framsida og nyhende» → folgOss.
- * Hidden when the list is empty.
+ * Only profiles with an address are shown, and the section is hidden when there are none.
  */
 import Band from '../Band.astro';
 import ProfilKort from './ProfilKort.astro';
 import { getHeim, getInnstillingar } from '../../lib/content';
 
 const heim = await getHeim();
-const { profilar } = await getInnstillingar();
+const profilar = (await getInnstillingar()).profilar.filter((p) => p.href);
 const f = heim.folgOss;
 ---
 

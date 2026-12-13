@@ -42,7 +42,7 @@ const jsonLd = Astro.site && [
 ---
 
 <Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={sideLang} jsonLd={jsonLd}>
-  <article class="wrap page" data-pagefind-body>
+  <article class="wrap page page--lesing" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">
       <p class="meta">{typeLabel} · {LANG_LABEL[tekst.language]}</p>
@@ -122,40 +122,48 @@ const jsonLd = Astro.site && [
       <dt>Først utgjeven</dt>
       <dd>{tekst.forstUtgittAr ?? 'Ukjend'}</dd>
 
-      <dt>Står i</dt>
-      <dd>
-        <ul style="margin: 0; padding-left: var(--space-4)">
-          {
-            [...tekst.utgivelser]
-              .sort((a, b) => (a.utgivelse === b.utgivelse ? 0 : a.hovedkilde ? -1 : 1))
-              .map((u) => {
-                const g = utg.get(u.utgivelse ?? '');
-                return (
-                  <li>
-                    <a href={`/utgivelser/${u.utgivelse}/`}>{g?.title ?? u.utgivelse}</a>
-                    {g && ` (${g.ar}${g.type === 'nyutgivelse' ? ', nyutgåve' : ''})`}
-                    {u.side ? `, s. ${u.side}` : ''}
-                    {u.hovedkilde ? ' · hovudkjelde for teksten' : ''}
-                  </li>
-                );
-              })
-          }
-        </ul>
-      </dd>
+      {
+        tekst.utgivelser.length > 0 && (
+          <>
+            <dt>Står i</dt>
+            <dd>
+              <ul style="margin: 0; padding-left: var(--space-4)">
+                {
+                  [...tekst.utgivelser]
+                    .sort((a, b) => (a.utgivelse === b.utgivelse ? 0 : a.hovedkilde ? -1 : 1))
+                    .map((u) => {
+                      const g = utg.get(u.utgivelse ?? '');
+                      return (
+                        <li>
+                          <a href={`/utgivelser/${u.utgivelse}/`}>{g?.title ?? u.utgivelse}</a>
+                          {g && ` (${g.ar}${g.type === 'nyutgivelse' ? ', nyutgåve' : ''})`}
+                          {u.side ? `, s. ${u.side}` : ''}
+                          {u.hovedkilde ? ' · hovudkjelde for teksten' : ''}
+                        </li>
+                      );
+                    })
+                }
+              </ul>
+            </dd>
+          </>
+        )
+      }
 
       <dt>Kjelde</dt>
       <dd>{tekst.source || 'Ikkje oppgjeve'}</dd>
 
-      <dt>Kontroll</dt>
-      <dd>
-        {
-          tekst.verified ? (
-            <span class="badge badge--ok">Kontrollert mot kjelde</span>
-          ) : (
-            <span class="badge badge--warn">Ikkje kontrollert mot kjelde</span>
-          )
-        }
-      </dd>
+      {
+        /* Only the positive status is shown to readers; unverified texts are an editorial
+           matter (Keystatic and /redaksjon/), not reader information. */
+        tekst.verified && (
+          <>
+            <dt>Kontroll</dt>
+            <dd>
+              <span class="badge badge--ok">Kontrollert mot kjelde</span>
+            </dd>
+          </>
+        )
+      }
     </dl>
   </article>
 </Base>

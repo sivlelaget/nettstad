@@ -53,7 +53,7 @@ const jsonLd = Astro.site && [
   publishedAt={entry.publishedAt ?? undefined}
   jsonLd={jsonLd}
 >
-  <article class="wrap page" data-pagefind-body>
+  <article class="wrap page page--lesing" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Artikkel" />
     <header class="page__head">
       <p class="meta">
@@ -77,13 +77,5 @@ const jsonLd = Astro.site && [
     }
 
     <div class="prose"><Markdoc node={tre} ctx={{ samling: 'artikler', slug: slug! }} /></div>
-
-    {
-      entry.legacyUrl && (
-        <p class="meta" style="margin-top: var(--space-7)">
-          Opphavleg adresse: <code>{entry.legacyUrl}</code>
-        </p>
-      )
-    }
   </article>
 </Base>

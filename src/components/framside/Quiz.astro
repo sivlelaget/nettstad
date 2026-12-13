@@ -1,24 +1,25 @@
 ---
-/** Section «quiz»: Sivle-quiz. The cards are a list in Keystatic («Framsida og nyhende» → quizKort). */
+/**
+ * Section «quiz»: Sivle-quiz. The cards are a list in Keystatic («Framsida og nyhende» → quizKort).
+ * Cards whose text is still EKSEMPELTEKST are left out, and the section is hidden when none remain.
+ */
 import Band from '../Band.astro';
 import BentoKort from './BentoKort.astro';
-import { getHeim, kortFraa } from '../../lib/content';
+import { erEksempeltekst, getHeim, kortFraa } from '../../lib/content';
 
 const heim = await getHeim();
-const kort = kortFraa(heim.quizKort);
+const kort = kortFraa(heim.quizKort).filter((k) => !erEksempeltekst(k.tekst));
 ---
 
-<Band labelledby="h-quiz" namn="quiz">
-  <h2 id="h-quiz">Sivle-quiz</h2>
-  {
-    kort.length > 0 ? (
+{
+  kort.length > 0 && (
+    <Band labelledby="h-quiz" namn="quiz">
+      <h2 id="h-quiz">Sivle-quiz</h2>
       <div class="kort-rad">
         {kort.map((k) => (
           <BentoKort {...k} />
         ))}
       </div>
-    ) : (
-      <p>EKSEMPELTEKST. Innhaldet kjem seinare.</p>
-    )
-  }
-</Band>
+    </Band>
+  )
+}
