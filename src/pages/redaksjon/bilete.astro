@@ -1,0 +1,102 @@
+---
+/**
+ * Work list for editors: every image in «Biletgalleri» with what is missing (alt text, English alt text, credit,
+ * source/licence) and how many content files use it. Links go straight to the entry in Keystatic.
+ * Hidden from the menu, not in the search index (no data-pagefind-body), noindex, and not in the sitemap.
+ *
+ * Usage is counted by finding the slug in the raw content files (Markdoc, JSON, YAML) at build time.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { reader, getBiletKart } from '../../lib/content';
+
+const kart = await getBiletKart();
+const oppforingar = await reader.collections.bilete.all();
+
+// Raw text of all content files except the gallery entries themselves.
+const filer = import.meta.glob('/src/content/**/*.{mdoc,json,yaml}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const innhald = Object.entries(filer)
+  .filter(([sti]) => !sti.startsWith('/src/content/bilete/'))
+  .map(([, tekst]) => tekst);
+const bruk = (slug: string) => {
+  const re = new RegExp(`["'\\s:=]${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'\\s,}\\]]`);
+  return innhald.filter((t) => re.test(t)).length;
+};
+
+// Keystatic Cloud uses branch URLs in production; local mode does not.
+const redigerUrl = (slug: string) =>
+  import.meta.env.PROD ? `/keystatic/branch/main/collection/bilete/item/${slug}` : `/keystatic/collection/bilete/item/${slug}`;
+
+const rader = oppforingar
+  .map(({ slug, entry }) => {
+    const manglar = [
+      !entry.alt.trim() && 'alt-tekst',
+      !entry.foto?.trim() && 'foto',
+      !entry.altEn?.trim() && 'engelsk alt-tekst',
+      !entry.kjelde?.trim() && !entry.loyve?.trim() && 'kjelde/løyve',
+    ].filter(Boolean) as string[];
+    return { slug, namn: entry.title, galleri: kart.get(slug), manglar, utanAlt: !entry.alt.trim(), bruk: bruk(slug) };
+  })
+  // Missing alt text first, then most used, then name.
+  .sort((a, b) => Number(b.utanAlt) - Number(a.utanAlt) || b.bruk - a.bruk || a.namn.localeCompare(b.namn, 'nb'));
+
+const tal = {
+  alle: rader.length,
+  utanAlt: rader.filter((r) => r.utanAlt).length,
+  utanFoto: rader.filter((r) => r.manglar.includes('foto')).length,
+  ubrukte: rader.filter((r) => r.bruk === 0).length,
+};
+---
+
+<Base title="Bilete som manglar opplysningar" description="Arbeidsliste for redaktørane." noindex>
+  <div class="wrap page">
+    <header class="page__head">
+      <h1>Bilete som manglar opplysningar</h1>
+      <p>
+        {`Arbeidsliste for redaktørane. ${tal.alle} bilete i galleriet: ${tal.utanAlt} utan alternativ tekst, ${tal.utanFoto} utan «Foto», ${tal.ubrukte} ikkje i bruk. Bilete utan alt-tekst står først, dei mest brukte øvst. Lista vert oppdatert ved kvar bygging.`}
+      </p>
+    </header>
+
+    <div class="tabell" role="region" aria-label="Bilete i galleriet" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Bilete</th>
+            <th scope="col">Namn</th>
+            <th scope="col">Manglar</th>
+            <th scope="col">I bruk</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rader.map((r) => (
+            <tr>
+              <td>
+                {r.galleri ? (
+                  <Image src={r.galleri.image} alt="" width={120} class="redaksjon-miniatyr" />
+                ) : (
+                  'Fil manglar'
+                )}
+              </td>
+              <td>
+                <a href={redigerUrl(r.slug)}>{r.namn}</a>
+                <br />
+                <code>{r.slug}</code>
+              </td>
+              <td>{r.manglar.length ? r.manglar.join(', ') : 'Ingenting'}</td>
+              <td>{r.bruk === 0 ? 'Nei' : `${r.bruk} ${r.bruk === 1 ? 'stad' : 'stader'}`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .redaksjon-miniatyr {
+    display: block;
+    width: var(--space-9);
+    height: auto;
+    border-radius: var(--radius-sm);
+  }
+</style>
