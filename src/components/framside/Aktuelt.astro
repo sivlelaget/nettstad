@@ -67,10 +67,13 @@ const kalender = komande.slice(0, 3);
                 </span>
                 <span>
                   <a class="kalender__tittel" href={`/aktuelt/kalender/#${a.id}`}>{a.tittel}</a>
-                  <span class="meta">
-                    {formatDate(a.dato)}
-                    {a.stad && ` · ${a.stad}`}
-                    {a.klokkeslett && ` · ${a.klokkeslett}`}
+                  {/* Date and time on one line, place on the next: no middle-dot string. */}
+                  <span class="meta kalender__meta">
+                    <span>
+                      {formatDate(a.dato)}
+                      {a.klokkeslett && `, kl. ${a.klokkeslett}`}
+                    </span>
+                    {a.stad && <span>{a.stad}</span>}
                   </span>
                 </span>
               </li>

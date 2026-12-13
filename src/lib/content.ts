@@ -341,6 +341,11 @@ type KortRad = {
 /** A card ready for BentoKort. lang is set when the English page falls back to the Norwegian text. */
 export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string; lang?: 'nn' };
 
+/** True when a text is still a placeholder, marked EKSEMPELTEKST (CLAUDE.md rule 1). */
+export function erEksempeltekst(tekst: string | null | undefined): boolean {
+  return Boolean(tekst?.includes('EKSEMPELTEKST'));
+}
+
 /**
  * Card list from Keystatic without empty rows (a row needs at least a label or a title).
  * In English, each card uses its English texts when it has any, otherwise the Norwegian ones (marked lang="nn").

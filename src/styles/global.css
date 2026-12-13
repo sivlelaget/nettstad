@@ -116,7 +116,7 @@ code {
   white-space: nowrap;
 }
 .more::after {
-  content: ' →';
+  content: '\00a0→';
   display: inline-block;
   transition: transform var(--dur-fast);
 }
@@ -1352,6 +1352,11 @@ main:has(> .band:last-child) {
   font-weight: 600;
 }
 
+.kalender__meta > span,
+.hending__stad {
+  display: block;
+}
+
 a.kalender__tittel {
   color: var(--color-text);
   text-decoration: none;
@@ -1487,7 +1492,7 @@ a.kalender__tittel:hover {
   white-space: nowrap;
 }
 .section__head a::after {
-  content: ' →';
+  content: '\00a0→';
 }
 
 /* ---------- Cards and lists (style guide §5) ---------- */
@@ -1595,6 +1600,11 @@ a.kalender__tittel:hover {
 /* ---------- Content pages ---------- */
 .page {
   padding-top: var(--space-7);
+}
+/* Reading pages (article, poem, page, tribute): the reading column is centred instead of
+   hanging on the left of the wide container, so wide screens do not show an empty right half. */
+.page--lesing {
+  max-width: calc(var(--container-narrow) + 2 * var(--gutter));
 }
 .page__head {
   max-width: var(--container-narrow);
@@ -1850,6 +1860,14 @@ aside.forfattar {
   width: 100%;
   border-radius: var(--radius-card);
 }
+/* The lead image must not push the text more than a screen down: tall portraits are
+   shown whole but capped in height. */
+.page--lesing .hero-img img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70svh;
+}
 .hero-img figcaption {
   margin-top: var(--space-2);
 }
@@ -2059,8 +2077,12 @@ mark {
   font-size: var(--fs-small);
 }
 .footer-fine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
   margin: 0;
-  padding-top: var(--space-4);
+  padding: var(--space-4) 0 0;
+  list-style: none;
   border-top: 1px solid color-mix(in srgb, var(--color-footer-text) 15%, transparent);
   font-size: var(--fs-micro);
   color: var(--color-footer-muted);

@@ -49,9 +49,9 @@ for (const f of komande) {
                         <p class="meta">
                           {formatDate(f.dato)}
                           {f.sluttDato && `–${formatDate(f.sluttDato)}`}
-                          {f.klokkeslett && ` · kl. ${f.klokkeslett}`}
-                          {f.stad && ` · ${f.stad}`}
+                          {f.klokkeslett && `, kl. ${f.klokkeslett}`}
                           {f.arleg && <span class="badge">Kvart år</span>}
+                          {f.stad && <span class="hending__stad">{f.stad}</span>}
                         </p>
                         {f.ingress && <p>{f.ingress}</p>}
                       </div>

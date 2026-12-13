@@ -76,9 +76,16 @@ const botn = [
       </Lenkjeliste>
     </nav>
 
-    <p class="footer-fine">
-      {botn.join(' · ')}
-      {inn.epost && <> · <a href={`mailto:${inn.epost}`}>{inn.epost}</a></>}
-    </p>
+    {/* Separate items with space, not middle dots (Hallmark audit 13 Dec 2026). */}
+    <ul class="footer-fine">
+      {botn.map((x) => <li>{x}</li>)}
+      {
+        inn.epost && (
+          <li>
+            <a href={`mailto:${inn.epost}`}>{inn.epost}</a>
+          </li>
+        )
+      }
+    </ul>
   </div>
 </footer>
