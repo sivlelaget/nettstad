@@ -43,8 +43,8 @@ Sist oppdatert: 12. desember 2026.
 - Redigeringsmiljø (avgjort 13.12.2026): vi blir på Keystatic og forbedrer redigeringen (bildevelger med miniatyrer
   og søk, bilder synlige i blokkene, oversikt over bilder uten alt-tekst). Sanity er alternativet hvis en redaktørtest
   viser at det ikke holder; Cloudinary vurderes ved ca. 800 bilder. Lansering kan vente til redigeringen fungerer.
-  Steg 1 (bildevelger med miniatyrer, søk og filter for manglende alt-tekst) og steg 2 (bildeblokkene viser
-  bildene i editoren) er gjort.
+  Steg 1 (bildevelger med miniatyrer, søk og filter for manglende alt-tekst) steg 2 (bildeblokkene viser
+  bildene i editoren) og steg 3 (arbeidsliste `/redaksjon/bilete/`) er gjort.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.
@@ -92,6 +92,7 @@ Sist oppdatert: 12. desember 2026.
    Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
    Rettighetene til nyere tekster (Hauge, Sørebø, Fidjestøl, Theil) bør bekreftes før lansering.
 4. Biletgalleri, trinn 5 (redaktørene): fyll inn alt-tekst, «Foto» og beskrivende namn for de 81 bildene i galleriet.
+   Arbeidslista `/redaksjon/bilete/` viser hva som mangler, mest brukte først.
    Herobildet (800×450) trenger en større kildefil.
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
 5. Gjenstående `npm audit`-funn (tar, glob, minimatch) ligger i byggeverktøyet til `@astrojs/netlify` og når ikke

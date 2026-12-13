@@ -202,6 +202,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   tekst». Oversikten kommer fra `/bilete-indeks.json` (`src/pages/bilete-indeks.json.ts`), som lages ved bygging: nye bilder
   vises i velgeren etter neste bygging (slug kan skrives inn for hånd til da). Ikke endre slug etter bruk.
   Bildeblokkene viser bildene i editoren (`ContentView`, `BlokkVisning.tsx`), og album-elementene har bildets namn.
+  Arbeidsliste for redaktørene: `/redaksjon/bilete/` (`src/pages/redaksjon/bilete.astro`, `noindex`, ikke i menyen):
+  hva som mangler per bilde (alt, foto, engelsk alt, kilde/lisens), hvor mange innholdsfiler som bruker det, og lenke til Keystatic.
 - Nytt bildefelt: bruk `galleriBilete()`, aldri `fields.image` (unntatt `fil` i galleriet).
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
