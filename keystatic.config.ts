@@ -1,5 +1,6 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, lagBlokker, tekstval } from './src/lib/blokker';
+import { galleriBileteFelt } from './src/components/keystatic/BileteVeljar';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
 
@@ -36,7 +37,7 @@ const MANADER = MANADSNAMN.map((label, i) => ({ label, value: String(i + 1) }));
 
 /** Image from the image library («Biletgalleri»). Alt text and credit come from the library. */
 const galleriBilete = (label: string, description = 'Vel frå «Biletgalleri». Alternativ tekst og «Foto: …» kjem derifrå.', isRequired = false) =>
-  fields.relationship({ label, description, collection: 'bilete', validation: { isRequired } });
+  galleriBileteFelt({ label, description, isRequired });
 
 /** Optional override of the library's alt text, for this use only. */
 const altOverstyring = (label = 'Alternativ tekst her (valfri)') =>
@@ -287,11 +288,7 @@ export default config({
         }),
         language: spraakform,
         summary: fields.text({ label: 'Ingress', multiline: true }),
-        hovudbilete: fields.relationship({
-          label: 'Hovudbilete',
-          description: 'Vel frå «Biletgalleri». Alternativ tekst og «Foto: …» kjem derifrå.',
-          collection: 'bilete',
-        }),
+        hovudbilete: galleriBilete('Hovudbilete'),
         hovudbileteAlt: fields.text({
           label: 'Alternativ tekst for hovudbiletet her (valfri)',
           description: 'Tomt: teksten frå galleriet.',

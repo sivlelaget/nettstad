@@ -8,20 +8,21 @@
  * so alt text and credit are written once. `alt` in a block overrides the library's alt text for that use.
  *
  * Each block has an Astro component in src/components/blokker/ that renders it on the site.
- * This file is loaded both in Keystatic (the browser) and at build time, so it must only import from @keystatic/core.
+ * This file is loaded both in Keystatic (the browser) and at build time, so it must only import from @keystatic/core
+ * and the admin components in src/components/keystatic/.
  */
 import { fields } from '@keystatic/core';
 import { block, repeating, wrapper } from '@keystatic/core/content-components';
+import { galleriBileteFelt } from '../components/keystatic/BileteVeljar';
 
 /** Collections with a rich-text field. Images are stored in src/assets/<collection>/<entry>/. */
 export type Samling = 'artikler' | 'sider' | 'omtalar';
 
 const galleribilete = (label = 'Bilete frå galleriet') =>
-  fields.relationship({
+  galleriBileteFelt({
     label,
     description: 'Vel eit bilete frå «Biletgalleri». Nytt bilete: legg det inn i «Biletgalleri» først.',
-    collection: 'bilete',
-    validation: { isRequired: true },
+    isRequired: true,
   });
 
 const alt = fields.text({
