@@ -7,23 +7,13 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Band from '../../components/Band.astro';
 import OppdagSivle from '../../components/framside/OppdagSivle.astro';
-import { getHerobilete } from '../../lib/content';
+import { heroLysbilete } from '../../lib/content';
 
-const hero = await getHerobilete();
+const hero = await heroLysbilete('en');
 ---
 
 <Base title="Per Sivle" description="We preserve and share the writing and life of Per Sivle.">
-  {
-    hero && (
-      <Hero
-        image={hero.image}
-        alt={hero.alt}
-        caption={{ text: hero.stadEn || hero.stad, lang: hero.stadEn ? 'en' : hero.stadLang, fotograf: hero.fotograf, fotoLabel: 'Photo' }}
-        vers={hero.tekstPaaBiletetEn || hero.tekstPaaBiletet}
-        versLang={hero.tekstPaaBiletetEn ? 'en' : 'nn'}
-      />
-    )
-  }
+  {hero.length > 0 && <Hero bilete={hero} locale="en" />}
 
   {/* oppdag: the same section as on the Norwegian front page, with English texts. */}
   <OppdagSivle locale="en" />

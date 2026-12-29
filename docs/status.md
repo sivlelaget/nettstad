@@ -4,13 +4,18 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 12. desember 2026.
+Sist oppdatert: 29. desember 2026.
 
 ## Der vi står
 
 - Repoet er flyttet fra `fgaltung/testsiteai` til `sivlelaget/nettstad` (offentlig, eid av organisasjonen
   `sivlelaget`). Netlify og Keystatic Cloud er koblet til det nye repoet; deploy preview virker på PR-er.
-- Netlify-prosjektet heter fortsatt `testsiteai-6ahj` (kan endres under Project configuration → General).
+- Netlify-prosjektet heter `sivlelaget` (https://sivlelaget.netlify.app, omdøpt desember 2026; den gamle adressen gir 404).
+- Roterende hero på framsida (avgjort 29.12.2026): bildene i «Herobilete» byttes hvert 30. sekund, med knapper for å stoppe
+  vekslingen og for å skjule sitatet. Kreditering: «© Navn, gjengitt med tillatelse» / «© Name, used with permission».
+  Neste steg: hente herobildene fra Supabase (tabellen `images`, bucket `public-media`) **ved bygging**, med bildene i
+  repoet som reserve, siden gratisprosjekter i Supabase settes på pause. Bygges bak `getHerobileta()` i `content.ts`.
+  Mangler: større fil av Nærøydalen (800×450), engelsk sitat og engelsk skildring for Sivlesteinen.
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (skjult til tidslinja finnes). `quiz` og `folg-oss`
   skjules så lenge korta er EKSEMPELTEKST / profilene mangler adresse. Rekkefølge og navn: `docs/framside.md`.
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):

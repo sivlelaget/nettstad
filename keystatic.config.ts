@@ -454,27 +454,28 @@ export default config({
         }),
         bilete: galleriBilete(
           'Bilete',
-          'Vel frå «Biletgalleri». Liggjande bilete, helst minst 2400 px breitt. Alternativ tekst og «Foto: …» kjem frå galleriet.',
+          'Vel frå «Biletgalleri». Liggjande bilete, helst minst 2400 px breitt. Alternativ tekst og namnet på fotografen kjem frå galleriet.',
           true,
         ),
         alt: altOverstyring(),
         manader: fields.multiselect({
           label: 'Vis i desse månadene',
-          description: 'Biletet vert vist på framsida i dei valde månadene. Byttet skjer natt til den 1.',
+          description:
+            'Tomt: heile året. Med månader valde vert biletet berre vist i dei, og då som det første. Er det fleire bilete, byter framsida mellom dei kvart 30. sekund.',
           options: MANADER,
           defaultValue: [],
         }),
         standard: fields.checkbox({
           label: 'Standardbilete',
-          description: 'Vert brukt i månader utan eige bilete. Kryss av på eitt bilete.',
+          description: 'Vert vist først i månader utan eige bilete, og når lenkjer til nettstaden vert delte. Kryss av på eitt bilete.',
           defaultValue: false,
         }),
         stad: fields.text({
-          label: 'Stad',
+          label: 'Skildring av biletet (motiv og stad)',
           description: 'Vist nedst til høgre på biletet. Til dømes «Utsikta mot Nærøydalen frå Stalheim, Vossestrand, Voss».',
         }),
         stadLang: fields.select({
-          label: 'Språk for stad',
+          label: 'Språk for skildringa',
           options: [
             { label: 'Nynorsk', value: 'nn' },
             { label: 'Bokmål', value: 'nb' },
@@ -482,16 +483,25 @@ export default config({
           defaultValue: 'nn',
         }),
         stadEn: fields.text({
-          label: 'Stad på engelsk',
-          description: 'Til den engelske versjonen av nettstaden (ikkje bygd enno).',
+          label: 'Skildring på engelsk (valfri)',
+          description: 'Til den engelske framsida. Tomt: den norske skildringa vert vist.',
+        }),
+        kreditering: fields.select({
+          label: 'Kreditering av fotografen',
+          description: 'Vist under skildringa. Namnet kjem frå «Foto / opphav» i galleriet.',
+          options: [
+            { label: '© Namn, gjengitt med tillatelse', value: 'loyve' },
+            { label: 'Foto: Namn (til dømes frie bilete)', value: 'foto' },
+          ],
+          defaultValue: 'loyve',
         }),
         tekstPaaBiletet: fields.text({
-          label: 'Tekst på biletet (valfri)',
+          label: 'Sitat eller tekst på biletet (valfri)',
           description: 'Vert vist stort og sentrert midt på biletet, i handskrift. Enter gir linjeskift. Tomt: ingen tekst.',
           multiline: true,
         }),
         tekstPaaBiletetEn: fields.text({
-          label: 'Tekst på biletet på engelsk (valfri)',
+          label: 'Sitat eller tekst på engelsk (valfri)',
           description: 'Til den engelske framsida. Tomt: den norske teksten vert vist.',
           multiline: true,
         }),

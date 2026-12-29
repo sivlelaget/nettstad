@@ -11,7 +11,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
-| 1 | `hero` | (biletet med tekst og stad) | Herobilete | `Hero.astro` |
+| 1 | `hero` | (bilete som vekslar, med sitat, skildring og kreditering) | Herobilete | `Hero.astro` |
 | 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler, Aktivitetar | `framside/Aktuelt.astro` |
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
@@ -28,7 +28,8 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Innhald | Skiftar | Korleis |
 |---|---|---|
-| Herobilete | Den 1. kvar månad | Bilete merkt med månaden, elles standardbiletet |
+| Herobilete (kva som er med) | Den 1. kvar månad | Bilete utan månader er med heile året; bilete med månader berre i dei, og då først. Elles er standardbiletet først |
+| Herobilete (på skjermen) | Kvart 30. sekund | I nettlesaren (`src/scripts/hero.ts`), med knapp for å stoppe. Startar stoppa ved «redusert rørsle» |
 | Vekas sitat | Kvar måndag | Etter vekenummer blant sitat «Med i vekesutvalet»; «Fest» overstyrer |
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |

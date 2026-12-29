@@ -7,6 +7,7 @@ import keystaticConfig from '../../keystatic.config';
 import { editorval, lagBlokker, tekstval, type Samling } from './blokker';
 import { MANADSNAMN } from './manader';
 import { plattformNamn } from './plattformer';
+import { t, type Locale } from '../i18n/ui';
 
 /** Reads the content editors have saved via Keystatic. Runs at build time only. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -290,37 +291,71 @@ export async function artikkelbilete(a: { hovudbilete?: string | null; hovudbile
   return getBilete(a.hovudbilete, { altOverstyring: a.hovudbileteAlt });
 }
 
-/** The hero image for this month. Chosen once per build (Base.astro also uses it as the share image). */
-export const getHerobilete = eiGong(async () => {
+/**
+ * The hero images to rotate between this month, first image first: images chosen for this month, then the
+ * default image, then the rest (by slug). An image without months is shown all year; an image with months only
+ * in those months. If that leaves none, the default (or first) image is used. Chosen once per build.
+ */
+export const getHerobileta = eiGong(async () => {
   const { manad, test } = aktivManad();
   const kart = await biletgalleri();
-  const all = (await reader.collections.herobilete.all())
-    .map((e) => ({ ...e, galleri: velBilete(kart, e.entry.bilete, { altOverstyring: e.entry.alt }) }))
-    .filter((e) => e.galleri)
-    .sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
-  const forManad = all.filter((e) => e.entry.manader.includes(String(manad)));
-  if (forManad.length > 1) {
-    console.warn(
-      `[herobilete] ${forManad.length} bilete er valde for månad ${manad} (${forManad.map((e) => e.slug).join(', ')}). Brukar «${forManad[0].slug}».`,
-    );
+  const all = (await reader.collections.herobilete.all()).flatMap(({ slug, entry }) => {
+    const galleri = velBilete(kart, entry.bilete, { altOverstyring: entry.alt });
+    if (!galleri) return [];
+    const forManad = entry.manader.includes(String(manad));
+    return [{ ...entry, slug, galleri, manad, test, forManad, rang: forManad ? 0 : entry.standard ? 1 : 2 }];
+  });
+  all.sort((a, b) => a.rang - b.rang || a.slug.localeCompare(b.slug, 'nb'));
+  const iBruk = all.filter((e) => e.forManad || e.manader.length === 0);
+  const valde = iBruk.length ? iBruk : all.slice(0, 1);
+  if (valde.length) {
+    console.info(`[herobilete] månad ${manad}${test ? ' (testmånad)' : ''}: ${valde.map((e) => `«${e.slug}»`).join(', ')}`);
   }
-  const valt = forManad[0] ?? all.find((e) => e.entry.standard) ?? all[0];
-  if (!valt) return undefined;
-  console.info(`[herobilete] månad ${manad}${test ? ' (testmånad)' : ''}: «${valt.slug}»`);
-  return {
-    slug: valt.slug,
-    manad,
-    test,
-    image: valt.galleri!.image,
-    alt: valt.galleri!.alt,
-    stad: valt.entry.stad,
-    stadLang: valt.entry.stadLang,
-    stadEn: valt.entry.stadEn,
-    fotograf: valt.galleri!.foto,
-    tekstPaaBiletet: valt.entry.tekstPaaBiletet ?? '',
-    tekstPaaBiletetEn: valt.entry.tekstPaaBiletetEn ?? '',
-  };
+  return valde;
 });
+
+/** The first hero image, also used as the share image (Base.astro). */
+export async function getHerobilete() {
+  const forste = (await getHerobileta())[0];
+  return forste && { image: forste.galleri.image, alt: forste.galleri.alt };
+}
+
+/** One image in the hero (Hero.astro), with its texts in the language of the page. */
+export type HeroLysbilete = {
+  slug: string;
+  image: ImageMetadata;
+  /** Image description. Empty string if the image is decorative. */
+  alt: string;
+  /** Large text centred on the image (handwriting, Parisienne). Line breaks are kept. */
+  vers?: string;
+  versLang?: string;
+  /** What the image shows and where, bottom right. */
+  stad?: string;
+  stadLang?: string;
+  /** Credit line under the description, e.g. «© Name, gjengitt med tillatelse». */
+  kreditt?: string;
+  kredittLang?: string;
+};
+
+/** The hero images ready for Hero.astro. English pages fall back to the Norwegian text with its own lang. */
+export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilete[]> {
+  const en = locale === 'en';
+  return (await getHerobileta()).map((h) => {
+    const { image, alt, altEn, foto } = h.galleri;
+    const medLoyve = h.kreditering === 'loyve';
+    return {
+      slug: h.slug,
+      image,
+      alt: (en && !h.alt?.trim() && altEn) || alt,
+      vers: (en && h.tekstPaaBiletetEn) || h.tekstPaaBiletet,
+      versLang: en && h.tekstPaaBiletetEn ? 'en' : 'nn',
+      stad: (en && h.stadEn) || h.stad,
+      stadLang: en && h.stadEn ? 'en' : h.stadLang,
+      kreditt: foto && (medLoyve ? `© ${foto}, ${t(locale, 'hero.loyve')}` : `${t(locale, 'bilete.foto')}: ${foto}`),
+      kredittLang: en ? 'en' : medLoyve ? 'nb' : 'nn',
+    };
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Singletons: front page («Framsida og nyhende») and settings («Innstillingar»)

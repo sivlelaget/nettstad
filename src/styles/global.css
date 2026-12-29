@@ -789,6 +789,68 @@ main {
   min-height: clamp(28rem, 70vh, 40rem);
   padding-block: var(--space-7);
 }
+.hero__slide {
+  position: absolute;
+  inset: 0;
+}
+.hero__slide[hidden] {
+  display: none;
+}
+/* A new image fades in over the old one (src/scripts/hero.ts). */
+.hero__slide--inn {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slide--inn {
+    animation: hero-inn 1.2s ease both;
+  }
+}
+@keyframes hero-inn {
+  from {
+    opacity: 0;
+  }
+}
+/* Buttons bottom left: pause the rotation, hide the quote. Dark backdrop: visible on any photo. */
+.hero__knappar {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: var(--gutter);
+  inset-block-end: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+}
+/* On phones the caption needs the full width, so the buttons sit above it. */
+@media (max-width: 33.99rem) {
+  .hero__knappar {
+    inset-block-end: calc(var(--space-4) + var(--hero-caption-h) + var(--space-2));
+  }
+}
+.hero__knappar[hidden] {
+  display: none;
+}
+.hero__knapp {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--hero-vers-farge);
+  border-radius: var(--radius-pill);
+  background: var(--hero-knapp-flate);
+  color: var(--hero-vers-farge);
+  cursor: pointer;
+}
+.hero__knapp svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.hero__knapp[data-av] .hero__ikon-paa,
+.hero__knapp:not([data-av]) .hero__ikon-av {
+  display: none;
+}
+.hero[data-utan-sitat] .hero__vers-wrap {
+  visibility: hidden;
+}
 .hero__img {
   position: absolute;
   inset: 0;
@@ -797,14 +859,22 @@ main {
   object-fit: cover;
 }
 /* Veil in the background colour over the image: none in light mode, faint in dark (--hero-veil, tokens.css) */
-.hero--image::before {
+.hero__slide::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
   background: color-mix(in srgb, var(--color-bg) var(--hero-veil), transparent);
 }
-/* Text in the middle of the hero image (Hero.astro, prop vers). Parisienne only exists in regular weight;
+.hero__slide::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: calc(2 * (var(--space-4) + var(--hero-caption-h)));
+  background: var(--hero-botn-flate);
+}
+/* Text in the middle of the hero image (Hero.astro, vers). Parisienne only exists in regular weight;
    the stroke (text-stroke) makes it heavier, like bold. */
 .hero__vers-wrap {
   position: absolute;
@@ -841,6 +911,12 @@ main {
   -webkit-text-stroke: 0.03em var(--hero-vers-farge);
   paint-order: stroke fill;
   text-shadow: var(--hero-vers-skugge);
+  text-wrap: balance;
+}
+/* Quotes with long lines: smaller, so the editor's lines stay whole on wide screens. */
+.hero__vers--lang {
+  max-width: none;
+  font-size: clamp(1.875rem, 4.2vw, 3.5rem);
 }
 
 /* Parallax (deviation from style guide §6 «no parallax», at the user's request): when the page scrolls
@@ -889,15 +965,15 @@ main {
 
 /* Location text bottom right on the image (style guide §7.2 «caption pill», shown without the pill by the user's choice).
    --hero-caption-h is its height (lines × line height + padding), used by the parallax stop above.
-   One line on wide screens; on phones (below about 34rem) a typical location text wraps to two lines.
-   A much longer text gives a third line, which then overlaps the text by one line. */
+   Description and credit are one line each on wide screens; on phones (below about 34rem) a typical
+   description wraps to two lines. A much longer text gives one more line, which then overlaps the text by one line. */
 .hero {
-  --hero-caption-linjer: 1;
+  --hero-caption-linjer: 2;
   --hero-caption-h: calc(var(--hero-caption-linjer) * 1.4 * var(--fs-small) + 2 * var(--space-2));
 }
 @media (max-width: 33.99rem) {
   .hero {
-    --hero-caption-linjer: 2;
+    --hero-caption-linjer: 3;
   }
 }
 .hero__caption {
@@ -915,6 +991,9 @@ main {
      middle of the image (.hero__vers), outside the colour themes since it always sits on a photo. */
   color: var(--hero-vers-farge);
   text-shadow: var(--hero-vers-skugge);
+}
+.hero__caption > span {
+  display: block;
 }
 .hero .wrap {
   position: relative;
