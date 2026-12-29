@@ -213,9 +213,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
 - Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 30. sekund
   (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`), med piler for å bla, knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
-  å skjule sitatet. Heroen er så høy at et helt 16:9-bilde vises på store skjermer, men aldri høyere enn vinduet under toppmenyen. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
+  å skjule sitatet. Knappene skal være små og diskrete (32 px sirkel, 44 px trykkflate). Heroen er så høy at et helt 16:9-bilde vises på store skjermer, men aldri høyere enn vinduet under toppmenyen. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
   ellers er standardbildet først (`getHerobileta`). Første bilde er også delingsbilde. Skildring (`stad`) og kreditering
-  («© Navn, gjengitt med tillatelse» / «© Name, used with permission», eller «Foto: Navn» når `kreditering` er `foto`) vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
+  («© Navn, gjengitt med tillatelse» / «© Name, used with permission», eller «Foto: Navn» når `kreditering` er `foto`) vises nederst til høyre uten glass eller ramme, med en myk skygge bare bak teksten (`--hero-caption-flate`, aldri på tvers av hele bildet), i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt litt over midten (`--hero-vers-del`) så motivet ikke dekkes, med
