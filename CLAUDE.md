@@ -211,8 +211,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 30. sekund
-  (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`), med piler for å bla, knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
+- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 60. sekund
+  (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`): gammel tekst toner ut før bildet byttes, og ny tekst toner inn etterpå (raskere med pilene), med piler for å bla, knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
   å skjule sitatet. Knappene skal være små og diskrete (32 px sirkel, 44 px trykkflate). På mobil (under 34rem) er skildring og knapper midtstilt, med knappene nederst. Heroen er så høy at et helt 16:9-bilde vises på store skjermer, men aldri høyere enn vinduet under toppmenyen. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
   ellers er standardbildet først (`getHerobileta`). Første bilde er også delingsbilde. Skildring (`stad`) og kreditering
   («© Navn, gjengitt med tillatelse» / «© Name, used with permission», eller «Foto: Navn» når `kreditering` er `foto`) vises nederst til høyre uten glass eller ramme, med en myk skygge bare bak teksten (`--hero-caption-flate`, aldri på tvers av hele bildet), i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og

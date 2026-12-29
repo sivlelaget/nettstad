@@ -2,7 +2,9 @@
  * The hero on the front page (Hero.astro): rotation, and a button that hides or shows the quote. Shows the next image every data-hero-sekund seconds.
  *  - The next image is downloaded and decoded first, so there is never an empty hero. If it fails, the
  *    current image stays and the one after it is tried next time.
- *  - The arrows go back and forward, also while paused. The 30 seconds then start again.
+ *  - The old text (quote, description and credit) fades out before the image changes, and the new text fades
+ *    in after it, so two texts are never on top of each other. Quicker when an arrow is pressed (data-snart).
+ *  - The arrows go back and forward, also while paused. The countdown then starts again.
  *  - The pause button stops the rotation (WCAG 2.2.2). It stops while the browser tab is hidden too.
  *  - With reduced motion it starts paused, and the visitor can start it with the button.
  * Nothing is stored. Without JavaScript only the first image is shown.
@@ -47,6 +49,14 @@ if (hero && pauseknapp) {
     if (!pause && !document.hidden) timer = window.setTimeout(() => byt(1, false), ms);
   };
 
+  /** Fades the text of a slide out or in (CSS transition), and waits until it is done. */
+  async function visTekst(slide: HTMLElement, paa: boolean) {
+    slide.classList.toggle('hero__slide--utan-tekst', !paa);
+    // Only the fade: the parallax on the quote is an animation that never finishes.
+    const fade = slide.getAnimations({ subtree: true }).filter((a) => a instanceof CSSTransition);
+    await Promise.allSettled(fade.map((a) => a.finished));
+  }
+
   /** Moves one image forward (1) or back (-1). manuell: the visitor pressed an arrow, so it also works while paused. */
   async function byt(steg: 1 | -1, manuell: boolean) {
     clearTimeout(timer);
@@ -70,11 +80,18 @@ if (hero && pauseknapp) {
       maal = synleg;
       return;
     }
+    if (lasta && i !== synleg) {
+      hero!.toggleAttribute('data-snart', manuell);
+      await visTekst(slides[synleg], false);
+      if (denne !== runde) return; // the newer choice takes over, with the text already faded out
+    }
     if (lasta) {
       vis(i);
       // Only after a press: automatic changes must not interrupt a screen reader.
       if (manuell && status) status.textContent = slides[i].querySelector('.hero__caption span')?.textContent ?? '';
     }
+    // Also brings the text back if an earlier change had faded it out and this one kept the image.
+    visTekst(slides[synleg], true);
     planlegg();
   }
 
@@ -88,7 +105,8 @@ if (hero && pauseknapp) {
       s.classList.remove('hero__slide--inn');
       s.hidden = s !== ny && s !== gammal;
     }
-    ny.classList.add('hero__slide--inn');
+    ny.classList.add('hero__slide--inn', 'hero__slide--utan-tekst');
+    ny.getBoundingClientRect(); // applies the hidden text first, so it fades in instead of appearing at once
     // The old image stays underneath until the new one has faded in.
     Promise.allSettled(ny.getAnimations().map((a) => a.finished)).then(() => {
       if (synleg !== i || !ny.classList.contains('hero__slide--inn')) return;
