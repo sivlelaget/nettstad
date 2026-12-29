@@ -219,7 +219,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt litt over midten (`--hero-vers-del`) så motivet ikke dekkes, med
-  skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
+  skygge tett rundt bokstavene (`--hero-sitat-skugge`) og en svak, uskarp flate bak (`--hero-vers-flate`; diskret, brukerens valg). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
   (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er
   `--hero-caption-h`: to linjer, tre linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er bare på med mus eller styreflate

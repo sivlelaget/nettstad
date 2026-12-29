@@ -897,17 +897,22 @@ main {
   padding: var(--space-7) var(--gutter);
   pointer-events: none;
 }
-/* Soft dark backdrop centred on the text itself, so it follows the text when the text moves. */
+/* Faint shadow that follows the shape of the text, with a wide blur so there is no visible edge (the user
+   wanted it discreet, December 2026). It belongs to the text, so it moves with the parallax. */
 .hero__vers::before {
   content: '';
   position: absolute;
   z-index: -1;
-  left: 50%;
-  top: 50%;
-  width: min(64rem, 100vw);
-  height: min(26rem, 56vh);
-  transform: translate(-50%, -50%);
+  inset: 0 calc(-1 * var(--space-4));
+  border-radius: var(--radius-pill);
   background: var(--hero-vers-flate);
+  filter: blur(2.5rem);
+}
+@media (max-width: 33.99rem) {
+  .hero__vers::before {
+    background: var(--hero-vers-flate-mobil);
+    filter: blur(1.75rem);
+  }
 }
 .hero__vers {
   position: relative;
@@ -922,7 +927,7 @@ main {
   color: var(--hero-vers-farge);
   -webkit-text-stroke: 0.03em var(--hero-vers-farge);
   paint-order: stroke fill;
-  text-shadow: var(--hero-vers-skugge);
+  text-shadow: var(--hero-sitat-skugge);
   text-wrap: balance;
 }
 /* Quotes with long lines: smaller, so the editor's lines stay whole on wide screens. */

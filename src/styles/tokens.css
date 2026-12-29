@@ -187,13 +187,16 @@
   /* The text on the hero image: white with a dark shadow, the same in every theme (always on a photo). */
   --hero-vers-farge: #FFFFFF;
   --hero-vers-skugge: 0 1px 2px rgba(0, 0, 0, .6), 0 3px 10px rgba(0, 0, 0, .5), 0 6px 30px rgba(0, 0, 0, .4);
-  /* Soft dark backdrop behind the text, so it is readable against a bright sky too */
   /* Behind the description and credit (blurred in global.css), so they are readable on snow and sky */
   --hero-caption-flate: rgba(0, 0, 0, .57);
   /* Behind the hero buttons: discreet, darker on hover and focus */
   --hero-knapp-flate: rgba(0, 0, 0, .42);
   --hero-knapp-flate-aktiv: rgba(0, 0, 0, .7);
-  --hero-vers-flate: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, .28) 55%, transparent);
+  /* The quote: a shadow close to the letters, plus a faint blurred area behind (stronger on phones, where the
+     letters are smaller; see global.css). Most of the contrast comes from the first, so the area can be faint. */
+  --hero-sitat-skugge: 0 1px 2px rgba(0, 0, 0, .6), 0 0 .1em rgba(0, 0, 0, .7), 0 0 .25em rgba(0, 0, 0, .6), 0 0 .5em rgba(0, 0, 0, .4);
+  --hero-vers-flate: rgba(0, 0, 0, .28);
+  --hero-vers-flate-mobil: rgba(0, 0, 0, .38);
 }
 [data-mode="dark"] {
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .45);
