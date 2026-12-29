@@ -12,7 +12,7 @@ Sist oppdatert: 29. desember 2026.
   `sivlelaget`). Netlify og Keystatic Cloud er koblet til det nye repoet; deploy preview virker på PR-er.
 - Netlify-prosjektet heter `sivlelaget` (https://sivlelaget.netlify.app, omdøpt desember 2026; den gamle adressen gir 404).
 - Roterende hero på framsida (avgjort 29.12.2026): bildene i «Herobilete» byttes hvert 30. sekund (teksten toner ut før bildet byttes), med knapper for å stoppe
-  vekslingen og for å skjule sitatet. Kreditering: «© Navn, gjengitt med tillatelse» / «© Name, used with permission».
+  vekslingen og for å skjule sitatet. Kreditering: «© Navn, attgjeve med løyve» / «© Name, used with permission».
   Herobildene er koblet til et sted i «Minnesmerke og stader» (`lokasjon`, begge til `sivlesteinen-stalheim`); lenken vises når stedet har egen side.
   Neste steg: hente herobildene fra Supabase (tabellen `images`, bucket `public-media`) **ved bygging**, med bildene i
   repoet som reserve, siden gratisprosjekter i Supabase settes på pause. Bygges bak `getHerobileta()` i `content.ts`.

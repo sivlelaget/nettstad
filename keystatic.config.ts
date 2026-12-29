@@ -496,7 +496,7 @@ export default config({
           label: 'Kreditering av fotografen',
           description: 'Vist under skildringa. Namnet kjem frå «Foto / opphav» i galleriet.',
           options: [
-            { label: '© Namn, gjengitt med tillatelse', value: 'loyve' },
+            { label: '© Namn, attgjeve med løyve', value: 'loyve' },
             { label: 'Foto: Namn (til dømes frie bilete)', value: 'foto' },
           ],
           defaultValue: 'loyve',
