@@ -334,7 +334,7 @@ export type HeroLysbilete = {
   stadLang?: string;
   /** The page about the place, when it exists. The description links to it. */
   href?: string;
-  /** Credit line under the description, e.g. «© Name, gjengitt med tillatelse». */
+  /** Credit line under the description, e.g. «© Name, attgjeve med løyve». */
   kreditt?: string;
   kredittLang?: string;
 };
@@ -356,7 +356,7 @@ export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilet
       stadLang: en && h.stadEn ? 'en' : h.stadLang,
       href: h.lokasjon && medSide.has(h.lokasjon) ? stadHref(h.lokasjon) : undefined,
       kreditt: foto && (medLoyve ? `© ${foto}, ${t(locale, 'hero.loyve')}` : `${t(locale, 'bilete.foto')}: ${foto}`),
-      kredittLang: en ? 'en' : medLoyve ? 'nb' : 'nn',
+      kredittLang: en ? 'en' : 'nn',
     };
   });
 }

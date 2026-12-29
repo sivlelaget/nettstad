@@ -58,7 +58,7 @@ const ui = {
     'theme.label': 'Fargetema',
     'bilete.foto': 'Foto',
     // The user's own wording (Bokmål, shown with lang="nb" in the hero).
-    'hero.loyve': 'gjengitt med tillatelse',
+    'hero.loyve': 'attgjeve med løyve',
     'hero.forrige': 'Førre bilete',
     'hero.neste': 'Neste bilete',
     'hero.pause': 'Stopp biletvekslinga',
