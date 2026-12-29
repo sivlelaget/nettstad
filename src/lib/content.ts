@@ -332,6 +332,8 @@ export type HeroLysbilete = {
   /** What the image shows and where, bottom right. */
   stad?: string;
   stadLang?: string;
+  /** The page about the place, when it exists. The description links to it. */
+  href?: string;
   /** Credit line under the description, e.g. «© Name, gjengitt med tillatelse». */
   kreditt?: string;
   kredittLang?: string;
@@ -340,6 +342,7 @@ export type HeroLysbilete = {
 /** The hero images ready for Hero.astro. English pages fall back to the Norwegian text with its own lang. */
 export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilete[]> {
   const en = locale === 'en';
+  const medSide = await staderMedSide();
   return (await getHerobileta()).map((h) => {
     const { image, alt, altEn, foto } = h.galleri;
     const medLoyve = h.kreditering === 'loyve';
@@ -351,6 +354,7 @@ export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilet
       versLang: en && h.tekstPaaBiletetEn ? 'en' : 'nn',
       stad: (en && h.stadEn) || h.stad,
       stadLang: en && h.stadEn ? 'en' : h.stadLang,
+      href: h.lokasjon && medSide.has(h.lokasjon) ? stadHref(h.lokasjon) : undefined,
       kreditt: foto && (medLoyve ? `© ${foto}, ${t(locale, 'hero.loyve')}` : `${t(locale, 'bilete.foto')}: ${foto}`),
       kredittLang: en ? 'en' : medLoyve ? 'nb' : 'nn',
     };
@@ -496,6 +500,15 @@ export const MINNESMERKE_TYPE: Record<string, string> = {
   stad: 'Stad',
 };
 
+/** Address of the page about a place («Minnesmerke og stader»). The page is a «Side» in Keystatic with this «Adresse». */
+export const stadHref = (slug: string) => `/minnesmerke/${slug}/`;
+
+/** Slugs of the places that have a page of their own. Links to a place are only shown for these. */
+const staderMedSide = eiGong(async (): Promise<Set<string>> => {
+  const sider = new Set((await getSider()).map((s) => s.href));
+  return new Set((await reader.collections.minnesmerke.list()).filter((slug) => sider.has(stadHref(slug))));
+});
+
 export async function getStader() {
   const alle = await reader.collections.minnesmerke.all();
   const framheva = alle
@@ -503,9 +516,10 @@ export async function getStader() {
     .sort((a, b) => (a.entry.rekkjefolgje ?? 999) - (b.entry.rekkjefolgje ?? 999) || a.slug.localeCompare(b.slug, 'nb'))
     .slice(0, 4);
   const kart = await biletgalleri();
+  const medSide = await staderMedSide();
   return {
     tal: alle.length,
-    framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry, galleri: velBilete(kart, m.entry.bilete, { altOverstyring: m.entry.alt }) })),
+    framheva: framheva.map((m) => ({ slug: m.slug, ...m.entry, href: medSide.has(m.slug) ? stadHref(m.slug) : '/minnesmerke/alle/', galleri: velBilete(kart, m.entry.bilete, { altOverstyring: m.entry.alt }) })),
   };
 }
 

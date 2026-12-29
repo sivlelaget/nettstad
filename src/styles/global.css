@@ -799,13 +799,35 @@ main {
 .hero__slide[hidden] {
   display: none;
 }
-/* A new image fades in over the old one (src/scripts/hero.ts). */
+/* Change of image (src/scripts/hero.ts): the old text fades out, the new image fades in over the old one, and then
+   the new text fades in. Shorter times when the visitor presses an arrow (data-snart). */
+.hero {
+  --hero-tid-tekst-ut: 0.5s;
+  --hero-tid-bilete: 1.2s;
+  --hero-tid-tekst-inn: 0.8s;
+  --hero-tid-tekst-vent: 0.7s;
+}
+.hero[data-snart] {
+  --hero-tid-tekst-ut: 0.15s;
+  --hero-tid-bilete: 0.5s;
+  --hero-tid-tekst-inn: 0.35s;
+  --hero-tid-tekst-vent: 0.2s;
+}
+.hero__slide--utan-tekst :is(.hero__vers-wrap, .hero__caption) {
+  opacity: 0;
+}
 .hero__slide--inn {
   z-index: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero__slide--inn {
-    animation: hero-inn 1.2s ease both;
+    animation: hero-inn var(--hero-tid-bilete) ease both;
+  }
+  .hero__slide :is(.hero__vers-wrap, .hero__caption) {
+    transition: opacity var(--hero-tid-tekst-inn) ease var(--hero-tid-tekst-vent);
+  }
+  .hero__slide--utan-tekst :is(.hero__vers-wrap, .hero__caption) {
+    transition: opacity var(--hero-tid-tekst-ut) ease;
   }
 }
 @keyframes hero-inn {
@@ -1005,6 +1027,20 @@ main {
      middle of the image (.hero__vers), outside the colour themes since it always sits on a photo. */
   color: var(--hero-vers-farge);
   text-shadow: var(--hero-vers-skugge);
+}
+/* Link to the page about the place. The padding makes it easier to hit without moving the text. */
+.hero__caption a {
+  padding-block: var(--space-2);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.hero__caption a::after {
+  content: '\00a0→' / '';
+}
+.hero__caption a:hover {
+  text-decoration-thickness: 2px;
 }
 /* Soft shadow behind the text only (user's choice, December 2026): a wide blur, so there is no visible edge. */
 .hero__caption::before {

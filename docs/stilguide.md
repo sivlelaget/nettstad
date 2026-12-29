@@ -295,7 +295,7 @@ Fargetema
 - Cards: `--color-surface`, 1px `--color-border`, `--radius-card`, `--shadow-card`. Image/illustration area at top in `--color-surface-alt`.
 - Motion: fade-up 12px on first view (IntersectionObserver); hover lifts card 2px. No carousels, no parallax.
   - **Endra (avvik frå v2.2):** teksten midt på herobiletet har parallakse (rein CSS, av ved redusert rørsle), etter ynske frå brukaren.
-  - **Endra (avvik frå v2.2):** heroen vekslar mellom fleire bilete kvart 30. sekund, med piler, stoppknapp (WCAG 2.2.2) og knapp som skjuler sitatet, etter ynske frå brukaren.
+  - **Endra (avvik frå v2.2):** heroen vekslar mellom fleire bilete kvart 30. sekund (teksten tonar ut før biletet vert bytt, og ny tekst tonar inn), med piler, stoppknapp (WCAG 2.2.2) og knapp som skjuler sitatet, etter ynske frå brukaren.
 
 ---
 

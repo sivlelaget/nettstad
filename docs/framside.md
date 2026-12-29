@@ -9,6 +9,9 @@ heiter no `forfattarskap`. Namnet står som `id` og `data-seksjon` i HTML-en, s�
 
 Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. Vis til namnet.
 
+**Lenkje frå herobilete og kort til ein stad:** lag ei side i «Sider» med adressa `/minnesmerke/<adressa til staden>/`
+(til dømes `/minnesmerke/sivlesteinen-stalheim/`). Då vert skildringa på herobileta med denne staden, og kortet i `stader`, lenkja dit av seg sjølv.
+
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
 | 1 | `hero` | (bilete som vekslar, med sitat, skildring og kreditering) | Herobilete | `Hero.astro` |
