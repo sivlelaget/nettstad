@@ -295,6 +295,7 @@ Fargetema
 - Cards: `--color-surface`, 1px `--color-border`, `--radius-card`, `--shadow-card`. Image/illustration area at top in `--color-surface-alt`.
 - Motion: fade-up 12px on first view (IntersectionObserver); hover lifts card 2px. No carousels, no parallax.
   - **Endra (avvik frå v2.2):** teksten midt på herobiletet har parallakse (rein CSS, av ved redusert rørsle), etter ynske frå brukaren.
+  - **Endra (avvik frå v2.2):** heroen vekslar mellom fleire bilete kvart 30. sekund, med stoppknapp (WCAG 2.2.2) og knapp som skjuler sitatet, etter ynske frå brukaren.
 
 ---
 
@@ -348,11 +349,11 @@ Fargetema
 1. **NewsBar** (§6.1) + **Header**.
 
 2. **Hero** – full width, height ~80vh, background `--color-tint` with monthly photo (Keystatic `heim.monthlyImage`) or SVG mountain illustration (layers coloured by `--illus-*`, sun disc `--illus-sun`).
-   - **Endra (avvik frå v2.2):** heroen viser berre biletet, utan glaskort. Innhaldet som stod i kortet ligg i ein eigen intro-seksjon (`Band`) rett under heroen. Planlagt: fleire bilete som vekslar, med prikkar nedst (sjå merknad om karusell i §6 og regel 7 i CLAUDE.md før dette vert bygd).
+   - **Endra (avvik frå v2.2):** heroen viser berre biletet, utan glaskort. Innhaldet som stod i kortet ligg i ein eigen intro-seksjon (`Band`) rett under heroen. Fleire bilete vekslar kvart 30. sekund (sjå §6).
    - (Opphavleg) Left-aligned **glass card** (max 34rem): `background: color-mix(in srgb, var(--color-surface) 70%, transparent); backdrop-filter: blur(var(--glass-blur)); border: 1px solid var(--color-border); border-radius: 1rem`.
    - Intro content (now in its own section below the hero): round portrait thumbnail (Sivle) + eyebrow "DIKTAR · FORTELJAR · 1857–1904" + small accent pill "170 år sidan han vart fødd · 2027" (Keystatic toggle) → H1 "Per Sivle" → lead "Les dikta og forteljingane hans, møt mannen bak dei, og finn stadene der minnet om han lever vidare." → search field + "Søk" → links "Utforsk dikta og livet hans →" · "Månadens dikt: [Tittel] →".
    - Bottom-right caption pill: "Bilete for [månad]: [[Stad]] · Foto: [[fotograf]] · Til minnesmerket i [[stad]] →".
-   - **Bygd no:** «Stad · Foto: [fotograf]» (glasmerke, `--color-surface` 75 % + blur). Bileta er ei samling i Keystatic (`herobilete`) med månader, standardbilete, stad (eige `lang`), stad på engelsk og fotograf. Byggjet vel biletet for månaden; ein GitHub Action byggjer på nytt den 1. «Bilete for [månad]» og lenkje til minnesmerke er ikkje bygd.
+   - **Bygd no:** skildring og «© [fotograf], gjengitt med tillatelse» på to linjer, utan merke, med mjuk mørk toning nedst på biletet. Bileta er ei samling i Keystatic (`herobilete`) med månader, standardbilete, stad (eige `lang`), stad på engelsk og fotograf. Byggjet vel biletet for månaden; ein GitHub Action byggjer på nytt den 1. «Bilete for [månad]» og lenkje til minnesmerke er ikkje bygd.
 
 3. **Vekas sitat** – band `--color-surface-alt`, centred: eyebrow "VEKAS SITAT", quote in display italic accent: «Merket, det må stå, um mannen han fell.», source line "Frå «Tord Foleson» · Les heile diktet".
 

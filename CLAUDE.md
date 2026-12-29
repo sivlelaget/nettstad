@@ -76,7 +76,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
 7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`) og telleren på bjella (`Varsel.astro`). Øvrige unntak er listet i
+   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`) og heroen (`src/scripts/hero.ts`). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -211,15 +211,18 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Byggingen velger bildet for måneden, ellers
-  standardbildet. Stad og fotograf («Foto» i galleriet) vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
+- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 30. sekund
+  (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`), med knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
+  å skjule sitatet. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
+  ellers er standardbildet først (`getHerobileta`). Første bilde er også delingsbilde. Skildring (`stad`) og kreditering
+  («© Navn, gjengitt med tillatelse» / «© Name, used with permission», eller «Foto: Navn» når `kreditering` er `foto`) vises nederst til høyre (`caption` på `Hero`) uten bakgrunn, i samme kvite farge og skygge som «Tekst på biletet» (`--hero-vers-farge`, `--hero-vers-skugge`; avvik fra stilguidens «caption pill», brukerens valg), med eget `lang` og
   engelsk utgave i `stadEn`. Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
 - «Tekst på biletet» (valgfritt felt per herobilde) vises stort, hvitt og sentrert i Parisienne med
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
   (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er
-  `--hero-caption-h`: én linje, to linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er bare på med mus eller styreflate
+  `--hero-caption-h`: to linjer, tre linjer under 34rem). Ren CSS (`animation-timeline: scroll()`), uten JavaScript. Den er bare på med mus eller styreflate
   (`hover: hover` og `pointer: fine`), ikke på mobil og nettbrett der adresselinja får teksten til å hoppe. Den er av ved «redusert
   bevegelse» og i nettlesere uten støtte. Avvik fra stilguiden §6 («no parallax»), etter ønske fra brukeren.
 

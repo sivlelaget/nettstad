@@ -17,24 +17,22 @@ import OmLaget from '../components/framside/OmLaget.astro';
 import BliMedlem from '../components/framside/BliMedlem.astro';
 import FolgOss from '../components/framside/FolgOss.astro';
 import Quiz from '../components/framside/Quiz.astro';
-import { getHerobilete } from '../lib/content';
+import { aktivManad, heroLysbilete } from '../lib/content';
 
-const hero = await getHerobilete();
+const hero = await heroLysbilete();
+const { manad, test } = aktivManad();
 ---
 
 <Base title="Framside">
-  {/* hero: the image for the month (Keystatic: Herobilete). data-* is for checking the switch. */}
+  {/* hero: rotating images with quote, description and credit (Keystatic: Herobilete). data-* is for checking the choice. */}
   {
-    hero && (
+    hero.length > 0 && (
       <Hero
         id="hero"
-        image={hero.image}
-        alt={hero.alt}
-        caption={{ text: hero.stad, lang: hero.stadLang, fotograf: hero.fotograf }}
-        vers={hero.tekstPaaBiletet}
+        bilete={hero}
         data-seksjon="hero"
-        data-herobilete={hero.slug}
-        data-manad={hero.test ? `${hero.manad} (test)` : hero.manad}
+        data-herobilete={hero.map((h) => h.slug).join(' ')}
+        data-manad={test ? `${manad} (test)` : manad}
       />
     )
   }
