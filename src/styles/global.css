@@ -823,12 +823,6 @@ main {
   /* Lines the drawn circles up with the page margin. */
   margin: 0 0 -0.375rem -0.375rem;
 }
-/* On phones the caption needs the full width, so the buttons sit above it. */
-@media (max-width: 33.99rem) {
-  .hero__knappar {
-    inset-block-end: calc(var(--space-4) + var(--hero-caption-h) + var(--space-2));
-  }
-}
 .hero__knappar[hidden] {
   display: none;
 }
@@ -1024,6 +1018,25 @@ main {
 }
 .hero__caption > span {
   display: block;
+}
+/* Phones held upright: caption and buttons centred, the buttons at the bottom within reach of the thumb
+   and the caption right above them. Without JavaScript (no buttons) the caption stays at the bottom. */
+@media (max-width: 33.99rem) {
+  .hero__knappar {
+    inset-inline: 0;
+    justify-content: center;
+    margin-inline: 0;
+  }
+  .hero__caption {
+    inset-inline: var(--gutter);
+    width: fit-content;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .hero:has(.hero__knappar:not([hidden])) .hero__caption {
+    inset-block-end: calc(var(--space-4) + 2.375rem);
+  }
 }
 .hero .wrap {
   position: relative;
