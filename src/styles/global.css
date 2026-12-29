@@ -1006,6 +1006,20 @@ main {
   color: var(--hero-vers-farge);
   text-shadow: var(--hero-vers-skugge);
 }
+/* Link to the page about the place. The padding makes it easier to hit without moving the text. */
+.hero__caption a {
+  padding-block: var(--space-2);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.hero__caption a::after {
+  content: '\00a0→' / '';
+}
+.hero__caption a:hover {
+  text-decoration-thickness: 2px;
+}
 /* Soft shadow behind the text only (user's choice, December 2026): a wide blur, so there is no visible edge. */
 .hero__caption::before {
   content: '';

@@ -66,7 +66,12 @@ const hasPanel = Astro.slots.has('default');
           )}
           {(b.stad || b.kreditt) && (
             <p class="hero__caption">
-              {b.stad && <span lang={b.stadLang}>{b.stad}</span>}
+              {b.stad && (
+                <span lang={b.stadLang}>
+                  {/* The pages about places exist in Norwegian only (hreflang). */}
+                  {b.href ? <a href={b.href} hreflang={locale === 'en' ? 'nn' : undefined}>{b.stad}</a> : b.stad}
+                </span>
+              )}
               {b.kreditt && <span lang={b.kredittLang}>{b.kreditt}</span>}
             </p>
           )}

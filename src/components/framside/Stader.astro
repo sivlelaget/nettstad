@@ -21,7 +21,7 @@ const { framheva } = await getStader();
         {framheva.map((m, i) => (
           <MediaKort
             tittel={m.namn}
-            href="/minnesmerke/alle/"
+            href={m.href}
             bilete={m.galleri?.image}
             alt={m.galleri?.alt ?? ''}
             widths={[320, 640]}

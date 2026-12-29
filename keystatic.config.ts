@@ -486,6 +486,12 @@ export default config({
           label: 'Skildring på engelsk (valfri)',
           description: 'Til den engelske framsida. Tomt: den norske skildringa vert vist.',
         }),
+        lokasjon: fields.relationship({
+          label: 'Minnesmerke eller stad (valfri)',
+          description:
+            'Frå «Minnesmerke og stader». Skildringa på biletet vert ei lenkje når staden har ei eiga side: lag henne i «Sider» med adressa /minnesmerke/<adressa til staden>/, til dømes /minnesmerke/stalheim/.',
+          collection: 'minnesmerke',
+        }),
         kreditering: fields.select({
           label: 'Kreditering av fotografen',
           description: 'Vist under skildringa. Namnet kjem frå «Foto / opphav» i galleriet.',
