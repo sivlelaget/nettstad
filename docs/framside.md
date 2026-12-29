@@ -32,7 +32,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Innhald | Skiftar | Korleis |
 |---|---|---|
 | Herobilete (kva som er med) | Den 1. kvar månad | Bilete utan månader er med heile året; bilete med månader berre i dei, og då først. Elles er standardbiletet først |
-| Herobilete (på skjermen) | Kvart 60. sekund | I nettlesaren (`src/scripts/hero.ts`), med knapp for å stoppe og piler for å bla. Startar stoppa ved «redusert rørsle» |
+| Herobilete (på skjermen) | Kvart 30. sekund | I nettlesaren (`src/scripts/hero.ts`), med knapp for å stoppe og piler for å bla. Startar stoppa ved «redusert rørsle» |
 | Vekas sitat | Kvar måndag | Etter vekenummer blant sitat «Med i vekesutvalet»; «Fest» overstyrer |
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |

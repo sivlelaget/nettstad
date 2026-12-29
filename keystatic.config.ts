@@ -461,7 +461,7 @@ export default config({
         manader: fields.multiselect({
           label: 'Vis i desse månadene',
           description:
-            'Tomt: heile året. Med månader valde vert biletet berre vist i dei, og då som det første. Er det fleire bilete, byter framsida mellom dei kvart 60. sekund.',
+            'Tomt: heile året. Med månader valde vert biletet berre vist i dei, og då som det første. Er det fleire bilete, byter framsida mellom dei kvart 30. sekund.',
           options: MANADER,
           defaultValue: [],
         }),

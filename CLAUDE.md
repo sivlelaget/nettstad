@@ -211,7 +211,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 60. sekund
+- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 30. sekund
   (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`): gammel tekst toner ut før bildet byttes, og ny tekst toner inn etterpå (raskere med pilene), med piler for å bla, knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
   å skjule sitatet. Knappene skal være små og diskrete (32 px sirkel, 44 px trykkflate). På mobil (under 34rem) er skildring og knapper midtstilt, med knappene nederst. Heroen er så høy at et helt 16:9-bilde vises på store skjermer, men aldri høyere enn vinduet under toppmenyen. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
   ellers er standardbildet først (`getHerobileta`). Første bilde er også delingsbilde. Skildring (`stad`) og kreditering
