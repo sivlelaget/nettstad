@@ -188,10 +188,11 @@
   --hero-vers-farge: #FFFFFF;
   --hero-vers-skugge: 0 1px 2px rgba(0, 0, 0, .6), 0 3px 10px rgba(0, 0, 0, .5), 0 6px 30px rgba(0, 0, 0, .4);
   /* Soft dark backdrop behind the text, so it is readable against a bright sky too */
-  /* Soft shade at the bottom of the photo, so the description and credit are readable on snow and sky */
-  --hero-botn-flate: linear-gradient(to top, rgba(0, 0, 0, .54), rgba(0, 0, 0, .48) 45%, rgba(0, 0, 0, .2) 75%, transparent);
-  /* Behind the hero buttons */
-  --hero-knapp-flate: rgba(0, 0, 0, .55);
+  /* Behind the description and credit (blurred in global.css), so they are readable on snow and sky */
+  --hero-caption-flate: rgba(0, 0, 0, .57);
+  /* Behind the hero buttons: discreet, darker on hover and focus */
+  --hero-knapp-flate: rgba(0, 0, 0, .42);
+  --hero-knapp-flate-aktiv: rgba(0, 0, 0, .7);
   --hero-vers-flate: radial-gradient(closest-side, rgba(0, 0, 0, .5), rgba(0, 0, 0, .28) 55%, transparent);
 }
 [data-mode="dark"] {
