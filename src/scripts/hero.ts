@@ -2,6 +2,7 @@
  * The hero on the front page (Hero.astro): rotation, and a button that hides or shows the quote. Shows the next image every data-hero-sekund seconds.
  *  - The next image is downloaded and decoded first, so there is never an empty hero. If it fails, the
  *    current image stays and the one after it is tried next time.
+ *  - The arrows go back and forward, also while paused. The 30 seconds then start again.
  *  - The pause button stops the rotation (WCAG 2.2.2). It stops while the browser tab is hidden too.
  *  - With reduced motion it starts paused, and the visitor can start it with the button.
  * Nothing is stored. Without JavaScript only the first image is shown.
@@ -31,53 +32,69 @@ if (hero && sitatknapp) {
 
 if (hero && pauseknapp) {
   const slides = Array.from(hero.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const status = hero.querySelector<HTMLElement>('[data-hero-status]');
   const ms = Number(hero.dataset.heroSekund) * 1000;
+  /** The image that is shown, or being loaded to be shown. The arrows count from this one. */
+  let maal = 0;
   let synleg = 0;
-  let neste = 1;
+  /** Counts the changes, so an image that finishes loading late does not replace a newer choice. */
+  let runde = 0;
   let pause = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer: number | undefined;
 
   const planlegg = () => {
     clearTimeout(timer);
-    if (!pause && !document.hidden) timer = window.setTimeout(byt, ms);
+    if (!pause && !document.hidden) timer = window.setTimeout(() => byt(1, false), ms);
   };
 
-  async function byt() {
-    const i = neste;
-    neste = (i + 1) % slides.length;
-    if (i !== synleg) {
-      const img = slides[i].querySelector('img');
-      try {
-        if (img) {
-          // A lazy image in a hidden element is not downloaded until it is made eager.
-          img.loading = 'eager';
-          await img.decode();
-        }
-        // The visitor may have paused or left the tab while the image was loading.
-        if (pause || document.hidden) {
-          neste = i;
-          return;
-        }
-        vis(i);
-      } catch {
-        /* the image could not be loaded: keep the current one */
+  /** Moves one image forward (1) or back (-1). manuell: the visitor pressed an arrow, so it also works while paused. */
+  async function byt(steg: 1 | -1, manuell: boolean) {
+    clearTimeout(timer);
+    const denne = ++runde;
+    const i = (maal + steg + slides.length) % slides.length;
+    maal = i;
+    const img = slides[i].querySelector('img');
+    let lasta = true;
+    try {
+      if (img) {
+        // A lazy image in a hidden element is not downloaded until it is made eager.
+        img.loading = 'eager';
+        await img.decode();
       }
+    } catch {
+      lasta = false; // keep the current image; the next change tries the one after it
+    }
+    if (denne !== runde) return;
+    // The visitor may have paused or left the tab while the image was loading.
+    if (!manuell && (pause || document.hidden)) {
+      maal = synleg;
+      return;
+    }
+    if (lasta) {
+      vis(i);
+      // Only after a press: automatic changes must not interrupt a screen reader.
+      if (manuell && status) status.textContent = slides[i].querySelector('.hero__caption span')?.textContent ?? '';
     }
     planlegg();
   }
 
   function vis(i: number) {
-    const gammal = slides[synleg];
+    if (i === synleg) return;
     const ny = slides[i];
+    const gammal = slides[synleg];
     synleg = i;
-    ny.hidden = false;
+    // Quick presses: end a fade that is still running, so only two images are ever shown together.
+    for (const s of slides) {
+      s.classList.remove('hero__slide--inn');
+      s.hidden = s !== ny && s !== gammal;
+    }
     ny.classList.add('hero__slide--inn');
     // The old image stays underneath until the new one has faded in.
-    const ferdig = () => {
+    Promise.allSettled(ny.getAnimations().map((a) => a.finished)).then(() => {
+      if (synleg !== i || !ny.classList.contains('hero__slide--inn')) return;
       ny.classList.remove('hero__slide--inn');
       gammal.hidden = true;
-    };
-    Promise.all(ny.getAnimations().map((a) => a.finished)).then(ferdig, ferdig);
+    });
   }
 
   pauseknapp.addEventListener('click', () => {
@@ -85,6 +102,8 @@ if (hero && pauseknapp) {
     teikn(pauseknapp, !pause);
     planlegg();
   });
+  knappar?.querySelector('[data-hero-forrige]')?.addEventListener('click', () => byt(-1, true));
+  knappar?.querySelector('[data-hero-neste]')?.addEventListener('click', () => byt(1, true));
   document.addEventListener('visibilitychange', planlegg);
 
   teikn(pauseknapp, !pause);

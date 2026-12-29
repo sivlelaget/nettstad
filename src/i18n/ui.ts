@@ -59,6 +59,8 @@ const ui = {
     'bilete.foto': 'Foto',
     // The user's own wording (Bokmål, shown with lang="nb" in the hero).
     'hero.loyve': 'gjengitt med tillatelse',
+    'hero.forrige': 'Førre bilete',
+    'hero.neste': 'Neste bilete',
     'hero.pause': 'Stopp biletvekslinga',
     'hero.spel': 'Start biletvekslinga',
     'hero.skjulSitat': 'Skjul sitatet',
@@ -128,6 +130,8 @@ const ui = {
     'theme.label': 'Colour theme',
     'bilete.foto': 'Photo',
     'hero.loyve': 'used with permission',
+    'hero.forrige': 'Previous image',
+    'hero.neste': 'Next image',
     'hero.pause': 'Pause the image rotation',
     'hero.spel': 'Start the image rotation',
     'hero.skjulSitat': 'Hide the quote',

@@ -786,7 +786,10 @@ main {
   overflow: hidden;
   background: var(--color-tint);
   border-bottom: 1px solid var(--color-border);
-  min-height: clamp(28rem, 70vh, 40rem);
+  /* Tall enough to show a whole 16:9 photo (56.25vw), but never taller than the window below the header,
+     with a little of the next section in view. On phones and tablets in portrait 70svh is the taller of the two.
+     svh: does not change when the address bar on a phone hides. */
+  min-height: max(clamp(28rem, 70svh, 40rem), min(100svh - var(--header-h) - var(--space-6), 56.25vw));
   padding-block: var(--space-7);
 }
 .hero__slide {
@@ -810,7 +813,7 @@ main {
     opacity: 0;
   }
 }
-/* Buttons bottom left: pause the rotation, hide the quote. Dark backdrop: visible on any photo. */
+/* Buttons bottom left: back, pause, forward, hide the quote. Dark backdrop: visible on any photo. */
 .hero__knappar {
   position: absolute;
   z-index: 3;
@@ -876,9 +879,15 @@ main {
 }
 /* Text in the middle of the hero image (Hero.astro, vers). Parisienne only exists in regular weight;
    the stroke (text-stroke) makes it heavier, like bold. */
+/* The wrapper covers the upper part of the hero (--hero-vers-del), so the text sits above the middle and does
+   not cover the motif, which usually stands in the middle or lower part of the photo. */
+.hero {
+  --hero-vers-del: 0.72;
+}
 .hero__vers-wrap {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: calc(100% * var(--hero-vers-del));
   z-index: 2;
   display: grid;
   place-items: center;
@@ -923,7 +932,8 @@ main {
    down, the text and its backdrop lag behind the image (they move down within the hero) and stop just
    above the top of the location pill (.hero__caption), so the text never slides behind it.
    How the stop is reached without measuring anything:
-     - the wrapper fills the hero, so translateY(50%) moves the text's centre to the hero's bottom edge;
+     - the text's centre is in the middle of the wrapper, which is --hero-vers-del of the hero's height, so
+       translateY(100% / --hero-vers-del - 50%) moves that centre to the hero's bottom edge;
        «- var(--space-4)» lifts it to the pill's bottom (the pill sits var(--space-4) above the edge),
        «- var(--hero-caption-h)» to the pill's top, and «- var(--space-3)» leaves a small gap;
      - the text itself moves up by half its own height (translateY(-50%) is relative to the text),
@@ -954,7 +964,7 @@ main {
 }
 @keyframes hero-vers-heng {
   to {
-    transform: translateY(calc(50% - var(--space-4) - var(--hero-caption-h) - var(--space-3)));
+    transform: translateY(calc(100% / var(--hero-vers-del) - 50% - var(--space-4) - var(--hero-caption-h) - var(--space-3)));
   }
 }
 @keyframes hero-vers-heng-lyft {
@@ -2421,6 +2431,7 @@ mark {
   margin: 0 0 var(--space-1);
 }
 .sg-hero {
+  min-height: 28rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
