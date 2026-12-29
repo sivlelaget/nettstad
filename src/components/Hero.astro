@@ -4,7 +4,7 @@
  * Slot content is placed in a glass card on the image. The veil is controlled by --hero-veil.
  *
  * With several images the hero rotates (src/scripts/hero.ts): a new image every VEKSLING_SEKUND seconds, with
- * a pause button (WCAG 2.2.2). A second button hides or shows the quote, for all images. Without JavaScript
+ * a pause button (WCAG 2.2.2) and arrows to go back and forward. A second button hides or shows the quote, for all images. Without JavaScript
  * only the first image is shown, with its quote and without buttons.
  * The other images are `hidden`, so the browser does not download them until they are about to be shown.
  */
@@ -87,6 +87,13 @@ const hasPanel = Astro.slots.has('default');
     (fleire || harSitat) && (
       <div class="hero__knappar" data-hero-knappar hidden>
         {fleire && (
+          <button class="hero__knapp" type="button" data-hero-forrige aria-label={t(locale, 'hero.forrige')} title={t(locale, 'hero.forrige')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        )}
+        {fleire && (
           <button
             class="hero__knapp"
             type="button"
@@ -99,6 +106,13 @@ const hasPanel = Astro.slots.has('default');
             </svg>
             <svg class="hero__ikon-av" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+          </button>
+        )}
+        {fleire && (
+          <button class="hero__knapp" type="button" data-hero-neste aria-label={t(locale, 'hero.neste')} title={t(locale, 'hero.neste')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
         )}
@@ -120,5 +134,6 @@ const hasPanel = Astro.slots.has('default');
       </div>
     )
   }
+  {fleire && <p class="visually-hidden" role="status" data-hero-status />}
   {(fleire || harSitat) && <script src="../scripts/hero.ts" />}
 </section>
