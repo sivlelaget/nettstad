@@ -55,7 +55,29 @@ aktivitetskalenderen og planlagde artiklar (sjå `docs/framside.md`).
      `data-manad` viser månaden (med «(test)» ved testmånad). Netlify-loggen viser same linje: `[herobilete] …`.
 4. Lokalt: `HERO_MANAD=3 npm run build && npm run preview`.
 
-### 5. Content-Security-Policy (prøveperiode)
+### 5. Herobilete frå Supabase
+
+`scripts/hent-herobilete.mjs` hentar herobileta frå Supabase kvar gong nettstaden vert bygd. Besøkjande er aldri i
+kontakt med Supabase. Utan nøkkelen, eller om Supabase er nede, brukar framsida bileta i «Herobilete» i Keystatic.
+
+1. Supabase: **Project Settings → API Keys**. Kopier «Publishable key» (byrjar med `sb_publishable_`).
+   Aldri «Secret key»: han går utanom tilgangsreglane, og skriptet avviser han.
+2. Netlify: **Project configuration → Environment variables → Add a variable**.
+   Namn: `SUPABASE_PUBLISHABLE_KEY`, verdi: nøkkelen frå punkt 1.
+3. Bygg på nytt (sjå under). Byggeloggen skal vise `[supabase] … herobilete henta: …`.
+
+Nytt herobilete, utan kodeendring:
+1. Last opp fila i `public-media/hero` og fyll ut rada i tabellen `images`. Biletet er med når `storage_path` er
+   fylt ut og `rights_cleared` er på.
+2. Det kjem på nettstaden ved neste bygging: kvar natt av seg sjølv, eller med ein gong med
+   GitHub → **Actions → Planlagd bygging → Run workflow** (tomt felt).
+
+`months` styrer når biletet er med (tomt: heile året). Talet først i filnamnet har ingen verknad.
+`focus_x` og `focus_y` (0–100, prosent frå venstre og frå toppen) seier kvar motivet er, så det ikkje vert skore bort på
+mobil, som berre viser om lag ein tredel av breidda. Tomt: midten.
+Rekkjefølgje: bilete for månaden, så `is_default`, så `sort_order`.
+
+### 6. Content-Security-Policy (prøveperiode)
 
 `scripts/csp.mjs` lagar policyen ved kvar bygging (`dist/_headers`), med hash for inline-skripta.
 No står han i rapportmodus (`Content-Security-Policy-Report-Only`): nettlesaren blokkerer ingenting,
@@ -69,7 +91,7 @@ Kontroll i prøveperioden:
 Når prøveperioden har gått utan brot (Keystatic-admin kan krevje unntak), vert `MODE` i
 `scripts/csp.mjs` sett til `'enforce'` i ein eigen pull request.
 
-### 6. Flere redaktører (valgfritt, senere)
+### 7. Flere redaktører (valgfritt, senere)
 
 Inviter en testperson som ikke er teknisk (helst den som faktisk skal redigere) til Keystatic Cloud-teamet.
 Personen skal ikke trenge GitHub-konto.

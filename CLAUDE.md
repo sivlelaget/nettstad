@@ -50,6 +50,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
 | `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
+| `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
 | `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
@@ -211,7 +212,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   lag en komponent i `src/components/blokker/`, koble den i `Markdoc.astro` og vis den på stilguiden.
 - Hero på forsiden lages med `Hero.astro`. På framsida vises bare bildet; introen om Per Sivle (tittel, ingress,
   søk) ligger i et eget `Band` rett under. Glaskortet brukes bare når `Hero` får innhold.
-- Herobildene er en samling i Keystatic (`herobilete`) som peker på galleriet. Bildene veksler hvert 30. sekund
+- Herobildene kommer fra Supabase (tabellen `images`, mappe `hero`), hentet ved bygging, aldri i nettleseren. Uten nøkkel, eller hvis
+  lesingen feiler, brukes hele samlingen `herobilete` i Keystatic, som peker på galleriet. Aldri en blanding (`getHerobileta`). `focus_x`/`focus_y` (prosent fra venstre og toppen) sier hvor motivet er, så det ikke beskjæres bort på mobil. Bildene veksler hvert 30. sekund
   (`VEKSLING_SEKUND` i `Hero.astro`, `src/scripts/hero.ts`): gammel tekst toner ut før bildet byttes, og ny tekst toner inn etterpå (raskere med pilene), med piler for å bla, knapp for å stoppe (WCAG 2.2.2, skal alltid finnes) og knapp for
   å skjule sitatet. Knappene skal være små og diskrete (32 px sirkel, 44 px trykkflate). På mobil (under 34rem) er skildring og knapper midtstilt, med knappene nederst. Heroen er så høy at et helt 16:9-bilde vises på store skjermer, men aldri høyere enn vinduet under toppmenyen. Neste bilde lastes først når det skal vises. Bilder uten måneder er med hele året, bilder med måneder bare i dem og da først;
   ellers er standardbildet først (`getHerobileta`). Første bilde er også delingsbilde. Skildring (`stad`) og kreditering
@@ -219,7 +221,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   engelsk utgave i `stadEn`. Feltet `lokasjon` peker på «Minnesmerke og stader»: skildringen (og kortet i seksjonen `stader`) lenker til `/minnesmerke/<slug>/`
   bare når det finnes en «Side» med den adressen (`staderMedSide` i `content.ts`). Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
-- «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt litt over midten (`--hero-vers-del`) så motivet ikke dekkes, med
+- «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt øverst på bildet (`--hero-vers-topp`) så motivet dekkes minst mulig, i samme størrelse for alle sitat (brukerens valg), med
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
   (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er

@@ -14,7 +14,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
-| 1 | `hero` | (bilete som vekslar, med sitat, skildring og kreditering) | Herobilete | `Hero.astro` |
+| 1 | `hero` | (bilete som vekslar, med sitat, skildring og kreditering) | Supabase (tabellen `images`, mappe `hero`), sjå `DEPLOY.md` §5. Reserve: Herobilete i Keystatic | `Hero.astro` |
 | 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler, Aktivitetar | `framside/Aktuelt.astro` |
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
@@ -33,6 +33,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 |---|---|---|
 | Herobilete (kva som er med) | Den 1. kvar månad | Bilete utan månader er med heile året; bilete med månader berre i dei, og då først. Elles er standardbiletet først |
 | Herobilete (på skjermen) | Kvart 30. sekund | I nettlesaren (`src/scripts/hero.ts`), med knapp for å stoppe og piler for å bla. Startar stoppa ved «redusert rørsle» |
+| Herobilete (nye frå Supabase) | Ved kvar bygging, minst kvar natt | `scripts/hent-herobilete.mjs`. Med ein gong: GitHub → Actions → Planlagd bygging → Run workflow |
 | Vekas sitat | Kvar måndag | Etter vekenummer blant sitat «Med i vekesutvalet»; «Fest» overstyrer |
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |

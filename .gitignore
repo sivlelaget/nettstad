@@ -6,3 +6,5 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+# Herobilete henta frå Supabase ved bygging (scripts/hent-herobilete.mjs)
+src/assets/supabase/

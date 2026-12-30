@@ -2,10 +2,11 @@
   "title": "Sivlesteinen",
   "bilete": "sivlesteinen-stalheim",
   "manader": [],
-  "standard": false,
+  "standard": true,
   "stad": "Sivlesteinen på Stalheim, Vossestrand, Voss",
   "stadLang": "nn",
   "lokasjon": "sivlesteinen-stalheim",
   "kreditering": "loyve",
-  "tekstPaaBiletet": "Og det er det stora, og det er det glupa,\nat Merket det stend, um Mannen han stupa."
+  "tekstPaaBiletet": "Og det er det stora, og det er det glupa,\nat Merket det stend, um Mannen han stupa.",
+  "tekstPaaBiletetEn": "And that is the wisest, and greatest of all,\nthat the standard remains, though the bearer must fall."
 }
