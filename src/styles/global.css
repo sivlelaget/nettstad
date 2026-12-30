@@ -904,19 +904,17 @@ main {
 }
 /* Text in the middle of the hero image (Hero.astro, vers). Parisienne only exists in regular weight;
    the stroke (text-stroke) makes it heavier, like bold. */
-/* The wrapper covers the upper part of the hero (--hero-vers-del), so the text sits above the middle and does
-   not cover the motif, which usually stands in the middle or lower part of the photo. */
+/* The text sits at the top of the hero, over the sky, so it covers as little of the motif as possible. */
 .hero {
-  --hero-vers-del: 0.72;
+  --hero-vers-topp: var(--space-6);
 }
 .hero__vers-wrap {
   position: absolute;
-  inset: 0 0 auto;
-  height: calc(100% * var(--hero-vers-del));
+  inset: 0;
   z-index: 2;
   display: grid;
-  place-items: center;
-  padding: var(--space-7) var(--gutter);
+  place-items: start center;
+  padding: var(--hero-vers-topp) var(--gutter) 0;
   pointer-events: none;
 }
 /* Soft dark backdrop centred on the text itself, so it follows the text when the text moves. */
@@ -935,40 +933,39 @@ main {
   position: relative;
   isolation: isolate;
   margin: 0;
-  max-width: 22ch;
   font-family: 'Parisienne', cursive;
   font-weight: 400;
-  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  /* One size for every quote, so short ones do not dominate and the editor's lines stay whole on wide screens. */
+  font-size: clamp(1.875rem, 4.2vw, 3.5rem);
   line-height: 1.15;
   text-align: center;
   color: var(--hero-vers-farge);
   -webkit-text-stroke: 0.03em var(--hero-vers-farge);
   paint-order: stroke fill;
   text-shadow: var(--hero-vers-skugge);
-  text-wrap: balance;
 }
-/* Quotes with long lines: smaller, so the editor's lines stay whole on wide screens. */
-.hero__vers--lang {
-  max-width: none;
-  font-size: clamp(1.875rem, 4.2vw, 3.5rem);
+/* Each line of the quote on its own, so a line that wraps on a phone is split evenly, without a single word left over. */
+.hero__linje {
+  display: block;
+  text-wrap: balance;
 }
 
 /* Parallax (deviation from style guide §6 «no parallax», at the user's request): when the page scrolls
    down, the text and its backdrop lag behind the image (they move down within the hero) and stop just
    above the top of the location pill (.hero__caption), so the text never slides behind it.
    How the stop is reached without measuring anything:
-     - the text's centre is in the middle of the wrapper, which is --hero-vers-del of the hero's height, so
-       translateY(100% / --hero-vers-del - 50%) moves that centre to the hero's bottom edge;
+     - the wrapper is as tall as the hero, and the text starts --hero-vers-topp below its top, so
+       translateY(100% - --hero-vers-topp) moves the top of the text to the hero's bottom edge;
        «- var(--space-4)» lifts it to the pill's bottom (the pill sits var(--space-4) above the edge),
        «- var(--hero-caption-h)» to the pill's top, and «- var(--space-3)» leaves a small gap;
-     - the text itself moves up by half its own height (translateY(-50%) is relative to the text),
-       so its bottom, not its centre, ends on that line.
+     - the text itself moves up by its own height (translateY(-100%) is relative to the text),
+       so its bottom, not its top, ends on that line.
    Both run on the same scroll range, so they finish together. The hero has overflow: hidden.
    Pure CSS (scroll-driven animations), no JavaScript. Browsers without support, and anyone who prefers
    reduced motion, get static text.
    Only for devices with a mouse or trackpad (hover: hover): on phones and tablets the address bar moves
    while scrolling, out of step with the scroll timeline, so the text jumped (December 2026). There the
-   text stays still in the middle of the image. svh: a viewport unit that does not change with the address bar. */
+   text stays still at the top of the image. svh: a viewport unit that does not change with the address bar. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     /* Longhands only: the «animation» shorthand cannot hold a timeline, and the minifier otherwise merges them wrongly. */
@@ -989,12 +986,12 @@ main {
 }
 @keyframes hero-vers-heng {
   to {
-    transform: translateY(calc(100% / var(--hero-vers-del) - 50% - var(--space-4) - var(--hero-caption-h) - var(--space-3)));
+    transform: translateY(calc(100% - var(--hero-vers-topp) - var(--space-4) - var(--hero-caption-h) - var(--space-3)));
   }
 }
 @keyframes hero-vers-heng-lyft {
   to {
-    transform: translateY(-50%);
+    transform: translateY(-100%);
   }
 }
 

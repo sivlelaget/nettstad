@@ -73,6 +73,8 @@ Nytt herobilete, utan kodeendring:
    GitHub → **Actions → Planlagd bygging → Run workflow** (tomt felt).
 
 `months` styrer når biletet er med (tomt: heile året). Talet først i filnamnet har ingen verknad.
+`focus_x` og `focus_y` (0–100, prosent frå venstre og frå toppen) seier kvar motivet er, så det ikkje vert skore bort på
+mobil, som berre viser om lag ein tredel av breidda. Tomt: midten.
 Rekkjefølgje: bilete for månaden, så `is_default`, så `sort_order`.
 
 ### 6. Content-Security-Policy (prøveperiode)

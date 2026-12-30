@@ -16,8 +16,8 @@ Sist oppdatert: 30. desember 2026.
   Herobildene er koblet til et sted i «Minnesmerke og stader» (`lokasjon`, begge til `sivlesteinen-stalheim`); lenken vises når stedet har egen side.
   Herobildene hentes fra Supabase (tabellen `images`, bucket `public-media`) **ved bygging** når
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
-  Mangler: nøkkelen i Netlify, Nærøydalen i Supabase (større fil enn 800×450; ellers faller bildet ut av rotasjonen når
-  nøkkelen settes), engelsk sitat og engelsk skildring for Sivlesteinen.
+  Tolv bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
+  bare Sivlesteinen. Mangler: nøkkelen i Netlify, og større fil av statuen i Drammen (1152 px).
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (skjult til tidslinja finnes). `quiz` og `folg-oss`
   skjules så lenge korta er EKSEMPELTEKST / profilene mangler adresse. Rekkefølge og navn: `docs/framside.md`.
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
@@ -65,7 +65,7 @@ Sist oppdatert: 30. desember 2026.
   til 80 galleri-oppføringer (4 like filer slått sammen, 19 foto-PNG gjort om til JPEG, 45 MB → 24 MB), og blokkene
   peker på galleriet. Alle 80 mangler alt-tekst og «Foto» (byggeloggen lister dem).
   Trinn 4 (12.12.2026): alle bildefelt (herobilete, omtalar, minnesmerke, arrangement, opplegg, artikler) peker på
-  galleriet; gamle felt og editorens innebygde bilde er fjernet. Herobildet er oppføringa «naeroydalen».
+  galleriet; gamle felt og editorens innebygde bilde er fjernet. 
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)

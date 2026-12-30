@@ -310,6 +310,8 @@ type Herobilete = {
   manader: number[];
   standard: boolean;
   rekkjefolgje: number;
+  /** Where the motif is, in percent from the left and the top. Kept in view when the image is cropped. */
+  fokus?: [number, number];
 };
 
 /** One row in src/assets/supabase/hero.json, written by scripts/hent-herobilete.mjs before the build. */
@@ -329,6 +331,8 @@ type SupabaseHero = {
   is_default: boolean;
   sort_order: number;
   location: string | null;
+  focus_x: number | null;
+  focus_y: number | null;
 };
 
 // A glob and not an import: the file only exists when the images were fetched.
@@ -361,6 +365,7 @@ async function heroFraaSupabase(rader: SupabaseHero[]): Promise<Herobilete[]> {
       manader: r.months,
       standard: r.is_default,
       rekkjefolgje: r.sort_order,
+      fokus: [r.focus_x ?? 50, r.focus_y ?? 50],
     }];
   });
 }
@@ -428,6 +433,8 @@ export async function getHerobilete() {
 export type HeroLysbilete = {
   slug: string;
   image: ImageMetadata;
+  /** Where the motif is (percent from left, percent from top), for the crop. Default: the middle. */
+  fokus?: [number, number];
   /** Image description. Empty string if the image is decorative. */
   alt: string;
   /** Large text centred on the image (handwriting, Parisienne). Line breaks are kept. */
@@ -450,6 +457,7 @@ export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilet
   return (await getHerobileta()).map((h) => ({
     slug: h.slug,
     image: h.image,
+    fokus: h.fokus,
     alt: (en && h.altEn) || h.alt,
     vers: (en && h.versEn) || h.vers || undefined,
     versLang: en && h.versEn ? 'en' : 'nn',

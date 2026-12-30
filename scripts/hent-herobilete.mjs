@@ -23,7 +23,7 @@ const MAKS_BREIDD = 3200;
 const MIN_BREIDD = 2400;
 /** Only columns visitors may read. The database refuses the internal ones. */
 const FELT =
-  'slug,storage_path,alt,alt_en,credit,licence,licence_en,quote,quote_en,description,description_en,months,is_default,sort_order,location';
+  'slug,storage_path,alt,alt_en,credit,licence,licence_en,quote,quote_en,description,description_en,months,is_default,sort_order,location,focus_x,focus_y';
 
 /** @param {string} tekst */
 const logg = (tekst) => console.info(`[supabase] ${tekst}`);

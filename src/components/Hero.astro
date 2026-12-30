@@ -11,7 +11,6 @@
 import { Image } from 'astro:assets';
 // Handwriting font for the text on the image. Latin subset only (includes æ, ø, å), self-hosted via Fontsource.
 import '@fontsource/parisienne/latin-400.css';
-import Linjer from './Linjer.astro';
 import { tekstlinjer, type HeroLysbilete } from '../lib/content';
 import { t, type Locale } from '../i18n/ui';
 
@@ -49,6 +48,7 @@ const hasPanel = Astro.slots.has('default');
         <div class="hero__slide" data-hero-slide={b.slug} hidden={i > 0}>
           <Image
             class="hero__img"
+            style={b.fokus && `object-position: ${b.fokus[0]}% ${b.fokus[1]}%`}
             src={b.image}
             alt={b.alt}
             widths={[480, 800, 1200, 1600, 2400].filter((w) => w <= b.image.width)}
@@ -59,8 +59,8 @@ const hasPanel = Astro.slots.has('default');
           />
           {linjer.length > 0 && (
             <div class="hero__vers-wrap">
-              <p class:list={['hero__vers', linjer.some((l) => l.length > 30) && 'hero__vers--lang']} lang={b.versLang}>
-                <Linjer linjer={linjer} />
+              <p class="hero__vers" lang={b.versLang}>
+                {linjer.map((l) => <span class="hero__linje">{l}{' '}</span>)}
               </p>
             </div>
           )}
