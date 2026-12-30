@@ -7,6 +7,8 @@
  *  - The arrows go back and forward, also while paused. The countdown then starts again.
  *  - The pause button stops the rotation (WCAG 2.2.2). It stops while the browser tab is hidden too.
  *  - With reduced motion it starts paused, and the visitor can start it with the button.
+ *  - The language link in the header gets the image that is shown (#bilete=<slug>), so switching language keeps it.
+ *    Inline scripts in Hero.astro show that image on the new page; the address is then cleaned here.
  * Nothing is stored. Without JavaScript only the first image is shown.
  */
 const knappar = document.querySelector<HTMLElement>('[data-hero-knappar]');
@@ -37,12 +39,18 @@ if (hero && pauseknapp) {
   const status = hero.querySelector<HTMLElement>('[data-hero-status]');
   const ms = Number(hero.dataset.heroSekund) * 1000;
   /** The image that is shown, or being loaded to be shown. The arrows count from this one. */
-  let maal = 0;
-  let synleg = 0;
+  let maal = Math.max(0, slides.findIndex((s) => !s.hidden));
+  let synleg = maal;
   /** Counts the changes, so an image that finishes loading late does not replace a newer choice. */
   let runde = 0;
   let pause = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer: number | undefined;
+
+  const spraaklenkjer = Array.from(document.querySelectorAll<HTMLAnchorElement>('.flagg__item'));
+  /** The language link opens the same image. The first image is the default there too, and needs nothing. */
+  const oppdaterSpraak = () => {
+    for (const a of spraaklenkjer) a.hash = synleg > 0 ? `bilete=${slides[synleg].dataset.heroSlide}` : '';
+  };
 
   const planlegg = () => {
     clearTimeout(timer);
@@ -100,6 +108,7 @@ if (hero && pauseknapp) {
     const ny = slides[i];
     const gammal = slides[synleg];
     synleg = i;
+    oppdaterSpraak();
     // Quick presses: end a fade that is still running, so only two images are ever shown together.
     for (const s of slides) {
       s.classList.remove('hero__slide--inn');
@@ -124,6 +133,11 @@ if (hero && pauseknapp) {
   knappar?.querySelector('[data-hero-neste]')?.addEventListener('click', () => byt(1, true));
   document.addEventListener('visibilitychange', planlegg);
 
+  // The image has been chosen: a clean address, so a copied link or a reload starts as usual.
+  if (location.hash.startsWith('#bilete=')) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+  oppdaterSpraak();
   teikn(pauseknapp, !pause);
   planlegg();
 }

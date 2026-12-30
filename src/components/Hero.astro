@@ -7,6 +7,8 @@
  * a pause button (WCAG 2.2.2) and arrows to go back and forward. A second button hides or shows the quote, for all images. Without JavaScript
  * only the first image is shown, with its quote and without buttons.
  * The other images are `hidden`, so the browser does not download them until they are about to be shown.
+ * The language link carries the image that is shown (`#bilete=<slug>`, set by hero.ts), so switching language
+ * keeps it. Two small inline scripts make sure that the first image is not seen on the way. Nothing is stored.
  */
 import { Image } from 'astro:assets';
 // Handwriting font for the text on the image. Latin subset only (includes æ, ø, å), self-hosted via Fontsource.
@@ -41,6 +43,12 @@ const hasPanel = Astro.slots.has('default');
   data-hero-sekund={fleire ? VEKSLING_SEKUND : undefined}
   {...rest}
 >
+  {/* The browser may paint before every image is read, so the slides stay invisible until the wanted one is found. */}
+  {fleire && (
+    <script is:inline>
+      if (location.hash.startsWith('#bilete=')) document.currentScript.parentElement.dataset.ventar = '';
+    </script>
+  )}
   {
     bilete.map((b, i) => {
       const linjer = tekstlinjer(b.vers);
@@ -79,6 +87,20 @@ const hasPanel = Astro.slots.has('default');
       );
     })
   }
+  {/* Every image has been read: show the one from the address, or the first one if it does not exist. */}
+  {fleire && (
+    <script is:inline>
+      (() => {
+        const hero = document.currentScript.parentElement;
+        if (!('ventar' in hero.dataset)) return;
+        const slides = Array.from(hero.querySelectorAll('[data-hero-slide]'));
+        const vald = slides.find((s) => '#bilete=' + s.dataset.heroSlide === location.hash) || slides[0];
+        vald.querySelector('img').loading = 'eager';
+        for (const s of slides) s.hidden = s !== vald;
+        delete hero.dataset.ventar;
+      })();
+    </script>
+  )}
   {
     hasPanel && (
       <div class="wrap">
