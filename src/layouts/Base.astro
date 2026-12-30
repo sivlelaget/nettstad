@@ -135,7 +135,8 @@ const bli = lenkjePaa(site.bliMedlem, locale);
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    {/* ?v=2: a browser that met the password page first may have stored «no icon» for the plain address. */}
+    <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
