@@ -221,7 +221,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   engelsk utgave i `stadEn`. Feltet `lokasjon` peker på «Minnesmerke og stader»: skildringen (og kortet i seksjonen `stader`) lenker til `/minnesmerke/<slug>/`
   bare når det finnes en «Side» med den adressen (`staderMedSide` i `content.ts`). Testmåned: `HERO_MANAD=3` lokalt, eller workflowen «Planlagd bygging»
   med testmåned (se `DEPLOY.md`). Ikke oversett eller rett stad-tekster uten at brukeren har gitt teksten.
-- «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt øverst på bildet (`--hero-vers-topp`) så motivet dekkes minst mulig, i samme størrelse for alle sitat (brukerens valg), med
+- «Tekst på biletet» (valgfritt felt per herobilde) vises stort og hvitt i Parisienne, midtstilt øverst på bildet (`--hero-vers-topp`) så motivet dekkes minst mulig, i samme størrelse for alle sitat, men mindre på mobil (1.5rem) enn på PC (brukerens valg), med
   skygge og en myk mørk flate bak (`--hero-vers-farge`, `--hero-vers-skugge`, `--hero-vers-flate`). Linjeskift fra editoren bevares. Engelsk framside bruker «Tekst på biletet på engelsk» (`tekstPaaBiletetEn`, valgfritt), ellers den norske. Teksten er bevisst
   utenfor fargepalettene, siden den alltid ligger på et foto. Teksten har parallakse: den henger igjen
   (glir nedover i bildet) når man ruller, og stopper like over toppen av stad-merket (høyden på merket er
