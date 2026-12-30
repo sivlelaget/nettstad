@@ -1,53 +1,40 @@
 ---
-/** Section «aktuelt» (style guide §7.8): newest article and next activity (or the two newest articles) + «Neste i kalenderen». */
-import type { ImageMetadata } from 'astro';
+/** Section «aktuelt» (style guide §7.8): four articles (pinned first, then the newest), the first one large + «Neste i kalenderen». */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { artikkelbilete, formatDate, getArrangement, getArtikler } from '../../lib/content';
+import { artikkelbilete, formatDate, getArrangement, getFramsideArtiklar, LANG_ATTR } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
 
-const artiklar = await getArtikler();
-const { komande } = await getArrangement();
-const [neste] = komande;
-type Innlegg = { type: string; dato: string | null; tittel: string; href: string; img?: ImageMetadata; alt: string };
-// Two cards: the newest article and the next event. Without an upcoming event, the two newest articles.
-const somInnlegg = async (a: (typeof artiklar)[number]): Promise<Innlegg> => {
-  const b = await artikkelbilete(a);
-  return { type: 'Artikkel', dato: a.publishedAt, tittel: a.title, href: `/artikler/${a.slug}/`, img: b?.image, alt: b?.alt ?? '' };
-};
-const innlegg: Innlegg[] = await Promise.all(artiklar.slice(0, neste ? 1 : 2).map(somInnlegg));
-if (neste)
-  innlegg.push({
-    type: 'Aktivitet',
-    dato: neste.dato,
-    tittel: neste.tittel,
-    href: `/aktuelt/kalender/#${neste.id}`,
-    img: neste.galleri?.image,
-    alt: neste.galleri?.alt ?? '',
-  });
-const kalender = komande.slice(0, 3);
+const artiklar = await Promise.all(
+  (await getFramsideArtiklar()).map(async (a) => ({ ...a, bilete: await artikkelbilete(a) })),
+);
+// As many as fit beside the lead article.
+const kalender = (await getArrangement()).komande.slice(0, 5);
 ---
 
 <Band labelledby="h-aktuelt" namn="aktuelt">
   <div class="section__head">
     <h2 id="h-aktuelt">Nytt frå Sivle-laget</h2>
-    <a href="/aktuelt/kalender/">Alle nyheiter og aktivitetskalenderen</a>
+    <a href="/artikler/">Alle artiklar</a>
   </div>
   <div class="aktuelt">
-    <ul class="cards cards--2">
+    <ul class="cards aktuelt__kort">
       {
-        innlegg.map((p, i) => (
+        artiklar.map((a, i) => (
           <MediaKort
-            tittel={p.tittel}
-            href={p.href}
-            bilete={p.img}
-            alt={p.alt}
-            widths={[400, 800]}
-            sizes="(max-width: 40rem) 100vw, 24rem"
-            fjell={i + 2}
+            tittel={a.title}
+            href={`/artikler/${a.slug}/`}
+            lang={LANG_ATTR[a.language]}
+            bilete={a.bilete?.image}
+            alt={a.bilete?.alt}
+            widths={i === 0 ? [400, 800, 1200] : [240, 480]}
+            // The lead image is cropped to portrait on large screens, so it needs more than its own width.
+            sizes={i === 0 ? '(max-width: 48rem) 100vw, 50rem' : '15rem'}
+            fjell={i + 1}
           >
             <p class="meta" slot="over">
-              {p.type} · {formatDate(p.dato)}
+              {a.festa && 'Framheva · '}
+              {formatDate(a.publishedAt)}
             </p>
           </MediaKort>
         ))

@@ -152,6 +152,21 @@ export async function getArtikler() {
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
+/**
+ * Articles for the front page: the pinned ones first («Festa artiklar» in Keystatic, at most two, in the
+ * editors' order), then the newest. A pin counts through its end date («Festa til og med», Norwegian time).
+ * No duplicates; a pinned article that is deleted or not yet published is skipped.
+ */
+export async function getFramsideArtiklar(antal = 4) {
+  const artiklar = await getArtikler();
+  const idag = idagOslo();
+  const gjeldande = ((await getHeim()).festaArtiklar ?? []).filter((f) => !f.festaTil || f.festaTil >= idag);
+  const slugs = [...new Set(gjeldande.map((f) => f.artikkel))];
+  const festa = slugs.flatMap((slug) => artiklar.find((a) => a.slug === slug) ?? []).slice(0, 2);
+  const resten = artiklar.filter((a) => !festa.includes(a));
+  return [...festa.map((a) => ({ ...a, festa: true })), ...resten.map((a) => ({ ...a, festa: false }))].slice(0, antal);
+}
+
 /** Scheduled articles (not yet published), sorted by publishing date. Only used in the build log. */
 export async function getPlanlagdeArtiklar() {
   const idag = idagOslo();
@@ -487,11 +502,6 @@ type KortRad = {
 };
 /** A card ready for BentoKort. lang is set when the English page falls back to the Norwegian text. */
 export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string; lang?: 'nn' };
-
-/** True when a text is still a placeholder, marked EKSEMPELTEKST (CLAUDE.md rule 1). */
-export function erEksempeltekst(tekst: string | null | undefined): boolean {
-  return Boolean(tekst?.includes('EKSEMPELTEKST'));
-}
 
 /**
  * Card list from Keystatic without empty rows (a row needs at least a label or a title).

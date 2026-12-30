@@ -37,7 +37,7 @@ const { manad, test } = aktivManad();
     )
   }
 
-  {/* aktuelt: «Nytt frå Sivle-laget», newest article, next event and calendar (Keystatic: Artikler, Aktivitetar). */}
+  {/* aktuelt: «Nytt frå Sivle-laget», four articles and calendar (Keystatic: Artikler, Framsida og nyhende, Aktivitetar). */}
   <Aktuelt />
 
   {/* oppdag: Oppdag diktaren og nasjonalskalden: intro card, three cards and search (Keystatic: Framsida og nyhende). */}
@@ -46,7 +46,11 @@ const { manad, test } = aktivManad();
   {/* sitat: Vekas sitat (Keystatic: Sitat). */}
   <VekasSitat />
 
-  {/* tidslinje: Livet på ei tidslinje. Hidden until the timeline exists (sections without content are not shown). */}
+  {/* tidslinje: placeholder until the timeline is ready. */}
+  <Band labelledby="h-tidslinje" namn="tidslinje" class="plasshaldar">
+    <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
+    <p>EKSEMPELTEKST. Tidslinja kjem her.</p>
+  </Band>
 
   {/* forfattarskap: Utforsk forfattarskapet: Månadens dikt, category cards and Smakebit (Keystatic: Framsida og nyhende, Dikt og fortellinger). */}
   <Forfattarskap />

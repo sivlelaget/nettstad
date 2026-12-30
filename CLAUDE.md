@@ -69,7 +69,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon (`idagOslo()`):
    Vekas sitat, Månadens dikt, Smakebit og «Neste i kalenderen», og kalenderens
    utregning av årlige arrangement (`getForekomstar`). Planlagt publisering (`publiserFraa` på artikler)
-   sammenlignes også med dagens dato i norsk tid.
+   og sluttdato for festede artikler (`festaTil`) sammenlignes også med dagens dato i norsk tid.
 4. **Linjeskift i dikt skal bevares.** Dikt og forteljingar lagres som Markdoc (`src/content/tekster/*.mdoc`):
    avsnitt = strofe, `\` på slutten av linja = linjeskift (Shift+Enter i editoren). Feit og kursiv bevares.
    Innrykk er hardt mellomrom (U+00A0). Vises via `Poem.astro`; ren tekst til framsida via `markdocStrofer()`.
