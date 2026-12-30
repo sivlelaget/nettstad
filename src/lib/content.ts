@@ -291,25 +291,129 @@ export async function artikkelbilete(a: { hovudbilete?: string | null; hovudbile
   return getBilete(a.hovudbilete, { altOverstyring: a.hovudbileteAlt });
 }
 
+/** A hero image with its texts, from Supabase or from Keystatic. */
+type Herobilete = {
+  slug: string;
+  image: ImageMetadata;
+  alt: string;
+  altEn?: string | null;
+  vers?: string | null;
+  versEn?: string | null;
+  stad?: string | null;
+  stadLang: string;
+  stadEn?: string | null;
+  kreditt?: string;
+  kredittEn?: string;
+  /** Slug in «Minnesmerke og stader». */
+  lokasjon?: string | null;
+  /** Months (1–12) when the image is shown. Empty: all year. */
+  manader: number[];
+  standard: boolean;
+  rekkjefolgje: number;
+};
+
+/** One row in src/assets/supabase/hero.json, written by scripts/hent-herobilete.mjs before the build. */
+type SupabaseHero = {
+  slug: string;
+  fil: string;
+  alt: string | null;
+  alt_en: string | null;
+  credit: string;
+  licence: string;
+  licence_en: string | null;
+  quote: string;
+  quote_en: string | null;
+  description: string;
+  description_en: string | null;
+  months: number[];
+  is_default: boolean;
+  sort_order: number;
+  location: string | null;
+};
+
+// A glob and not an import: the file only exists when the images were fetched.
+const supabaseHero = Object.values(
+  import.meta.glob<SupabaseHero[]>('/src/assets/supabase/hero.json', { eager: true, import: 'default' }),
+)[0];
+
+async function heroFraaSupabase(rader: SupabaseHero[]): Promise<Herobilete[]> {
+  const stader = new Set(await reader.collections.minnesmerke.list());
+  return rader.flatMap((r) => {
+    const image = finnBilete(r.fil);
+    if (!image) return [];
+    if (!r.alt?.trim()) console.warn(`[herobilete] «${r.slug}» manglar alternativ tekst (alt) i Supabase.`);
+    if (r.location && !stader.has(r.location)) {
+      console.warn(`[herobilete] «${r.slug}» peikar på staden «${r.location}», som ikkje finst i «Minnesmerke og stader»: inga lenkje.`);
+    }
+    return [{
+      slug: r.slug,
+      image,
+      alt: r.alt ?? '',
+      altEn: r.alt_en,
+      vers: r.quote,
+      versEn: r.quote_en,
+      stad: r.description,
+      stadLang: 'nn',
+      stadEn: r.description_en,
+      kreditt: `© ${r.credit}, ${r.licence}`,
+      kredittEn: `© ${r.credit}, ${r.licence_en || r.licence}`,
+      lokasjon: r.location,
+      manader: r.months,
+      standard: r.is_default,
+      rekkjefolgje: r.sort_order,
+    }];
+  });
+}
+
+async function heroFraaKeystatic(): Promise<Herobilete[]> {
+  const kart = await biletgalleri();
+  return (await reader.collections.herobilete.all()).flatMap(({ slug, entry }) => {
+    const galleri = velBilete(kart, entry.bilete, { altOverstyring: entry.alt });
+    if (!galleri) return [];
+    const { image, alt, altEn, foto } = galleri;
+    const kreditt = (locale: Locale) =>
+      foto && (entry.kreditering === 'loyve' ? `© ${foto}, ${t(locale, 'hero.loyve')}` : `${t(locale, 'bilete.foto')}: ${foto}`);
+    return [{
+      slug,
+      image,
+      alt,
+      altEn: entry.alt?.trim() ? undefined : altEn,
+      vers: entry.tekstPaaBiletet,
+      versEn: entry.tekstPaaBiletetEn,
+      stad: entry.stad,
+      stadLang: entry.stadLang,
+      stadEn: entry.stadEn,
+      kreditt: kreditt('nn'),
+      kredittEn: kreditt('en'),
+      lokasjon: entry.lokasjon,
+      manader: entry.manader.map(Number),
+      standard: entry.standard,
+      rekkjefolgje: 0,
+    }];
+  });
+}
+
 /**
  * The hero images to rotate between this month, first image first: images chosen for this month, then the
- * default image, then the rest (by slug). An image without months is shown all year; an image with months only
- * in those months. If that leaves none, the default (or first) image is used. Chosen once per build.
+ * default image, then the rest (by order, then slug). An image without months is shown all year; an image with
+ * months only in those months. If that leaves none, the default (or first) image is used. Chosen once per build.
+ *
+ * The images come from Supabase when they were fetched before the build (scripts/hent-herobilete.mjs), otherwise
+ * from Keystatic. Always one whole list or the other, never a mix.
  */
 export const getHerobileta = eiGong(async () => {
   const { manad, test } = aktivManad();
-  const kart = await biletgalleri();
-  const all = (await reader.collections.herobilete.all()).flatMap(({ slug, entry }) => {
-    const galleri = velBilete(kart, entry.bilete, { altOverstyring: entry.alt });
-    if (!galleri) return [];
-    const forManad = entry.manader.includes(String(manad));
-    return [{ ...entry, slug, galleri, manad, test, forManad, rang: forManad ? 0 : entry.standard ? 1 : 2 }];
+  const fraaSupabase = supabaseHero ? await heroFraaSupabase(supabaseHero) : [];
+  const kjelde = fraaSupabase.length ? 'Supabase' : 'Keystatic';
+  const all = (fraaSupabase.length ? fraaSupabase : await heroFraaKeystatic()).map((h) => {
+    const forManad = h.manader.includes(manad);
+    return { ...h, forManad, rang: forManad ? 0 : h.standard ? 1 : 2 };
   });
-  all.sort((a, b) => a.rang - b.rang || a.slug.localeCompare(b.slug, 'nb'));
+  all.sort((a, b) => a.rang - b.rang || a.rekkjefolgje - b.rekkjefolgje || a.slug.localeCompare(b.slug, 'nb'));
   const iBruk = all.filter((e) => e.forManad || e.manader.length === 0);
   const valde = iBruk.length ? iBruk : all.slice(0, 1);
   if (valde.length) {
-    console.info(`[herobilete] månad ${manad}${test ? ' (testmånad)' : ''}: ${valde.map((e) => `«${e.slug}»`).join(', ')}`);
+    console.info(`[herobilete] frå ${kjelde}, månad ${manad}${test ? ' (testmånad)' : ''}: ${valde.map((e) => `«${e.slug}»`).join(', ')}`);
   }
   return valde;
 });
@@ -317,7 +421,7 @@ export const getHerobileta = eiGong(async () => {
 /** The first hero image, also used as the share image (Base.astro). */
 export async function getHerobilete() {
   const forste = (await getHerobileta())[0];
-  return forste && { image: forste.galleri.image, alt: forste.galleri.alt };
+  return forste && { image: forste.image, alt: forste.alt };
 }
 
 /** One image in the hero (Hero.astro), with its texts in the language of the page. */
@@ -343,22 +447,18 @@ export type HeroLysbilete = {
 export async function heroLysbilete(locale: Locale = 'nn'): Promise<HeroLysbilete[]> {
   const en = locale === 'en';
   const medSide = await staderMedSide();
-  return (await getHerobileta()).map((h) => {
-    const { image, alt, altEn, foto } = h.galleri;
-    const medLoyve = h.kreditering === 'loyve';
-    return {
-      slug: h.slug,
-      image,
-      alt: (en && !h.alt?.trim() && altEn) || alt,
-      vers: (en && h.tekstPaaBiletetEn) || h.tekstPaaBiletet,
-      versLang: en && h.tekstPaaBiletetEn ? 'en' : 'nn',
-      stad: (en && h.stadEn) || h.stad,
-      stadLang: en && h.stadEn ? 'en' : h.stadLang,
-      href: h.lokasjon && medSide.has(h.lokasjon) ? stadHref(h.lokasjon) : undefined,
-      kreditt: foto && (medLoyve ? `© ${foto}, ${t(locale, 'hero.loyve')}` : `${t(locale, 'bilete.foto')}: ${foto}`),
-      kredittLang: en ? 'en' : 'nn',
-    };
-  });
+  return (await getHerobileta()).map((h) => ({
+    slug: h.slug,
+    image: h.image,
+    alt: (en && h.altEn) || h.alt,
+    vers: (en && h.versEn) || h.vers || undefined,
+    versLang: en && h.versEn ? 'en' : 'nn',
+    stad: (en && h.stadEn) || h.stad || undefined,
+    stadLang: en && h.stadEn ? 'en' : h.stadLang,
+    href: h.lokasjon && medSide.has(h.lokasjon) ? stadHref(h.lokasjon) : undefined,
+    kreditt: en ? h.kredittEn : h.kreditt,
+    kredittLang: en ? 'en' : 'nn',
+  }));
 }
 
 // ---------------------------------------------------------------------------

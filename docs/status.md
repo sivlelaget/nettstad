@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 29. desember 2026.
+Sist oppdatert: 30. desember 2026.
 
 ## Der vi står
 
@@ -14,9 +14,10 @@ Sist oppdatert: 29. desember 2026.
 - Roterende hero på framsida (avgjort 29.12.2026): bildene i «Herobilete» byttes hvert 30. sekund (teksten toner ut før bildet byttes), med knapper for å stoppe
   vekslingen og for å skjule sitatet. Kreditering: «© Navn, attgjeve med løyve» / «© Name, used with permission».
   Herobildene er koblet til et sted i «Minnesmerke og stader» (`lokasjon`, begge til `sivlesteinen-stalheim`); lenken vises når stedet har egen side.
-  Neste steg: hente herobildene fra Supabase (tabellen `images`, bucket `public-media`) **ved bygging**, med bildene i
-  repoet som reserve, siden gratisprosjekter i Supabase settes på pause. Bygges bak `getHerobileta()` i `content.ts`.
-  Mangler: større fil av Nærøydalen (800×450), engelsk sitat og engelsk skildring for Sivlesteinen.
+  Herobildene hentes fra Supabase (tabellen `images`, bucket `public-media`) **ved bygging** når
+  `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
+  Mangler: nøkkelen i Netlify, Nærøydalen i Supabase (større fil enn 800×450; ellers faller bildet ut av rotasjonen når
+  nøkkelen settes), engelsk sitat og engelsk skildring for Sivlesteinen.
 - Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (skjult til tidslinja finnes). `quiz` og `folg-oss`
   skjules så lenge korta er EKSEMPELTEKST / profilene mangler adresse. Rekkefølge og navn: `docs/framside.md`.
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):

@@ -443,7 +443,7 @@ export default config({
     }),
 
     herobilete: collection({
-      label: 'Herobilete (framsida)',
+      label: 'Herobilete (framsida, reserve for Supabase)',
       slugField: 'title',
       path: 'src/content/herobilete/*',
       format: { data: 'json' },
