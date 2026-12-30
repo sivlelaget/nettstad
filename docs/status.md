@@ -42,6 +42,9 @@ Sist oppdatert: 31. desember 2026.
   (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
   Språkform er gjetta, ingress og alternativ tekst manglar, bilete er krympte til maks 2400 px og strippa for EXIF/GPS.
   Biletet i «Påskekrim frå virkeligheten» mangla i eksporten.
+  31.12.2026: tre nye artiklar kopierte over (ID 66549, 66617, 66639), no 51. Artiklar som vert lagde ut på den gamle nettstaden etter dette, må kopierast for hand.
+  Sju tekstar i det gamle biblioteket er ikkje importerte: «En digters drøm», «Han Kolbein Hausa», «Præsident Kruger» (adressa `Ingegerd`),
+  «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder» (lenkja frå artikkelen «Medan far kjem heim til jul …») og «Vetle-Raurn».
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
@@ -103,7 +106,7 @@ Sist oppdatert: 31. desember 2026.
    Omtalar og minneord: 12 tekster importert; presentasjon og bilde av forfatterne mangler (EKSEMPELTEKST), unntatt
    Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
    Rettighetene til nyere tekster (Hauge, Sørebø, Fidjestøl, Theil) bør bekreftes før lansering.
-4. Biletgalleri, trinn 5 (redaktørene): fyll inn alt-tekst, «Foto» og beskrivende namn for de 81 bildene i galleriet.
+4. Biletgalleri, trinn 5 (redaktørene): fyll inn alt-tekst, «Foto» og beskrivende namn for de 84 bildene i galleriet.
    Arbeidslista `/redaksjon/bilete/` viser hva som mangler, mest brukte først.
    Herobildet (800×450) trenger en større kildefil.
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.
