@@ -1,5 +1,5 @@
 ---
-/** Section «aktuelt» (style guide §7.8): four articles (pinned first, then the newest) in a 2×2 grid + «Neste i kalenderen». */
+/** Section «aktuelt» (style guide §7.8): four articles (pinned first, then the newest), the first one large + «Neste i kalenderen». */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
 import { artikkelbilete, formatDate, getArrangement, getFramsideArtiklar, LANG_ATTR } from '../../lib/content';
@@ -8,7 +8,7 @@ import { MANADSNAMN } from '../../lib/manader';
 const artiklar = await Promise.all(
   (await getFramsideArtiklar()).map(async (a) => ({ ...a, bilete: await artikkelbilete(a) })),
 );
-// As many as fit beside two rows of articles.
+// As many as fit beside the lead article.
 const kalender = (await getArrangement()).komande.slice(0, 5);
 ---
 
@@ -18,7 +18,7 @@ const kalender = (await getArrangement()).komande.slice(0, 5);
     <a href="/artikler/">Alle artiklar</a>
   </div>
   <div class="aktuelt">
-    <ul class="cards cards--2">
+    <ul class="cards aktuelt__kort">
       {
         artiklar.map((a, i) => (
           <MediaKort
@@ -27,8 +27,9 @@ const kalender = (await getArrangement()).komande.slice(0, 5);
             lang={LANG_ATTR[a.language]}
             bilete={a.bilete?.image}
             alt={a.bilete?.alt}
-            widths={[400, 800]}
-            sizes="(max-width: 40rem) 100vw, 24rem"
+            widths={i === 0 ? [400, 800, 1200] : [240, 480]}
+            // The lead image is cropped to portrait on large screens, so it needs more than its own width.
+            sizes={i === 0 ? '(max-width: 48rem) 100vw, 50rem' : '15rem'}
             fjell={i + 1}
           >
             <p class="meta" slot="over">

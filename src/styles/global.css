@@ -1395,7 +1395,6 @@ main:has(> .band:last-child) {
 }
 
 /* cards with an image/drawing on top (MediaKort.astro: stader, skular, aktuelt) */
-.cards--2,
 .cards--3,
 .cards--4 {
   align-items: stretch;
@@ -1472,22 +1471,70 @@ main:has(> .band:last-child) {
   display: grid;
   gap: var(--space-5);
 }
-@media (min-width: 56.25rem) {
-  .aktuelt {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-@media (min-width: 40rem) {
-  .cards.cards--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-/* Four articles in 2×2: equal heights per row, and lower images so the section fits one screen. */
-.aktuelt .cards {
+/* One lead article (the first) and three small ones with the image to the left. */
+.cards.aktuelt__kort {
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
 }
-.aktuelt .card__media {
+.aktuelt__kort .card:first-child .card__media {
   aspect-ratio: 2 / 1;
+}
+.aktuelt__kort .card:not(:first-child) {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+}
+.aktuelt__kort .card:not(:first-child) .card__media {
+  position: relative;
+  aspect-ratio: auto;
+  min-height: 7rem;
+}
+.aktuelt__kort .card:not(:first-child) :is(img, .fjell) {
+  position: absolute;
+  inset: 0;
+}
+.aktuelt__kort .card:not(:first-child) .card__body {
+  align-self: center;
+  padding-block: var(--space-4);
+}
+.aktuelt__kort .card:not(:first-child) h3 {
+  margin-bottom: 0;
+}
+/* The calendar moves beside the articles only when the small cards still have room for their titles. */
+@media (min-width: 72rem) {
+  .aktuelt {
+    grid-template-columns: 2.4fr 1fr;
+  }
+}
+@media (min-width: 48rem) {
+  .cards.aktuelt__kort {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+  /* The lead fills the left column, with its text on the image. */
+  .aktuelt__kort .card:first-child {
+    grid-row: 1 / -1;
+    justify-content: flex-end;
+    min-height: 33rem;
+  }
+  .aktuelt__kort .card:first-child .card__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .aktuelt__kort .card:first-child .card__body {
+    position: relative;
+    padding: var(--space-8) var(--space-5) var(--space-5);
+    background: var(--hovudsak-flate);
+  }
+  .aktuelt__kort .card:first-child :is(.meta, h3 a) {
+    color: var(--hero-vers-farge);
+  }
+  .aktuelt__kort .card:first-child h3 {
+    font-size: var(--fs-h2);
+  }
+  .aktuelt__kort .card:not(:first-child) h3 {
+    font-size: var(--fs-body);
+  }
 }
 .kalender {
   padding: var(--space-5);

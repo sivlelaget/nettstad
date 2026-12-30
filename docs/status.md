@@ -20,7 +20,7 @@ Sist oppdatert: 30. desember 2026.
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
 - Framsida viser alle seksjoner fra stilguiden. `tidslinje`, `quiz` og `folg-oss` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
-- Seksjonen `aktuelt` (avgjort 30.12.2026): fire artikler i 2×2 i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
+- Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
   pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,

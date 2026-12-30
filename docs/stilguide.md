@@ -371,7 +371,7 @@ Fargetema
 
 7. **For skular – UnderVis med Per Sivle** – band `--color-surface-alt`, two columns: left eyebrow "FOR SKULAR", H2 "UnderVis med Per Sivle", "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.", outline button "Til undervisningsopplegga"; right 3 cards (image top, small tag "[Trinn]", H3 "[Opplegg]", "[Kort skildring]"). **Open content – no access code.**
 
-8. **Aktuelt** – *(endra desember 2026, brukarens val: fire artiklar i 2×2, inntil to festa først, lenkja «Alle artiklar →»; aktivitetar berre i kalenderen, inntil fem)* – H2 + right link "Alle nyheiter og aktivitetskalenderen →". Grid: 2 post cards (image top, meta "Arrangement · [dato]" / "Artikkel · [dato]", H3) + side panel "NESTE I KALENDEREN" listing 3 events: date "[dd]" in accent display + title + "[Stad · klokkeslett]".
+8. **Aktuelt** – *(endra desember 2026, brukarens val: fire artiklar, den første stor med tekst på biletet og tre små ved sida av, inntil to festa først, lenkja «Alle artiklar →»; aktivitetar berre i kalenderen, inntil fem)* – H2 + right link "Alle nyheiter og aktivitetskalenderen →". Grid: 2 post cards (image top, meta "Arrangement · [dato]" / "Artikkel · [dato]", H3) + side panel "NESTE I KALENDEREN" listing 3 events: date "[dd]" in accent display + title + "[Stad · klokkeslett]".
 
 9. **Stats** – 4 columns, numbers in accent display (`--fs-stat`): "[tal] medlemer i Sivle-laget" · "[tal] digitaliserte tekstar" (auto-count from `verk`) · "[tal] minnesmerke på kartet" (auto-count) · "[tal] artiklar og arrangement siste 12 månader" (auto-count). Top border 1px.
 

@@ -135,7 +135,7 @@ export default config({
         festaArtiklar: fields.multiRelationship({
           label: 'Seksjon aktuelt: festa artiklar (inntil to)',
           description:
-            'Vert viste først i «Nytt frå Sivle-laget», i rekkjefølgja her. Dei nyaste artiklane fyller resten av dei fire plassane. Tomt: dei fire nyaste. Ein planlagd artikkel vert vist når han er publisert.',
+            'Vert viste først i «Nytt frå Sivle-laget», i rekkjefølgja her: den første er det store kortet. Dei nyaste artiklane fyller resten av dei fire plassane. Tomt: dei fire nyaste. Ein planlagd artikkel vert vist når han er publisert.',
           collection: 'artikler',
           validation: { length: { max: 2 } },
         }),

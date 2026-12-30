@@ -15,7 +15,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Nr. | Namn | Overskrift | Redigerast i Keystatic | Komponent |
 |---|---|---|---|---|
 | 1 | `hero` | (bilete som vekslar, med sitat, skildring og kreditering) | Supabase (tabellen `images`, mappe `hero`), sjå `DEPLOY.md` §5. Reserve: Herobilete i Keystatic | `Hero.astro` |
-| 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler (dei fire nyaste), Framsida og nyhende («festaArtiklar»: inntil to festa først), Aktivitetar | `framside/Aktuelt.astro` |
+| 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler (dei fire nyaste, den første stor), Framsida og nyhende («festaArtiklar»: inntil to festa først), Aktivitetar | `framside/Aktuelt.astro` |
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 5 | `tidslinje` | Livet på ei tidslinje | (plasshaldar til tidslinja finst) | `index.astro` |
