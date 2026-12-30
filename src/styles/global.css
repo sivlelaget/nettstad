@@ -796,6 +796,10 @@ main {
   position: absolute;
   inset: 0;
 }
+/* Set by the inline script in Hero.astro after a language switch, until the wanted image is found. */
+.hero[data-ventar] .hero__slide {
+  visibility: hidden;
+}
 .hero__slide[hidden] {
   display: none;
 }
