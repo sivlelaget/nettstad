@@ -1,0 +1,58 @@
+---
+/**
+ * «Les fleire artiklar» below an article: the five newest others and a card to all articles (3 + 3).
+ * Placed outside the article element, so the titles are not part of the article in the search index.
+ */
+import Band from './Band.astro';
+import MediaKort from './MediaKort.astro';
+import { artikkelbilete, formatDate, getArtikler, LANG_ATTR } from '../lib/content';
+
+interface Props {
+  /** The article being read (left out of the list). */
+  slug: string;
+}
+const alle = await getArtikler();
+const fleire = await Promise.all(
+  alle
+    .filter((a) => a.slug !== Astro.props.slug)
+    .slice(0, 5)
+    .map(async (a) => ({ ...a, bilete: await artikkelbilete(a) })),
+);
+---
+
+{
+  fleire.length > 0 && (
+    <Band labelledby="h-fleire">
+      {/* The page may be in Bokmål; the interface texts are Nynorsk. */}
+      <div lang="nn">
+        <div class="section__head">
+          <h2 id="h-fleire">Les fleire artiklar</h2>
+        </div>
+        <ul class="cards fleire">
+          {fleire.map((a, i) => (
+            <MediaKort
+              tittel={a.title}
+              href={`/artikler/${a.slug}/`}
+              lang={LANG_ATTR[a.language]}
+              bilete={a.bilete?.image}
+              alt={a.bilete?.alt}
+              widths={[240, 400, 800]}
+              sizes="(max-width: 40rem) 15rem, (max-width: 56.25rem) 50vw, 24rem"
+              fjell={i + 1}
+            >
+              <p class="meta" slot="over">
+                {formatDate(a.publishedAt)}
+              </p>
+            </MediaKort>
+          ))}
+          <li class="card card--media fleire__alle">
+            <h3>
+              <a href="/artikler/" class="card__stretch">Alle artiklar <span aria-hidden="true">→</span></a>
+            </h3>
+            <p>{alle.length} artiklar, sorterte etter år</p>
+          </li>
+        </ul>
+      </div>
+    </Band>
+  )
+}
