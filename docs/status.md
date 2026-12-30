@@ -44,8 +44,9 @@ Sist oppdatert: 31. desember 2026.
   Språkform er gjetta, ingress og alternativ tekst manglar, bilete er krympte til maks 2400 px og strippa for EXIF/GPS.
   Biletet i «Påskekrim frå virkeligheten» mangla i eksporten.
   31.12.2026: tre nye artiklar kopierte over (ID 66549, 66617, 66639), no 51. Artiklar som vert lagde ut på den gamle nettstaden etter dette, må kopierast for hand.
-  Sju tekstar i det gamle biblioteket er ikkje importerte: «En digters drøm», «Han Kolbein Hausa», «Præsident Kruger» (adressa `Ingegerd`),
-  «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder» (lenkja frå artikkelen «Medan far kjem heim til jul …») og «Vetle-Raurn».
+  Dei sju siste tekstane i det gamle biblioteket er importerte 31.12.2026 («En digters drøm», «Han Kolbein Hausa», «Præsident Kruger»,
+  «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder», «Vetle-Raurn»), no 190 tekstar i alt med omsetjingar. Dei manglar tema og korrektur.
+  Fredrik har fleire tekstar i .md som skal importerast i ein eigen PR.
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
