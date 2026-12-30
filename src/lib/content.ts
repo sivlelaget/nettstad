@@ -154,11 +154,14 @@ export async function getArtikler() {
 
 /**
  * Articles for the front page: the pinned ones first («Festa artiklar» in Keystatic, at most two, in the
- * editors' order), then the newest. No duplicates; a pinned article that is deleted or not yet published is skipped.
+ * editors' order), then the newest. A pin counts through its end date («Festa til og med», Norwegian time).
+ * No duplicates; a pinned article that is deleted or not yet published is skipped.
  */
 export async function getFramsideArtiklar(antal = 4) {
   const artiklar = await getArtikler();
-  const slugs = [...new Set((await getHeim()).festaArtiklar ?? [])];
+  const idag = idagOslo();
+  const gjeldande = ((await getHeim()).festaArtiklar ?? []).filter((f) => !f.festaTil || f.festaTil >= idag);
+  const slugs = [...new Set(gjeldande.map((f) => f.artikkel))];
   const festa = slugs.flatMap((slug) => artiklar.find((a) => a.slug === slug) ?? []).slice(0, 2);
   const resten = artiklar.filter((a) => !festa.includes(a));
   return [...festa.map((a) => ({ ...a, festa: true })), ...resten.map((a) => ({ ...a, festa: false }))].slice(0, antal);

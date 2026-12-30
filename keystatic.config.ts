@@ -132,13 +132,29 @@ export default config({
           },
           { label: 'Merke i introen (seksjon oppdag)' },
         ),
-        festaArtiklar: fields.multiRelationship({
-          label: 'Seksjon aktuelt: festa artiklar (inntil to)',
-          description:
-            'Vert viste først i «Nytt frå Sivle-laget», i rekkjefølgja her: den første er det store kortet. Dei nyaste artiklane fyller resten av dei fire plassane. Tomt: dei fire nyaste. Ein planlagd artikkel vert vist når han er publisert.',
-          collection: 'artikler',
-          validation: { length: { max: 2 } },
-        }),
+        festaArtiklar: fields.array(
+          fields.object({
+            artikkel: fields.relationship({
+              label: 'Artikkel',
+              collection: 'artikler',
+              validation: { isRequired: true },
+            }),
+            festaTil: fields.date({
+              label: 'Festa til og med (valfri)',
+              description: 'Etter denne datoen er artikkelen ikkje festa lenger (etter bygginga same natt). Tomt: festa til du fjernar han her.',
+            }),
+          }),
+          {
+            label: 'Seksjon aktuelt: festa artiklar (inntil to)',
+            description:
+              'Vert viste først i «Nytt frå Sivle-laget», i rekkjefølgja her: den første er det store kortet. Dei nyaste artiklane fyller resten av dei fire plassane. Tomt: dei fire nyaste. Ein planlagd artikkel vert vist når han er publisert.',
+            itemLabel: (props) => {
+              const { artikkel, festaTil } = props.fields;
+              return `${artikkel.value || 'Vel artikkel'}${festaTil.value ? ` (til og med ${festaTil.value})` : ''}`;
+            },
+            validation: { length: { max: 2 } },
+          },
+        ),
         manadensDikt: fields.relationship({
           label: 'Månadens dikt (fest)',
           description: 'Tomt: vel automatisk kvar månad blant tekstane «Med i utvalet til framsida».',
