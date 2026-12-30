@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 30. desember 2026.
+Sist oppdatert: 31. desember 2026.
 
 ## Der vi står
 
@@ -18,7 +18,7 @@ Sist oppdatert: 30. desember 2026.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `tidslinje`, `quiz` og `folg-oss` er vist igjen med plassholdere (30.12.2026),
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser (31.12.2026). `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
@@ -84,8 +84,6 @@ Sist oppdatert: 30. desember 2026.
 
 ## Venter på innhold fra brukeren eller redaktørene
 
-- Adressene til profilene i sosiale medium (Innstillingar → «Sosiale medium»), tekst om hver profil,
-  og bekreftet profilnavn for Instagram og LinkedIn.
 - Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
