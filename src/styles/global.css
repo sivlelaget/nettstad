@@ -948,10 +948,24 @@ main {
   paint-order: stroke fill;
   text-shadow: var(--hero-vers-skugge);
 }
+/* Phones, upright and sideways: visitors cannot zoom out as on a computer, so the quote is smaller there (the
+   user's wish). 1.5rem is the smallest size that still counts as large text (WCAG 1.4.3). */
+@media (max-width: 33.99rem), (max-height: 30rem) and (pointer: coarse) {
+  .hero__vers {
+    font-size: 1.5rem;
+  }
+}
 /* Each line of the quote on its own, so a line that wraps on a phone is split evenly, without a single word left over. */
 .hero__linje {
   display: block;
   text-wrap: balance;
+}
+/* Upright phones: a long line is split in two also when it could just fit, so all lines of a quote look alike. */
+@media (max-width: 33.99rem) {
+  .hero__linje {
+    max-width: 12em;
+    margin-inline: auto;
+  }
 }
 
 /* Parallax (deviation from style guide §6 «no parallax», at the user's request): when the page scrolls
