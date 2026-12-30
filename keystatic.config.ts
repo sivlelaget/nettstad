@@ -132,6 +132,13 @@ export default config({
           },
           { label: 'Merke i introen (seksjon oppdag)' },
         ),
+        festaArtiklar: fields.multiRelationship({
+          label: 'Seksjon aktuelt: festa artiklar (inntil to)',
+          description:
+            'Vert viste først i «Nytt frå Sivle-laget», i rekkjefølgja her. Dei nyaste artiklane fyller resten av dei fire plassane. Tomt: dei fire nyaste. Ein planlagd artikkel vert vist når han er publisert.',
+          collection: 'artikler',
+          validation: { length: { max: 2 } },
+        }),
         manadensDikt: fields.relationship({
           label: 'Månadens dikt (fest)',
           description: 'Tomt: vel automatisk kvar månad blant tekstane «Med i utvalet til framsida».',

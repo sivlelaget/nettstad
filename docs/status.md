@@ -18,8 +18,10 @@ Sist oppdatert: 30. desember 2026.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida har alle seksjoner fra stilguiden unntatt `tidslinje` (skjult til tidslinja finnes). `quiz` og `folg-oss`
-  skjules så lenge korta er EKSEMPELTEKST / profilene mangler adresse. Rekkefølge og navn: `docs/framside.md`.
+- Framsida viser alle seksjoner fra stilguiden. `tidslinje`, `quiz` og `folg-oss` er vist igjen med plassholdere (30.12.2026),
+  så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
+- Seksjonen `aktuelt` (avgjort 30.12.2026): fire artikler i 2×2 i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
+  (`festaArtiklar`), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
   pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,
   «Ikkje kontrollert mot kjelde» vises ikkje lenger for lesarar, færre midtprikkar (kalender, bunntekst).

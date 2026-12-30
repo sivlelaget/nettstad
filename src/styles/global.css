@@ -1482,6 +1482,13 @@ main:has(> .band:last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Four articles in 2×2: equal heights per row, and lower images so the section fits one screen. */
+.aktuelt .cards {
+  align-items: stretch;
+}
+.aktuelt .card__media {
+  aspect-ratio: 2 / 1;
+}
 .kalender {
   padding: var(--space-5);
   background: var(--color-surface);

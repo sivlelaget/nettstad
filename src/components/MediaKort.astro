@@ -13,6 +13,8 @@ import Fjellteikning from './framside/Fjellteikning.astro';
 interface Props {
   tittel: string;
   href: string;
+  /** Language of the title, when it can differ from the page. */
+  lang?: string;
   bilete?: ImageMetadata;
   alt?: string;
   /** Widths Astro generates, and the matching sizes attribute. */
@@ -21,7 +23,7 @@ interface Props {
   /** Which mountain drawing to use when there is no image (varies the cards in a row). */
   fjell: number;
 }
-const { tittel, href, bilete, alt = '', widths, sizes, fjell } = Astro.props;
+const { tittel, href, lang, bilete, alt = '', widths, sizes, fjell } = Astro.props;
 ---
 
 <li class="card card--media">
@@ -31,7 +33,7 @@ const { tittel, href, bilete, alt = '', widths, sizes, fjell } = Astro.props;
   <div class="card__body">
     <slot name="over" />
     <h3>
-      <a href={href} class="card__stretch">{tittel}</a>
+      <a href={href} class="card__stretch" lang={lang}>{tittel}</a>
     </h3>
     <slot />
   </div>
