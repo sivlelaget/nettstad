@@ -1512,6 +1512,7 @@ main:has(> .band:last-child) {
   }
   /* The lead fills the left column, with its text on the image. */
   .aktuelt__kort .card:first-child {
+    isolation: isolate;
     grid-row: 1 / -1;
     justify-content: flex-end;
     min-height: 33rem;
@@ -1519,10 +1520,11 @@ main:has(> .band:last-child) {
   .aktuelt__kort .card:first-child .card__media {
     position: absolute;
     inset: 0;
+    z-index: -1;
     aspect-ratio: auto;
   }
+  /* Not positioned: the title link (.card__stretch) must cover the whole card, not just the text. */
   .aktuelt__kort .card:first-child .card__body {
-    position: relative;
     padding: var(--space-8) var(--space-5) var(--space-5);
     background: var(--hovudsak-flate);
   }
