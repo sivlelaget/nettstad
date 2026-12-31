@@ -8,6 +8,7 @@ import { editorval, lagBlokker, tekstval, type Samling } from './blokker';
 import { MANADSNAMN } from './manader';
 import { plattformNamn } from './plattformer';
 import { t, type Locale } from '../i18n/ui';
+import { vekasSitat } from './sitatrotasjon';
 
 /** Reads the content editors have saved via Keystatic. Runs at build time only. */
 export const reader = createReader(process.cwd(), keystaticConfig);
@@ -593,7 +594,8 @@ export async function getVekasSitat() {
   const alle = (await reader.collections.sitat.all()).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
   const festa = alle.find((s) => s.entry.festa);
   const pool = alle.filter((s) => s.entry.iRotasjon);
-  const valt = festa ?? velFraa(pool.length ? pool : alle, isoVeke(idagOslo()));
+  const kandidatar = (pool.length ? pool : alle).map((s) => ({ ...s, manader: s.entry.manader, dag: s.entry.dag }));
+  const valt = festa ?? vekasSitat(kandidatar, idagOslo());
   if (!valt) return undefined;
   // The poem or story the quote is from; undefined when not set or not on the site (then no link).
   const tekstside = (await alleTekstar()).find((t) => t.slug === valt.entry.kjelde);

@@ -34,7 +34,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Herobilete (kva som er med) | Den 1. kvar månad | Bilete utan månader er med heile året; bilete med månader berre i dei, og då først. Elles er standardbiletet først |
 | Herobilete (på skjermen) | Kvart 30. sekund | I nettlesaren (`src/scripts/hero.ts`), med knapp for å stoppe og piler for å bla. Startar stoppa ved «redusert rørsle» |
 | Herobilete (nye frå Supabase) | Ved kvar bygging, minst kvar natt | `scripts/hent-herobilete.mjs`. Med ein gong: GitHub → Actions → Planlagd bygging → Run workflow |
-| Vekas sitat | Kvar måndag | Etter vekenummer blant sitat «Med i vekesutvalet»; «Fest» overstyrer |
+| Vekas sitat | Kvar måndag | Det sitatet som har venta lengst, blant «Med i vekesutvalet» (`src/lib/sitatrotasjon.ts`). Held fram over nyttår. Sitat med månader vekslar med sitat for heile året; sitat med «Fast dag» kjem i veka med den dagen. «Fest» overstyrer |
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
 | Festa artiklar | Natta etter «Festa til og med» | Artikkelen går attende til vanleg plass etter dato |

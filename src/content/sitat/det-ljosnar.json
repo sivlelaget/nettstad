@@ -1,0 +1,14 @@
+{
+  "namn": "Det ljosnar",
+  "tekst": "Det ljosnar, det ljosnar\nkvar evige Dag!",
+  "kjeldeTekst": "Frå «Solkverv»",
+  "kjelde": "solkverv",
+  "iRotasjon": true,
+  "manader": [
+    "12",
+    "1",
+    "2"
+  ],
+  "dag": "",
+  "festa": false
+}
