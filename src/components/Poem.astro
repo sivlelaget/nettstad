@@ -6,10 +6,10 @@
  */
 import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
 import Markdoc from './Markdoc.astro';
-import { splitBlocks } from '../lib/content';
+import { splitBlocks, type Teksttype } from '../lib/content';
 
 interface Props {
-  type: 'dikt' | 'fortelling';
+  type: Teksttype;
   body?: string;
   tre?: RenderableTreeNode[];
   slug?: string;

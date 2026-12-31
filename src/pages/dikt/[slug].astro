@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Poem from '../../components/Poem.astro';
-import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL } from '../../lib/content';
+import Innhaldsliste from '../../components/Innhaldsliste.astro';
+import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE } from '../../lib/content';
+import { kapittel } from '../../lib/kapittel';
 import { tekst as tekstLd } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -24,8 +26,10 @@ const original = tekst.original ? tekstar.find((t) => t.slug === tekst.original)
 const omsetjingar = tekstar.filter((t) => t.original === slug);
 const temaNamn = new Map((await reader.collections.tema.all()).map(({ slug: s, entry }) => [s, entry.title]));
 const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
-const typeLabel = tekst.type === 'dikt' ? 'Dikt' : 'Forteljing';
+const typeLabel = TEKSTTYPE[tekst.type];
 const tre = await tekstTre(tekst.body);
+// Table of contents for prose with chapters, as on pages (SideInnhald.astro).
+const kap = tekst.type === 'dikt' ? [] : kapittel(tre);
 const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
 const jsonLd = Astro.site && [
   tekstLd(Astro.site, {
@@ -58,6 +62,8 @@ const jsonLd = Astro.site && [
         </div>
       )
     }
+
+    {kap.length >= 3 && <Innhaldsliste kapittel={kap} nummer={false} />}
 
     <div lang={erOmsetjing ? lang : undefined}>
       <Poem tre={tre} type={tekst.type} slug={slug} />

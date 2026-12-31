@@ -48,6 +48,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/bilete/` | Alle bilder i innholdet, lastet opp i «Biletgalleri» i Keystatic (undermappe per oppføring). |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
+| `scripts/importer-boker.mjs` | Engangsimport av heile bøker (Vossa-Stubba, Streik, Blandet Selskab, Nye Vossa-Stubbar, Sivle-Stubbar I, Nationalt Selvmord, Folk og Fæ) med utgjeving og sidetal. Ordlyden vert ikkje endra. Hoppar over tekstar som finst. Felles hjelparar i `scripts/lib/tekstimport.mjs`. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
 | `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
 | `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
@@ -144,6 +145,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   ren CSS), tema som brikker (`bibliotek/Temaliste.astro`), temasider `/dikt/tema/<tema>/` og `/dikt/forste-verselinje/`.
   Tema er samlinga «Tema» i Keystatic; kvar tekst peikar på sine tema (`tema`, fleirval). «Dikt» og «Forteljingar»
   er innebygde tema frå `type` (adressene `dikt` og `forteljingar` er reserverte). Tema utan tekstar vert ikkje viste.
+  Tekstar har typen dikt, forteljing, roman eller foredrag (`TEKSTTYPE` i `content.ts`). Romanen ligg under «Forteljingar». Prosa kan ha
+  mellomtitlar (h2) og skiljelinjer; tre eller fleire mellomtitlar gir innhaldsliste. Forfattarnotar står som heva tal med notane til slutt.
+  Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.

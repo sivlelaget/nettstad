@@ -337,6 +337,8 @@ export default config({
           options: [
             { label: 'Dikt', value: 'dikt' },
             { label: 'Fortelling', value: 'fortelling' },
+            { label: 'Roman', value: 'roman' },
+            { label: 'Foredrag', value: 'foredrag' },
           ],
           defaultValue: 'dikt',
         }),
@@ -374,7 +376,7 @@ export default config({
         }),
         body: fields.markdoc({
           label: 'Tekst',
-          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på.',
+          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på. Mellomtittel og skiljelinje er til kapittel i prosa.',
           options: tekstval,
         }),
         source: fields.text({ label: 'Kilde', multiline: true }),
@@ -385,7 +387,7 @@ export default config({
         }),
         iRotasjon: fields.checkbox({
           label: 'Med i utvalet til framsida',
-          description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle brukte.',
+          description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle dikta brukte.',
           defaultValue: false,
         }),
         utgivelser: fields.array(

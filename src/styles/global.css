@@ -1987,6 +1987,10 @@ aside.forfattar {
   background: var(--color-surface-alt);
   border-radius: var(--radius-sm);
 }
+.innhaldsliste .innhaldsliste__unummerert {
+  list-style: none;
+  padding-left: 0;
+}
 .innhaldsliste__tittel {
   font-size: var(--fs-body);
   font-family: var(--font-body);

@@ -4,10 +4,10 @@
  * Data model:
  *  - Themes are the Keystatic collection «tema» (src/content/tema/*.json).
  *  - A text points to its themes with the multi-relationship `tema` (one text, many themes).
- *  - «Dikt» and «Forteljingar» are built-in themes derived from `type`, not stored.
+ *  - «Dikt» and «Forteljingar» are built-in themes derived from `type`, not stored (novels count as stories).
  *  - Translations (`original` set) are listed with their original, not as separate entries.
  */
-import { reader, getTekster, LANG_ATTR, FORFATTAR } from './content';
+import { reader, getTekster, LANG_ATTR, FORFATTAR, TEKSTTYPE } from './content';
 
 type Tekst = Awaited<ReturnType<typeof getTekster>>[number];
 
@@ -87,7 +87,7 @@ export function tilOppforingar(tekstar: Tekst[], alle: Tekst[]): Oppforing[] {
       tittel: t.title,
       href: `/dikt/${t.slug}/`,
       lang: LANG_ATTR[t.language],
-      merke: t.type === 'fortelling' ? 'Forteljing' : undefined,
+      merke: t.type !== 'dikt' ? TEKSTTYPE[t.type] : undefined,
       merknad: t.forfattar !== 'per-sivle' ? FORFATTAR[t.forfattar] : undefined,
       omsetjingar: alle
         .filter((o) => o.original === t.slug)
@@ -132,7 +132,7 @@ export async function getTema(): Promise<Tema[]> {
       slug: 'forteljingar',
       title: 'Forteljingar',
       titleEn: 'Stories',
-      tekstar: alle.filter((t) => t.type === 'fortelling'),
+      tekstar: alle.filter((t) => t.type === 'fortelling' || t.type === 'roman'),
       innebygd: true,
     },
   ];

@@ -176,6 +176,15 @@ export async function getPlanlagdeArtiklar() {
     .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
 }
 
+export type Teksttype = 'dikt' | 'fortelling' | 'roman' | 'foredrag';
+/** Kind of text («Type» in Keystatic) as shown to readers. Everything except «dikt» is prose. */
+export const TEKSTTYPE: Record<Teksttype, string> = {
+  dikt: 'Dikt',
+  fortelling: 'Forteljing',
+  roman: 'Roman',
+  foredrag: 'Foredrag',
+};
+
 const alleTekstar = eiGong(async () =>
   (
     await Promise.all(
@@ -576,12 +585,13 @@ export async function getVekasSitat() {
   return valt ? { slug: valt.slug, ...valt.entry } : undefined;
 }
 
-/** Texts in the front-page rotation; if none are ticked, all texts are used. */
+/** Texts in the front-page rotation; if none are ticked, all poems are used. */
 async function rotasjonsTekstar() {
   // Translations are left out: the front page shows Sivle in the original language.
   const alle = (await getTekster()).filter((t) => !t.original);
   const valde = alle.filter((t) => t.iRotasjon);
-  return (valde.length ? valde : alle).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
+  // Without a selection: poems only. The preview shows the first lines, which in prose are whole paragraphs.
+  return (valde.length ? valde : alle.filter((t) => t.type === 'dikt')).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
 }
 
 /** «Månadens dikt»: the pinned poem, otherwise one from the rotation chosen by year and month. */
