@@ -175,7 +175,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   den norske teksten med `lang="nn"`. Den engelske framsida viser seksjonen `oppdag` med `<OppdagSivle locale="en" />`.
 - Seksjoner i full bredde lages med `Band.astro`. Bakgrunnen veksler automatisk mellom `--color-bg` og
   `--color-surface-alt` (stilguiden §6). Ikke sett bakgrunn på enkeltseksjoner for hånd.
-- Sosiale medium: lista «Sosiale medium» i «Innstillingar» (plattformer i `src/lib/plattformer.ts`) styrer seksjonen
+- Sosiale media: lista «Sosiale media» i «Innstillingar» (plattformer i `src/lib/plattformer.ts`) styrer seksjonen
   `folg-oss` (`ProfilKort.astro`, logo frå `PlattformLogo.astro`) og lenkjene i bunnteksten. Dei opnar i ny fane (`NyFane.astro`). Berre vanlege lenkjer, aldri innebygde straumar eller
   plattformskript (informasjonskapslar, sporing og CSP).
 - Deling og søkemotorer: `Base.astro` lager canonical, Open Graph og Twitter-kort. Delingsbilde er `image` (1200×630,

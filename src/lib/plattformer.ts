@@ -1,5 +1,5 @@
 /**
- * Social-media platforms an editor can choose for a profile (Innstillingar → Sosiale medium).
+ * Social-media platforms an editor can choose for a profile (Innstillingar → Sosiale media).
  * `label` is the display name used in the select list, on the card label and in the button
  * «Følg på <label>». Shared by keystatic.config.ts and src/lib/content.ts.
  */

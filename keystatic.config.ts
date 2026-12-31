@@ -224,7 +224,7 @@ export default config({
             url: fields.url({ label: 'Adresse til profilen' }),
           }),
           {
-            label: 'Sosiale medium',
+            label: 'Sosiale media',
             description:
               'Vert viste i seksjonen «folg-oss» på framsida (i denne rekkjefølgja) og i bunnteksten. Profilar utan adresse vert ikkje viste i bunnteksten.',
             itemLabel: (props) => `${props.fields.namn.value || 'Profil'} (${props.fields.plattform.value})`,
