@@ -185,7 +185,7 @@
   --color-badge: #C8102E; --color-on-badge: #FFFFFF;
   --icon-rgb-r: #E0352B; --icon-rgb-g: #2BA84A; --icon-rgb-b: #2F6FDB;
   /* Social-media logos (PlattformLogo.astro): the platforms' own colours on white, the same in every theme */
-  --logo-bg: #FFFFFF; --logo-flate: 3rem;
+  --logo-bg: #FFFFFF; --logo-flate: 3rem; --logo-flate-liten: 1.625rem;
   --logo-facebook: #0866FF; --logo-linkedin: #0A66C2; --logo-youtube: #FF0000;
   --logo-instagram-1: #F56040; --logo-instagram-2: #D62976; --logo-instagram-3: #833AB4;
   /* The text on the hero image: white with a dark shadow, the same in every theme (always on a photo). */

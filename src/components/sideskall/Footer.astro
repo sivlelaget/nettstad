@@ -3,6 +3,7 @@
 import { site, lenkjePaa, gruppePaa } from '../../site.config';
 import Lenkjeliste from '../Lenkjeliste.astro';
 import NyFane from '../NyFane.astro';
+import PlattformLogo from '../framside/PlattformLogo.astro';
 import { BYGGJEDATO, formatDate, getInnstillingar } from '../../lib/content';
 import { t, type Locale } from '../../i18n/ui';
 
@@ -19,6 +20,7 @@ const sosiale = inn.profilar
   .filter((p): p is typeof p & { href: string } => Boolean(p.href))
   .map((p, _, alle) => ({
     href: p.href,
+    plattform: p.plattform,
     etikett:
       alle.filter((q) => q.plattformNamn === p.plattformNamn).length > 1 && p.namn
         ? `${p.plattformNamn} (${p.namn})`
@@ -63,6 +65,7 @@ const botn = [
             <span>{t(locale, 'footer.follow')}</span>
             {sosiale.map((s) => (
               <a href={s.href} target="_blank" rel="me noopener">
+                <PlattformLogo plattform={s.plattform} liten />
                 {s.etikett}
                 <NyFane locale={locale} />
               </a>
