@@ -1214,6 +1214,13 @@ main:has(> .band:last-child) {
 .vekas-sitat figcaption {
   color: var(--color-text-muted);
 }
+/* The whole quote opens the poem: the link in the caption is stretched over the figure */
+.vekas-sitat figure:has(.card__stretch) {
+  position: relative;
+}
+.vekas-sitat figure:has(.card__stretch):hover a {
+  text-decoration: underline;
+}
 
 /* placeholder sections (tidslinje) */
 .plasshaldar h2 {
@@ -1700,7 +1707,56 @@ a.kalender__tittel:hover {
 
 /* folg-oss: profile cards (ProfilKort.astro); the button sits at the bottom so a row lines up */
 .cta--profil {
+  position: relative;
   grid-template-rows: auto auto 1fr auto;
+}
+.cta--profil .eyebrow {
+  /* Keep clear of the logo */
+  padding-right: var(--space-8);
+}
+.plattformlogo {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: var(--logo-flate);
+  height: var(--logo-flate);
+  background: var(--logo-bg);
+  border-radius: var(--radius-sm);
+}
+.plattformlogo svg {
+  width: 75%;
+  height: 75%;
+  fill: var(--logo-farge);
+}
+.plattformlogo--facebook {
+  --logo-farge: var(--logo-facebook);
+}
+.plattformlogo--linkedin {
+  --logo-farge: var(--logo-linkedin);
+}
+.plattformlogo--youtube {
+  --logo-farge: var(--logo-youtube);
+}
+.plattformlogo--instagram {
+  --logo-farge: url(#logo-instagram);
+}
+.plattformlogo stop {
+  stop-color: var(--logo-instagram-1);
+}
+.plattformlogo stop:nth-child(2) {
+  stop-color: var(--logo-instagram-2);
+}
+.plattformlogo stop:nth-child(3) {
+  stop-color: var(--logo-instagram-3);
+}
+
+/* Arrow on links that open in a new tab (NyFane.astro) */
+.ny-fane {
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
 }
 
 /* bli-medlem */
@@ -2349,7 +2405,7 @@ mark {
   gap: var(--space-4);
   margin: 0;
 }
-.footer-row__social span {
+.footer-row__social > span {
   color: var(--color-footer-muted);
 }
 .footer-legal ul {

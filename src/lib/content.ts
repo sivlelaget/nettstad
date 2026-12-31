@@ -557,6 +557,7 @@ export const getInnstillingar = eiGong(async () => {
     innmeldingUrl: i?.innmeldingUrl ?? null,
     /** Social-media profiles in editor order (section «folg-oss»); href is null until the address is set. */
     profilar: (i?.sosialeMedium ?? []).map((p) => ({
+      plattform: p.plattform,
       plattformNamn: plattformNamn(p.plattform),
       namn: p.namn,
       tekst: p.tekst,
@@ -593,7 +594,10 @@ export async function getVekasSitat() {
   const festa = alle.find((s) => s.entry.festa);
   const pool = alle.filter((s) => s.entry.iRotasjon);
   const valt = festa ?? velFraa(pool.length ? pool : alle, isoVeke(idagOslo()));
-  return valt ? { slug: valt.slug, ...valt.entry } : undefined;
+  if (!valt) return undefined;
+  // The poem or story the quote is from; undefined when not set or not on the site (then no link).
+  const tekstside = (await alleTekstar()).find((t) => t.slug === valt.entry.kjelde);
+  return { slug: valt.slug, ...valt.entry, tekstside };
 }
 
 /** Texts in the front-page rotation; if none are ticked, all poems are used. */

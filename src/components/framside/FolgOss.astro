@@ -20,7 +20,7 @@ const f = heim.folgOss;
       {f?.tekst && <p class="lead">{f.tekst}</p>}
       <div class="kort-rad">
         {profilar.map((p) => (
-          <ProfilKort plattform={p.plattformNamn} namn={p.namn || p.plattformNamn} tekst={p.tekst} href={p.href} />
+          <ProfilKort plattform={p.plattform} namn={p.namn || p.plattformNamn} tekst={p.tekst} href={p.href} />
         ))}
       </div>
     </Band>

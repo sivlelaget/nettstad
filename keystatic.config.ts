@@ -572,7 +572,7 @@ export default config({
         kjeldeTekst: fields.text({ label: 'Kjelde', description: 'Til dømes «Frå «Tord Foleson»».' }),
         kjelde: fields.relationship({
           label: 'Teksten sitatet er henta frå',
-          description: 'Gir lenkja «Les heile diktet».',
+          description: 'Gjer sitatet klikkbart, med lenkja «Les heile diktet» eller «Les heile forteljinga».',
           collection: 'tekster',
         }),
         iRotasjon: fields.checkbox({ label: 'Med i vekesutvalet', defaultValue: true }),

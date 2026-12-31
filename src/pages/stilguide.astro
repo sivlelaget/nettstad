@@ -440,10 +440,12 @@ const sections = [
     <!-- Profile cards -->
     <section class="sg-section" aria-labelledby="profilkort">
       <h2 id="profilkort">Profilkort (sosiale medium)</h2>
-      <p class="meta"><code>src/components/framside/ProfilKort.astro</code> · seksjonen <code>folg-oss</code>. Berre vanlege lenkjer: ingen innebygde straumar, «lik»-knappar eller skript frå plattformene.</p>
+      <p class="meta"><code>src/components/framside/ProfilKort.astro</code> · seksjonen <code>folg-oss</code>. Berre vanlege lenkjer: ingen innebygde straumar, «lik»-knappar eller skript frå plattformene. Logoane (<code>PlattformLogo.astro</code>) ligg på vår side, i plattforma sine eigne fargar på kvit flate. Lenkjene opnar i ny fane (<code>NyFane.astro</code>).</p>
       <div class="kort-rad">
-        <ProfilKort plattform="Facebook" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST. Kva vi deler der." href="https://example.org/" />
-        <ProfilKort plattform="Instagram" namn="EKSEMPELTEKST. Utan adresse" tekst="EKSEMPELTEKST." />
+        <ProfilKort plattform="facebook" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST. Kva vi deler der." href="https://example.org/" />
+        <ProfilKort plattform="instagram" namn="EKSEMPELTEKST. Utan adresse" tekst="EKSEMPELTEKST." />
+        <ProfilKort plattform="linkedin" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST." href="https://example.org/" />
+        <ProfilKort plattform="youtube" namn="EKSEMPELTEKST. Profil" tekst="EKSEMPELTEKST." href="https://example.org/" />
       </div>
     </section>
 
