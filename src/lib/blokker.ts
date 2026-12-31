@@ -123,7 +123,8 @@ export function editorval(_samling: Samling) {
 }
 
 /**
- * Editor options for poems and stories («Dikt og fortellinger»): bold and italic only.
+ * Editor options for poems and stories («Dikt og fortellinger»): bold and italic, plus chapter headings (h2)
+ * and dividers for prose.
  * Enter starts a new stanza (paragraph); Shift+Enter starts a new line (hard break).
  */
 export const tekstval = {
@@ -131,13 +132,13 @@ export const tekstval = {
   italic: true,
   strikethrough: false,
   code: false,
-  heading: false,
+  heading: [2],
   blockquote: false,
   orderedList: false,
   unorderedList: false,
   table: false,
   link: false,
   image: false,
-  divider: false,
+  divider: true,
   codeBlock: false,
 } as const;

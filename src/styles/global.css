@@ -1512,6 +1512,7 @@ main:has(> .band:last-child) {
   }
   /* The lead fills the left column, with its text on the image. */
   .aktuelt__kort .card:first-child {
+    isolation: isolate;
     grid-row: 1 / -1;
     justify-content: flex-end;
     min-height: 33rem;
@@ -1519,10 +1520,11 @@ main:has(> .band:last-child) {
   .aktuelt__kort .card:first-child .card__media {
     position: absolute;
     inset: 0;
+    z-index: -1;
     aspect-ratio: auto;
   }
+  /* Not positioned: the title link (.card__stretch) must cover the whole card, not just the text. */
   .aktuelt__kort .card:first-child .card__body {
-    position: relative;
     padding: var(--space-8) var(--space-5) var(--space-5);
     background: var(--hovudsak-flate);
   }
@@ -1831,6 +1833,12 @@ a.kalender__tittel:hover {
   color: var(--color-text-muted);
   white-space: nowrap;
 }
+.tekst-utgave {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
 .badge--ok {
   background: var(--color-ok-bg);
   color: var(--color-text);
@@ -1984,6 +1992,10 @@ aside.forfattar {
   border-left: 3px solid var(--color-accent);
   background: var(--color-surface-alt);
   border-radius: var(--radius-sm);
+}
+.innhaldsliste .innhaldsliste__unummerert {
+  list-style: none;
+  padding-left: 0;
 }
 .innhaldsliste__tittel {
   font-size: var(--fs-body);

@@ -3,12 +3,12 @@
  * Built into /nytt.json (src/pages/nytt.json.ts), which the bell fetches only for visitors who have
  * opened it before. Kept out of the HTML, since the site will have a couple of hundred poems.
  *
- * Ids: a:<slug> article, k:<slug> event, u:<slug> publication, t:<slug> text (poem or story), s:<slug> page.
+ * Ids: a:<slug> article, k:<slug> event, u:<slug> publication, t:<slug> text (poem, story, novel, lecture), s:<slug> page.
  * No dates are needed: «new» means «not on the site when the visitor first opened the bell».
  */
-import { formatDate, getArrangement, getArtikler, getSider, getTekster, getUtgivelser } from './content';
+import { formatDate, getArrangement, getArtikler, getSider, getTekster, getUtgivelser, type Teksttype } from './content';
 
-export type VarselType = 'artikkel' | 'arrangement' | 'utgiving' | 'dikt' | 'fortelling' | 'side';
+export type VarselType = 'artikkel' | 'arrangement' | 'utgiving' | Teksttype | 'side';
 export type VarselPunkt = { id: string; type: VarselType; tittel: string; href: string; dato: string };
 
 /** Newest first within each kind; articles, then events, publications, texts and pages. */
@@ -31,7 +31,7 @@ export async function getVarselPunkt(): Promise<VarselPunkt[]> {
     legg({ id: `u:${u.slug}`, type: 'utgiving', tittel: u.title, href: `/utgivelser/${u.slug}/`, dato: '' });
   }
   for (const t of await getTekster()) {
-    legg({ id: `t:${t.slug}`, type: t.type === 'dikt' ? 'dikt' : 'fortelling', tittel: t.title, href: `/dikt/${t.slug}/`, dato: '' });
+    legg({ id: `t:${t.slug}`, type: t.type, tittel: t.title, href: `/dikt/${t.slug}/`, dato: '' });
   }
   for (const s of await getSider()) {
     legg({ id: `s:${s.slug}`, type: 'side', tittel: s.title, href: s.href, dato: '' });

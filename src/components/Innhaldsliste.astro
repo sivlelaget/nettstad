@@ -6,13 +6,15 @@
 interface Props {
   kapittel: { tittel: string; id: string }[];
   tittel?: string;
+  /** false when the chapter titles are numbers themselves («I.», «II.»). */
+  nummer?: boolean;
 }
-const { kapittel, tittel = 'Innhald' } = Astro.props;
+const { kapittel, tittel = 'Innhald', nummer = true } = Astro.props;
 ---
 
 <nav class="innhaldsliste" aria-labelledby="innhaldsliste-tittel">
   <h2 class="innhaldsliste__tittel" id="innhaldsliste-tittel">{tittel}</h2>
-  <ol>
+  <ol class:list={{ 'innhaldsliste__unummerert': !nummer }}>
     {kapittel.map((k) => <li><a href={`#${k.id}`}>{k.tittel}</a></li>)}
   </ol>
 </nav>

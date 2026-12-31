@@ -17,6 +17,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { frontMatter, slugify } from './lib/tekstimport.mjs';
 
 const [dir, ...flags] = process.argv.slice(2);
 if (!dir) {
@@ -39,20 +40,6 @@ const LOST_STANZAS = {
   'Ivar Aasen (daa han døydde).md': 0,
   'Eg har ei Visa, eg.md': 0,
 };
-
-/** Same rules as Keystatic's default slug (@sindresorhus/slugify with Norwegian letters). */
-function slugify(s) {
-  return s
-    .toLowerCase()
-    .replace(/æ/g, 'ae')
-    .replace(/ø/g, 'o')
-    .replace(/å/g, 'aa')
-    .replace(/ü/g, 'ue')
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 function parseFrontMatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n/);
@@ -144,12 +131,6 @@ function gjettSpraakform(text) {
   }
   if (d > l) return 'riksmal-eldre';
   return /aa/i.test(text) ? 'nynorsk-eldre' : 'nn';
-}
-
-/** Front matter as YAML. Strings are JSON-quoted, which is valid YAML and safe for any text. */
-export function frontMatter(data) {
-  const lines = Object.entries(data).map(([k, v]) => `${k}: ${Array.isArray(v) && !v.length ? '[]' : JSON.stringify(v)}`);
-  return `---\n${lines.join('\n')}\n---\n`;
 }
 
 /** Lines within a stanza get a hard break (`\` at line end); stanzas are separated by a blank line. */

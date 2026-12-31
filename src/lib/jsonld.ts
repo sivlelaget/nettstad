@@ -7,6 +7,7 @@
  * site address (Netlify's URL at build time), so every builder takes it as `site`.
  */
 import { site as siteConfig } from '../site.config';
+import { TEKSTTYPE, type Teksttype } from './content';
 
 export type JsonLdObjekt = Record<string, unknown>;
 
@@ -72,13 +73,19 @@ export function artikkel(
   });
 }
 
-/** A poem or story. `forstUtgitt` is the fixed field «Først utgitt (år)», left out when empty. */
+const SCHEMATYPE: Partial<Record<Teksttype, string>> = {
+  dikt: 'https://schema.org/Poem',
+  fortelling: 'https://schema.org/ShortStory',
+  roman: 'https://schema.org/Book',
+};
+
+/** A text from the library: poem, story, novel or lecture. `forstUtgitt` is the fixed field «Først utgitt (år)», left out when empty. */
 export function tekst(
   site: URL,
   t: {
     sti: string;
     tittel: string;
-    type: 'dikt' | 'fortelling';
+    type: Teksttype;
     forfattar: string;
     lang: string;
     forstUtgitt?: number | null;
@@ -88,8 +95,8 @@ export function tekst(
 ): JsonLdObjekt {
   return rydd({
     '@type': 'CreativeWork',
-    additionalType: t.type === 'dikt' ? 'https://schema.org/Poem' : 'https://schema.org/ShortStory',
-    genre: t.type === 'dikt' ? 'Dikt' : 'Forteljing',
+    additionalType: SCHEMATYPE[t.type],
+    genre: TEKSTTYPE[t.type],
     name: t.tittel,
     url: abs(t.sti, site),
     inLanguage: t.lang,

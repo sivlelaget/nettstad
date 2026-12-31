@@ -337,6 +337,8 @@ export default config({
           options: [
             { label: 'Dikt', value: 'dikt' },
             { label: 'Fortelling', value: 'fortelling' },
+            { label: 'Roman', value: 'roman' },
+            { label: 'Foredrag', value: 'foredrag' },
           ],
           defaultValue: 'dikt',
         }),
@@ -362,6 +364,22 @@ export default config({
           description: 'Diktet dette er ei omsetjing av. Vert lenkja til begge vegar.',
           collection: 'tekster',
         }),
+        utgave: fields.select({
+          label: 'Merking av utgåva',
+          description: 'Vert vist for lesarane, i biblioteket og øvst på sida.',
+          options: [
+            { label: 'Inga merking', value: '' },
+            { label: 'Originaltekst', value: 'original' },
+            { label: 'Modernisert språk', value: 'modernisert' },
+            { label: 'Ufullstendig', value: 'ufullstendig' },
+          ],
+          defaultValue: '',
+        }),
+        originaltekst: fields.relationship({
+          label: 'Originalteksten (når denne er modernisert eller ufullstendig)',
+          description: 'Same teksten slik han stod i boka. Vert lenkja til begge vegar.',
+          collection: 'tekster',
+        }),
         forstUtgittAr: fields.integer({
           label: 'Først utgitt (år)',
           description: 'Tomt hvis ukjent. Ikke gjett.',
@@ -374,7 +392,7 @@ export default config({
         }),
         body: fields.markdoc({
           label: 'Tekst',
-          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på.',
+          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på. Mellomtittel og skiljelinje er til kapittel i prosa.',
           options: tekstval,
         }),
         source: fields.text({ label: 'Kilde', multiline: true }),
@@ -385,7 +403,7 @@ export default config({
         }),
         iRotasjon: fields.checkbox({
           label: 'Med i utvalet til framsida',
-          description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle brukte.',
+          description: 'Kan bli «Månadens dikt» (dikt) og «Smakebit». Utan avkryssa tekstar vert alle dikta brukte.',
           defaultValue: false,
         }),
         utgivelser: fields.array(
