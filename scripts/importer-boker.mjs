@@ -3,12 +3,13 @@
  * One-off import of whole books by Per Sivle (transcriptions of the printed editions, one .md file per
  * text) into the Keystatic collection «Dikt og fortellinger» (src/content/tekster/*.mdoc).
  *
- * Usage: node scripts/importer-boker.mjs <folder with the unpacked «…_nettside» folders> [--overwrite]
+ * Usage: node scripts/importer-boker.mjs <folder with the unpacked «…_nettside» folders> [--overwrite] [--ventande]
  *
  * The wording is never changed. Only the markup is adapted: `# Title` becomes the title field, two spaces at
  * line end become `\`, `* * *` becomes a divider, footnotes become superscript numbers with the notes last,
  * and `*` that is not a pair (scanning noise) is escaped so it is shown as it stands in the file.
  * Texts the site already has are listed in FINST and skipped, even though the wording differs slightly.
+ * Books marked `ventar` await proofreading and are only imported with --ventande.
  * Existing files are skipped unless --overwrite is given. No dependencies: plain Node.
  */
 import fs from 'node:fs';
@@ -21,14 +22,17 @@ if (!rot) {
   process.exit(1);
 }
 const overwrite = flags.includes('--overwrite');
+const ventande = flags.includes('--ventande');
 const outDir = path.resolve('src/content/tekster');
 
-/** `verk`: all files in the folder are parts of one work, saved as one text with the parts as headings. */
+/** `seinareUtgave`: the scanned copy is a later edition than `ar`, so the source line says so.
+ *  `verk`: all files in the folder are parts of one work, saved as one text with the parts as headings. */
 const BOKER = [
   { mappe: 'Vossa-Stubba_1887_nettside', bok: 'Vossa-Stubba', ar: 1887, utgivelse: 'vossa-stubba', language: 'nynorsk-eldre' },
   { mappe: 'Streik_1891_nettside/kapittel', bok: 'Streik', ar: 1891, utgivelse: 'streik', language: 'riksmal-eldre',
     verk: { title: 'Streik', type: 'roman', innleiing: 'Arbeiderroman' } },
-  { mappe: 'Blandet_Selskab_1892_nettside', bok: 'Blandet Selskab', ar: 1892, utgivelse: 'blandet-selskap', language: 'riksmal-eldre' },
+  { mappe: 'Blandet_Selskab_1892_nettside', bok: 'Blandet Selskab', ar: 1891, utgivelse: 'blandet-selskap', language: 'riksmal-eldre',
+    ventar: true, seinareUtgave: true },
   { mappe: 'Nye_Vossa-Stubbar_1894_nettside', bok: 'Nye Vossa-Stubbar', ar: 1894, utgivelse: 'nye-vossa-stubbar', language: 'nynorsk-eldre' },
   { mappe: 'Sivle-Stubbar_I_1895_nettside/stubbar', bok: 'Sivle-Stubbar I', ar: 1895, utgivelse: 'sivle-stubbar', language: 'nynorsk-eldre' },
   { mappe: 'Nationalt_Selvmord_1897_nettside', bok: 'Nationalt Selvmord', ar: 1897, utgivelse: 'nationalt-selvmord', language: 'riksmal-eldre',
@@ -116,14 +120,14 @@ const sider = (fm) => (fm.original_pages ?? `${fm.page_start}–${fm.page_end}`)
 function kjelde(bok, fm, sidetal) {
   return [
     `Per Sivle: ${bok.bok} (${fm.publication_place}: ${fm.publisher === '[s.n.]' ? fm.printer : fm.publisher}, ${bok.ar})${sidetal ? `, s. ${sidetal}` : ''}.`,
-    `Faksimile hos Nasjonalbiblioteket: ${fm.source_urn ?? fm.source ?? fm.source_url}`,
+    `Faksimile hos Nasjonalbiblioteket${bok.seinareUtgave ? ' (seinare utgåve, sidetala gjeld denne)' : ''}: ${fm.source_urn ?? fm.source ?? fm.source_url}`,
     fm.digital_text_credit ?? (/bokselskap/.test(fm.text_basis ?? '') ? 'Digitalt tekstgrunnlag: bokselskap.no.' : ''),
     /virksommeord/.test(fm.digital_text_source ?? '') ? 'Digitalt tekstgrunnlag: Virksomme ord (virksommeord.no), retta mot faksimilen.' : '',
     'Ikkje fullstendig korrekturlesen mot originaltrykket.',
   ].filter(Boolean).join(' ');
 }
 
-const rapport = { importert: [], finst: [], forord: [] };
+const rapport = { importert: [], finst: [], forord: [], ventar: [] };
 function skriv(data, body) {
   const fil = path.join(outDir, `${slugify(data.title)}.mdoc`);
   if (fs.existsSync(fil) && !overwrite) return rapport.finst.push(`${data.title} (fila finst)`);
@@ -139,6 +143,10 @@ const slutt = (bok, source, rekkefolge, side) => ({
 });
 
 for (const bok of BOKER) {
+  if (bok.ventar && !ventande) {
+    rapport.ventar.push(bok.bok);
+    continue;
+  }
   const mappe = path.join(rot, bok.mappe);
   const filer = fs.readdirSync(mappe).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
   if (bok.verk) {
