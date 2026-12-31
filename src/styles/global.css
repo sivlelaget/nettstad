@@ -1592,6 +1592,51 @@ a.kalender__tittel:hover {
   text-decoration: underline;
 }
 
+/* «Les fleire artiklar» below an article (FleireArtiklar.astro): six cards, so every row is full */
+.cards.fleire {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.fleire__alle {
+  justify-content: center;
+  padding: var(--space-5);
+}
+.card--media.fleire__alle h3 a {
+  color: var(--color-link);
+}
+.fleire__alle p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+@media (max-width: 39.99rem) {
+  .fleire .card:not(.fleire__alle) {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+  }
+  .fleire .card__media {
+    position: relative;
+    aspect-ratio: auto;
+    min-height: 7rem;
+  }
+  .fleire .card__media :is(img, .fjell) {
+    position: absolute;
+    inset: 0;
+  }
+  .fleire .card__body {
+    align-self: center;
+  }
+}
+@media (min-width: 40rem) {
+  .cards.fleire {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 56.25rem) {
+  .cards.fleire {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Calendar page (/aktuelt/kalender/) */
 .kalender-side {
   max-width: var(--container-narrow);

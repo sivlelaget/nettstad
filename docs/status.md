@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 30. desember 2026.
+Sist oppdatert: 31. desember 2026.
 
 ## Der vi står
 
@@ -18,10 +18,11 @@ Sist oppdatert: 30. desember 2026.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `tidslinje`, `quiz` og `folg-oss` er vist igjen med plassholdere (30.12.2026),
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser (31.12.2026). `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
+- Under hver artikkel vises de fem nyeste andre artiklene og et kort til alle artikler (`FleireArtiklar.astro`, 31.12.2026).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
   pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,
   «Ikkje kontrollert mot kjelde» vises ikkje lenger for lesarar, færre midtprikkar (kalender, bunntekst).
@@ -42,6 +43,10 @@ Sist oppdatert: 30. desember 2026.
   (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
   Språkform er gjetta, ingress og alternativ tekst manglar, bilete er krympte til maks 2400 px og strippa for EXIF/GPS.
   Biletet i «Påskekrim frå virkeligheten» mangla i eksporten.
+  31.12.2026: tre nye artiklar kopierte over (ID 66549, 66617, 66639), no 51. Artiklar som vert lagde ut på den gamle nettstaden etter dette, må kopierast for hand.
+  Dei sju siste tekstane i det gamle biblioteket er importerte 31.12.2026 («En digters drøm», «Han Kolbein Hausa», «Præsident Kruger»,
+  «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder», «Vetle-Raurn»), no 190 tekstar i alt med omsetjingar. Dei manglar tema og korrektur.
+  Fredrik har fleire tekstar i .md som skal importerast i ein eigen PR.
 - Toppmenyen (desember 2026): søkepanel bak forstørrelsesglass, bjelle med «nytt siden sist», mindre
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
@@ -84,8 +89,6 @@ Sist oppdatert: 30. desember 2026.
 
 ## Venter på innhold fra brukeren eller redaktørene
 
-- Adressene til profilene i sosiale medium (Innstillingar → «Sosiale medium»), tekst om hver profil,
-  og bekreftet profilnavn for Instagram og LinkedIn.
 - Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
@@ -105,7 +108,7 @@ Sist oppdatert: 30. desember 2026.
    Omtalar og minneord: 12 tekster importert; presentasjon og bilde av forfatterne mangler (EKSEMPELTEKST), unntatt
    Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
    Rettighetene til nyere tekster (Hauge, Sørebø, Fidjestøl, Theil) bør bekreftes før lansering.
-4. Biletgalleri, trinn 5 (redaktørene): fyll inn alt-tekst, «Foto» og beskrivende namn for de 81 bildene i galleriet.
+4. Biletgalleri, trinn 5 (redaktørene): fyll inn alt-tekst, «Foto» og beskrivende namn for de 84 bildene i galleriet.
    Arbeidslista `/redaksjon/bilete/` viser hva som mangler, mest brukte først.
    Herobildet (800×450) trenger en større kildefil.
 5. Avslutte CSP-prøveperioden: `MODE = 'enforce'` i `scripts/csp.mjs`, med eventuelle unntak for Keystatic-admin.

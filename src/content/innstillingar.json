@@ -6,26 +6,26 @@
     {
       "plattform": "facebook",
       "namn": "Per Sivle",
-      "tekst": "EKSEMPELTEKST.",
-      "url": ""
+      "tekst": "Nytt om diktaren Per Sivle og arbeidet i Sivle-laget.",
+      "url": "https://www.facebook.com/sivlelaget/"
     },
     {
       "plattform": "facebook",
       "namn": "Gamla-Marta",
-      "tekst": "EKSEMPELTEKST.",
-      "url": ""
+      "tekst": "Sida til Gamla-Marta, ein løpande oppdatert versjon av medlemsbladet.",
+      "url": "https://www.facebook.com/GamlaMarta"
     },
     {
       "plattform": "instagram",
       "namn": "Sivle-laget",
-      "tekst": "EKSEMPELTEKST.",
-      "url": ""
+      "tekst": "Bilete og glimt frå Sivle-laget.",
+      "url": "https://www.instagram.com/sivlelaget/"
     },
     {
       "plattform": "linkedin",
       "namn": "Sivle-laget",
-      "tekst": "EKSEMPELTEKST.",
-      "url": ""
+      "tekst": "Nytt frå laget for skular, fagfolk, samarbeidspartnarar og andre Sivle-vener.",
+      "url": "https://www.linkedin.com/company/sivle-laget"
     }
   ]
 }
