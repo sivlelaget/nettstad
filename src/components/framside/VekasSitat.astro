@@ -1,5 +1,6 @@
 ---
-/** Section «sitat»: Vekas sitat (style guide §7.3). Chosen at build time by week number, or the pinned quote. */
+/** Section «sitat»: Vekas sitat (style guide §7.3). Chosen at build time by week number, or the pinned quote.
+ * The whole quote is clickable when «Teksten sitatet er henta frå» is set and the text is on the site. */
 import Band from '../Band.astro';
 import Linjer from '../Linjer.astro';
 import { getVekasSitat, tekstlinjer } from '../../lib/content';
@@ -22,11 +23,16 @@ const linjer = tekstlinjer(sitat?.tekst);
             »
           </p>
         </blockquote>
-        {(sitat.kjeldeTekst || sitat.kjelde) && (
+        {(sitat.kjeldeTekst || sitat.tekstside) && (
           <figcaption>
             {sitat.kjeldeTekst}
-            {sitat.kjeldeTekst && sitat.kjelde && ' · '}
-            {sitat.kjelde && <a href={`/dikt/${sitat.kjelde}/`}>Les heile diktet</a>}
+            {sitat.kjeldeTekst && sitat.tekstside && ' · '}
+            {sitat.tekstside && (
+              <a class="more card__stretch" href={`/dikt/${sitat.tekstside.slug}/`}>
+                {sitat.tekstside.type === 'fortelling' ? 'Les heile forteljinga' : 'Les heile diktet'}
+                <span aria-hidden="true"> →</span>
+              </a>
+            )}
           </figcaption>
         )}
       </figure>

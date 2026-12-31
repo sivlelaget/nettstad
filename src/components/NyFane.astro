@@ -1,0 +1,16 @@
+---
+/**
+ * Put last inside a link with target="_blank": a small «opens elsewhere» arrow, and the same
+ * information as text for screen readers.
+ */
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = 'nn' } = Astro.props;
+---
+
+<svg class="ny-fane" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+  <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg><span class="visually-hidden">{` (${t(locale, 'link.newTab')})`}</span>

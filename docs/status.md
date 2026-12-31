@@ -18,7 +18,7 @@ Sist oppdatert: 31. desember 2026.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser (31.12.2026). `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»). `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
@@ -88,7 +88,6 @@ Sist oppdatert: 31. desember 2026.
 |---|---|---|
 | Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
-| Plattformlogoer i `folg-oss` | Offisielle logofiler fra plattformene, lastet opp av brukeren | Logoene tegnes ikke selv |
 | Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |

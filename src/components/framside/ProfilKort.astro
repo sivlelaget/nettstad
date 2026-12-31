@@ -1,30 +1,38 @@
 ---
 /**
- * Card for one social-media profile (section «folg-oss»): platform as a small label, profile name,
- * a short text about what is shared there, and a «follow» button that opens the profile.
+ * Card for one social-media profile (section «folg-oss»): platform as a small label, its logo in the top right corner, profile name,
+ * a short text about what is shared there, and a «follow» button that opens the profile in a new tab.
  *
  * Plain links only: no embedded feeds, like buttons or platform scripts, so no cookies, no tracking
  * and no change to the Content-Security-Policy. rel="me" tells search engines the profile belongs
  * to this site's owner.
  */
+import { plattformNamn } from '../../lib/plattformer';
+import NyFane from '../NyFane.astro';
+import PlattformLogo from './PlattformLogo.astro';
+
 interface Props {
+  /** Platform value from src/lib/plattformer.ts, e.g. «facebook». */
   plattform: string;
   namn: string;
   tekst?: string;
   href?: string | null;
 }
 const { plattform, namn, tekst, href } = Astro.props;
+const etikett = plattformNamn(plattform);
 ---
 
 <article class="cta cta--profil">
-  <p class="eyebrow">{plattform}</p>
+  <PlattformLogo plattform={plattform} />
+  <p class="eyebrow">{etikett}</p>
   <h3>{namn}</h3>
   {tekst ? <p>{tekst}</p> : <p />}
   {
     href ? (
-      <a class="btn" href={href} rel="me noopener">
-        Følg på {plattform}
+      <a class="btn" href={href} target="_blank" rel="me noopener">
+        Følg på {etikett}
         <span class="visually-hidden"> – {namn}</span>
+        <NyFane />
       </a>
     ) : (
       <p class="meta">EKSEMPELTEKST: adressa til profilen manglar (Innstillingar).</p>

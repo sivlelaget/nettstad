@@ -20,7 +20,7 @@ Huk av i en pull request når et punkt er gjort, så historikken viser hvem og n
 - [ ] Eksempelartikler, eksempeldikt og eksempelutgivelser er slettet
 - [ ] Forfatterskapet er importert fra den gamle nettstaden (importskript, se egen PR)
 - [ ] Formålsparagrafen, kontaktopplysninger og organisasjonsnummer er kontrollert
-- [ ] Adressene til profilene i sosiale medium er fylt inn (Innstillingar)
+- [ ] Adressene til profilene i sosiale media er fylt inn (Innstillingar)
 - [ ] Ekte sider for de viktigste menylenkene: Om laget, Vedtekter, Bli medlem, Kontakt, Personvern
 
 ### Teknisk

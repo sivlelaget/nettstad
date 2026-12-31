@@ -25,7 +25,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 9 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
 | 10 | `om-laget` | Om Sivle-laget | Framsida og nyhende («formaal», «omLagetKort») | `framside/OmLaget.astro` |
 | 11 | `bli-medlem` | Bli medlem / Følg med på laget | Framsida og nyhende, Innstillingar (adresse til påmelding, t.d. Brevo) | `framside/BliMedlem.astro` |
-| 12 | `folg-oss` | Følg oss i sosiale medium | Innstillingar («Sosiale medium»), Framsida og nyhende («folgOss») | `framside/FolgOss.astro` |
+| 12 | `folg-oss` | Følg oss i sosiale media | Innstillingar («Sosiale media»), Framsida og nyhende («folgOss») | `framside/FolgOss.astro` |
 
 ## Kva som skiftar av seg sjølv
 
