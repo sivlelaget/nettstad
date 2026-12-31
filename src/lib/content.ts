@@ -185,6 +185,17 @@ export const TEKSTTYPE: Record<Teksttype, string> = {
   foredrag: 'Foredrag',
 };
 
+/** «Merking av utgåva» in Keystatic, as shown to readers. Empty value: no label. */
+export const UTGAVE: Record<string, string | undefined> = {
+  original: 'Originaltekst',
+  modernisert: 'Modernisert språk',
+  ufullstendig: 'Ufullstendig',
+};
+
+/** Leaves out a part number («I.») that stands alone before the first stanza. */
+const utanDelnummer = (strofer: string[][]) =>
+  strofer.length > 1 && strofer[0].length === 1 && /^[IVX]+\.?$/.test(strofer[0][0].trim()) ? strofer.slice(1) : strofer;
+
 const alleTekstar = eiGong(async () =>
   (
     await Promise.all(
@@ -192,7 +203,7 @@ const alleTekstar = eiGong(async () =>
         slug,
         ...entry,
         // Plain stanzas for the front page (Månadens dikt, Smakebit). The page itself renders the Markdoc tree.
-        strofer: markdocStrofer((await entry.body()).node),
+        strofer: utanDelnummer(markdocStrofer((await entry.body()).node)),
       })),
     )
   )
@@ -588,7 +599,8 @@ export async function getVekasSitat() {
 /** Texts in the front-page rotation; if none are ticked, all poems are used. */
 async function rotasjonsTekstar() {
   // Translations are left out: the front page shows Sivle in the original language.
-  const alle = (await getTekster()).filter((t) => !t.original);
+  // So are modernised and incomplete versions when the original text is on the site.
+  const alle = (await getTekster()).filter((t) => !t.original && !t.originaltekst);
   const valde = alle.filter((t) => t.iRotasjon);
   // Without a selection: poems only. The preview shows the first lines, which in prose are whole paragraphs.
   return (valde.length ? valde : alle.filter((t) => t.type === 'dikt')).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Poem from '../../components/Poem.astro';
 import Innhaldsliste from '../../components/Innhaldsliste.astro';
-import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE } from '../../lib/content';
+import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
 import { kapittel } from '../../lib/kapittel';
 import { tekst as tekstLd } from '../../lib/jsonld';
 
@@ -24,6 +24,8 @@ const sideLang = erOmsetjing ? 'nn' : lang;
 const tekstar = await getTekster();
 const original = tekst.original ? tekstar.find((t) => t.slug === tekst.original) : undefined;
 const omsetjingar = tekstar.filter((t) => t.original === slug);
+const originaltekst = tekst.originaltekst ? tekstar.find((t) => t.slug === tekst.originaltekst) : undefined;
+const andreUtgaver = tekstar.filter((t) => t.originaltekst === slug);
 const temaNamn = new Map((await reader.collections.tema.all()).map(({ slug: s, entry }) => [s, entry.title]));
 const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
 const typeLabel = TEKSTTYPE[tekst.type];
@@ -51,6 +53,15 @@ const jsonLd = Astro.site && [
     <header class="page__head">
       <p class="meta">{typeLabel} · {LANG_LABEL[tekst.language]}</p>
       <h1>{tekst.title}</h1>
+      {UTGAVE[tekst.utgave] && (
+        <p class="tekst-utgave">
+          <span class="badge">{UTGAVE[tekst.utgave]}</span>
+          {originaltekst && <a href={`/dikt/${originaltekst.slug}/`}>Les originalteksten</a>}
+          {andreUtgaver.map((t) => (
+            <a href={`/dikt/${t.slug}/`}>{t.utgave === 'modernisert' ? 'Les utgåva med modernisert språk' : 'Sjå den andre utgåva'}</a>
+          ))}
+        </p>
+      )}
     </header>
 
     {

@@ -7,7 +7,7 @@
  *  - «Dikt» and «Forteljingar» are built-in themes derived from `type`, not stored (novels count as stories).
  *  - Translations (`original` set) are listed with their original, not as separate entries.
  */
-import { reader, getTekster, LANG_ATTR, FORFATTAR, TEKSTTYPE } from './content';
+import { reader, getTekster, LANG_ATTR, FORFATTAR, TEKSTTYPE, UTGAVE } from './content';
 
 type Tekst = Awaited<ReturnType<typeof getTekster>>[number];
 
@@ -44,6 +44,8 @@ export interface Oppforing {
   lang: string;
   /** Small badge after the title, e.g. «Forteljing». */
   merke?: string;
+  /** Badge for the version of the text, e.g. «Modernisert språk». */
+  utgave?: string;
   /** Muted text after the title, e.g. the poem title on the first-line page. */
   merknad?: string;
   merknadLang?: string;
@@ -88,6 +90,7 @@ export function tilOppforingar(tekstar: Tekst[], alle: Tekst[]): Oppforing[] {
       href: `/dikt/${t.slug}/`,
       lang: LANG_ATTR[t.language],
       merke: t.type !== 'dikt' ? TEKSTTYPE[t.type] : undefined,
+      utgave: UTGAVE[t.utgave],
       merknad: t.forfattar !== 'per-sivle' ? FORFATTAR[t.forfattar] : undefined,
       omsetjingar: alle
         .filter((o) => o.original === t.slug)
@@ -159,6 +162,7 @@ export function forsteLinjer(alle: Tekst[]): Oppforing[] {
       tittel: linje,
       href: `/dikt/${t.slug}/`,
       lang: LANG_ATTR[t.language],
+      utgave: UTGAVE[t.utgave],
       merknad: `«${t.title}»`,
       merknadLang: LANG_ATTR[t.language],
     }));

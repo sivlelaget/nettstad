@@ -49,6 +49,7 @@ const har = new Set(grupperte.map((g) => g.bokstav));
                 </span>
               )}
               {o.merke && <span class="badge">{o.merke}</span>}
+              {o.utgave && <span class="badge">{o.utgave}</span>}
               {o.omsetjingar?.map((t) => (
                 <a class="badge bibliotek__omsetjing" href={t.href} title={t.namn} aria-label={t.namn}>
                   {t.kode}

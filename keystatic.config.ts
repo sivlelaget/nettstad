@@ -364,6 +364,22 @@ export default config({
           description: 'Diktet dette er ei omsetjing av. Vert lenkja til begge vegar.',
           collection: 'tekster',
         }),
+        utgave: fields.select({
+          label: 'Merking av utgåva',
+          description: 'Vert vist for lesarane, i biblioteket og øvst på sida.',
+          options: [
+            { label: 'Inga merking', value: '' },
+            { label: 'Originaltekst', value: 'original' },
+            { label: 'Modernisert språk', value: 'modernisert' },
+            { label: 'Ufullstendig', value: 'ufullstendig' },
+          ],
+          defaultValue: '',
+        }),
+        originaltekst: fields.relationship({
+          label: 'Originalteksten (når denne er modernisert eller ufullstendig)',
+          description: 'Same teksten slik han stod i boka. Vert lenkja til begge vegar.',
+          collection: 'tekster',
+        }),
         forstUtgittAr: fields.integer({
           label: 'Først utgitt (år)',
           description: 'Tomt hvis ukjent. Ikke gjett.',

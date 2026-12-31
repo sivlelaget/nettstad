@@ -8,7 +8,8 @@
  * The wording is never changed. Only the markup is adapted: `# Title` becomes the title field, two spaces at
  * line end become `\`, `* * *` becomes a divider, footnotes become superscript numbers with the notes last,
  * and `*` that is not a pair (scanning noise) is escaped so it is shown as it stands in the file.
- * Texts the site already has are listed in FINST and skipped, even though the wording differs slightly.
+ * Book versions of texts the site has in a modernised or incomplete version (ORIGINALAR) get their own page.
+ * Other texts the site already has are listed in FINST and skipped, even though the wording differs slightly.
  * Books marked `ventar` await proofreading and are only imported with --ventande.
  * Existing files are skipped unless --overwrite is given. No dependencies: plain Node.
  */
@@ -45,9 +46,12 @@ const FINST = {
   '01-han-kolbein-hausa.md': 'han-kolbein-hausa',
   '02-vetle-raurn.md': 'vetle-raurn',
   '03-slumpelukko.md': 'slumpelukko',
-  '01-erling-skakke-og-sverre-konung.md': 'erling-skakke-og-sverre-konung',
-  '06-tobaks-svult.md': 'tobaksvolt',
-  '09-ei-feit-steik.md': 'ei-feit-steik',
+};
+/** File → address of the original text. The other version links to it with the field `originaltekst`. */
+const ORIGINALAR = {
+  '01-erling-skakke-og-sverre-konung.md': { slug: 'erling-skakke-og-sverre-konung-original', type: 'dikt' },
+  '06-tobaks-svult.md': { slug: 'tobaks-svult' },
+  '09-ei-feit-steik.md': { slug: 'ei-feit-steik-original' },
 };
 /** Preface to a book, not a text of its own. */
 const FORORD = new Set(['00-forord.md']);
@@ -128,8 +132,8 @@ function kjelde(bok, fm, sidetal) {
 }
 
 const rapport = { importert: [], finst: [], forord: [], ventar: [] };
-function skriv(data, body) {
-  const fil = path.join(outDir, `${slugify(data.title)}.mdoc`);
+function skriv(data, body, slug = slugify(data.title)) {
+  const fil = path.join(outDir, `${slug}.mdoc`);
   if (fs.existsSync(fil) && !overwrite) return rapport.finst.push(`${data.title} (fila finst)`);
   fs.writeFileSync(fil, `${frontMatter(data)}\n${body}\n`);
   rapport.importert.push(`${data.title} (${data.type}, ${data.utgivelser[0].utgivelse})`);
@@ -143,10 +147,6 @@ const slutt = (bok, source, rekkefolge, side) => ({
 });
 
 for (const bok of BOKER) {
-  if (bok.ventar && !ventande) {
-    rapport.ventar.push(bok.bok);
-    continue;
-  }
   const mappe = path.join(rot, bok.mappe);
   const filer = fs.readdirSync(mappe).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
   if (bok.verk) {
@@ -164,10 +164,13 @@ for (const bok of BOKER) {
     const { fm, md } = les(path.join(mappe, f));
     if (FORORD.has(f)) return rapport.forord.push(`${bok.bok}: ${fm.title}`);
     if (FINST[f]) return rapport.finst.push(`${fm.title} → ${FINST[f]}`);
+    const orig = ORIGINALAR[f];
+    if (bok.ventar && !ventande && !orig) return rapport.ventar.push(`${bok.bok}: ${fm.title}`);
     const s = sider(fm);
     skriv(
-      { title: fm.title, type: 'fortelling', ...felles(bok), ...slutt(bok, kjelde(bok, fm, s), Number(f.slice(0, 2)), Number(s.split('–')[0])) },
+      { title: fm.title, type: orig?.type ?? 'fortelling', ...felles(bok), ...(orig ? { utgave: 'original' } : {}), ...slutt(bok, kjelde(bok, fm, s), Number(f.slice(0, 2)), Number(s.split('–')[0])) },
       brodtekst(md, false),
+      orig?.slug,
     );
   });
 }
