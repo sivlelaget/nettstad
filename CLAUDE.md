@@ -120,13 +120,14 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
   alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
   plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
-- Bjella i toppmenyen (`Varsel.astro`), hybrid: før besøkende har åpnet den, lagres ingenting, og telleren viser
-  artikler publisert de siste `bjelle.ferskeDagar` dagene (`site.config.ts`, 14), regnet ut i nettleseren.
-  Første gang den åpnes, blir alt på nettstedet unntatt disse artiklene «nullstilt» (grunnlinje), og artiklene
-  vises som nye og uleste, så tallet ikke hopper. Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
-  utgivelser, tekster, sider) som ikke var i grunnlinjen «nytt». Rød sirkel = nye som ikke er klikket
-  (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
-  klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
+- Bjella i toppmenyen (`Varsel.astro`): før besøkende har åpnet den, lagres ingenting, og den viser ikke noe tall
+  (for en ny besøkende er alt nytt). Første gang den åpnes, blir alt på nettstedet «nullstilt» (grunnlinje). Senere er alt i
+  `/nytt.json` (`src/lib/varsel.ts`: artikler, Månadens dikt, Vekas sitat, arrangement, utgivelser, omtalar, tekster, sider)
+  som ikke er i grunnlinjen «nytt». Rød sirkel = nye som ikke er sett (aldri «alle minus leste»), maks «25+»; hver
+  tekst i en stor import teller for seg. «Sett» = klikket i bjella, siden åpnet på annen måte, eller et element med
+  `data-varsel-id` vist på skjermen i ett sekund (Vekas sitat og Månadens dikt på framsida). Panelet lister de nye, usette
+  først, med en prikk i aksentfargen. Sette går inn i grunnlinjen etter 14 dager. Ny innholdstype: legg den i
+  `varsel.ts` med eget prefiks i id-en; det som finnes fra før, varsles ikke. Lagres i `localStorage` (`sivle-sett`)
   **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
   vanlig sidevisning. Ingen informasjonskapsler.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).

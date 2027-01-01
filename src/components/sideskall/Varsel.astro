@@ -6,17 +6,16 @@
  * articles and the next events.
  *
  * With JavaScript (script below, storage in localStorage under VARSEL_NOKKEL):
- *  - Nothing is stored on an ordinary page view. Until the visitor has opened the bell, the badge counts the
- *    articles published in the last bjelle.ferskeDagar days (site.config.ts), worked out in the browser from
- *    dates in the HTML, so everyone sees a count without anything being stored.
- *  - The first time the visitor opens the bell, everything on the site at that moment except those recent
- *    articles becomes the baseline («nyheitsmessig nullstilt»). The recent articles are listed as new and
- *    unread, so the count does not jump. Opening the bell is an active choice, so no consent is needed
- *    (ekomloven 2025).
+ *  - Until the visitor has opened the bell there is no number, and nothing is stored: to a new visitor
+ *    everything is new, so a count would say nothing.
+ *  - The first time the visitor opens the bell, everything on the site at that moment becomes the baseline
+ *    («nullstilt»). Opening the bell is an active choice, so no consent is needed (ekomloven 2025).
  *  - Later, everything in /nytt.json (src/lib/varsel.ts) that is not in the baseline is «new». The badge
- *    counts new items not yet clicked (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
- *  - The panel lists the new items, with a dot in the accent colour (the «Bli medlem» colour) next to
- *    unread ones. Clicking an item removes its dot. Read items join the baseline after FALD_DAGAR days.
+ *    counts new items not yet seen (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
+ *  - An item is seen when the visitor clicks it, opens its page by any other route, or has an element with
+ *    data-varsel-id="<id>" on screen for a moment (Vekas sitat and Månadens dikt on the front page).
+ *  - The panel lists the new items, unseen first, with a dot in the accent colour (the «Bli medlem» colour)
+ *    next to the unseen ones. Seen items join the baseline after FALD_DAGAR days.
  * Replaces the side tab that used to sit on the hero: the panel also shows the fixed items from «Framsida og
  * nyhende» (nyheitslinje) and the links in the menu group «Aktuelt».
  *
@@ -25,7 +24,7 @@
  * stored baseline. It only changes the visitor's own browser, so it is harmless in production.
  */
 import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
-import { bjelle, site } from '../../site.config';
+import { site } from '../../site.config';
 import Lenkjeliste from '../Lenkjeliste.astro';
 import { t, type Locale } from '../../i18n/ui';
 
@@ -34,15 +33,7 @@ interface Props {
 }
 const { locale = 'nn' } = Astro.props;
 
-const alleArtiklar = await getArtikler();
-const artiklar = alleArtiklar.slice(0, 5);
-// Recent articles for the count before the first opening: id and the date they appeared on the site
-// (the later of «Publisert» and «Publiser frå»). One more than the badge can show is enough.
-const ferske = alleArtiklar
-  .map((a) => ({ id: `a:${a.slug}`, dato: [a.publishedAt ?? '', a.publiserFraa ?? ''].sort().at(-1) ?? '' }))
-  .filter((a) => a.dato)
-  .sort((a, b) => b.dato.localeCompare(a.dato))
-  .slice(0, 26);
+const artiklar = (await getArtikler()).slice(0, 5);
 const komande: Awaited<ReturnType<typeof getArrangement>>['komande'] = [];
 for (const k of (await getArrangement()).komande) {
   if (komande.length < 3 && !komande.some((x) => x.slug === k.slug)) komande.push(k);
@@ -58,7 +49,10 @@ const siste = [
 const merke = {
   artikkel: t(locale, 'bell.article'),
   arrangement: t(locale, 'bell.event'),
+  manadensdikt: t(locale, 'bell.poemOfMonth'),
+  vekassitat: t(locale, 'bell.quoteOfWeek'),
   utgiving: t(locale, 'bell.publication'),
+  omtale: t(locale, 'bell.review'),
   dikt: t(locale, 'bell.poem'),
   fortelling: t(locale, 'bell.story'),
   roman: t(locale, 'bell.novel'),
@@ -68,7 +62,7 @@ const merke = {
 };
 ---
 
-<details class="varsel" data-dropdown data-varsel data-pagefind-ignore data-merke={JSON.stringify(merke)} data-ferske={JSON.stringify(ferske)} data-ferske-dagar={bjelle.ferskeDagar}>
+<details class="varsel" data-dropdown data-varsel data-pagefind-ignore data-merke={JSON.stringify(merke)}>
   <summary class="icon-btn varsel__knapp">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
@@ -85,6 +79,7 @@ const merke = {
     </section>
     <section data-varsel-siste aria-labelledby="varsel-siste-tittel">
       <p class="varsel__tom" data-varsel-ingenting hidden>{t(locale, 'bell.nothingNew')}</p>
+      <p class="varsel__tom" data-varsel-starta hidden>{t(locale, 'bell.started')}</p>
       <p class="eyebrow varsel__tittel" id="varsel-siste-tittel">{t(locale, 'bell.latest')}</p>
       {siste.length === 0 && <p class="varsel__tom">{t(locale, 'bell.empty')}</p>}
       <ul class="varsel__liste">
@@ -123,10 +118,15 @@ const merke = {
   const VIS_MAKS_TAL = 25;
   /** The list shows at most this many new items. */
   const VIS_MAKS_LISTE = 30;
-  /** A clicked item stays in the list (without a dot) this long, then joins the baseline. */
+  /** A seen item stays in the list (without a dot) this long, then joins the baseline. */
   const FALD_DAGAR = 14;
+  /** An element with data-varsel-id counts as seen after this long on screen (ms). */
+  const SETT_ETTER = 1000;
+  /** The kinds (id prefixes) that existed before `slag` was stored. */
+  const GAMLE_SLAG = ['a', 'k', 'u', 't', 's'];
 
-  type Lagra = { v: 2; kjende: string[]; lest: Record<string, string>; savedAt: string };
+  /** slag: the kinds the visitor's baseline covers, so that a kind added later does not count as new content. */
+  type Lagra = { v: 2; kjende: string[]; slag?: string[]; lest: Record<string, string>; savedAt: string };
 
   const el = document.querySelector<HTMLDetailsElement>('[data-varsel]')!;
   const tal = el.querySelector<HTMLElement>('[data-varsel-tal]')!;
@@ -135,19 +135,10 @@ const merke = {
   const nyListe = el.querySelector<HTMLUListElement>('[data-varsel-nyliste]')!;
   const sisteBoks = el.querySelector<HTMLElement>('[data-varsel-siste]')!;
   const ingenting = el.querySelector<HTMLElement>('[data-varsel-ingenting]')!;
+  const starta = el.querySelector<HTMLElement>('[data-varsel-starta]')!;
   const merke: Record<string, string> = JSON.parse(el.dataset.merke ?? '{}');
-  const ferskeDagar = Math.max(parseInt(el.dataset.ferskeDagar ?? '', 10) || 0, 0);
-  const ferskeAlle: { id: string; dato: string }[] = JSON.parse(el.dataset.ferske ?? '[]');
 
-  /** Ids of articles that appeared on the site in the last ferskeDagar days, counting today (Norwegian time). */
-  function ferskeId(): string[] {
-    if (!ferskeDagar) return [];
-    const idag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(new Date());
-    const fraa = new Date(`${idag}T00:00:00Z`);
-    fraa.setUTCDate(fraa.getUTCDate() - (ferskeDagar - 1));
-    const grense = fraa.toISOString().slice(0, 10);
-    return ferskeAlle.filter((a) => a.dato >= grense && a.dato <= idag).map((a) => a.id);
-  }
+  const slagAv = (id: string) => id.split(':', 1)[0];
 
   function les(): Lagra | null {
     try {
@@ -177,6 +168,14 @@ const merke = {
       .then((d) => (Array.isArray(d.punkt) ? (d.punkt as VarselPunkt[]) : []))
       .catch(() => []));
 
+  const nyGrunnlinje = (alle: VarselPunkt[]): Lagra => ({
+    v: 2,
+    kjende: alle.map((p) => p.id),
+    slag: [...new Set([...GAMLE_SLAG, ...alle.map((p) => slagAv(p.id))])],
+    lest: {},
+    savedAt: '',
+  });
+
   let tilstand = les();
 
   // Test switch (?varsel-test=3 or ?varsel-test=nullstill), see the comment at the top of this file.
@@ -195,7 +194,8 @@ const merke = {
     const alle = await hent();
     if (!n || !alle.length) return;
     const ta = new Set(alle.slice(0, n).map((p) => p.id));
-    const s: Lagra = tilstand ?? { v: 2, kjende: alle.map((p) => p.id), lest: {}, savedAt: '' };
+    const s = tilstand ?? nyGrunnlinje(alle);
+    rydd(s, alle);
     s.kjende = s.kjende.filter((id) => !ta.has(id));
     for (const id of ta) delete s.lest[id];
     skriv(s);
@@ -208,9 +208,14 @@ const merke = {
     sr.textContent = n ? `, ${n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : n} ${sr.dataset.tekst}` : '';
   }
 
-  function teikn(s: Lagra, alle: VarselPunkt[]) {
+  /** Brings the stored lists up to date with what is on the site now. */
+  function rydd(s: Lagra, alle: VarselPunkt[]) {
+    // Kinds the bell did not cover when the baseline was made: what exists now is not new.
+    const slag = new Set(s.slag ?? GAMLE_SLAG);
+    for (const p of alle) if (!slag.has(slagAv(p.id))) s.kjende.push(p.id);
+    s.slag = [...new Set([...slag, ...alle.map((p) => slagAv(p.id))])];
+    // Forget what is no longer on the site, and move items seen long ago into the baseline.
     const finst = new Set(alle.map((p) => p.id));
-    // Forget what is no longer on the site, and move items read long ago into the baseline.
     s.kjende = s.kjende.filter((id) => finst.has(id));
     const grense = Date.now() - FALD_DAGAR * 864e5;
     for (const [id, naar] of Object.entries(s.lest)) {
@@ -220,15 +225,18 @@ const merke = {
         delete s.lest[id];
       }
     }
-    skriv(s);
+  }
 
+  /** Draws the badge and the list. Stores nothing, so it is safe to call when another tab has stored something. */
+  function teikn(s: Lagra, alle: VarselPunkt[]) {
     const kjende = new Set(s.kjende);
     const nye = alle.filter((p) => !kjende.has(p.id));
-    const ulesne = () => nye.filter((p) => !s.lest[p.id]).length;
-    visTal(ulesne());
+    const ulesne = nye.filter((p) => !s.lest[p.id]);
+    visTal(ulesne.length);
 
     nyListe.replaceChildren();
-    for (const p of nye.slice(0, VIS_MAKS_LISTE)) {
+    // Unseen first: after a large import the list is cut, and seen items must not push unseen ones out.
+    for (const p of [...ulesne, ...nye.filter((x) => s.lest[x.id])].slice(0, VIS_MAKS_LISTE)) {
       const li = document.createElement('li');
       const meta = document.createElement('p');
       meta.className = 'varsel__meta';
@@ -246,36 +254,102 @@ const merke = {
         prikk.append(skjult);
         a.prepend(prikk);
       }
+      // The list is not redrawn here, so the link keeps its place and focus.
       a.addEventListener('click', () => {
-        s.lest[p.id] = new Date().toISOString();
-        skriv(s);
+        sett([p.id], alle, false);
         li.classList.remove('varsel__punkt--ulesen');
         a.querySelector('.varsel__prikk')?.remove();
-        visTal(ulesne());
       });
       li.append(meta, a);
       nyListe.append(li);
     }
     nyeBoks.hidden = nye.length === 0;
     sisteBoks.hidden = nye.length > 0;
-    ingenting.hidden = nye.length > 0;
+    ingenting.hidden = nye.length > 0 || !starta.hidden;
   }
 
-  testKlar.then(() => {
-    // Not opened yet: count recent articles, store nothing and fetch nothing.
-    if (!tilstand) return visTal(ferskeId().length);
+  /** Marks new items as seen. Does nothing for items in the baseline, or before the bell has been opened. */
+  function sett(ids: string[], alle: VarselPunkt[], teiknPaaNytt = true) {
     const s = tilstand;
-    hent().then((alle) => alle.length && teikn(s, alle));
+    if (!s) return;
+    const kjende = new Set(s.kjende);
+    const nye = ids.filter((id) => !kjende.has(id) && !s.lest[id] && alle.some((p) => p.id === id));
+    if (!nye.length) return;
+    for (const id of nye) s.lest[id] = new Date().toISOString();
+    skriv(s);
+    if (teiknPaaNytt) teikn(s, alle);
+    else visTal(alle.filter((p) => !kjende.has(p.id) && !s.lest[p.id]).length);
+  }
+
+  /** Runs fn when the tab is in view: a page opened in a background tab has not been seen yet. */
+  function naarSynleg(fn: () => void) {
+    if (document.visibilityState === 'visible') return fn();
+    document.addEventListener('visibilitychange', () => naarSynleg(fn), { once: true });
+  }
+
+  /** Items whose own page this is. Vekas sitat has no page; it is seen when it is on screen (below). */
+  function settSida(alle: VarselPunkt[]) {
+    const her = alle.filter((p) => p.type !== 'vekassitat' && new URL(p.href, location.href).pathname === location.pathname);
+    if (her.length) naarSynleg(() => sett(her.map((p) => p.id), alle));
+  }
+
+  function settPaaSkjermen(alle: VarselPunkt[]) {
+    const ventar = new Map<Element, number>();
+    const obs = new IntersectionObserver(
+      (treff) => {
+        for (const t of treff) {
+          window.clearTimeout(ventar.get(t.target));
+          if (!t.isIntersecting) continue;
+          ventar.set(
+            t.target,
+            window.setTimeout(() => naarSynleg(() => sett([(t.target as HTMLElement).dataset.varselId!], alle)), SETT_ETTER),
+          );
+        }
+      },
+      { threshold: 0.5 },
+    );
+    for (const e of document.querySelectorAll('[data-varsel-id]')) obs.observe(e);
+  }
+
+  /** Counting is on: tidy, store, draw, and follow what the visitor looks at on this page. */
+  function start(s: Lagra, alle: VarselPunkt[]) {
+    rydd(s, alle);
+    skriv(s);
+    teikn(s, alle);
+    settSida(alle);
+    settPaaSkjermen(alle);
+  }
+
+  // Not opened yet: no number, store nothing and fetch nothing.
+  testKlar.then(async () => {
+    if (!tilstand) return;
+    const alle = await hent();
+    if (alle.length && tilstand) start(tilstand, alle);
   });
 
-  // The first opening is the active choice: everything on the site now, except the recent articles the
-  // badge was counting, becomes the baseline. Those are listed as new and unread.
+  // The first opening is the active choice: everything on the site now becomes the baseline.
   el.addEventListener('toggle', async () => {
     if (!el.open || tilstand) return;
     const alle = await hent();
     if (!alle.length || tilstand) return;
-    const ferske = new Set(ferskeId());
-    tilstand = { v: 2, kjende: alle.map((p) => p.id).filter((id) => !ferske.has(id)), lest: {}, savedAt: '' };
-    teikn(tilstand, alle);
+    tilstand = nyGrunnlinje(alle);
+    starta.hidden = false;
+    start(tilstand, alle);
+  });
+
+  // Something was seen in another tab, or on a page the visitor comes back from: use the newest stored state.
+  async function oppdater() {
+    const s = les();
+    if (!s) return;
+    const alle = await hent();
+    if (!alle.length) return;
+    tilstand = s;
+    teikn(s, alle);
+  }
+  window.addEventListener('storage', (e) => {
+    if (e.key === VARSEL_NOKKEL) oppdater();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) oppdater();
   });
 </script>
