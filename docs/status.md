@@ -46,7 +46,7 @@ Sist oppdatert: 1. januar 2027.
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
   kinesisk) har «Omsett av» og «Originalen» (lenkje begge vegar) og er ikkje med i rotasjonen på framsida.
-  Omsetjar for den tyske og den kinesiske er ukjend. Artikkelen om det uekte femte verset venter på dato.
+  Omsetjar for den tyske og den kinesiske er ukjend. «Det uekte femte verset» er lagt inn 1.1.2027 som side (`/per-sivle/det-uekte-femte-verset/`, uten dato), og «Den fyrste songen» lenkjer til alle utgåvene.
 - Artiklane er importerte (9.12.2026): 48 nyhendeartiklar frå det gamle nettstaden med bilete
   (`scripts/importer-artiklar.mjs`), med opphavleg publiseringsdato og «Gammal adresse». Gamle adresser
   (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
