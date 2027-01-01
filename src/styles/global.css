@@ -532,6 +532,30 @@ main {
   padding: var(--space-1) var(--space-3);
   color: var(--color-link);
 }
+.varsel__topp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+}
+.varsel__topp .varsel__tittel {
+  margin: 0;
+}
+.varsel__alle {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.varsel__alle[hidden] {
+  display: none;
+}
 .varsel__tom {
   margin: var(--space-3) 0 0;
   color: var(--color-text-muted);

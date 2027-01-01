@@ -125,7 +125,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   `/nytt.json` (`src/lib/varsel.ts`: artikler, Månadens dikt, Vekas sitat, arrangement, utgivelser, omtalar, tekster, sider)
   som ikke er i grunnlinjen «nytt». Rød sirkel = nye som ikke er sett (aldri «alle minus leste»), maks «25+»; hver
   tekst i en stor import teller for seg. «Sett» = klikket i bjella, siden åpnet på annen måte, eller et element med
-  `data-varsel-id` vist på skjermen i ett sekund (Vekas sitat og Månadens dikt på framsida). Panelet lister de nye, usette
+  `data-varsel-id` vist på skjermen i ett sekund (Vekas sitat og Månadens dikt på framsida), eller knappen «Merk alt som lese». Panelet lister de nye, usette
   først, med en prikk i aksentfargen. Sette går inn i grunnlinjen etter 14 dager. Ny innholdstype: legg den i
   `varsel.ts` med eget prefiks i id-en; det som finnes fra før, varsles ikke. Lagres i `localStorage` (`sivle-sett`)
   **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved

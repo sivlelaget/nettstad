@@ -14,6 +14,7 @@
  *    counts new items not yet seen (capped at VIS_MAKS_TAL, shown as «25+»), never «all minus read».
  *  - An item is seen when the visitor clicks it, opens its page by any other route, or has an element with
  *    data-varsel-id="<id>" on screen for a moment (Vekas sitat and Månadens dikt on the front page).
+ *  - «Merk alt som lese» marks every new item as seen, also those beyond the end of the list.
  *  - The panel lists the new items, unseen first, with a dot in the accent colour (the «Bli medlem» colour)
  *    next to the unseen ones. Seen items join the baseline after FALD_DAGAR days.
  * Replaces the side tab that used to sit on the hero: the panel also shows the fixed items from «Framsida og
@@ -74,7 +75,10 @@ const merke = {
   </summary>
   <div class="varsel__panel">
     <section data-varsel-nye hidden aria-labelledby="varsel-nye-tittel">
-      <p class="eyebrow varsel__tittel" id="varsel-nye-tittel">{t(locale, 'bell.sinceLast')}</p>
+      <div class="varsel__topp">
+        <p class="eyebrow varsel__tittel" id="varsel-nye-tittel" tabindex="-1">{t(locale, 'bell.sinceLast')}</p>
+        <button type="button" class="varsel__alle" data-varsel-alle hidden>{t(locale, 'bell.markAll')}</button>
+      </div>
       <ul class="varsel__liste" data-varsel-nyliste data-ulesen={t(locale, 'bell.unread')}></ul>
     </section>
     <section data-varsel-siste aria-labelledby="varsel-siste-tittel">
@@ -136,6 +140,7 @@ const merke = {
   const sisteBoks = el.querySelector<HTMLElement>('[data-varsel-siste]')!;
   const ingenting = el.querySelector<HTMLElement>('[data-varsel-ingenting]')!;
   const starta = el.querySelector<HTMLElement>('[data-varsel-starta]')!;
+  const alleKnapp = el.querySelector<HTMLButtonElement>('[data-varsel-alle]')!;
   const merke: Record<string, string> = JSON.parse(el.dataset.merke ?? '{}');
 
   const slagAv = (id: string) => id.split(':', 1)[0];
@@ -204,6 +209,7 @@ const merke = {
 
   function visTal(n: number) {
     tal.hidden = n === 0;
+    alleKnapp.hidden = n === 0;
     tal.textContent = n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : String(n);
     sr.textContent = n ? `, ${n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : n} ${sr.dataset.tekst}` : '';
   }
@@ -335,6 +341,13 @@ const merke = {
     tilstand = nyGrunnlinje(alle);
     starta.hidden = false;
     start(tilstand, alle);
+  });
+
+  alleKnapp.addEventListener('click', async () => {
+    const alle = await hent();
+    // The button disappears when nothing is unseen, so the focus moves to the heading of the list.
+    nyeBoks.querySelector<HTMLElement>('#varsel-nye-tittel')?.focus();
+    sett(alle.map((p) => p.id), alle);
   });
 
   // Something was seen in another tab, or on a page the visitor comes back from: use the newest stored state.
