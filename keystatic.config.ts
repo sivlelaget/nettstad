@@ -508,6 +508,13 @@ export default config({
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
         forlag: fields.text({ label: 'Forlag' }),
+        pdf: fields.file({
+          label: 'Boka som PDF',
+          description:
+            'Valfritt. Skanna utgåve som lesarar kan opne frå sida til boka. Berre bøker der vernetida er ute (70 år etter at opphavspersonen døydde). Helst under 10 MB.',
+          directory: 'public/filer/utgivelser',
+          publicPath: '/filer/utgivelser/',
+        }),
         notes: rikTekst({ label: 'Merknad' }),
       },
     }),

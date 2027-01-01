@@ -36,7 +36,9 @@ Sist oppdatert: 1. januar 2027.
 - Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
   Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
-  Ventar på .md-filer frå brukaren: «Blaaskrinet» og tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
+  «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar, lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
+  Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
+  Ventar på .md-fil frå brukaren: tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
