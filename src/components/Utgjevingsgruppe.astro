@@ -5,7 +5,7 @@
  */
 interface Props {
   namn: string;
-  utgjevingar: { href: string; tittel: string; ar?: number | null; nyutgave?: boolean; tekstar: number }[];
+  utgjevingar: { href: string; tittel: string; ar?: number | null; merke: string; nyutgave?: boolean; forfattar?: string; tekstar: number }[];
 }
 const { namn, utgjevingar } = Astro.props;
 ---
@@ -22,9 +22,10 @@ const { namn, utgjevingar } = Astro.props;
           <span class="year">{u.ar}</span>
           <span>
             <a href={u.href}>{u.tittel}</a>
+            {u.forfattar && ` av ${u.forfattar}`}
             {u.tekstar > 0 && <span class="meta"> · {u.tekstar} {u.tekstar === 1 ? 'tekst' : 'tekstar'}</span>}
           </span>
-          <span class={`badge ${u.nyutgave ? 'badge--warn' : ''}`}>{u.nyutgave ? 'Nyutgåve' : 'Original'}</span>
+          <span class={`badge ${u.nyutgave ? 'badge--warn' : ''}`}>{u.merke}</span>
         </li>
       ))
     }

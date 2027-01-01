@@ -1,16 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Utgjevingsgruppe from '../../components/Utgjevingsgruppe.astro';
-import { getUtgivelserPerForfattar, getInnholdIUtgivelse } from '../../lib/content';
+import { forfattarnamn, getUtgivelserIGrupper, getInnholdIUtgivelse, UTGJEVINGSTYPE } from '../../lib/content';
 
 const grupper = await Promise.all(
-  (await getUtgivelserPerForfattar()).map(async ({ namn, utgivelser }) => ({
+  (await getUtgivelserIGrupper()).map(async ({ namn, visForfattar, utgivelser }) => ({
     namn,
     utgjevingar: await Promise.all(
       utgivelser.map(async (u) => ({
         href: `/utgjevingar/${u.slug}/`,
         tittel: u.title,
         ar: u.ar,
+        forfattar: visForfattar && u.forfattar ? await forfattarnamn(u.forfattar) : undefined,
+        merke: UTGJEVINGSTYPE[u.type],
         nyutgave: u.type === 'nyutgivelse',
         tekstar: (await getInnholdIUtgivelse(u.slug)).length,
       })),
@@ -23,7 +25,7 @@ const grupper = await Promise.all(
   <div class="wrap page">
     <header class="page__head">
       <h1>Utgjevingar</h1>
-      <p class="lede">Originalutgåver og nyutgåver, grupperte etter forfattar og sorterte etter utgjevingsår.</p>
+      <p class="lede">Originalutgåver og nyutgåver, grupperte etter forfattar og sorterte etter utgjevingsår. Etter tittelen står talet på dikt og forteljingar.</p>
     </header>
 
     {grupper.map((g) => <Utgjevingsgruppe {...g} />)}

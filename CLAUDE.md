@@ -141,7 +141,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Flagget er en `.icon-btn` som de andre ikonene. Ved mus over får ikonene en ring i aksentfargen, og alle
   menypunktene (lenker og nedtrekk) får aksentfarge og strek under, som logoen. Menypunktene har `--space-5` mellom seg.
 - Menyen endres bare i `site.config.ts`. Den følger stilguiden §6.2 med brukerens endringer: «Verka» heter
-  «Bibliotek» (Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
+  «Arkiv» (id og adresser er fortsatt `bibliotek`; Bibliografi, Digitalt Bibliotek, Sitat, Musikk, Lydklipp, Film & Video, Bilete, Andre referansar), «Sitat»
   er flyttet dit fra «Per Sivle», og «Aktuelt» er flyttet fra toppmenyen til bjellepanelet. Nedtrekk er `<details>` og virker uten JavaScript. Under 72rem (1152px)
   vises hamburgermeny (stilguiden sier 1100px, men seks menypunkt, søk og «Bli medlem» får ikke plass smalere).
   Lenker uten egen side får en midlertidig side; lag en ekte side i `src/pages/` eller som «Side» i Keystatic.
@@ -169,8 +169,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
   Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
-- Utgjevingar (`/utgjevingar/`, menylenka «Bibliografi») er grupperte etter forfattar (`getUtgivelserPerForfattar()`, `Utgjevingsgruppe.astro`, `<details>`).
-  Tomt forfattarfelt = Per Sivle. Bøker utan kopla tekstar viser ikkje noko tal. «Lenkje til kjelde» (`kjeldeUrl`, til dømes nb.no) vert vist på sida til boka.
+- Utgjevingar (`/utgjevingar/`, menylenka «Bibliografi») er grupperte etter forfattar (`getUtgivelserIGrupper()`, `Utgjevingsgruppe.astro`, `<details>`).
+  Tomt forfattarfelt = Per Sivle. Feltet `gruppe` skil ut «Per Sivle: utgjevne etter 1904» og «Om Per Sivle» (biografiar); tomme grupper vert ikkje viste.
+  Innhaldet er koplinga frå kvar tekst (`utgivelser`) pluss titlar som manglar i biblioteket (`innhaldUtanTekst`). Bøker utan innhald viser ikkje noko tal.
+  Typen `samling` er ikkje ei trykt bok («Lause dikt (1877 - 1904)»: dikt som ikkje står i bøkene, utan omsetjingar). Nytt dikt som ikkje står i ei bok: kople det dit. «Lenkje til kjelde» (`kjeldeUrl`, til dømes nb.no) vert vist på sida til boka.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter

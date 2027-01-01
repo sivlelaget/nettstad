@@ -26,7 +26,7 @@ interface Props {
   title: string;
   description?: string;
   /** Language of the page content itself. Gives correct pronunciation in screen readers. */
-  lang?: 'nb' | 'nn' | 'en' | 'de' | 'zh';
+  lang?: 'nb' | 'nn' | 'en' | 'de' | 'zh' | 'uk';
   /** The same page in the other language, when it cannot be derived from the menu. */
   alternate?: string;
   /** Keep the page out of search engines (e.g. the style guide). Also leaves the page out of sitemap.xml. */
@@ -65,7 +65,7 @@ const heimHref = locale === 'en' ? '/en/' : '/';
 // Canonical address and Open Graph. Absolute addresses need the site address (Netlify sets URL at build
 // time); without it (plain local build) these tags are left out. Query strings never become canonical.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const OG_LOCALE = { nn: 'nn_NO', nb: 'nb_NO', en: 'en_GB', de: 'de_DE', zh: 'zh_CN' } as const;
+const OG_LOCALE = { nn: 'nn_NO', nb: 'nb_NO', en: 'en_GB', de: 'de_DE', zh: 'zh_CN', uk: 'uk_UA' } as const;
 const { type = 'website', publishedAt } = Astro.props;
 let image = Astro.props.image;
 let imageAlt = Astro.props.imageAlt;

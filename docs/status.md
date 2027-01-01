@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 1. januar 2027.
+Sist oppdatert: 2. januar 2027.
 
 ## Der vi står
 
@@ -95,9 +95,12 @@ Sist oppdatert: 1. januar 2027.
 - Nynorske adresser (1.1.2027, brukerens valg): `/artiklar/`, `/utgjevingar/` og `/filer/utgjevingar/` med 301 fra de gamle (`OMDOYPTE` i `scripts/redirects.mjs`).
   Samlingene i Keystatic og mappene i `src/content/` heter fortsatt `artikler` og `utgivelser`. «Nyhende», ikke «nyheiter» («nyheitsbrev» beholdes).
   «Per Sivle på 2 minutt» og merknadene på utgjevingane er oversatt til nynorsk; venter på korrektur fra brukeren.
-- Utgjevingar (1.1.2027, brukerens valg): `/utgjevingar/` er gruppert per forfattar i grupper som kan foldes sammen (alle åpne fra start), med
-  feltet «Lenkje til kjelde» (f.eks. nb.no) i Keystatic. Utgivelser uten koblede tekster viser ikke lenger «0 tekstar». Mangler: innholdet i disse bøkene
-  (brukeren henter det inn) og nyere utgivelser.
+- Utgjevingar (1. og 2.1.2027, brukerens valg): `/utgjevingar/` er gruppert per forfattar i grupper som kan foldes sammen, med «Lenkje til kjelde» (nb.no) for
+  alle bøker der brukeren har gitt adressen (mangler: «Digte» 1879, «En Digters Drøm» 1878 og de to av Wenche Sivle, som har PDF). Innhold og rekkefølge er koblet etter brukerens lister.
+  Posthume utgivelser har egen gruppe (første: «Skrifter 1», 1909, bare avdelingen «Lause Dikt»); flere kommer, også biografier («Om Per Sivle»).
+  «Lause dikt (1877 - 1904)» er nettstedets egen samling. Dikt fra minnebøker o.l. skal bekreftes før de legges inn.
+  Mangler: innholdet i «Digte», tekstene i «Gut» (bare titler; brukerens fil er maskinlest og ikke korrekturlest) og «Fædrelandssang».
+  Toppmenyen «Bibliotek» heter nå «Arkiv»; adressene er uendret. «Den fyrste songen» finnes på ukrainsk (Oksana Smerek, løyve er gitt).
 - Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.

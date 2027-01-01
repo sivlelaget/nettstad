@@ -169,6 +169,7 @@ const SPRAAKKODE: Record<string, { kode: string; namn: string }> = {
   en: { kode: 'EN', namn: 'engelsk' },
   de: { kode: 'DE', namn: 'tysk' },
   zh: { kode: 'ZH', namn: 'kinesisk' },
+  uk: { kode: 'UK', namn: 'ukrainsk' },
 };
 
 /** Index entries for texts. Translations are attached to their original. `visForfattar` names everyone but Per Sivle. */

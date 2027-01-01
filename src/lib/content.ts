@@ -19,9 +19,9 @@ export const reader = createReader(process.cwd(), keystaticConfig);
 // ---------------------------------------------------------------------------
 // Language form: Keystatic value -> HTML lang attribute and display name
 // ---------------------------------------------------------------------------
-export type Spraakform = 'nn' | 'nb' | 'riksmal-eldre' | 'nynorsk-eldre' | 'en' | 'de' | 'zh';
+export type Spraakform = 'nn' | 'nb' | 'riksmal-eldre' | 'nynorsk-eldre' | 'en' | 'de' | 'zh' | 'uk';
 
-export const LANG_ATTR: Record<Spraakform, 'nn' | 'nb' | 'en' | 'de' | 'zh'> = {
+export const LANG_ATTR: Record<Spraakform, 'nn' | 'nb' | 'en' | 'de' | 'zh' | 'uk'> = {
   nn: 'nn',
   nb: 'nb',
   'riksmal-eldre': 'nb',
@@ -29,6 +29,7 @@ export const LANG_ATTR: Record<Spraakform, 'nn' | 'nb' | 'en' | 'de' | 'zh'> = {
   en: 'en',
   de: 'de',
   zh: 'zh',
+  uk: 'uk',
 };
 
 export const LANG_LABEL: Record<Spraakform, string> = {
@@ -39,6 +40,7 @@ export const LANG_LABEL: Record<Spraakform, string> = {
   en: 'Engelsk',
   de: 'Tysk',
   zh: 'Kinesisk',
+  uk: 'Ukrainsk',
 };
 
 /** Slug of Per Sivle in the collection «Forfattarar»: the default in the library and the only author in the front-page rotation. */
@@ -286,20 +288,32 @@ export async function forfattarnamn(slug: string): Promise<string> {
 
 export async function getUtgivelser() {
   const all = await reader.collections.utgivelser.all();
-  return all.map(({ slug, entry }) => ({ slug, ...entry })).sort((a, b) => (a.ar ?? 0) - (b.ar ?? 0));
+  return all.map(({ slug, entry }) => ({ slug, ...entry })).sort((a, b) => (a.ar ?? 9999) - (b.ar ?? 9999));
 }
 
-/** Publications grouped by author, in the order of «Forfattarar» (Per Sivle first). No author set means Per Sivle. */
-export async function getUtgivelserPerForfattar() {
-  const plass = (await getForfattarar()).map((f) => f.slug);
-  const grupper = new Map<string, Awaited<ReturnType<typeof getUtgivelser>>>();
-  for (const u of await getUtgivelser()) {
-    const slug = u.forfattar || PER_SIVLE;
-    grupper.set(slug, [...(grupper.get(slug) ?? []), u]);
-  }
-  const sortert = [...grupper].sort(([a], [b]) => (plass.indexOf(a) + 1 || 1e9) - (plass.indexOf(b) + 1 || 1e9));
-  return Promise.all(sortert.map(async ([slug, utgivelser]) => ({ slug, namn: await forfattarnamn(slug), utgivelser })));
+/**
+ * Publications in groups for the bibliography: Per Sivle, his posthumous publications, other authors, and books about him.
+ * No author set means Per Sivle. Empty groups are left out.
+ */
+export async function getUtgivelserIGrupper() {
+  const alle = await getUtgivelser();
+  const forfattarar = (await getForfattarar()).map((f) => f.slug);
+  const vanlege = alle.filter((u) => u.gruppe === 'forfattar');
+  const av = (slug: string) => vanlege.filter((u) => (u.forfattar || PER_SIVLE) === slug);
+  const andre = [...new Set([...forfattarar, ...vanlege.map((u) => u.forfattar || PER_SIVLE)])].filter((slug) => slug !== PER_SIVLE);
+  const namn = await forfattarnamn(PER_SIVLE);
+  return [
+    { namn, utgivelser: av(PER_SIVLE) },
+    { namn: `${namn}: utgjevne etter 1904`, utgivelser: alle.filter((u) => u.gruppe === 'posthum') },
+    ...(await Promise.all(
+      andre.filter((slug) => av(slug).length > 0).map(async (slug) => ({ namn: await forfattarnamn(slug), utgivelser: av(slug) })),
+    )),
+    { namn: `Om ${namn}`, visForfattar: true, utgivelser: alle.filter((u) => u.gruppe === 'om') },
+  ].filter((g) => g.utgivelser.length > 0);
 }
+
+/** Label for the kind of publication. */
+export const UTGJEVINGSTYPE = { original: 'Original', nyutgivelse: 'Nyutgåve', samling: 'Samling' } as const;
 
 /** External source link with the name to show. Anything but http(s) is ignored. */
 export function kjeldelenkje(url: string | null | undefined): { href: string; namn: string } | undefined {
@@ -857,16 +871,21 @@ export async function getOmtalar() {
     .sort((a, b) => (a.rekkefolge ?? 1e9) - (b.rekkefolge ?? 1e9) || a.title.localeCompare(b.title, 'nb'));
 }
 
-/** The contents of a publication, in the order the texts have in this particular publication. */
+/**
+ * The contents of a publication, in the order the texts have in this particular publication.
+ * Entries without `tekst` are titles that are not in the digital library (`innhaldUtanTekst`).
+ */
 export async function getInnholdIUtgivelse(utgivelseSlug: string) {
   const tekster = await getTekster();
-  return tekster
-    .flatMap((t) =>
+  const utanTekst = (await getUtgivelser()).find((u) => u.slug === utgivelseSlug)?.innhaldUtanTekst ?? [];
+  return [
+    ...tekster.flatMap((t) =>
       t.utgivelser
         .filter((u) => u.utgivelse === utgivelseSlug)
-        .map((u) => ({ tekst: t, rekkefolge: u.rekkefolge ?? 0, side: u.side, hovedkilde: u.hovedkilde })),
-    )
-    .sort((a, b) => a.rekkefolge - b.rekkefolge);
+        .map((u) => ({ tekst: t, tittel: t.title, rekkefolge: u.rekkefolge ?? 0, side: u.side, hovedkilde: u.hovedkilde })),
+    ),
+    ...utanTekst.map((u) => ({ tekst: undefined, tittel: u.tittel, rekkefolge: u.rekkefolge ?? 0, side: u.side, hovedkilde: false })),
+  ].sort((a, b) => a.rekkefolge - b.rekkefolge);
 }
 
 /** Normalises line endings (CRLF/CR to LF) and trims the text. */
