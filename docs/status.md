@@ -64,6 +64,8 @@ Sist oppdatert: 1. januar 2027.
   Dei seks andre bøkene er samanlikna med skanningane hjå Nasjonalbiblioteket 1.1.2027 («Vossa-Stubba», «Nye Vossa-Stubbar», «Sivle-Stubbar I»,
   «Nationalt Selvmord» og «Folk og Fæ» side for side). «Streik» er samanlikna ord for ord med OCR-teksten, men berre 18 sider er sedde på, så kursiv kan mangle der.
   Opplagde setjefeil er retta; resten står som i boka. Ingen tekst er merkt `verified`. Stader som korrekturlesarane bør sjå på, står i korrekturlista (Claude Doc).
+  «Præsident Kruger» er fjerna 1.1.2027 (same ordlyd som «Præsident Krüger»), med vidaresending. Teksten låg på den gamle sida «Ingegerd»; eit eige dikt med den tittelen er ikkje funne.
+  Skal ikkje lenkjast saman (avgjort 1.1.2027): «Erla liti» / «Olav og Erla liti», «1889» / «Heis os et rødt», «Her spirer i Norge» / «Vi vil os et Land».
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
