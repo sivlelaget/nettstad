@@ -184,13 +184,21 @@ const alleArtiklar = eiGong(() => reader.collections.artikler.all());
 
 /** Published articles: without «Publiser frå», or with that date today or earlier (Norwegian time). */
 export async function getArtikler() {
-  const idag = idagOslo();
   const all = await alleArtiklar();
   return all
-    .filter(({ entry }) => !entry.publiserFraa || entry.publiserFraa <= idag)
+    .filter(({ entry }) => erSynleg(entry))
     .map(({ slug, entry }) => ({ slug, ...entry }))
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
+
+/** True when «Publiser frå» is empty, today or earlier (Norwegian time). Used for articles and calendar entries. */
+const erSynleg = (e: { publiserFraa?: string | null }) => !e.publiserFraa || e.publiserFraa <= idagOslo();
+
+/** Scheduled entries (not yet visible), sorted by publishing date. Only used in the build log. */
+const planlagde = (alle: { slug: string; title: string; publiserFraa?: string | null }[]) =>
+  alle
+    .flatMap((e) => (erSynleg(e) ? [] : [{ ...e, publiserFraa: e.publiserFraa! }]))
+    .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
 
 /**
  * Articles for the front page: the pinned ones first («Festa artiklar» in Keystatic, at most two, in the
@@ -207,14 +215,11 @@ export async function getFramsideArtiklar(antal = 4) {
   return [...festa.map((a) => ({ ...a, festa: true })), ...resten.map((a) => ({ ...a, festa: false }))].slice(0, antal);
 }
 
-/** Scheduled articles (not yet published), sorted by publishing date. Only used in the build log. */
-export async function getPlanlagdeArtiklar() {
-  const idag = idagOslo();
-  return (await alleArtiklar())
-    .filter(({ entry }) => entry.publiserFraa && entry.publiserFraa > idag)
-    .map(({ slug, entry }) => ({ slug, title: entry.title, publiserFraa: entry.publiserFraa! }))
-    .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
-}
+export const getPlanlagdeArtiklar = async () =>
+  planlagde((await alleArtiklar()).map(({ slug, entry }) => ({ slug, title: entry.title, publiserFraa: entry.publiserFraa })));
+
+export const getPlanlagdeAktivitetar = async () =>
+  planlagde((await reader.collections.kalender.all()).map(({ slug, entry }) => ({ slug, title: entry.tittel, publiserFraa: entry.publiserFraa })));
 
 export type Teksttype = 'dikt' | 'fortelling' | 'roman' | 'foredrag' | 'sakprosa';
 /** Kind of text («Type» in Keystatic) as shown to readers. Everything except «dikt» is prose. */
@@ -753,9 +758,9 @@ function leggTilDagar(dato: string, n: number) {
   return d.toISOString().slice(0, 10);
 }
 
-/** All occurrences between fra and til (both inclusive), sorted by date. */
+/** All occurrences between fra and til (both inclusive), sorted by date. Entries with a later «Publiser frå» are left out. */
 export async function getForekomstar(fra: string, til: string): Promise<Forekomst[]> {
-  const alle = await reader.collections.kalender.all();
+  const alle = (await reader.collections.kalender.all()).filter(({ entry }) => erSynleg(entry));
   const kart = await biletgalleri();
   const ut: Forekomst[] = [];
   for (const { slug, entry: e } of alle) {

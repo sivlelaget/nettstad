@@ -72,7 +72,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    (`getHerobilete` i `src/lib/content.ts`) er visningslogikk og bruker dagens måned i norsk tid. Det samme
    gjelder «Sist oppdatert» i bunnteksten (`BYGGJEDATO`) og framsidas rotasjon (`idagOslo()`):
    Vekas sitat, Månadens dikt, Smakebit og «Neste i kalenderen», og kalenderens
-   utregning av årlige arrangement (`getForekomstar`). Planlagt publisering (`publiserFraa` på artikler)
+   utregning av årlige arrangement (`getForekomstar`). Planlagt publisering (`publiserFraa` på artikler og kalender)
    og sluttdato for festede artikler (`festaTil`) sammenlignes også med dagens dato i norsk tid.
 4. **Linjeskift i dikt skal bevares.** Dikt og forteljingar lagres som Markdoc (`src/content/tekster/*.mdoc`):
    avsnitt = strofe, `\` på slutten av linja = linjeskift (Shift+Enter i editoren). Feit og kursiv bevares.
@@ -151,6 +151,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Planlagt publisering: artikler med «Publiser frå» i framtiden bygges ikke (ingen side, ikke i lister,
   søk eller tall). Bruk alltid `getArtikler()`, aldri `reader.collections.artikler.all()` direkte i sider.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.
+  Kalenderoppføringer har samme felt: `getArrangement()` utelater dem til datoen (framside, kalender, bjelle). Aldri `reader.collections.kalender.all()` i sider.
 - Digitalt bibliotek (`/dikt/`, menylenka «Digitalt Bibliotek» og «Til Digitalt Bibliotek» i `forfattarskap`): alle
   dikt og forteljingar A–Å med hopp til forbokstav (`bibliotek/Bibliotekliste.astro`, klistrar seg under toppmenyen,
   ren CSS), forfattar og tema som brikker (`bibliotek/Brikkeliste.astro`), temasider `/dikt/tema/<tema>/` og `/dikt/forste-verselinje/`.

@@ -7,8 +7,11 @@
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
 import { Image } from 'astro:assets';
-import { formatDate, getArrangement } from '../../lib/content';
+import { formatDate, getArrangement, getPlanlagdeAktivitetar } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
+
+// Entries that wait for «Publiser frå» are listed in the build log.
+for (const a of await getPlanlagdeAktivitetar()) console.info(`[planlagd] ${a.publiserFraa} · ${a.title} (kalender)`);
 
 const { komande } = await getArrangement();
 const grupper = new Map<string, typeof komande>();

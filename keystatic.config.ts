@@ -666,9 +666,14 @@ export default config({
       slugField: 'tittel',
       path: 'src/content/kalender/*',
       format: { data: 'json' },
-      columns: ['tittel', 'start', 'gjentak'],
+      columns: ['tittel', 'publiserFraa', 'start', 'gjentak'],
       schema: {
         tittel: fields.slug({ name: { label: 'Tittel' } }),
+        publiserFraa: datoFelt({
+          label: 'Publiser frå',
+          description:
+            'Når aktiviteten vert synleg på nettstaden (natt til denne datoen), på framsida, i kalenderen og i bjella. Tomt: synleg med ein gong.',
+        }),
         start: datoFelt({
           label: 'Dato',
           description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra, etter valet under «Gjentaking».',
