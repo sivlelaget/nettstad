@@ -240,7 +240,7 @@ for (const file of files) {
   const omsettAv = attribusjon.match(/, tr\. ([^)]+)\)/)?.[1]?.trim();
   // The intros on translation pages only linked to other old pages; the new fields replace them.
   const innleiing = omsetjing ? '' : introParts.filter(Boolean).join('\n\n');
-  let source = 'Importert frå det gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.';
+  let source = 'Importert frå den gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.';
   if (omsetjing === 'zh' && /based on the English translation by Finn Tømmerberg/.test(attribusjon)) {
     source += ' Omsett til kinesisk etter den engelske omsetjinga til Finn Tømmerberg.';
   }
