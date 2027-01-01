@@ -122,7 +122,7 @@ for (const file of files) {
   const slug = slugify(p.fm.title);
   parsed.push({ file, slug, ...p });
   const key = p.fm.source_url && legacyKey(p.fm.source_url);
-  if (key) nyAdresse.set(key, `/artikler/${slug}/`);
+  if (key) nyAdresse.set(key, `/artiklar/${slug}/`);
 }
 
 const NN = /\b(ikkje|eg|frå|kva|berre|mykje|noko|eit|dei|korleis|heile|vore|òg|hjå|sjølv|meir|kvar)\b/gi;

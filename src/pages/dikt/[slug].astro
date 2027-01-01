@@ -147,7 +147,7 @@ const jsonLd = Astro.site && [
                       const g = utg.get(u.utgivelse ?? '');
                       return (
                         <li>
-                          <a href={`/utgivelser/${u.utgivelse}/`}>{g?.title ?? u.utgivelse}</a>
+                          <a href={`/utgjevingar/${u.utgivelse}/`}>{g?.title ?? u.utgivelse}</a>
                           {g && ` (${g.ar}${g.type === 'nyutgivelse' ? ', nyutgåve' : ''})`}
                           {u.side ? `, s. ${u.side}` : ''}
                           {u.hovedkilde ? ' · hovudkjelde for teksten' : ''}

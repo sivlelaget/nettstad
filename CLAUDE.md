@@ -44,7 +44,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/styles/global.css` | All annen CSS. Bruker bare tokens. |
 | `src/scripts/theme.ts` | Temavelgeren: all bruk av `localStorage` (stilguiden §3.2) |
 | `src/components/` | Gjenbrukbare komponenter. Felles mønster: `MediaKort` (kort med bilete), `Linjer` (tekst med linjeskift), `Lenkjeliste` (lenkjer frå `site.config.ts`) |
-| `src/pages/` | Ruter. Filnavn gir adresse. |
+| `src/pages/` | Ruter. Filnavn gir adresse. Adresser er på nynorsk (`/artiklar/`, `/utgjevingar/`); samlingene heter `artikler` og `utgivelser`. |
 | `src/content/` | Innhold redigert i Keystatic. Endres normalt ikke av AI. |
 | `src/assets/site/` | Nettstedets egne bilder: logo, portrett, eksempelbilder til stilguiden (`eksempel/`). Eies av utviklingen. |
 | `src/components/keystatic/` | Egne felt i Keystatic-editoren (bildevelgeren `BileteVeljar.tsx`) og forhåndsvisning av bildeblokkene i editoren (`BlokkVisning.tsx`, `ContentView`). Lastes bare i `/keystatic`, aldri for besøkende. |
@@ -56,10 +56,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
 | `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
-| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
+| `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artiklar/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
-| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png`, og skanna bøker som PDF (`filer/utgivelser/<slug>/`, feltet «Boka som PDF» på utgivelser) |
+| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png`, og skanna bøker som PDF (`filer/utgjevingar/<slug>/`, feltet «Boka som PDF» på utgivelser) |
 
 ## Faste regler
 

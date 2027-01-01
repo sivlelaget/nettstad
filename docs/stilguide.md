@@ -328,7 +328,7 @@ Fargetema
 
 | Per Sivle | Verka | Minnesmerke | Aktuelt | For skular | Sivle-laget |
 |---|---|---|---|---|---|
-| Liv og virke | Biblioteket | Kart | Nyheiter og artiklar | UnderVis med Per Sivle | Om laget |
+| Liv og virke | Biblioteket | Kart | Nyhende og artiklar | UnderVis med Per Sivle | Om laget |
 | Tidslinje | Bibliografi | Alle minnesmerka | Aktivitetskalender | Opplegg | Styret og valnemnd |
 | Skrivebordet | Musikk, film og lydklipp | Før og no | Månadens dikt | Kahoot og quiz | Bli medlem |
 | Sitat | Per Sivle på andre språk | | Gamla-Marta | | Gje gåve og Grasrotandel |
@@ -617,7 +617,7 @@ If an image and this text disagree, **this text wins**. Content in the prototype
 │ Vi tek vare på og formidlar diktinga og livet til Per Sivle.                        │
 ├────────────────────────────────────────────────────────────────────────────────────┤
 │ PER SIVLE   VERKA        MINNESMERKE  AKTUELT       FOR SKULAR      SIVLE-LAGET     │
-│ Liv og virke Biblioteket Kart        Nyheiter og …  UnderVis med …  Om laget        │
+│ Liv og virke Biblioteket Kart        Nyhende og …   UnderVis med …  Om laget        │
 │ …            …           …           …              …               …               │
 ├────────────────────────────────────────────────────────────────────────────────────┤
 │ Følg oss Facebook Instagram YouTube                              Nynorsk | English  │

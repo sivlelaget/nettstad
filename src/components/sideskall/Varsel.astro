@@ -44,7 +44,7 @@ const faste = ((await getHeim()).nyheitslinje ?? []).filter((p) => p.tekst);
 const aktuelt = site.meny.find((g) => g.id === 'aktuelt');
 const siste = [
   ...faste.map((p) => ({ merke: '', tekst: p.tekst, dato: '', href: p.lenkje || '' })),
-  ...artiklar.map((a) => ({ merke: t(locale, 'bell.article'), tekst: a.title, dato: formatDate(a.publishedAt), href: `/artikler/${a.slug}/` })),
+  ...artiklar.map((a) => ({ merke: t(locale, 'bell.article'), tekst: a.title, dato: formatDate(a.publishedAt), href: `/artiklar/${a.slug}/` })),
   ...komande.map((k) => ({ merke: t(locale, 'bell.event'), tekst: k.tittel, dato: formatDate(k.dato), href: `/aktuelt/kalender/#${k.id}` })),
 ];
 // Labels for the item types in /nytt.json, read by the script.

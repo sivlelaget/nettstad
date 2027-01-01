@@ -34,7 +34,7 @@ export async function getVarselPunkt(): Promise<VarselPunkt[]> {
     ut.push(p);
   };
   for (const a of await getArtikler()) {
-    legg({ id: `a:${a.slug}`, type: 'artikkel', tittel: a.title, href: `/artikler/${a.slug}/`, dato: formatDate(a.publishedAt) });
+    legg({ id: `a:${a.slug}`, type: 'artikkel', tittel: a.title, href: `/artiklar/${a.slug}/`, dato: formatDate(a.publishedAt) });
   }
   const manadens = await getManadensDikt();
   if (manadens) {
@@ -49,7 +49,7 @@ export async function getVarselPunkt(): Promise<VarselPunkt[]> {
     legg({ id: `k:${k.slug}`, type: 'arrangement', tittel: k.tittel, href: `/aktuelt/kalender/#${k.id}`, dato: formatDate(k.dato) });
   }
   for (const u of await getUtgivelser()) {
-    legg({ id: `u:${u.slug}`, type: 'utgiving', tittel: u.title, href: `/utgivelser/${u.slug}/`, dato: '' });
+    legg({ id: `u:${u.slug}`, type: 'utgiving', tittel: u.title, href: `/utgjevingar/${u.slug}/`, dato: '' });
   }
   for (const o of await getOmtalar()) {
     legg({ id: `o:${o.slug}`, type: 'omtale', tittel: o.title, href: o.href, dato: '' });
