@@ -1,6 +1,7 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
 import { editorval, formatering, lagBlokker, rikTekst, tekstval } from './src/lib/blokker';
 import { galleriBileteFelt } from './src/components/keystatic/BileteVeljar';
+import { datoFelt } from './src/components/keystatic/DatoFelt';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
 
@@ -140,7 +141,7 @@ export default config({
               collection: 'artikler',
               validation: { isRequired: true },
             }),
-            festaTil: fields.date({
+            festaTil: datoFelt({
               label: 'Festa til og med (valfri)',
               description: 'Etter denne datoen er artikkelen ikkje festa lenger (etter bygginga same natt). Tomt: festa til du fjernar han her.',
             }),
@@ -295,15 +296,15 @@ export default config({
       columns: ['title', 'publiserFraa', 'publishedAt'],
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
-        publiserFraa: fields.date({
+        publiserFraa: datoFelt({
           label: 'Publiser frå',
           description:
             'Planlagd publisering: artikkelen vert synleg på nettstaden natt til denne datoen. Tomt: synleg med ein gong. Alle planlagde i datorekkjefølgje: klikk éin gong på kolonnen «Publiser frå» i artikkellista.',
         }),
-        publishedAt: fields.date({
+        publishedAt: datoFelt({
           label: 'Opprinnelig publisert',
           description: 'Faktisk publiseringsdato. Ikke dagens dato ved migrering.',
-          validation: { isRequired: true },
+          isRequired: true,
         }),
         legacyUrl: fields.url({
           label: 'Gammel adresse',
@@ -667,12 +668,12 @@ export default config({
       columns: ['tittel', 'start', 'gjentak'],
       schema: {
         tittel: fields.slug({ name: { label: 'Tittel' } }),
-        start: fields.date({
+        start: datoFelt({
           label: 'Dato',
           description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra, etter valet under «Gjentaking».',
-          validation: { isRequired: true },
+          isRequired: true,
         }),
-        slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for aktivitetar over fleire dagar.' }),
+        slutt: datoFelt({ label: 'Sluttdato (valfri)', description: 'Berre for aktivitetar over fleire dagar.' }),
         gjentak: fields.select({
           label: 'Gjentaking',
           description:

@@ -81,6 +81,7 @@ Sist oppdatert: 1. januar 2027.
 - Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
   Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
+- Datoer i Keystatic (1.1.2027, brukerens valg): dd.mm.åååå i alle datofelt og i listene, uansett språk i nettleseren. Filene lagrer fortsatt ÅÅÅÅ-MM-DD.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan

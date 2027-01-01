@@ -227,6 +227,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Bildeblokkene viser bildene i editoren (`ContentView`, `BlokkVisning.tsx`), og album-elementene har bildets namn.
   Arbeidsliste for redaktørene: `/redaksjon/bilete/` (`src/pages/redaksjon/bilete.astro`, `noindex`, ikke i menyen):
   hva som mangler per bilde (alt, foto, engelsk alt, kilde/lisens), hvor mange innholdsfiler som bruker det, og lenke til Keystatic.
+- Nytt datofelt i Keystatic: bruk `datoFelt()` (`src/components/keystatic/DatoFelt.tsx`, viser dd.mm.åååå), aldri `fields.date`.
 - Nytt bildefelt: bruk `galleriBilete()`, aldri `fields.image` (unntatt `fil` i galleriet).
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.
