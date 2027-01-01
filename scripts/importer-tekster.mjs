@@ -30,7 +30,7 @@ const outDir = path.resolve('src/content/tekster');
 // Translations: `language` in the front matter → Keystatic language form. The original is the
 // file title without « (engelsk)» etc.; the translator comes from «tr. <name>» in the attribution line.
 const OMSETJING = { engelsk: 'en', tysk: 'de', kinesisk: 'zh' };
-// Not a text by Per Sivle (an article about a poem). Imported as an article by hand.
+// Not a text by Per Sivle (an article about a poem). Added by hand as the page src/content/sider/det-uekte-femte-verset.mdoc.
 const SKIP_FILES = new Set(['Det uekte femte verset til Den fyrste songen.md']);
 
 // Old-site pages where the stanza breaks were lost (every line separated by a blank line).
