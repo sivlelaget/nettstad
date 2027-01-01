@@ -219,7 +219,7 @@ const merke = {
   /** The hover text invites to open the bell until that has been done once (only then does it count). */
   function visTips() {
     tips.textContent = (tilstand ? tips.dataset.vanleg : tips.dataset.start) ?? '';
-    // The same invitation as a line on the front page, for touch screens (framside/Aktuelt.astro).
+    // The same invitation as a line on the front page (framside/Aktuelt.astro).
     const hint = document.querySelector<HTMLElement>('[data-varsel-hint]');
     if (hint) hint.hidden = tilstand !== null;
   }

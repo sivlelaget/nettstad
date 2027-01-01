@@ -1908,15 +1908,10 @@ a.kalender__tittel:hover {
   content: '\00a0→';
 }
 
-/* «Trykk på bjølla …» under the heading of «aktuelt»: only where there is no hover text. */
+/* «Trykk på bjølla …» under the heading of «aktuelt»: on a line of its own. */
 .varsel-hint {
   flex-basis: 100%;
   margin: 0;
-}
-@media (hover: hover) {
-  .varsel-hint {
-    display: none;
-  }
 }
 
 /* ---------- Cards and lists (style guide §5) ---------- */
@@ -2242,6 +2237,11 @@ aside.forfattar {
   margin-top: var(--space-2);
   font-size: var(--fs-small);
   color: var(--color-text-muted);
+}
+
+/* Book cover on the publication page (utgivelser/[slug].astro) */
+.bilete--omslag {
+  max-width: 18rem;
 }
 
 /* Text with image: the image floats left or right, the text wraps around */

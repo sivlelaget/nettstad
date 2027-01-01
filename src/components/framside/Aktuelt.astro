@@ -16,7 +16,7 @@ const kalender = (await getArrangement()).komande.slice(0, 5);
   <div class="section__head">
     <h2 id="h-aktuelt">Nytt frå Sivle-laget</h2>
     <a href="/artikler/">Alle artiklar</a>
-    {/* Touch screens only (CSS), which have no hover text on the bell. Varsel.astro shows it until the bell has been opened. */}
+    {/* Many visitors scroll past the header without noticing the bell. Varsel.astro shows this until the bell has been opened. */}
     <p class="meta varsel-hint" data-varsel-hint hidden>Trykk på bjølla øvst for å få varsel om nyhende her på heimesida.</p>
   </div>
   <div class="aktuelt">

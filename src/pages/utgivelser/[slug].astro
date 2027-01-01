@@ -1,4 +1,5 @@
 ---
+import Galleribilete from '../../components/Galleribilete.astro';
 import { statSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
@@ -43,6 +44,8 @@ const jsonLd = Astro.site && [
       {utg.pdf && (<><dt>Skanna utgåve</dt><dd><a href={utg.pdf}>Les boka som PDF ({pdfStorleik})</a></dd></>)}
       {rikTekstTre(utg.notes).length > 0 && (<><dt>Merknad</dt><dd><RikTekst tekst={utg.notes} /></dd></>)}
     </dl>
+
+    <Galleribilete slug={utg.omslag} class="bilete--omslag" sizes="18rem" />
 
     <h2>Innhald</h2>
     <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>
