@@ -34,7 +34,7 @@ const BOKER = [
   { mappe: 'Streik_1891_nettside/kapittel', bok: 'Streik', ar: 1891, utgivelse: 'streik', language: 'riksmal-eldre',
     verk: { title: 'Streik', type: 'roman', innleiing: 'Arbeiderroman' } },
   { mappe: 'Blandet_Selskab_1892_nettside', bok: 'Blandet Selskab', ar: 1891, utgivelse: 'blandet-selskap', language: 'riksmal-eldre',
-    ventar: true, seinareUtgave: true },
+    seinareUtgave: true }, // Corrected by hand against the scan after import (2027-01-01): do not use --overwrite.
   { mappe: 'Nye_Vossa-Stubbar_1894_nettside', bok: 'Nye Vossa-Stubbar', ar: 1894, utgivelse: 'nye-vossa-stubbar', language: 'nynorsk-eldre' },
   { mappe: 'Sivle-Stubbar_I_1895_nettside/stubbar', bok: 'Sivle-Stubbar I', ar: 1895, utgivelse: 'sivle-stubbar', language: 'nynorsk-eldre' },
   { mappe: 'Nationalt_Selvmord_1897_nettside', bok: 'Nationalt Selvmord', ar: 1897, utgivelse: 'nationalt-selvmord', language: 'riksmal-eldre',

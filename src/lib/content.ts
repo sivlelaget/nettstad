@@ -4,7 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { fields } from '@keystatic/core';
 import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
-import { editorval, formatering, lagBlokker, rikTekstval, sikreLinjestart, tekstval, type Samling } from './blokker';
+import { editorval, formatering, lagBlokker, rikTekstval, sikreLinjestart, tekstblokker, tekstval, type Samling } from './blokker';
 import { erTag } from './justering';
 import { tekstAv } from './kapittel';
 import { MANADSNAMN } from './manader';
@@ -109,8 +109,12 @@ const formateringsval = {
   render: { tags: Object.fromEntries(Object.keys(formatering).map((k) => [k, k])) },
 };
 
-// Poems and stories («tekster»): text formatting, but no blocks.
-const tekstConfig = fields.markdoc.createMarkdocConfig({ options: tekstval, ...formateringsval });
+// Poems and stories («tekster»): text formatting and images from the library.
+const tekstConfig = fields.markdoc.createMarkdocConfig({
+  options: tekstval,
+  components: tekstblokker,
+  render: { tags: Object.fromEntries(Object.keys(tekstblokker).map((k) => [k, k])) },
+});
 
 /** Render tree for a poem or story. Paragraph = stanza, `br` = line break inside a stanza. */
 export async function tekstTre(content: () => Promise<{ node: unknown }>): Promise<RenderableTreeNode[]> {

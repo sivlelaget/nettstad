@@ -133,8 +133,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   vanlig sidevisning. Ingen informasjonskapsler.
 - Ikonknappene i toppmenyen har en forklaring ved mus over og tastaturfokus (`Tips.astro`, ren CSS; Escape skjuler den), som også
   er navnet skjermlesere får. Ny ikonknapp i toppmenyen: bruk `Tips`, ikke `title` eller `aria-label`. Bjella inviterer til å
-  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm;
-  der står samme invitasjon som en linje i seksjonen `aktuelt` (`data-varsel-hint`) til bjella er åpnet.
+  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm.
+  Samme invitasjon står som en linje i seksjonen `aktuelt` (`data-varsel-hint`) på alle skjermer til bjella er åpnet.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
@@ -163,6 +163,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   er innebygde tema frå `type` (adressene `dikt` og `forteljingar` er reserverte). Tema utan tekstar vert ikkje viste.
   Tekstar har typen dikt, forteljing, roman, foredrag eller sakprosa (`TEKSTTYPE` i `content.ts`). Romanen ligg under «Forteljingar». Prosa kan ha
   mellomtitlar (h2) og skiljelinjer; tre eller fleire mellomtitlar gir innhaldsliste. Forfattarnotar står som heva tal med notane til slutt.
+  Einaste blokka i tekstar er «Bilete frå galleriet» (`tekstblokker`, til illustrerte bøker). Utgjevingar kan ha boka som PDF (`pdf`) og «Omslag» (`omslag`, frå galleriet).
   «Merking av utgåva» (`utgave`): originaltekst, modernisert språk eller ufullstendig. Ei modernisert eller ufullstendig utgåve peikar på
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
   Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
@@ -227,6 +228,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Bildeblokkene viser bildene i editoren (`ContentView`, `BlokkVisning.tsx`), og album-elementene har bildets namn.
   Arbeidsliste for redaktørene: `/redaksjon/bilete/` (`src/pages/redaksjon/bilete.astro`, `noindex`, ikke i menyen):
   hva som mangler per bilde (alt, foto, engelsk alt, kilde/lisens), hvor mange innholdsfiler som bruker det, og lenke til Keystatic.
+- Nytt datofelt i Keystatic: bruk `datoFelt()` (`src/components/keystatic/DatoFelt.tsx`, viser dd.mm.åååå), aldri `fields.date`.
 - Nytt bildefelt: bruk `galleriBilete()`, aldri `fields.image` (unntatt `fil` i galleriet).
 - Fjern EXIF/GPS fra fotografier før de legges i repoet.
 - Logoen vises via `?url`-import i `Base.astro`, ikke som innebygd SVG, siden filen er stor.

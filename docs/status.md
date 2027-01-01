@@ -38,7 +38,10 @@ Sist oppdatert: 1. januar 2027.
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
   «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar (tema «Barn»), lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
   Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
-  Ventar på .md-fil frå brukaren: tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
+  «10-Aars Beretning for Drammens Kvindesagsforening 1896—1906» (1906) er lagd inn 1.1.2027 som sakprosa, lesen mot skanninga, med PDF, omslag og tre bilete. To rettingar mot trykket:
+  «men ikke mindst» og «Lagerløffs». Trykkfeila i originalen står. Omslaget er truleg signert Marie Hauge (død 1931); fotografane er ukjende.
+  «en vakker Sang» (s. 11) er lenkja til «Til Norges Kvinder» etter ynske frå brukaren. Beretninga nemner ikkje tittelen; koplinga byggjer på artikkelen «Medan far kjem heim til jul».
+  Tekstar kan no ha blokka «Bilete frå galleriet» (`tekstblokker`), og utgjevingar har feltet «Omslag».
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
@@ -54,9 +57,10 @@ Sist oppdatert: 1. januar 2027.
   «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder», «Vetle-Raurn»), no 190 tekstar i alt med omsetjingar. Dei manglar tema og korrektur.
   31.12.2026: seks bøker importerte (`scripts/importer-boker.mjs`): 26 forteljingar, romanen «Streik» (éi side med innhaldsliste) og
   foredraget «Nationalt Selvmord», no 221 tekstar. Kvar er kopla til utgjevinga med sidetal. Tekstane er ikkje ferdig korrekturlesne og manglar tema.
-  Dei seks forteljingane i «Blandet Selskab» ventar til dei er korrekturlesne (avgjort 31.12.2026): dei har tolv merke «[uklart ord]» og feillesne
-  hermeteikn. Dei ligg i prosjektfilene (`bibliotek-ventar/`) og kan importerast med `--ventande`. Året er 1891 (avgjort 31.12.2026);
-  boka hjå Nasjonalbiblioteket er ei seinare utgåve.
+  Dei seks forteljingane i «Blandet Selskab» er lagde inn 1.1.2027 etter gjennomgang av brukaren, no 233 tekstar, og deretter lesne side for side
+  mot skanninga hjå Nasjonalbiblioteket (ord, hermeteikn, tankestrekar, kursiv og avsnitt). Fire stader i «Den trettende» (s. 36) står som
+  «[uklart ord]»/«[uklart tal]», fordi skanninga er skadd; dei må lesast i ei trykt bok. Opplagde setjefeil i boka er retta (t.d. «knnde», «eneske»).
+  `verified` er av til andre har dobbeltsjekka. Året er 1891 (avgjort 31.12.2026); boka hjå Nasjonalbiblioteket er ei seinare utgåve.
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
@@ -81,6 +85,7 @@ Sist oppdatert: 1. januar 2027.
 - Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
   Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
+- Datoer i Keystatic (1.1.2027, brukerens valg): dd.mm.åååå i alle datofelt og i listene, uansett språk i nettleseren. Filene lagrer fortsatt ÅÅÅÅ-MM-DD.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
