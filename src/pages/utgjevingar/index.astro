@@ -1,38 +1,31 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { forfattarnamn, PER_SIVLE, getUtgivelser, getInnholdIUtgivelse } from '../../lib/content';
+import Utgjevingsgruppe from '../../components/Utgjevingsgruppe.astro';
+import { getUtgivelserPerForfattar, getInnholdIUtgivelse } from '../../lib/content';
 
-const utgivelser = await getUtgivelser();
-const antall = new Map<string, number>();
-// Named only when the book is not by Per Sivle.
-const forfattar = new Map<string, string>();
-for (const u of utgivelser) if (u.forfattar && u.forfattar !== PER_SIVLE) forfattar.set(u.slug, await forfattarnamn(u.forfattar));
-for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slug)).length);
+const grupper = await Promise.all(
+  (await getUtgivelserPerForfattar()).map(async ({ namn, utgivelser }) => ({
+    namn,
+    utgjevingar: await Promise.all(
+      utgivelser.map(async (u) => ({
+        href: `/utgjevingar/${u.slug}/`,
+        tittel: u.title,
+        ar: u.ar,
+        nyutgave: u.type === 'nyutgivelse',
+        tekstar: (await getInnholdIUtgivelse(u.slug)).length,
+      })),
+    ),
+  })),
+);
 ---
 
 <Base title="Utgjevingar" description="Alle utgjevingar og nyutgåver.">
   <div class="wrap page">
     <header class="page__head">
       <h1>Utgjevingar</h1>
-      <p class="lede">Originalutgåver og nyutgåver, sorterte etter utgjevingsår. Bøkene er av Per Sivle når ikkje anna står.</p>
+      <p class="lede">Originalutgåver og nyutgåver, grupperte etter forfattar og sorterte etter utgjevingsår.</p>
     </header>
 
-    <ul class="list">
-      {
-        utgivelser.map((u) => (
-          <li>
-            <span class="year">{u.ar}</span>
-            <span>
-              <a href={`/utgjevingar/${u.slug}/`}>{u.title}</a>
-              {forfattar.has(u.slug) && ` av ${forfattar.get(u.slug)}`}
-              <span class="meta"> · {antall.get(u.slug)} tekstar</span>
-            </span>
-            <span class={`badge ${u.type === 'nyutgivelse' ? 'badge--warn' : ''}`}>
-              {u.type === 'original' ? 'Original' : 'Nyutgåve'}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    {grupper.map((g) => <Utgjevingsgruppe {...g} />)}
   </div>
 </Base>

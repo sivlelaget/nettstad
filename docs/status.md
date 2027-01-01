@@ -95,6 +95,9 @@ Sist oppdatert: 1. januar 2027.
 - Nynorske adresser (1.1.2027, brukerens valg): `/artiklar/`, `/utgjevingar/` og `/filer/utgjevingar/` med 301 fra de gamle (`OMDOYPTE` i `scripts/redirects.mjs`).
   Samlingene i Keystatic og mappene i `src/content/` heter fortsatt `artikler` og `utgivelser`. «Nyhende», ikke «nyheiter» («nyheitsbrev» beholdes).
   «Per Sivle på 2 minutt» og merknadene på utgjevingane er oversatt til nynorsk; venter på korrektur fra brukeren.
+- Utgjevingar (1.1.2027, brukerens valg): `/utgjevingar/` er gruppert per forfattar i grupper som kan foldes sammen (alle åpne fra start), med
+  feltet «Lenkje til kjelde» (f.eks. nb.no) i Keystatic. Utgivelser uten koblede tekster viser ikke lenger «0 tekstar». Mangler: innholdet i disse bøkene
+  (brukeren henter det inn) og nyere utgivelser.
 - Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.

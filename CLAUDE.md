@@ -169,6 +169,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
   Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
+- Utgjevingar (`/utgjevingar/`, menylenka «Bibliografi») er grupperte etter forfattar (`getUtgivelserPerForfattar()`, `Utgjevingsgruppe.astro`, `<details>`).
+  Tomt forfattarfelt = Per Sivle. Bøker utan kopla tekstar viser ikkje noko tal. «Lenkje til kjelde» (`kjeldeUrl`, til dømes nb.no) vert vist på sida til boka.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter

@@ -7,6 +7,7 @@
  * New visual patterns are added here before they are used on other pages (see CLAUDE.md).
  * All text is placeholder (EKSEMPELTEKST) and is not about Per Sivle.
  */
+import Utgjevingsgruppe from '../components/Utgjevingsgruppe.astro';
 import Base from '../layouts/Base.astro';
 import { t } from '../i18n/ui';
 import { PALETTES } from '../lib/tema';
@@ -95,7 +96,7 @@ const sections = [
   ['knapper', 'Knapper og skjema'],
   ['merker', 'Merker'],
   ['kort', 'ArticleCard'],
-  ['liste', 'Liste'],
+  ['liste', 'Liste'], ['utgjevingsgruppe-sg', 'Utgjevingar per forfattar'],
   ['fakta', 'Faktaboks'], ['innhald-sg', 'Innhaldsliste'], ['forfattar-sg', 'Forfattarpresentasjon'],
   ['dikt', 'Poem'],
   ['seksjon', 'Seksjonshode'],
@@ -351,6 +352,19 @@ const sections = [
           <span class="badge">Original</span>
         </li>
       </ul>
+    </section>
+
+    <!-- Publications by author -->
+    <section class="sg-section" aria-labelledby="utgjevingsgruppe-sg">
+      <h2 id="utgjevingsgruppe-sg">Utgjevingar per forfattar</h2>
+      <p class="meta"><code>Utgjevingsgruppe.astro</code> · kan faldast saman, utan JavaScript</p>
+      <Utgjevingsgruppe
+        namn="EKSEMPELTEKST. Forfattar"
+        utgjevingar={[
+          { href: '#utgjevingsgruppe-sg', tittel: 'EKSEMPELTEKST. Bok', tekstar: 3 },
+          { href: '#utgjevingsgruppe-sg', tittel: 'EKSEMPELTEKST. Utan registrert innhald', nyutgave: true, tekstar: 0 },
+        ]}
+      />
     </section>
 
     <!-- Digital library -->

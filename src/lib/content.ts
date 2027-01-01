@@ -289,6 +289,25 @@ export async function getUtgivelser() {
   return all.map(({ slug, entry }) => ({ slug, ...entry })).sort((a, b) => (a.ar ?? 0) - (b.ar ?? 0));
 }
 
+/** Publications grouped by author, in the order of «Forfattarar» (Per Sivle first). No author set means Per Sivle. */
+export async function getUtgivelserPerForfattar() {
+  const plass = (await getForfattarar()).map((f) => f.slug);
+  const grupper = new Map<string, Awaited<ReturnType<typeof getUtgivelser>>>();
+  for (const u of await getUtgivelser()) {
+    const slug = u.forfattar || PER_SIVLE;
+    grupper.set(slug, [...(grupper.get(slug) ?? []), u]);
+  }
+  const sortert = [...grupper].sort(([a], [b]) => (plass.indexOf(a) + 1 || 1e9) - (plass.indexOf(b) + 1 || 1e9));
+  return Promise.all(sortert.map(async ([slug, utgivelser]) => ({ slug, namn: await forfattarnamn(slug), utgivelser })));
+}
+
+/** External source link with the name to show. Anything but http(s) is ignored. */
+export function kjeldelenkje(url: string | null | undefined): { href: string; namn: string } | undefined {
+  if (!url || !/^https?:\/\//i.test(url) || !URL.canParse(url)) return undefined;
+  const vert = new URL(url).hostname.replace(/^www\./, '');
+  return { href: url, namn: /(^|\.)nb\.no$/.test(vert) ? 'Nasjonalbiblioteket (nb.no)' : vert };
+}
+
 // ---------------------------------------------------------------------------
 // Hero image: the image for the month is chosen when the site is built.
 // This is display logic, not a content date (rule 3 in CLAUDE.md does not apply).

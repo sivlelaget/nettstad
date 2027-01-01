@@ -2,8 +2,9 @@
 import Galleribilete from '../../components/Galleribilete.astro';
 import { statSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
+import NyFane from '../../components/NyFane.astro';
 import RikTekst from '../../components/RikTekst.astro';
-import { forfattarnamn, PER_SIVLE, reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
+import { forfattarnamn, kjeldelenkje, PER_SIVLE, reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
 import { utgjeving } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -21,6 +22,7 @@ const annanForfattar = utg.forfattar && utg.forfattar !== PER_SIVLE ? forfattar 
 const pdfStorleik = utg.pdf
   ? `${(statSync(`public${utg.pdf}`).size / 1e6).toLocaleString('nn-NO', { maximumFractionDigits: 1 })} MB`
   : undefined;
+const kjelde = kjeldelenkje(utg.kjeldeUrl);
 const innhold = await getInnholdIUtgivelse(slug!);
 const jsonLd = Astro.site && [
   utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forfattar, forlag: utg.forlag, redaktor: utg.redaktor }),
@@ -42,28 +44,44 @@ const jsonLd = Astro.site && [
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
       {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
       {utg.pdf && (<><dt>Skanna utgåve</dt><dd><a href={utg.pdf}>Les boka som PDF ({pdfStorleik})</a></dd></>)}
+      {
+        kjelde && (
+          <>
+            <dt>Kjelde</dt>
+            <dd><a href={kjelde.href} target="_blank" rel="noopener">{kjelde.namn}<NyFane /></a></dd>
+          </>
+        )
+      }
       {rikTekstTre(utg.notes).length > 0 && (<><dt>Merknad</dt><dd><RikTekst tekst={utg.notes} /></dd></>)}
     </dl>
 
     <Galleribilete slug={utg.omslag} class="bilete--omslag" sizes="18rem" />
 
-    <h2>Innhald</h2>
-    <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>
-    <ol class="list">
-      {
-        innhold.map((i) => (
-          <li>
-            <span class="year">{i.rekkefolge}.</span>
-            <span>
-              <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
-                {i.tekst.title}
-              </a>
-              {i.hovedkilde && <span class="meta"> · hovudkjelde</span>}
-            </span>
-            <span class="meta">{i.side ? `s. ${i.side}` : ''}</span>
-          </li>
-        ))
-      }
-    </ol>
+    {
+      innhold.length === 0 ? (
+        <p class="meta">Innhaldet i denne utgjevinga er ikkje registrert enno.</p>
+      ) : (
+        <>
+          <h2>Innhald</h2>
+          {innhold.length > 1 && <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>}
+          <ol class="list">
+            {
+              innhold.map((i) => (
+                <li>
+                  <span class="year">{i.rekkefolge}.</span>
+                  <span>
+                    <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
+                      {i.tekst.title}
+                    </a>
+                    {i.hovedkilde && <span class="meta"> · hovudkjelde</span>}
+                  </span>
+                  <span class="meta">{i.side ? `s. ${i.side}` : ''}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </>
+      )
+    }
   </article>
 </Base>
