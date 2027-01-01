@@ -130,6 +130,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   `varsel.ts` med eget prefiks i id-en; det som finnes fra før, varsles ikke. Lagres i `localStorage` (`sivle-sett`)
   **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
   vanlig sidevisning. Ingen informasjonskapsler.
+- Ikonknappene i toppmenyen har en forklaring ved mus over og tastaturfokus (`Tips.astro`, ren CSS; Escape skjuler den), som også
+  er navnet skjermlesere får. Ny ikonknapp i toppmenyen: bruk `Tips`, ikke `title` eller `aria-label`. Bjella inviterer til å
+  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.

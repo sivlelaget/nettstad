@@ -26,6 +26,7 @@
  */
 import { formatDate, getArrangement, getArtikler, getHeim } from '../../lib/content';
 import { site } from '../../site.config';
+import Tips from './Tips.astro';
 import Lenkjeliste from '../Lenkjeliste.astro';
 import { t, type Locale } from '../../i18n/ui';
 
@@ -69,7 +70,7 @@ const merke = {
       <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
       <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
     </svg>
-    <span class="visually-hidden">{t(locale, 'bell.label')}</span>
+    <Tips tekst={t(locale, 'bell.label')} data-varsel-tips data-start={t(locale, 'bell.start')} data-vanleg={t(locale, 'bell.label')} />
     <span class="varsel__tal" data-varsel-tal hidden aria-hidden="true"></span>
     <span class="visually-hidden" data-varsel-sr data-tekst={t(locale, 'bell.count')}></span>
   </summary>
@@ -141,6 +142,7 @@ const merke = {
   const ingenting = el.querySelector<HTMLElement>('[data-varsel-ingenting]')!;
   const starta = el.querySelector<HTMLElement>('[data-varsel-starta]')!;
   const alleKnapp = el.querySelector<HTMLButtonElement>('[data-varsel-alle]')!;
+  const tips = el.querySelector<HTMLElement>('[data-varsel-tips]')!;
   const merke: Record<string, string> = JSON.parse(el.dataset.merke ?? '{}');
 
   const slagAv = (id: string) => id.split(':', 1)[0];
@@ -212,6 +214,11 @@ const merke = {
     alleKnapp.hidden = n === 0;
     tal.textContent = n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : String(n);
     sr.textContent = n ? `, ${n > VIS_MAKS_TAL ? `${VIS_MAKS_TAL}+` : n} ${sr.dataset.tekst}` : '';
+  }
+
+  /** The hover text invites to open the bell until that has been done once (only then does it count). */
+  function visTips() {
+    tips.textContent = (tilstand ? tips.dataset.vanleg : tips.dataset.start) ?? '';
   }
 
   /** Brings the stored lists up to date with what is on the site now. */
@@ -328,6 +335,7 @@ const merke = {
 
   // Not opened yet: no number, store nothing and fetch nothing.
   testKlar.then(async () => {
+    visTips();
     if (!tilstand) return;
     const alle = await hent();
     if (alle.length && tilstand) start(tilstand, alle);
@@ -340,6 +348,7 @@ const merke = {
     if (!alle.length || tilstand) return;
     tilstand = nyGrunnlinje(alle);
     starta.hidden = false;
+    visTips();
     start(tilstand, alle);
   });
 
@@ -357,6 +366,7 @@ const merke = {
     const alle = await hent();
     if (!alle.length) return;
     tilstand = s;
+    visTips();
     teikn(s, alle);
   }
   window.addEventListener('storage', (e) => {

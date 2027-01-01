@@ -604,6 +604,63 @@ main {
   color: var(--color-link);
 }
 
+/* Text under an icon button in the header on mouse-over and keyboard focus (Tips.astro). Otherwise it is
+   .visually-hidden, so it is always the button's accessible name. Not shown while the button's panel is open. */
+@keyframes tips-inn {
+  from { opacity: 0; }
+}
+.site-header:not(.tips-av) :not([open]) > .icon-btn:not([aria-expanded="true"]):is(:focus-visible, :hover) > .tips {
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: 15rem;
+  height: auto;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  overflow: visible;
+  clip: auto;
+  transform: translateX(-50%);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  cursor: default;
+  animation: tips-inn .15s ease-out .3s backwards;
+}
+/* Touch screens keep :hover on the button after a tap: no text then (it is still the accessible name). */
+@media (hover: none) {
+  .icon-btn:hover:not(:focus-visible) > .tips {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+/* Bridges the gap to the button, so the text stays while the pointer moves onto it. */
+.icon-btn > .tips::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--space-2)) 0 100%;
+}
+/* Narrow or much zoomed windows: the text is centred under the whole header, so it never runs off the edge. */
+@media (max-width: 48rem) {
+  .site-header:not(.tips-av) :not([open]) > .icon-btn:not([aria-expanded="true"]):is(:focus-visible, :hover) > .tips {
+    position: fixed;
+    inset: calc(100% + var(--space-1)) var(--gutter) auto;
+    width: fit-content;
+    margin-inline: auto;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tips {
+    animation: none !important;
+  }
+}
+
 /* Icon buttons: mode and colour theme (style guide §3.1) */
 .icon-btn {
   position: relative;

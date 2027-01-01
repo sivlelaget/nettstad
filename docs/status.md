@@ -64,6 +64,7 @@ Sist oppdatert: 1. januar 2027.
   krevd samtykkebanner); teller bare nye etter grunnlinjen, maks «25+»; prikk for uleste.
   Endret 1.1.2027: ingen telling før første åpning (erstatter «artikler fra de siste 14 dagene»). Etterpå teller alt nytt,
   også omtalar, Månadens dikt og Vekas sitat, og en sak er kvittert ut når den besøkende har sett på den, uansett vei dit.
+  Telling starter når bjella åpnes første gang (avgjort 1.1.2027); forklaring ved mus over på alle ikonknappene i toppmenyen.
 - Stad-merket nederst til høyre på herobildet er glass (9.12.2026).
 - Parallaksen på herobildet (avgjort 9.12.2026): teksten stopper like over toppen av stad-merket.
 - Ikonrekkefølge i toppmenyen: bjelle, søk, lys/mørk, ett flagg (det andre språket), fargetema, «Bli medlem».

@@ -7,6 +7,7 @@
  * Submits to /sok/?q= (CLAUDE.md).
  */
 import { hurtigsok } from '../../site.config';
+import Tips from './Tips.astro';
 import { t, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -21,7 +22,7 @@ const { locale = 'nn' } = Astro.props;
       <circle cx="11" cy="11" r="7"></circle>
       <path d="m20 20-3.5-3.5"></path>
     </svg>
-    <span class="visually-hidden">{t(locale, 'search.open')}</span>
+    <Tips tekst={t(locale, 'search.open')} />
   </summary>
   <div class="sokepanel__panel">
     <form class="sokepanel__skjema" role="search" aria-labelledby="sokepanel-tittel" action="/sok/" method="get">
