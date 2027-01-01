@@ -79,6 +79,7 @@ const meny: Menygruppe[] = [
     label: 'Sivle-laget', en: 'About us',
     lenkjer: [
       { label: 'Om laget', en: 'About the society', href: '/om/' },
+      { label: 'Kalender', en: 'Calendar', href: '/aktuelt/kalender/' },
       { label: 'Styret og valnemnd', en: 'Board and nomination committee', href: '/sivle-laget/styret/' },
       { label: 'Bli medlem', en: 'Join us', href: '/bli-medlem/' },
       { label: 'Gje gåve og Grasrotandel', en: 'Donate and Grasrotandel', href: '/stott-oss/' },

@@ -1732,7 +1732,13 @@ a.kalender__tittel:hover {
   max-width: var(--container-narrow);
 }
 .kalender-side h2 {
-  margin: var(--space-6) 0 var(--space-3);
+  margin: var(--space-7) 0 0;
+}
+.kalender-side > section:first-child h2 {
+  margin-top: 0;
+}
+.kalender-side h3 {
+  margin: var(--space-5) 0 var(--space-3);
   font-size: var(--fs-h3);
   text-transform: capitalize;
 }
@@ -1769,7 +1775,7 @@ a.kalender__tittel:hover {
 .hending__tekst > * {
   margin: 0 0 var(--space-2);
 }
-.hending__tekst h3 {
+.hending__tekst h4 {
   font-size: var(--fs-h3);
 }
 .hending .badge {

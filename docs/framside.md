@@ -38,7 +38,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
 | Festa artiklar | Natta etter «Festa til og med» | Artikkelen går attende til vanleg plass etter dato |
-| Neste i kalenderen | Ved kvar bygging | Ut frå dagens dato |
+| Neste i kalenderen (overskrifta lenkjer til `/aktuelt/kalender/`) | Ved kvar bygging | Ut frå dagens dato |
 
 Ny bygging skjer når redaktørar lagrar, og automatisk kvar natt
 (GitHub Action «Planlagd bygging», sjå `DEPLOY.md`).
