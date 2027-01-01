@@ -1,7 +1,8 @@
 ---
+import { statSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
-import { forfattarnamn, reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
+import { forfattarnamn, PER_SIVLE, reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
 import { utgjeving } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -14,17 +15,22 @@ const utg = await reader.collections.utgivelser.read(slug!);
 if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
 
 const forfattar = utg.forfattar ? await forfattarnamn(utg.forfattar) : undefined;
+// «av …» is shown only when the book is not by Per Sivle, as in the list.
+const annanForfattar = utg.forfattar && utg.forfattar !== PER_SIVLE ? forfattar : undefined;
+const pdfStorleik = utg.pdf
+  ? `${(statSync(`public${utg.pdf}`).size / 1e6).toLocaleString('nn-NO', { maximumFractionDigits: 1 })} MB`
+  : undefined;
 const innhold = await getInnholdIUtgivelse(slug!);
 const jsonLd = Astro.site && [
   utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forfattar, forlag: utg.forlag, redaktor: utg.redaktor }),
 ];
 ---
 
-<Base title={utg.title} description={`Utgjeving frå ${utg.ar}`} jsonLd={jsonLd}>
+<Base title={utg.title} description={`Utgjeving${annanForfattar ? ` av ${annanForfattar}` : ''} frå ${utg.ar}`} jsonLd={jsonLd}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">
-      <p class="meta">{utg.type === 'original' ? 'Originalutgåve' : 'Nyutgåve'} · {utg.ar}</p>
+      <p class="meta">{utg.type === 'original' ? 'Originalutgåve' : 'Nyutgåve'}{annanForfattar && ` av ${annanForfattar}`} · {utg.ar}</p>
       <h1>{utg.title}</h1>
     </header>
 
@@ -34,6 +40,7 @@ const jsonLd = Astro.site && [
       <dd>{utg.ar}</dd>
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
       {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
+      {utg.pdf && (<><dt>Skanna utgåve</dt><dd><a href={utg.pdf}>Les boka som PDF ({pdfStorleik})</a></dd></>)}
       {rikTekstTre(utg.notes).length > 0 && (<><dt>Merknad</dt><dd><RikTekst tekst={utg.notes} /></dd></>)}
     </dl>
 

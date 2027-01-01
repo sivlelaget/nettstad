@@ -51,7 +51,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/bilete/` | Alle bilder i innholdet, lastet opp i «Biletgalleri» i Keystatic (undermappe per oppføring). |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
-| `scripts/importer-boker.mjs` | Engangsimport av heile bøker (Vossa-Stubba, Streik, Blandet Selskab, Nye Vossa-Stubbar, Sivle-Stubbar I, Nationalt Selvmord, Folk og Fæ) med utgjeving og sidetal. Ordlyden vert ikkje endra. Hoppar over tekstar som finst. Felles hjelparar i `scripts/lib/tekstimport.mjs`. |
+| `scripts/importer-boker.mjs` | Engangsimport av heile bøker (Vossa-Stubba, Streik, Blandet Selskab, Nye Vossa-Stubbar, Sivle-Stubbar I, Nationalt Selvmord, Folk og Fæ, Blaaskrinet av Wenche Sivle) med utgjeving og sidetal. Ordlyden vert ikkje endra, utanom rettingar mot den trykte boka (`RETTINGAR`). Hoppar over tekstar som finst. Felles hjelparar i `scripts/lib/tekstimport.mjs`. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
 | `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
 | `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
@@ -59,7 +59,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
-| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
+| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png`, og skanna bøker som PDF (`filer/utgivelser/<slug>/`, feltet «Boka som PDF» på utgivelser) |
 
 ## Faste regler
 
