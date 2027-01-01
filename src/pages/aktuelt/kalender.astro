@@ -1,6 +1,6 @@
 ---
 /**
- * Activity calendar (style guide §8: upcoming events grouped by month).
+ * Activity calendar (style guide §8: upcoming events grouped by month), with the months under each year.
  * Events are edited in Keystatic (Kalender, collection `kalender`). Annual events repeat automatically.
  * The list is computed at build time; the nightly scheduled build removes events that are over.
  */
@@ -15,6 +15,11 @@ const grupper = new Map<string, typeof komande>();
 for (const f of komande) {
   const k = f.dato.slice(0, 7);
   grupper.set(k, [...(grupper.get(k) ?? []), f]);
+}
+const aar = new Map<string, [string, typeof komande][]>();
+for (const gruppe of grupper) {
+  const y = gruppe[0].slice(0, 4);
+  aar.set(y, [...(aar.get(y) ?? []), gruppe]);
 }
 ---
 
@@ -31,38 +36,41 @@ for (const f of komande) {
         <p>Ingen aktivitetar i kalenderen no.</p>
       ) : (
         <div class="kalender-side">
-          {[...grupper].map(([k, liste]) => (
-            <section aria-labelledby={`m-${k}`}>
-              <h2 id={`m-${k}`}>
-                {MANADSNAMN[Number(k.slice(5, 7)) - 1]} {k.slice(0, 4)}
-              </h2>
-              <ol class="hending-liste">
-                {liste.map((f) => {
-                  const img = f.galleri?.image;
-                  return (
-                    <li class="hending" id={f.id}>
-                      <p class="hending__dato">
-                        <span class="hending__dag" aria-hidden="true">{f.dato.slice(8, 10)}</span>
-                        <span class="visually-hidden">{formatDate(f.dato)}</span>
-                      </p>
-                      <div class="hending__tekst">
-                        <h3>{f.tittel}</h3>
-                        <p class="meta">
-                          {formatDate(f.dato)}
-                          {f.sluttDato && `–${formatDate(f.sluttDato)}`}
-                          {f.klokkeslett && `, kl. ${f.klokkeslett}`}
-                          {f.arleg && <span class="badge">Kvart år</span>}
-                          {f.stad && <span class="hending__stad">{f.stad}</span>}
-                        </p>
-                        <RikTekst tekst={f.ingress} />
-                      </div>
-                      {img && (
-                        <Image class="hending__bilete" src={img} alt={f.galleri?.alt ?? ''} widths={[240, 480]} sizes="12rem" />
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
+          {[...aar].map(([y, manader]) => (
+            <section aria-labelledby={`aar-${y}`}>
+              <h2 id={`aar-${y}`}>{y}</h2>
+              {manader.map(([k, liste]) => (
+                <section aria-labelledby={`m-${k}`}>
+                  <h3 id={`m-${k}`}>{MANADSNAMN[Number(k.slice(5, 7)) - 1]}</h3>
+                  <ol class="hending-liste">
+                    {liste.map((f) => {
+                      const img = f.galleri?.image;
+                      return (
+                        <li class="hending" id={f.id}>
+                          <p class="hending__dato">
+                            <span class="hending__dag" aria-hidden="true">{f.dato.slice(8, 10)}</span>
+                            <span class="visually-hidden">{formatDate(f.dato)}</span>
+                          </p>
+                          <div class="hending__tekst">
+                            <h4>{f.tittel}</h4>
+                            <p class="meta">
+                              {formatDate(f.dato)}
+                              {f.sluttDato && `–${formatDate(f.sluttDato)}`}
+                              {f.klokkeslett && `, kl. ${f.klokkeslett}`}
+                              {f.arleg && <span class="badge">Kvart år</span>}
+                              {f.stad && <span class="hending__stad">{f.stad}</span>}
+                            </p>
+                            <RikTekst tekst={f.ingress} />
+                          </div>
+                          {img && (
+                            <Image class="hending__bilete" src={img} alt={f.galleri?.alt ?? ''} widths={[240, 480]} sizes="12rem" />
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
+              ))}
             </section>
           ))}
         </div>

@@ -22,6 +22,7 @@ Sist oppdatert: 1. januar 2027.
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
+  «Neste i kalenderen» lenker til `/aktuelt/kalender/` (1.1.2027), som er gruppert per år og måned og også ligger under «Sivle-laget» i toppmenyen.
 - Under hver artikkel vises de fem nyeste andre artiklene og et kort til alle artikler (`FleireArtiklar.astro`, 31.12.2026).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
   pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,
