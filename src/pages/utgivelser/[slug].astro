@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
-import { reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
+import { forfattarnamn, reader, rikTekstTre, getUtgivelser, getInnholdIUtgivelse, LANG_ATTR } from '../../lib/content';
 import { utgjeving } from '../../lib/jsonld';
 
 export async function getStaticPaths() {
@@ -13,9 +13,10 @@ const { slug } = Astro.params;
 const utg = await reader.collections.utgivelser.read(slug!);
 if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
 
+const forfattar = utg.forfattar ? await forfattarnamn(utg.forfattar) : undefined;
 const innhold = await getInnholdIUtgivelse(slug!);
 const jsonLd = Astro.site && [
-  utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forlag: utg.forlag, redaktor: utg.redaktor }),
+  utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forfattar, forlag: utg.forlag, redaktor: utg.redaktor }),
 ];
 ---
 
@@ -28,6 +29,7 @@ const jsonLd = Astro.site && [
     </header>
 
     <dl class="facts">
+      {forfattar && (<><dt>Forfattar</dt><dd>{forfattar}</dd></>)}
       <dt>Utgjevingsår</dt>
       <dd>{utg.ar}</dd>
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}

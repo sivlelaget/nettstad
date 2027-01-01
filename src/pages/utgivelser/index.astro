@@ -1,9 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getUtgivelser, getInnholdIUtgivelse } from '../../lib/content';
+import { forfattarnamn, PER_SIVLE, getUtgivelser, getInnholdIUtgivelse } from '../../lib/content';
 
 const utgivelser = await getUtgivelser();
 const antall = new Map<string, number>();
+// Named only when the book is not by Per Sivle.
+const forfattar = new Map<string, string>();
+for (const u of utgivelser) if (u.forfattar && u.forfattar !== PER_SIVLE) forfattar.set(u.slug, await forfattarnamn(u.forfattar));
 for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slug)).length);
 ---
 
@@ -21,7 +24,7 @@ for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slu
             <span class="year">{u.ar}</span>
             <span>
               <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
-              <span class="meta"> · {antall.get(u.slug)} tekstar</span>
+              <span class="meta">{forfattar.has(u.slug) && ` · ${forfattar.get(u.slug)}`} · {antall.get(u.slug)} tekstar</span>
             </span>
             <span class={`badge ${u.type === 'nyutgivelse' ? 'badge--warn' : ''}`}>
               {u.type === 'original' ? 'Original' : 'Nyutgåve'}

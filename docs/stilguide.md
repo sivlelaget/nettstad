@@ -443,7 +443,7 @@ Storage: `github` mode in production, `local` in development. Locale folders per
 | `minnesmerke` | name, slug, type (fødestad, minnesmerke, grav, stad), shortText, body, lat, lng, address, image + alt + credit, beforeImage/afterImage (Før og no), featured, order |
 | `tidslinje` | year, text, category, highlight (bool) |
 | `artiklar` | title, date, category, excerpt, image + alt (required) + credit, body |
-| `arrangement` | title, start, end, place, excerpt, image + alt, body |
+| `kalender` | title, start, end, place, excerpt, image + alt, body |
 | `opplegg` | title, trinn (select), description, goals, body, attachments (files), kahootUrl |
 | `styret` | name, role (styret / valnemnd), photo + alt, order |
 | `partnarar` | name, logo, url, order |

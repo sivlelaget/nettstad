@@ -138,7 +138,7 @@ function skriv(data, body, slug = slugify(data.title)) {
   fs.writeFileSync(fil, `${frontMatter(data)}\n${body}\n`);
   rapport.importert.push(`${data.title} (${data.type}, ${data.utgivelser[0].utgivelse})`);
 }
-const felles = (bok) => ({ forfattar: 'per-sivle', language: bok.language });
+const felles = (bok) => ({ forfattar: bok.forfattar ?? 'per-sivle', language: bok.language });
 const slutt = (bok, source, rekkefolge, side) => ({
   source,
   verified: false,

@@ -1,0 +1,21 @@
+---
+/** One theme for another author, «andre» or «alle». Per Sivle's theme pages are /dikt/tema/<tema>/. */
+import Bibliotekside from '../../../../../components/bibliotek/Bibliotekside.astro';
+import { PER_SIVLE } from '../../../../../lib/content';
+import { filtrer, getBibliotek, getForfattarval, getTema, talOppforingar } from '../../../../../lib/bibliotek';
+
+export async function getStaticPaths() {
+  const alle = await getBibliotek();
+  const val = (await getForfattarval(alle)).filter((v) => v.slug !== PER_SIVLE);
+  const sider = await Promise.all(
+    val.map(async (v) =>
+      (await getTema(filtrer(alle, v.slug)))
+        .filter((t) => talOppforingar(t, alle) > 0)
+        .map((t) => ({ params: { forfattar: v.slug, tema: t.slug } })),
+    ),
+  );
+  return sider.flat();
+}
+---
+
+<Bibliotekside filter={Astro.params.forfattar} tema={Astro.params.tema} />

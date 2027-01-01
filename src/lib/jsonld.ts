@@ -111,12 +111,13 @@ export function tekst(
 /** A publication (book). `ar` is the fixed field «Utgivelsesår» for this edition. */
 export function utgjeving(
   site: URL,
-  u: { sti: string; tittel: string; ar?: number | null; forlag?: string | null; redaktor?: string | null },
+  u: { sti: string; tittel: string; ar?: number | null; forfattar?: string; forlag?: string | null; redaktor?: string | null },
 ): JsonLdObjekt {
   return rydd({
     '@type': 'Book',
     name: u.tittel,
     url: abs(u.sti, site),
+    author: u.forfattar ? { '@type': 'Person', name: u.forfattar } : undefined,
     datePublished: u.ar ? String(u.ar) : undefined,
     publisher: u.forlag ? { '@type': 'Organization', name: u.forlag } : undefined,
     editor: u.redaktor ? { '@type': 'Person', name: u.redaktor } : undefined,

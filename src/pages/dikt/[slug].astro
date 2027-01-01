@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
 import Poem from '../../components/Poem.astro';
 import Innhaldsliste from '../../components/Innhaldsliste.astro';
-import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
+import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, forfattarnamn, PER_SIVLE, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
+import { bibliotekHref, getBibliotek } from '../../lib/bibliotek';
 import { kapittel } from '../../lib/kapittel';
 import { tekst as tekstLd } from '../../lib/jsonld';
 
@@ -30,6 +31,8 @@ const andreUtgaver = tekstar.filter((t) => t.originaltekst === slug);
 const temaNamn = new Map((await reader.collections.tema.all()).map(({ slug: s, entry }) => [s, entry.title]));
 const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
 const typeLabel = TEKSTTYPE[tekst.type];
+const forfattar = await forfattarnamn(tekst.forfattar);
+const forfattarHref = bibliotekHref((await getBibliotek()).find((t) => t.slug === slug)!.filter);
 const tre = await tekstTre(tekst.body);
 // Table of contents for prose with chapters, as on pages (SideInnhald.astro).
 const kap = tekst.type === 'dikt' ? [] : kapittel(tre);
@@ -38,7 +41,7 @@ const jsonLd = Astro.site && [
     sti: Astro.url.pathname,
     tittel: tekst.title,
     type: tekst.type,
-    forfattar: FORFATTAR[tekst.forfattar],
+    forfattar,
     lang,
     forstUtgitt: tekst.forstUtgittAr,
     omsettAv: tekst.omsettAv,
@@ -47,11 +50,11 @@ const jsonLd = Astro.site && [
 ];
 ---
 
-<Base title={tekst.title} description={`${typeLabel} · ${LANG_LABEL[tekst.language]}`} lang={sideLang} jsonLd={jsonLd}>
+<Base title={tekst.title} description={`${typeLabel} av ${forfattar} · ${LANG_LABEL[tekst.language]}`} lang={sideLang} jsonLd={jsonLd}>
   <article class="wrap page page--lesing" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">
-      <p class="meta">{typeLabel} · {LANG_LABEL[tekst.language]}</p>
+      <p class="meta">{typeLabel}{tekst.forfattar !== PER_SIVLE && ` av ${forfattar}`} · {LANG_LABEL[tekst.language]}</p>
       <h1>{tekst.title}</h1>
       {UTGAVE[tekst.utgave] && (
         <p class="tekst-utgave">
@@ -74,7 +77,7 @@ const jsonLd = Astro.site && [
 
     <dl class="facts">
       <dt>Forfattar</dt>
-      <dd>{FORFATTAR[tekst.forfattar]}</dd>
+      <dd><a href={forfattarHref}>{forfattar}</a></dd>
 
       {
         tekst.omsettAv && (

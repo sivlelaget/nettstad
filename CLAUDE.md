@@ -25,7 +25,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | Sted | Innhold |
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
-| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, tema, utgivelser, omtalar, sider, biletgalleri |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, omtalar, sider, biletgalleri |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
@@ -147,10 +147,15 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Datosortert liste over planlagte: kolonnen «Publiser frå» i artikkellista i Keystatic, og byggeloggen.
 - Digitalt bibliotek (`/dikt/`, menylenka «Digitalt Bibliotek» og «Til Digitalt Bibliotek» i `forfattarskap`): alle
   dikt og forteljingar A–Å med hopp til forbokstav (`bibliotek/Bibliotekliste.astro`, klistrar seg under toppmenyen,
-  ren CSS), tema som brikker (`bibliotek/Temaliste.astro`), temasider `/dikt/tema/<tema>/` og `/dikt/forste-verselinje/`.
+  ren CSS), forfattar og tema som brikker (`bibliotek/Brikkeliste.astro`), temasider `/dikt/tema/<tema>/` og `/dikt/forste-verselinje/`.
+  Alle sidene er tegna av `bibliotek/Bibliotekside.astro`. Biblioteket er førehandsfiltrert på Per Sivle (`/dikt/` og `/dikt/tema/…`);
+  andre forfattarar har statiske sider (`/dikt/forfattar/<forfattar>/`, `andre`, `alle`, òg med `tema/<tema>/`), så filteret virkar utan JavaScript.
+  Forfattarar er samlinga «Forfattarar» (`forfattarar`): utan kryss for «Eige val i forfattarfilteret» står tekstane under «Andre forfattarar».
+  Forfattarar utan tekstar vert ikkje viste. Dikt i «Omtalar og minneord» er automatisk med og vert lenkja dit, aldri lagra to gonger.
+  Bruk `getBibliotek()` til lister; Månadens dikt og Smakebit brukar berre tekstar av Per Sivle. «Første verselinje» er berre for Per Sivle.
   Tema er samlinga «Tema» i Keystatic; kvar tekst peikar på sine tema (`tema`, fleirval). «Dikt» og «Forteljingar»
   er innebygde tema frå `type` (adressene `dikt` og `forteljingar` er reserverte). Tema utan tekstar vert ikkje viste.
-  Tekstar har typen dikt, forteljing, roman eller foredrag (`TEKSTTYPE` i `content.ts`). Romanen ligg under «Forteljingar». Prosa kan ha
+  Tekstar har typen dikt, forteljing, roman, foredrag eller sakprosa (`TEKSTTYPE` i `content.ts`). Romanen ligg under «Forteljingar». Prosa kan ha
   mellomtitlar (h2) og skiljelinjer; tre eller fleire mellomtitlar gir innhaldsliste. Forfattarnotar står som heva tal med notane til slutt.
   «Merking av utgåva» (`utgave`): originaltekst, modernisert språk eller ufullstendig. Ei modernisert eller ufullstendig utgåve peikar på
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
@@ -158,7 +163,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
-- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mapper heter fortsatt `arrangement`). Årlige aktiviteter
+- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved tydelig rulling oppover (48 px) eller fokus (`meny.ts`). Overrulling og adresselinja på mobil telles ikke. Uten JavaScript står den fast.

@@ -1,0 +1,26 @@
+---
+/**
+ * Chips for the digital library: the author filter and the theme list. Plain links to static pages,
+ * with the number of entries when given. `aktiv` marks the current choice.
+ */
+interface Props {
+  lenkjer: { href: string; title: string; tal?: number; aktiv?: boolean }[];
+  label: string;
+}
+const { lenkjer, label } = Astro.props;
+---
+
+<nav class="brikkeliste" aria-label={label}>
+  <ul>
+    {
+      lenkjer.map((l) => (
+        <li>
+          <a href={l.href} aria-current={l.aktiv ? 'page' : undefined}>
+            {l.title}
+            {l.tal !== undefined && <span class="brikkeliste__tal">{l.tal}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
