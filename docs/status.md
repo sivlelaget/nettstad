@@ -31,12 +31,12 @@ Sist oppdatert: 1. januar 2027.
 - Digitalt bibliotek (`/dikt/`, desember 2026): A–Å med hopp til forbokstav, temasider og «Første verselinje»,
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
-  og må gås gjennom av redaktørene. Temaene «Barn», «Natur», «Skaldedikt», «Danmarks-visene» og
+  og må gås gjennom av redaktørene. Temaene «Natur», «Skaldedikt», «Danmarks-visene» og
   «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
 - Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
   Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
-  «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar, lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
+  «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar (tema «Barn»), lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
   Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
   Ventar på .md-fil frå brukaren: tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet

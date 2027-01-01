@@ -41,7 +41,7 @@ const BOKER = [
     verk: { title: 'Nationalt Selvmord', type: 'foredrag', innleiing: 'Et Foredrag' } },
   { mappe: 'Folk_og_fae_1898_nettside/forteljingar', bok: 'Folk og Fæ', ar: 1898, utgivelse: 'folk-og-fae', language: 'riksmal-eldre' },
   { mappe: 'Blaaskrinet_1898', bok: 'Blaaskrinet', ar: 1898, utgivelse: 'blaaskrinet', language: 'riksmal-eldre',
-    forfattar: 'wenche-sivle', forfattarnamn: 'Wenche Sivle', korrekturlesen: true },
+    forfattar: 'wenche-sivle', forfattarnamn: 'Wenche Sivle', korrekturlesen: true, tema: ['barn'] },
 ];
 
 /** File → the text on the site it corresponds to (sometimes with another title or modernised spelling). */
@@ -181,6 +181,7 @@ const slutt = (bok, source, rekkefolge, side) => ({
   source,
   verified: false,
   iRotasjon: false,
+  ...(bok.tema ? { tema: bok.tema } : {}),
   utgivelser: [{ utgivelse: bok.utgivelse, rekkefolge, side, hovedkilde: true }],
 });
 
