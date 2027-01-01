@@ -1908,6 +1908,17 @@ a.kalender__tittel:hover {
   content: '\00a0→';
 }
 
+/* «Trykk på bjølla …» under the heading of «aktuelt»: only where there is no hover text. */
+.varsel-hint {
+  flex-basis: 100%;
+  margin: 0;
+}
+@media (hover: hover) {
+  .varsel-hint {
+    display: none;
+  }
+}
+
 /* ---------- Cards and lists (style guide §5) ---------- */
 .cards {
   display: grid;
