@@ -21,6 +21,7 @@ import Tekstbilete from '../components/blokker/Tekstbilete.astro';
 import Album from '../components/blokker/Album.astro';
 import Sitat from '../components/blokker/Sitat.astro';
 import Kolonnar from '../components/blokker/Kolonnar.astro';
+import RikTekst from '../components/RikTekst.astro';
 import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
 import Temaliste from '../components/bibliotek/Temaliste.astro';
 import Innhaldsliste from '../components/Innhaldsliste.astro';
@@ -69,6 +70,21 @@ const posterBody =
 const prosaBody =
   'EKSEMPELTEKST. Første avsnitt i en fortelling. Linjer i samme avsnitt slås sammen.\n\nEKSEMPELTEKST. Andre avsnitt.';
 
+const rikDome = `## Overskrift (Heading 2)
+
+### Undertittel 1 (Heading 3)
+
+#### Undertittel 2 (Heading 4)
+
+EKSEMPELTEKST. Vanleg avsnitt med **feit**, *kursiv*, {% understrek %}understreka{% /understrek %} og [lenkje til ei side](/dikt/).
+
+{% farge verdi="aksent" %}Aksent{% /farge %}, {% farge verdi="lenkje" %}lenkjefarge{% /farge %} og {% farge verdi="dempa" %}dempa{% /farge %}.
+
+{% midtstilt %}Midtstilt avsnitt{% /midtstilt %}\\
+{% midtstilt %}over to linjer{% /midtstilt %}
+
+{% hogrestilt %}Høgrestilt avsnitt{% /hogrestilt %}`;
+
 const sections = [
   ['bilder', 'Logo og favicon'],
   ['farger', 'Farger'],
@@ -86,6 +102,7 @@ const sections = [
   ['hero', 'Hero med bilde'],
   ['band', 'Band (seksjonar)'],
   ['blokker', 'Blokker i brødtekst'],
+  ['riktekst', 'Rik tekst'],
   ['treff', 'Søketreff'],
   ['avvik', 'Avvik å rydde'],
 ] as const;
@@ -496,6 +513,17 @@ const sections = [
         </div>
         <blockquote><p>EKSEMPELTEKST. Enkelt sitat.</p></blockquote>
       </div>
+    </section>
+
+    <!-- Rich text -->
+    <section class="sg-section" aria-labelledby="riktekst">
+      <h2 id="riktekst">Rik tekst</h2>
+      <p class="meta">
+        <code>src/components/RikTekst.astro</code> · korte tekstar (<code>rikTekst()</code> i <code>src/lib/blokker.ts</code>).
+        Formateringa (<code>Formatering.tsx</code>) er den same i alle editorane. På farga flater følgjer alt tekstfargen.
+      </p>
+      <div class="sg-demo"><RikTekst tekst={rikDome} /></div>
+      <div class="cta cta--feature"><RikTekst tekst={rikDome} /></div>
     </section>
 
     <!-- Search results -->

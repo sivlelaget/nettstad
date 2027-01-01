@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import { artikkelbilete, formatDate, LANG_ATTR, type Spraakform } from '../lib/content';
+import RikTekst from './RikTekst.astro';
+import { artikkelbilete, formatDate, LANG_ATTR, type RikTekst as RikTekstverdi, type Spraakform } from '../lib/content';
 
 interface Props {
   slug: string;
   title: string;
   publishedAt: string | null;
-  summary: string;
+  summary: RikTekstverdi;
   /** Main image: slug in the image library. */
   hovudbilete?: string | null;
   language: Spraakform;
@@ -34,6 +35,6 @@ const img = (await artikkelbilete({ hovudbilete }))?.image;
     <h3 class="card__title" lang={LANG_ATTR[language]}>
       <a href={`/artikler/${slug}/`}>{title}</a>
     </h3>
-    {summary && <p lang={LANG_ATTR[language]}>{summary}</p>}
+    <RikTekst tekst={summary} lang={LANG_ATTR[language]} />
   </div>
 </li>

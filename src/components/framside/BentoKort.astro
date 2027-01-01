@@ -4,10 +4,13 @@
  * («Framsida og nyhende»). The whole card is clickable. With a title, «merke» is a small label above it;
  * without a title, «merke» is the heading itself.
  */
+import RikTekst from '../RikTekst.astro';
+import type { RikTekst as RikTekstverdi } from '../../lib/content';
+
 interface Props {
   merke?: string;
   tittel?: string;
-  tekst?: string;
+  tekst?: RikTekstverdi;
   lenkje?: string;
   /** Heading level: 3 under an h2 (default), 2 directly under the page's h1 (section oppdag). */
   niva?: 2 | 3;
@@ -24,5 +27,5 @@ const overskrift = tittel || merke || '';
   <H class={`bento__overskrift ${tittel ? '' : 'bento__overskrift--merke'}`.trim()}>
     {lenkje ? <a href={lenkje} class="bento__stretch">{overskrift}</a> : overskrift}
   </H>
-  {tekst && <p>{tekst}</p>}
+  <RikTekst tekst={tekst} />
 </article>

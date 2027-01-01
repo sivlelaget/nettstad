@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 31. desember 2026.
+Sist oppdatert: 1. januar 2027.
 
 ## Der vi står
 
@@ -71,6 +71,9 @@ Sist oppdatert: 31. desember 2026.
   viser at det ikke holder; Cloudinary vurderes ved ca. 800 bilder. Lansering kan vente til redigeringen fungerer.
   Steg 1 (bildevelger med miniatyrer, søk og filter for manglende alt-tekst) steg 2 (bildeblokkene viser
   bildene i editoren) og steg 3 (arbeidsliste `/redaksjon/bilete/`) er gjort.
+- Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
+  feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
+  Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.

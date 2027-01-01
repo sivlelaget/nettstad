@@ -7,7 +7,7 @@
  *  - «Dikt» and «Forteljingar» are built-in themes derived from `type`, not stored (novels count as stories).
  *  - Translations (`original` set) are listed with their original, not as separate entries.
  */
-import { reader, getTekster, LANG_ATTR, FORFATTAR, TEKSTTYPE, UTGAVE } from './content';
+import { reader, getTekster, LANG_ATTR, FORFATTAR, TEKSTTYPE, UTGAVE, type RikTekst } from './content';
 
 type Tekst = Awaited<ReturnType<typeof getTekster>>[number];
 
@@ -106,7 +106,7 @@ export interface Tema {
   slug: string;
   title: string;
   titleEn?: string;
-  beskriving?: string;
+  beskriving?: RikTekst;
   /** Texts in the theme (translations included; tilOppforingar groups them). */
   tekstar: Tekst[];
   /** Built-in theme derived from `type`. */
@@ -122,7 +122,7 @@ export async function getTema(): Promise<Tema[]> {
       slug,
       title: entry.title,
       titleEn: entry.titleEn || undefined,
-      beskriving: entry.beskriving || undefined,
+      beskriving: entry.beskriving,
       rekkefolge: entry.rekkefolge ?? Number.MAX_SAFE_INTEGER,
       tekstar: alle.filter((t) => (t.tema ?? []).includes(slug)),
     }))

@@ -4,9 +4,10 @@
  * Used by both routes for pages: /<slug>/ ([slug].astro) and nested addresses ([...side].astro).
  */
 import Base from '../layouts/Base.astro';
+import RikTekst from './RikTekst.astro';
 import Markdoc from './Markdoc.astro';
 import Innhaldsliste from './Innhaldsliste.astro';
-import { markdocTre, type getSider } from '../lib/content';
+import { markdocTre, reinTekst, type getSider } from '../lib/content';
 import { kapittel } from '../lib/kapittel';
 import { gruppeFor } from '../site.config';
 
@@ -19,13 +20,13 @@ const kap = kapittel(tre);
 const gruppe = gruppeFor(side.href);
 ---
 
-<Base title={side.title} description={side.summary}>
+<Base title={side.title} description={reinTekst(side.summary)}>
   <article class="wrap page page--lesing" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Side" />
     <header class="page__head">
       {gruppe && <p class="meta">{gruppe.label}</p>}
       <h1>{side.title}</h1>
-      {side.summary && <p class="lede">{side.summary}</p>}
+      <RikTekst tekst={side.summary} class="lede" />
     </header>
     {kap.length >= 3 && <Innhaldsliste kapittel={kap} />}
     <div class="prose"><Markdoc node={tre} ctx={{ samling: 'sider', slug: side.slug }} /></div>

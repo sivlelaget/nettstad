@@ -5,14 +5,13 @@
  */
 import Band from '../Band.astro';
 import BentoKort from './BentoKort.astro';
-import Linjer from '../Linjer.astro';
-import { getHeim, kortFraa, tekstavsnitt } from '../../lib/content';
+import RikTekst from '../RikTekst.astro';
+import { getHeim, kortFraa, rikTekstTre } from '../../lib/content';
 
 const heim = await getHeim();
-// Blank line = new paragraph; single line breaks are kept inside the paragraph.
-const formaal = tekstavsnitt(heim.formaal);
+const harFormaal = rikTekstTre(heim.formaal).length > 0;
 const kort = kortFraa(heim.omLagetKort);
-const vis = formaal.length > 0 || kort.length > 0;
+const vis = harFormaal || kort.length > 0;
 ---
 
 {
@@ -23,14 +22,10 @@ const vis = formaal.length > 0 || kort.length > 0;
         <a href="/om/">Meir om laget</a>
       </div>
       <div class="bento">
-        {formaal.length > 0 && (
+        {harFormaal && (
           <article class="bento__kort bento__kort--hoeg">
             <h3 class="bento__overskrift bento__overskrift--merke">Formål</h3>
-            {formaal.map((a) => (
-              <p class="bento__formaal">
-                <Linjer linjer={a} />
-              </p>
-            ))}
+            <RikTekst tekst={heim.formaal} class="bento__formaal" />
           </article>
         )}
         {kort.map((k) => (

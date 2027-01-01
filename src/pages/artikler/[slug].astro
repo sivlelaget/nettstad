@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RikTekst from '../../components/RikTekst.astro';
 import Markdoc from '../../components/Markdoc.astro';
 import Bilete from '../../components/blokker/Bilete.astro';
 import FleireArtiklar from '../../components/FleireArtiklar.astro';
@@ -9,6 +10,7 @@ import {
   artikkelbilete,
   formatDate,
   markdocTre,
+  reinTekst,
   LANG_ATTR,
   LANG_LABEL,
 } from '../../lib/content';
@@ -36,7 +38,7 @@ const jsonLd = Astro.site && [
   artikkel(Astro.site, {
     sti: Astro.url.pathname,
     tittel: entry.title,
-    samandrag: entry.summary,
+    samandrag: reinTekst(entry.summary),
     publisert: entry.publishedAt ?? undefined,
     bilete: ldBilete,
     lang,
@@ -46,7 +48,7 @@ const jsonLd = Astro.site && [
 
 <Base
   title={entry.title}
-  description={entry.summary}
+  description={reinTekst(entry.summary)}
   lang={lang}
   type="article"
   image={img}
@@ -61,7 +63,7 @@ const jsonLd = Astro.site && [
         Først publisert {formatDate(entry.publishedAt)} · {LANG_LABEL[entry.language]}
       </p>
       <h1>{entry.title}</h1>
-      {entry.summary && <p class="lede">{entry.summary}</p>}
+      <RikTekst tekst={entry.summary} class="lede" />
     </header>
 
     {

@@ -3,9 +3,7 @@
  * Shared by Markdoc.astro (ids on the headings) and SideInnhald.astro (the list), so both always agree.
  */
 import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
-
-const isTag = (n: RenderableTreeNode): n is Tag =>
-  typeof n === 'object' && n !== null && !Array.isArray(n) && 'name' in n;
+import { erTag as isTag } from './justering';
 
 /** Plain text of a node and its children. */
 export function tekstAv(n: RenderableTreeNode | RenderableTreeNode[]): string {

@@ -4,8 +4,9 @@
  * or plain text (`body`, used by the style guide). In poems each paragraph is a stanza and each
  * hard break (`br`) starts a new line.
  */
-import type { RenderableTreeNode, Tag } from '@markdoc/markdoc';
+import MarkdocLib, { type RenderableTreeNode, type Tag } from '@markdoc/markdoc';
 import Markdoc from './Markdoc.astro';
+import { erTag as isTag, justering } from '../lib/justering';
 import { splitBlocks, type Teksttype } from '../lib/content';
 
 interface Props {
@@ -17,35 +18,46 @@ interface Props {
 const { body, tre, type, slug = '' } = Astro.props;
 const ctx = { samling: 'tekster' as const, slug };
 
-const isTag = (n: RenderableTreeNode): n is Tag =>
-  typeof n === 'object' && n !== null && !Array.isArray(n) && 'name' in n;
+type Linje = RenderableTreeNode[];
+/** A stanza with its lines, or another block (heading, divider) that is rendered as it is. */
+type Strofe = { klasse?: string; linjer: Linje[] } | { blokk: Tag };
 
-/** Stanzas as lists of lines, each line a list of inline nodes (text, em, strong). */
-function strofer(nodes: RenderableTreeNode[]): RenderableTreeNode[][][] {
+/** Splits inline content into lines. Formatting that runs over a line break is repeated on each line. */
+function delLinjer(born: RenderableTreeNode[]): Linje[] {
+  const linjer: Linje[] = [[]];
+  const legg = (nye: Linje[]) => nye.forEach((l, i) => (i === 0 ? linjer[linjer.length - 1].push(...l) : linjer.push([...l])));
+  for (const c of born) {
+    if (isTag(c) && c.name === 'br') linjer.push([]);
+    // A soft line break inside a stanza is a new line too.
+    else if (typeof c === 'string') legg(c.split('\n').map((del) => [del]));
+    else if (isTag(c)) legg(delLinjer(c.children).map((l) => [new MarkdocLib.Tag(c.name, c.attributes, l)]));
+    else linjer[linjer.length - 1].push(c);
+  }
+  return linjer;
+}
+
+const harInnhald = (n: RenderableTreeNode): boolean =>
+  typeof n === 'string' ? n.trim() !== '' : isTag(n) ? n.children.some(harInnhald) : false;
+
+function strofer(nodes: RenderableTreeNode[]): Strofe[] {
   return nodes.filter(isTag).map((p) => {
-    const linjer: RenderableTreeNode[][] = [[]];
-    for (const c of p.children) {
-      if (isTag(c) && c.name === 'br') linjer.push([]);
-      else if (typeof c === 'string' && c.includes('\n')) {
-        // A soft line break inside a stanza is a new line too.
-        c.split('\n').forEach((del, i) => (i === 0 ? linjer[linjer.length - 1].push(del) : linjer.push([del])));
-      } else linjer[linjer.length - 1].push(c);
-    }
-    return linjer.filter((l) => l.some((n) => (typeof n === 'string' ? n.trim() : true)));
+    if (p.name !== 'p') return { blokk: p };
+    const { klasse, born } = justering(p.children);
+    return { klasse, linjer: delLinjer(born).filter((l) => l.some(harInnhald)) };
   });
 }
 
-const tekstStrofer = body ? splitBlocks(body).map((s) => s.map((l) => [l] as RenderableTreeNode[])) : undefined;
-const diktStrofer = type === 'dikt' ? (tre ? strofer(tre) : tekstStrofer ?? []) : [];
+const tekstStrofer: Strofe[] = body ? splitBlocks(body).map((s) => ({ linjer: s.map((l) => [l]) })) : [];
+const diktStrofer = type === 'dikt' ? (tre ? strofer(tre) : tekstStrofer) : [];
 ---
 
 {
   type === 'dikt' ? (
     <div class="poem">
-      {diktStrofer.map((stanza) => (
-        <p class="poem__stanza">
+      {diktStrofer.map((stanza) => 'blokk' in stanza ? <Markdoc node={stanza.blokk} ctx={ctx} /> : (
+        <p class:list={['poem__stanza', stanza.klasse]}>
           {/* Space after each line: without it the search index glues the last and first words together. */}
-          {stanza.map((line) => (
+          {stanza.linjer.map((line) => (
             <Fragment>
               <span class="poem__line">
                 <Markdoc node={line} ctx={ctx} />

@@ -8,10 +8,12 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import RikTekst from './RikTekst.astro';
+import type { RikTekst as RikTekstverdi } from '../lib/content';
 
 interface Props {
   namn: string;
-  presentasjon?: string;
+  presentasjon?: RikTekstverdi;
   bilete?: ImageMetadata;
   alt?: string;
   /** Row in the list: the title of the text and its address. */
@@ -45,6 +47,6 @@ const Tag = href ? 'li' : 'aside';
     {merke && <p class="meta">{merke}</p>}
     {href && tittel && <h2 class="forfattar__tittel"><a href={href}>{tittel}</a></h2>}
     <p class="forfattar__namn">{href ? `av ${namn}` : namn}</p>
-    {presentasjon && <p class="forfattar__presentasjon">{presentasjon}</p>}
+    <RikTekst tekst={presentasjon} class="forfattar__presentasjon" />
   </div>
 </Tag>

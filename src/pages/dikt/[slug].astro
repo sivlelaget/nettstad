@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import RikTekst from '../../components/RikTekst.astro';
 import Poem from '../../components/Poem.astro';
 import Innhaldsliste from '../../components/Innhaldsliste.astro';
-import { reader, getTekster, getUtgivelser, tekstTre, splitBlocks, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
+import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, FORFATTAR, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
 import { kapittel } from '../../lib/kapittel';
 import { tekst as tekstLd } from '../../lib/jsonld';
 
@@ -32,7 +33,6 @@ const typeLabel = TEKSTTYPE[tekst.type];
 const tre = await tekstTre(tekst.body);
 // Table of contents for prose with chapters, as on pages (SideInnhald.astro).
 const kap = tekst.type === 'dikt' ? [] : kapittel(tre);
-const innleiing = splitBlocks(tekst.innleiing ?? '').filter((b) => b.join('').trim());
 const jsonLd = Astro.site && [
   tekstLd(Astro.site, {
     sti: Astro.url.pathname,
@@ -64,15 +64,7 @@ const jsonLd = Astro.site && [
       )}
     </header>
 
-    {
-      innleiing.length > 0 && (
-        <div class="prose tekst-innleiing">
-          {innleiing.map((avsnitt) => (
-            <p>{avsnitt.join(' ')}</p>
-          ))}
-        </div>
-      )
-    }
+    <RikTekst tekst={tekst.innleiing} class="prose tekst-innleiing" />
 
     {kap.length >= 3 && <Innhaldsliste kapittel={kap} nummer={false} />}
 
@@ -167,7 +159,7 @@ const jsonLd = Astro.site && [
       }
 
       <dt>Kjelde</dt>
-      <dd>{tekst.source || 'Ikkje oppgjeve'}</dd>
+      <dd>{rikTekstTre(tekst.source).length > 0 ? <RikTekst tekst={tekst.source} /> : 'Ikkje oppgjeve'}</dd>
 
       {
         /* Only the positive status is shown to readers; unverified texts are an editorial

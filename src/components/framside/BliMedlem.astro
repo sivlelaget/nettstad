@@ -4,6 +4,7 @@
  * The news button goes to the sign-up address in Innstillingar (e.g. Brevo), otherwise to a temporary page.
  */
 import Band from '../Band.astro';
+import RikTekst from '../RikTekst.astro';
 import { getHeim, getInnstillingar } from '../../lib/content';
 import { site } from '../../site.config';
 
@@ -18,12 +19,12 @@ const n = heim.nyheitsbrev;
   <div class="cta-par">
     <div class="cta cta--feature">
       <h3>{b?.tittel || 'Bli medlem i Sivle-laget'}</h3>
-      {b?.tekst && <p>{b.tekst}</p>}
+      <RikTekst tekst={b?.tekst} />
       <a class="btn btn--on-feature" href={site.bliMedlem.href}>{b?.knapp || 'Meld deg inn'}</a>
     </div>
     <div class="cta">
       <h3>{n?.tittel || 'Følg med på laget'}</h3>
-      {n?.tekst && <p>{n.tekst}</p>}
+      <RikTekst tekst={n?.tekst} />
       <a class="btn" href={inn.nyheitsbrevHref}>{n?.knapp || 'Abonner på nyheiter'}</a>
     </div>
   </div>
