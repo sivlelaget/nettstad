@@ -29,6 +29,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
+| `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/keystatic/Formatering.tsx` | Felles tekstformatering i alle editorane: midtstilt, høgrestilt, tekstfarge, understreking |
 | `src/components/RikTekst.astro` | Viser korte tekstar frå `rikTekst()` (ingress, korttekst, presentasjon …) |
@@ -169,7 +170,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
-  gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
+  gjentas på samme dato (29. februar blir 28. februar i vanlige år) eller samme ukedag i måneden (farsdag: andre søndag i november, lest fra startdatoen) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved tydelig rulling oppover (48 px) eller fokus (`meny.ts`). Overrulling og adresselinja på mobil telles ikke. Uten JavaScript står den fast.
 - Språkvalget er ett flagg mellom modusknappen og fargetemaet (`LangSwitch.astro`): flagget for språket siden

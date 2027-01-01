@@ -662,15 +662,19 @@ export default config({
         tittel: fields.slug({ name: { label: 'Tittel' } }),
         start: fields.date({
           label: 'Dato',
-          description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra.',
+          description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra, etter valet under «Gjentaking».',
           validation: { isRequired: true },
         }),
         slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for aktivitetar over fleire dagar.' }),
         gjentak: fields.select({
           label: 'Gjentaking',
+          description:
+            '«Same vekedag i månaden» følgjer datoen over: er han den andre søndagen i november, vert det den andre søndagen ' +
+            'i november kvart år (farsdag, morsdag). Den femte vekedagen i ein månad tyder den siste.',
           options: [
             { label: 'Ingen (éin gong)', value: 'ingen' },
             { label: 'Kvart år på same dato', value: 'arleg' },
+            { label: 'Kvart år på same vekedag i månaden', value: 'vekedag' },
           ],
           defaultValue: 'ingen',
         }),
