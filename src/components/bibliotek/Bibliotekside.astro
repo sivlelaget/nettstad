@@ -1,0 +1,125 @@
+---
+/**
+ * One page of the digital library: author filter, themes, search and the A–Å list. Every combination of
+ * author and theme is a static page, so the filter needs no JavaScript:
+ * /dikt/ (Per Sivle, the default), /dikt/tema/<tema>/, /dikt/forfattar/<forfattar>/ and /dikt/forfattar/<forfattar>/tema/<tema>/.
+ */
+import Base from '../../layouts/Base.astro';
+import RikTekst from '../RikTekst.astro';
+import SearchForm from '../SearchForm.astro';
+import Bibliotekliste from './Bibliotekliste.astro';
+import Brikkeliste from './Brikkeliste.astro';
+import { PER_SIVLE } from '../../lib/content';
+import {
+  ALLE, ANDRE, bibliotekHref, filtrer, forsteLinjer, getBibliotek, getForfattarval, getTema, talOppforingar, tilOppforingar,
+} from '../../lib/bibliotek';
+
+interface Props {
+  /** Author slug, «andre» or «alle». */
+  filter?: string;
+  /** Theme slug. */
+  tema?: string;
+  /** The first-line index (Per Sivle's poems only). */
+  forsteLinje?: boolean;
+}
+const { filter = PER_SIVLE, tema: temaSlug, forsteLinje = false } = Astro.props;
+
+const alle = await getBibliotek();
+const tekstar = filtrer(alle, filter);
+const tema = (await getTema(tekstar)).map((t) => ({ ...t, tal: talOppforingar(t, alle) })).filter((t) => t.tal > 0);
+const valtTema = temaSlug ? tema.find((t) => t.slug === temaSlug) : undefined;
+const samla = filter === ALLE || filter === ANDRE;
+const oppforingar = forsteLinje ? forsteLinjer(tekstar) : tilOppforingar(valtTema?.tekstar ?? tekstar, alle, samla);
+
+// The author filter keeps the chosen theme, and lists only authors with texts in it.
+const iTemaet = temaSlug ? (await getTema(alle)).find((t) => t.slug === temaSlug)!.tekstar : alle;
+const val = await getForfattarval(iTemaet);
+const forfattar = (await getForfattarval(alle)).find((v) => v.slug === filter)!.title;
+const forfattarlenkjer = val.map((v) => ({
+  href: bibliotekHref(v.slug, temaSlug),
+  title: v.title,
+  tal: tilOppforingar(filtrer(iTemaet, v.slug), alle).length,
+  aktiv: v.slug === filter && !forsteLinje,
+}));
+
+const temalenkjer = [
+  { href: bibliotekHref(filter), title: 'Alle tema', aktiv: !temaSlug && !forsteLinje },
+  ...tema.map((t) => ({ href: bibliotekHref(filter, t.slug), title: t.title, tal: t.tal, aktiv: t.slug === temaSlug })),
+  ...(filter === PER_SIVLE ? [{ href: '/dikt/forste-verselinje/', title: 'Første verselinje', aktiv: forsteLinje }] : []),
+  ...(filter === PER_SIVLE || filter === ALLE ? [{ href: '/utgivelser/', title: 'Utgjevingar' }] : []),
+];
+// With a single theme that holds everything there is nothing to choose between.
+const visTema = tema.length > 1 || !!temaSlug || filter === PER_SIVLE;
+
+const framside = filter === PER_SIVLE && !temaSlug && !forsteLinje;
+const tal = `${oppforingar.length} ${oppforingar.length === 1 ? 'tekst' : 'tekstar'}`;
+const overskrift = forsteLinje ? 'Første verselinje' : (valtTema?.title ?? (framside ? 'Digitalt bibliotek' : forfattar));
+const av = filter === ALLE ? 'alle forfattarane' : filter === ANDRE ? 'andre forfattarar' : forfattar;
+const tittel = framside ? overskrift : `${overskrift}${valtTema && filter !== PER_SIVLE ? ` – ${forfattar}` : ''} – Digitalt bibliotek`;
+const skildring = forsteLinje
+  ? 'Dikta til Per Sivle, ordna etter første verselinje.'
+  : valtTema
+    ? `Tekstar av ${av} under temaet «${valtTema.title}».`
+    : framside
+      ? 'Dikt og forteljingar av Per Sivle, ordna alfabetisk og etter tema. Òg tekstar av andre forfattarar.'
+      : `Tekstar av ${av} i Digitalt bibliotek, ordna alfabetisk.`;
+---
+
+<Base title={tittel} description={skildring}>
+  <div class="wrap page">
+    <header class="page__head">
+      {
+        framside ? (
+          <p class="meta">Bibliotek</p>
+        ) : (
+          <p class="meta">
+            <a href="/dikt/">Digitalt bibliotek</a>
+            {valtTema && filter !== PER_SIVLE && (
+              <>
+                {' · '}
+                <a href={bibliotekHref(filter)}>{forfattar}</a>
+              </>
+            )}
+            {valtTema && ' · Tema'}
+          </p>
+        )
+      }
+      <h1>{overskrift}</h1>
+      {valtTema && <RikTekst tekst={valtTema.beskriving} class="lede" />}
+      <p class="lede">
+        {
+          forsteLinje
+            ? `Finn eit dikt når du hugsar korleis det byrjar. ${oppforingar.length} dikt av Per Sivle.`
+            : framside
+              ? `Dikt og forteljingar av Per Sivle, ${oppforingar.length} i alt. Vel ein annan forfattar, eit tema eller ein forbokstav.`
+              : valtTema
+                ? `${tal} av ${av}, ordna alfabetisk.`
+                : `${tal}, ordna alfabetisk.`
+        }
+      </p>
+    </header>
+
+    <div class="bibliotek-topp">
+      <div class="bibliotek-topp__filter">
+        <section aria-labelledby="forfattar-overskrift">
+          <h2 id="forfattar-overskrift" class="bibliotek-topp__tittel">Forfattar</h2>
+          <Brikkeliste label="Forfattar" lenkjer={forfattarlenkjer} />
+        </section>
+        {
+          visTema && (
+            <section aria-labelledby="tema-overskrift">
+              <h2 id="tema-overskrift" class="bibliotek-topp__tittel">Tema</h2>
+              <Brikkeliste label="Tema" lenkjer={temalenkjer} />
+            </section>
+          )
+        }
+      </div>
+      <section aria-labelledby="sok-overskrift">
+        <h2 id="sok-overskrift" class="bibliotek-topp__tittel">Søk i tekstane</h2>
+        <SearchForm inputId="bibliotek-sok" label="Søk i tekstane" placeholder="Ord eller verselinje" />
+      </section>
+    </div>
+
+    <Bibliotekliste oppforingar={oppforingar} />
+  </div>
+</Base>

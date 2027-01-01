@@ -18,12 +18,13 @@ const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
  *  - artikler     : articles (Markdoc) with original publishing date, scheduled publishing and old address
  *  - tekster      : poems and stories (Markdoc: paragraph = stanza, hard break = line, bold/italic kept)
  *  - tema         : themes for the digital library; texts point to them (`tema` on tekster, multi-relationship)
+ *  - forfattarar  : authors for the digital library; texts, publications and poems in «omtalar» point to them
  *  - utgivelser   : books and new editions
  *  - sider        : ordinary pages (About, contact etc.)
  *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
  *  - bilete       : the image library («Biletgalleri»): one file with alt text, credit and source, reused by
  *                   reference from other content (src/lib/content.ts: getBilete, Galleribilete.astro)
- *  - sitat, minnesmerke, arrangement, opplegg : content for the front-page sections and the calendar
+ *  - sitat, minnesmerke, kalender, opplegg : content for the front-page sections and the calendar
  * Singletons: heim («Framsida og nyhende») and innstillingar («Innstillingar»).
  *
  * Text and publication are kept apart: `forstUtgittAr` on the text is the year it first came out,
@@ -97,8 +98,8 @@ export default config({
   ui: {
     brand: { name: 'Sivle-laget' },
     navigation: {
-      Innhald: ['artikler', 'tekster', 'tema', 'utgivelser', 'sider', 'bilete'],
-      Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'arrangement', 'opplegg'],
+      Innhald: ['artikler', 'tekster', 'forfattarar', 'tema', 'utgivelser', 'sider', 'bilete'],
+      Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'kalender', 'opplegg'],
       Oppsett: ['innstillingar'],
     },
   },
@@ -338,6 +339,7 @@ export default config({
             { label: 'Fortelling', value: 'fortelling' },
             { label: 'Roman', value: 'roman' },
             { label: 'Foredrag', value: 'foredrag' },
+            { label: 'Sakprosa (til dømes ei melding eller beretning)', value: 'sakprosa' },
           ],
           defaultValue: 'dikt',
         }),
@@ -346,13 +348,11 @@ export default config({
           description: 'Temasidene i Digitalt bibliotek. Ein tekst kan høyre til fleire tema.',
           collection: 'tema',
         }),
-        forfattar: fields.select({
+        forfattar: fields.relationship({
           label: 'Forfattar',
-          options: [
-            { label: 'Per Sivle', value: 'per-sivle' },
-            { label: 'Wenche Sivle', value: 'wenche-sivle' },
-          ],
-          defaultValue: 'per-sivle',
+          description: 'Styrer forfattarfilteret i Digitalt bibliotek. Manglar namnet, legg det til under «Forfattarar» først.',
+          collection: 'forfattarar',
+          validation: { isRequired: true },
         }),
         omsettAv: fields.text({
           label: 'Omsett av (valfri)',
@@ -424,6 +424,32 @@ export default config({
       },
     }),
 
+    forfattarar: collection({
+      label: 'Forfattarar (Digitalt bibliotek)',
+      slugField: 'namn',
+      path: 'src/content/forfattarar/*',
+      format: { data: 'json' },
+      columns: ['namn', 'rekkefolge'],
+      schema: {
+        namn: fields.slug({
+          name: { label: 'Namn' },
+          slug: {
+            label: 'Adresse',
+            description: 'Del av adressa (/dikt/forfattar/…/). Ikkje endre ho etter at tekstar er knytte til forfattaren.',
+          },
+        }),
+        eigeFilter: fields.checkbox({
+          label: 'Eige val i forfattarfilteret',
+          description: 'Utan kryss: tekstane står under «Andre forfattarar», med namnet ved kvar tekst. Ein forfattar utan tekstar vert ikkje vist.',
+          defaultValue: true,
+        }),
+        rekkefolge: fields.integer({
+          label: 'Plass i filteret',
+          description: 'Låg verdi først. Tomt: etter dei med plass, alfabetisk.',
+        }),
+      },
+    }),
+
     tema: collection({
       label: 'Tema (Digitalt bibliotek)',
       slugField: 'title',
@@ -474,6 +500,11 @@ export default config({
             { label: 'Nyutgivelse', value: 'nyutgivelse' },
           ],
           defaultValue: 'original',
+        }),
+        forfattar: fields.relationship({
+          label: 'Forfattar (når det ikkje er Per Sivle)',
+          description: 'Namnet vert vist ved boka i lista og på sida. Tomt for bøkene til Per Sivle.',
+          collection: 'forfattarar',
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
         forlag: fields.text({ label: 'Forlag' }),
@@ -621,11 +652,10 @@ export default config({
       },
     }),
 
-    // Shown as «Kalender»; the key, folder and image folder keep the name «arrangement» so content and links stay valid.
-    arrangement: collection({
+    kalender: collection({
       label: 'Kalender',
       slugField: 'tittel',
-      path: 'src/content/arrangement/*',
+      path: 'src/content/kalender/*',
       format: { data: 'json' },
       columns: ['tittel', 'start', 'gjentak'],
       schema: {
@@ -691,6 +721,13 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         namn: fields.text({ label: 'Skrive av', description: 'Namnet på den som skreiv omtalen eller minneordet.', validation: { isRequired: true } }),
+        forfattar: fields.relationship({
+          label: 'Forfattar i Digitalt bibliotek (berre for dikt)',
+          description:
+            'Tekstar med typen «Dikt» står automatisk i Digitalt bibliotek òg, så dei skal ikkje leggjast inn der ein gong til. ' +
+            'Tomt: diktet står under «Andre forfattarar».',
+          collection: 'forfattarar',
+        }),
         type: fields.select({
           label: 'Type',
           options: [

@@ -1,0 +1,14 @@
+---
+/** The library filtered on another author, «andre» or «alle». Per Sivle is /dikt/. Authors without texts get no page. */
+import Bibliotekside from '../../../../components/bibliotek/Bibliotekside.astro';
+import { PER_SIVLE } from '../../../../lib/content';
+import { getBibliotek, getForfattarval } from '../../../../lib/bibliotek';
+
+export async function getStaticPaths() {
+  return (await getForfattarval(await getBibliotek()))
+    .filter((v) => v.slug !== PER_SIVLE)
+    .map((v) => ({ params: { forfattar: v.slug } }));
+}
+---
+
+<Bibliotekside filter={Astro.params.forfattar} />

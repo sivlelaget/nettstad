@@ -2782,6 +2782,10 @@ mark {
     align-items: start;
   }
 }
+.bibliotek-topp__filter {
+  display: grid;
+  gap: var(--space-5);
+}
 .bibliotek-topp__tittel {
   font-family: var(--font-body);
   font-size: var(--fs-small);
@@ -2795,7 +2799,7 @@ mark {
   max-width: none;
 }
 
-.temaliste ul {
+.brikkeliste ul {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -2803,7 +2807,7 @@ mark {
   padding: 0;
   list-style: none;
 }
-.temaliste a {
+.brikkeliste a {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -2816,16 +2820,16 @@ mark {
   font-weight: 600;
   text-decoration: none;
 }
-.temaliste a:hover {
+.brikkeliste a:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
-.temaliste a[aria-current='page'] {
+.brikkeliste a[aria-current='page'] {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
 }
-.temaliste__tal {
+.brikkeliste__tal {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   opacity: 0.8;

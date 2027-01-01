@@ -33,6 +33,10 @@ Sist oppdatert: 1. januar 2027.
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
   og må gås gjennom av redaktørene. Temaene «Barn», «Natur», «Skaldedikt», «Danmarks-visene» og
   «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
+- Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
+  Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
+  (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
+  Ventar på .md-filer frå brukaren: «Blaaskrinet» og tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
@@ -73,7 +77,7 @@ Sist oppdatert: 1. januar 2027.
   bildene i editoren) og steg 3 (arbeidsliste `/redaksjon/bilete/`) er gjort.
 - Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
-  Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
+  Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.

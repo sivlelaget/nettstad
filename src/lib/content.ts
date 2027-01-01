@@ -40,11 +40,8 @@ export const LANG_LABEL: Record<Spraakform, string> = {
   zh: 'Kinesisk',
 };
 
-/** Display names for the «Forfattar» field on poems and stories. */
-export const FORFATTAR: Record<'per-sivle' | 'wenche-sivle', string> = {
-  'per-sivle': 'Per Sivle',
-  'wenche-sivle': 'Wenche Sivle',
-};
+/** Slug of Per Sivle in the collection «Forfattarar»: the default in the library and the only author in the front-page rotation. */
+export const PER_SIVLE = 'per-sivle';
 
 // ---------------------------------------------------------------------------
 // Date format. Dates are fixed text values (YYYY-MM-DD), never file-system dates.
@@ -214,13 +211,14 @@ export async function getPlanlagdeArtiklar() {
     .sort((a, b) => a.publiserFraa.localeCompare(b.publiserFraa) || a.title.localeCompare(b.title, 'nb'));
 }
 
-export type Teksttype = 'dikt' | 'fortelling' | 'roman' | 'foredrag';
+export type Teksttype = 'dikt' | 'fortelling' | 'roman' | 'foredrag' | 'sakprosa';
 /** Kind of text («Type» in Keystatic) as shown to readers. Everything except «dikt» is prose. */
 export const TEKSTTYPE: Record<Teksttype, string> = {
   dikt: 'Dikt',
   fortelling: 'Forteljing',
   roman: 'Roman',
   foredrag: 'Foredrag',
+  sakprosa: 'Sakprosa',
 };
 
 /** «Merking av utgåva» in Keystatic, as shown to readers. Empty value: no label. */
@@ -255,6 +253,25 @@ const alleTekstar = eiGong(async () =>
 /** All texts, sorted by year first published, then title. Returns a fresh array (safe to sort/filter). */
 export async function getTekster() {
   return [...(await alleTekstar())];
+}
+
+export type Forfattar = { slug: string; namn: string; eigeFilter: boolean };
+
+/** «Forfattarar» in the editors' order («Plass i filteret»), then by name. */
+export const getForfattarar = eiGong(async (): Promise<Forfattar[]> =>
+  (await reader.collections.forfattarar.all())
+    .sort(
+      (a, b) =>
+        (a.entry.rekkefolge ?? 1e9) - (b.entry.rekkefolge ?? 1e9) || a.entry.namn.localeCompare(b.entry.namn, 'nb'),
+    )
+    .map(({ slug, entry }) => ({ slug, namn: entry.namn, eigeFilter: entry.eigeFilter })),
+);
+
+/** Display name of an author. A reference to a deleted author falls back to «Ukjend forfattar», with a warning in the build log. */
+export async function forfattarnamn(slug: string): Promise<string> {
+  const f = (await getForfattarar()).find((x) => x.slug === slug);
+  if (!f) console.warn(`[bibliotek] Forfattaren «${slug}» finst ikkje i samlinga «Forfattarar».`);
+  return f?.namn ?? 'Ukjend forfattar';
 }
 
 export async function getUtgivelser() {
@@ -641,9 +658,10 @@ export async function getVekasSitat() {
 
 /** Texts in the front-page rotation; if none are ticked, all poems are used. */
 async function rotasjonsTekstar() {
+  // Per Sivle only: the library also holds texts by other authors.
   // Translations are left out: the front page shows Sivle in the original language.
   // So are modernised and incomplete versions when the original text is on the site.
-  const alle = (await getTekster()).filter((t) => !t.original && !t.originaltekst);
+  const alle = (await getTekster()).filter((t) => t.forfattar === PER_SIVLE && !t.original && !t.originaltekst);
   const valde = alle.filter((t) => t.iRotasjon);
   // Without a selection: poems only. The preview shows the first lines, which in prose are whole paragraphs.
   return (valde.length ? valde : alle.filter((t) => t.type === 'dikt')).sort((a, b) => a.slug.localeCompare(b.slug, 'nb'));
@@ -738,7 +756,7 @@ function leggTilDagar(dato: string, n: number) {
 
 /** All occurrences between fra and til (both inclusive), sorted by date. */
 export async function getForekomstar(fra: string, til: string): Promise<Forekomst[]> {
-  const alle = await reader.collections.arrangement.all();
+  const alle = await reader.collections.kalender.all();
   const kart = await biletgalleri();
   const ut: Forekomst[] = [];
   for (const { slug, entry: e } of alle) {
