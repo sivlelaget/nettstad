@@ -40,6 +40,7 @@ Sist oppdatert: 1. januar 2027.
   Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
   «10-Aars Beretning for Drammens Kvindesagsforening 1896—1906» (1906) er lagd inn 1.1.2027 som sakprosa, lesen mot skanninga, med PDF, omslag og tre bilete. To rettingar mot trykket:
   «men ikke mindst» og «Lagerløffs». Trykkfeila i originalen står. Omslaget er truleg signert Marie Hauge (død 1931); fotografane er ukjende.
+  «en vakker Sang» (s. 11) er lenkja til «Til Norges Kvinder» etter ynske frå brukaren. Beretninga nemner ikkje tittelen; koplinga byggjer på artikkelen «Medan far kjem heim til jul».
   Tekstar kan no ha blokka «Bilete frå galleriet» (`tekstblokker`), og utgjevingar har feltet «Omslag».
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
