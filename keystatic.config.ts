@@ -1,5 +1,5 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
-import { editorval, formatering, lagBlokker, rikTekst, tekstval } from './src/lib/blokker';
+import { editorval, lagBlokker, rikTekst, tekstblokker, tekstval } from './src/lib/blokker';
 import { galleriBileteFelt } from './src/components/keystatic/BileteVeljar';
 import { datoFelt } from './src/components/keystatic/DatoFelt';
 import { MANADSNAMN } from './src/lib/manader';
@@ -393,7 +393,7 @@ export default config({
           label: 'Tekst',
           description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Overskrifter og skiljelinje er til kapittel i prosa.',
           options: tekstval,
-          components: formatering,
+          components: tekstblokker,
         }),
         source: rikTekst({ label: 'Kilde' }),
         verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
@@ -516,6 +516,7 @@ export default config({
           directory: 'public/filer/utgivelser',
           publicPath: '/filer/utgivelser/',
         }),
+        omslag: galleriBilete('Omslag (valfritt)', 'Vel frå «Biletgalleri». Vert vist på sida til boka.'),
         notes: rikTekst({ label: 'Merknad' }),
       },
     }),

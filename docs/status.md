@@ -38,7 +38,9 @@ Sist oppdatert: 1. januar 2027.
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
   «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar (tema «Barn»), lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
   Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
-  Ventar på .md-fil frå brukaren: tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
+  «10-Aars Beretning for Drammens Kvindesagsforening 1896—1906» (1906) er lagd inn 1.1.2027 som sakprosa, lesen mot skanninga, med PDF, omslag og tre bilete. To rettingar mot trykket:
+  «men ikke mindst» og «Lagerløffs». Trykkfeila i originalen står. Omslaget er truleg signert Marie Hauge (død 1931); fotografane er ukjende.
+  Tekstar kan no ha blokka «Bilete frå galleriet» (`tekstblokker`), og utgjevingar har feltet «Omslag».
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,

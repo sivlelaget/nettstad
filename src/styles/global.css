@@ -2239,6 +2239,11 @@ aside.forfattar {
   color: var(--color-text-muted);
 }
 
+/* Book cover on the publication page (utgivelser/[slug].astro) */
+.bilete--omslag {
+  max-width: 18rem;
+}
+
 /* Text with image: the image floats left or right, the text wraps around */
 .tekstbilete {
   margin: var(--space-5) 0;

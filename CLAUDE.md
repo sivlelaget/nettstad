@@ -163,6 +163,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   er innebygde tema frå `type` (adressene `dikt` og `forteljingar` er reserverte). Tema utan tekstar vert ikkje viste.
   Tekstar har typen dikt, forteljing, roman, foredrag eller sakprosa (`TEKSTTYPE` i `content.ts`). Romanen ligg under «Forteljingar». Prosa kan ha
   mellomtitlar (h2) og skiljelinjer; tre eller fleire mellomtitlar gir innhaldsliste. Forfattarnotar står som heva tal med notane til slutt.
+  Einaste blokka i tekstar er «Bilete frå galleriet» (`tekstblokker`, til illustrerte bøker). Utgjevingar kan ha boka som PDF (`pdf`) og «Omslag» (`omslag`, frå galleriet).
   «Merking av utgåva» (`utgave`): originaltekst, modernisert språk eller ufullstendig. Ei modernisert eller ufullstendig utgåve peikar på
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
   Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
