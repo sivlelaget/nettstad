@@ -24,23 +24,23 @@ const pdfStorleik = utg.pdf
   : undefined;
 const kjelde = kjeldelenkje(utg.kjeldeUrl);
 const innhold = await getInnholdIUtgivelse(slug!);
-const jsonLd = Astro.site && [
+// A collection made by the website is not a book, so it gets no Book data.
+const jsonLd = Astro.site && utg.type !== 'samling' && [
   utgjeving(Astro.site, { sti: Astro.url.pathname, tittel: utg.title, ar: utg.ar, forfattar, forlag: utg.forlag, redaktor: utg.redaktor }),
 ];
 ---
 
-<Base title={utg.title} description={`Utgjeving${annanForfattar ? ` av ${annanForfattar}` : ''} frå ${utg.ar}`} jsonLd={jsonLd}>
+<Base title={utg.title} description={`Utgjeving${annanForfattar ? ` av ${annanForfattar}` : ''}${utg.ar ? ` frå ${utg.ar}` : ''}`} jsonLd={jsonLd}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">
-      <p class="meta">{utg.type === 'original' ? 'Originalutgåve' : 'Nyutgåve'}{annanForfattar && ` av ${annanForfattar}`} · {utg.ar}</p>
+      <p class="meta">{{ original: 'Originalutgåve', nyutgivelse: 'Nyutgåve', samling: 'Samling, ikkje ei trykt bok' }[utg.type]}{annanForfattar && ` av ${annanForfattar}`}{utg.ar && ` · ${utg.ar}`}</p>
       <h1>{utg.title}</h1>
     </header>
 
     <dl class="facts">
       {forfattar && (<><dt>Forfattar</dt><dd>{forfattar}</dd></>)}
-      <dt>Utgjevingsår</dt>
-      <dd>{utg.ar}</dd>
+      {utg.ar && (<><dt>Utgjevingsår</dt><dd>{utg.ar}</dd></>)}
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
       {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
       {utg.pdf && (<><dt>Skanna utgåve</dt><dd><a href={utg.pdf}>Les boka som PDF ({pdfStorleik})</a></dd></>)}
@@ -48,7 +48,7 @@ const jsonLd = Astro.site && [
         kjelde && (
           <>
             <dt>Kjelde</dt>
-            <dd><a href={kjelde.href} target="_blank" rel="noopener">{kjelde.namn}<NyFane /></a></dd>
+            <dd><a href={kjelde.href} target="_blank" rel="noopener">{kjelde.namn}<NyFane /></a>{utg.kjeldeMerknad && `, ${utg.kjeldeMerknad}`}</dd>
           </>
         )
       }
@@ -63,16 +63,23 @@ const jsonLd = Astro.site && [
       ) : (
         <>
           <h2>Innhald</h2>
-          {innhold.length > 1 && <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>}
+          {innhold.length > 1 && utg.type !== 'samling' && <p class="meta">I den rekkjefølgja tekstane har i denne utgjevinga.</p>}
           <ol class="list">
             {
               innhold.map((i) => (
                 <li>
                   <span class="year">{i.rekkefolge}.</span>
                   <span>
-                    <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
-                      {i.tekst.title}
-                    </a>
+                    {i.tekst ? (
+                      <a href={`/dikt/${i.tekst.slug}/`} lang={LANG_ATTR[i.tekst.language]}>
+                        {i.tittel}
+                      </a>
+                    ) : (
+                      <>
+                        {i.tittel}
+                        <span class="meta"> · ikkje i biblioteket enno</span>
+                      </>
+                    )}
                     {i.hovedkilde && <span class="meta"> · hovudkjelde</span>}
                   </span>
                   <span class="meta">{i.side ? `s. ${i.side}` : ''}</span>

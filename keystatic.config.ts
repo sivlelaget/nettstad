@@ -86,6 +86,7 @@ const spraakform = fields.select({
     { label: 'Engelsk', value: 'en' },
     { label: 'Tysk', value: 'de' },
     { label: 'Kinesisk', value: 'zh' },
+    { label: 'Ukrainsk', value: 'uk' },
   ],
   defaultValue: 'nn',
 });
@@ -491,16 +492,25 @@ export default config({
         title: fields.slug({ name: { label: 'Tittel' } }),
         ar: fields.integer({
           label: 'Utgjevingsår',
-          description: 'Året for akkurat denne utgåva.',
-          validation: { isRequired: true },
+          description: 'Året for akkurat denne utgåva. Tomt berre for samlingar som ikkje er ei trykt bok.',
         }),
         type: fields.select({
           label: 'Type',
           options: [
             { label: 'Original', value: 'original' },
             { label: 'Nyutgåve', value: 'nyutgivelse' },
+            { label: 'Samling (ikkje ei trykt bok)', value: 'samling' },
           ],
           defaultValue: 'original',
+        }),
+        gruppe: fields.select({
+          label: 'Gruppe i Bibliografi',
+          options: [
+            { label: 'Etter forfattar (vanleg)', value: 'forfattar' },
+            { label: 'Per Sivle: utgjevne etter 1904', value: 'posthum' },
+            { label: 'Om Per Sivle (biografiar o.l.)', value: 'om' },
+          ],
+          defaultValue: 'forfattar',
         }),
         forfattar: fields.relationship({
           label: 'Forfattar (når det ikkje er Per Sivle)',
@@ -521,6 +531,23 @@ export default config({
           description:
             'Der boka kan lesast eller er registrert, til dømes Nasjonalbiblioteket (https://www.nb.no/items/…). Heile adressa, med https://. Vert vist på sida til boka.',
         }),
+        kjeldeMerknad: fields.text({
+          label: 'Merknad til lenkja (valfri)',
+          description: 'Når kjelda viser ei anna utgåve enn denne, til dømes «4. utgåva, 1907».',
+        }),
+        innhaldUtanTekst: fields.array(
+          fields.object({
+            tittel: fields.text({ label: 'Tittel', validation: { isRequired: true } }),
+            rekkefolge: fields.integer({ label: 'Plass i utgjevinga', validation: { isRequired: true } }),
+            side: fields.integer({ label: 'Side (valfritt)' }),
+          }),
+          {
+            label: 'Innhald som ikkje ligg i Digitalt bibliotek',
+            description:
+              'Berre titlar på dikt og forteljingar som manglar i biblioteket. Tekstar som ligg der, vert kopla frå sjølve teksten («Utgjevingar teksten står i»).',
+            itemLabel: (props) => `${props.fields.rekkefolge.value ?? '–'}. ${props.fields.tittel.value || 'Utan tittel'}`,
+          },
+        ),
         omslag: galleriBilete('Omslag (valfritt)', 'Vel frå «Biletgalleri». Vert vist på sida til boka.'),
         notes: rikTekst({ label: 'Merknad' }),
       },

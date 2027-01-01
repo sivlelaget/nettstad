@@ -31,7 +31,7 @@ const meny: Menygruppe[] = [
   },
   {
     id: 'bibliotek',
-    label: 'Bibliotek', en: 'Library',
+    label: 'Arkiv', en: 'Archive',
     lenkjer: [
       { label: 'Bibliografi', en: 'Bibliography', href: '/utgjevingar/' },
       { label: 'Digitalt Bibliotek', en: 'Digital library', href: '/dikt/' },
