@@ -504,7 +504,7 @@ export default config({
         }),
         forfattar: fields.relationship({
           label: 'Forfattar (når det ikkje er Per Sivle)',
-          description: 'Namnet vert vist ved boka i lista og på sida. Tomt for bøkene til Per Sivle.',
+          description: 'Utgjevingane er grupperte etter forfattar. Tomt for bøkene til Per Sivle, òg nyare diktsamlingar og utval.',
           collection: 'forfattarar',
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgåver)' }),
@@ -515,6 +515,11 @@ export default config({
             'Valfritt. Skanna utgåve som lesarar kan opne frå sida til boka. Berre bøker der vernetida er ute (70 år etter at opphavspersonen døydde). Helst under 10 MB.',
           directory: 'public/filer/utgjevingar',
           publicPath: '/filer/utgjevingar/',
+        }),
+        kjeldeUrl: fields.url({
+          label: 'Lenkje til kjelde (valfri)',
+          description:
+            'Der boka kan lesast eller er registrert, til dømes Nasjonalbiblioteket (https://www.nb.no/items/…). Heile adressa, med https://. Vert vist på sida til boka.',
         }),
         omslag: galleriBilete('Omslag (valfritt)', 'Vel frå «Biletgalleri». Vert vist på sida til boka.'),
         notes: rikTekst({ label: 'Merknad' }),

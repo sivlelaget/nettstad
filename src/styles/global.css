@@ -2028,6 +2028,43 @@ a.kalender__tittel:hover {
   color: var(--color-accent);
 }
 
+/* Publications by one author (Utgjevingsgruppe.astro), collapsible. */
+.utgjevingsgruppe + .utgjevingsgruppe {
+  margin-top: var(--space-6);
+}
+.utgjevingsgruppe > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  list-style: none;
+}
+.utgjevingsgruppe > summary::-webkit-details-marker {
+  display: none;
+}
+.utgjevingsgruppe > summary h2 {
+  margin: 0;
+}
+.utgjevingsgruppe > summary:hover h2 {
+  color: var(--color-accent);
+}
+.utgjevingsgruppe > summary::after {
+  content: '';
+  align-self: center;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: auto;
+  margin-right: var(--space-2);
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.utgjevingsgruppe[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
 /* ---------- Content pages ---------- */
 .page {
   padding-top: var(--space-7);
@@ -2635,6 +2672,7 @@ mark {
   }
   .list li > :last-child {
     grid-column: 2;
+    justify-self: start;
   }
   :root {
     --logo-height: 1.4rem;
