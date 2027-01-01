@@ -32,7 +32,7 @@ Sist oppdatert: 1. januar 2027.
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
   og må gås gjennom av redaktørene. Temaene «Natur», «Skaldedikt», «Danmarks-visene» og
-  «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
+  «Tryggleik & Beredskap» er tomme og vises ikke før de får tekster.
 - Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
   Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
@@ -110,7 +110,7 @@ Sist oppdatert: 1. januar 2027.
 
 ## Venter på innhold fra brukeren eller redaktørene
 
-- Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
+- Føremålsparagrafen (Framsida og nyhende → «Seksjon om-laget: føremålsparagrafen»).
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
 ## Neste tekniske steg (i anbefalt rekkefølge)

@@ -116,7 +116,7 @@ export function lagBlokker(_samling: Samling) {
   };
 }
 
-/** Poems, stories and prose («Dikt og fortellinger»): text formatting and one block, an image from the library (illustrated books). */
+/** Poems, stories and prose («Dikt og forteljingar»): text formatting and one block, an image from the library (illustrated books). */
 export const tekstblokker = { ...formatering, galleribilete: lagBlokker('sider').galleribilete };
 
 /** Heading levels in every editor: «Overskrift», «Undertittel 1» and «Undertittel 2». The page title is the h1. */
@@ -137,7 +137,7 @@ export function editorval(_samling: Samling) {
 }
 
 /**
- * Editor options for poems and stories («Dikt og fortellinger»): the shared formatting, headings, links and
+ * Editor options for poems and stories («Dikt og forteljingar»): the shared formatting, headings, links and
  * dividers, but no lists or tables. The only block is an image (tekstblokker above).
  * Enter starts a new stanza (paragraph); Shift+Enter starts a new line (hard break).
  */

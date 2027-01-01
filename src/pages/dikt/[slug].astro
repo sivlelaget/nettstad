@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const tekst = await reader.collections.tekster.read(slug!);
-if (!tekst) throw new Error(`Fant ikke tekst: ${slug}`);
+if (!tekst) throw new Error(`Fann ikkje tekst: ${slug}`);
 
 const utgivelser = await getUtgivelser();
 const utg = new Map(utgivelser.map((u) => [u.slug, u]));

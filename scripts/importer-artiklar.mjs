@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * One-off import of news articles exported from the old site (Styreweb) as .md files with a `bilete/`
- * folder into the Keystatic collection «Artikler» (src/content/artikler/*.mdoc).
+ * folder into the Keystatic collection «Artiklar» (src/content/artikler/*.mdoc).
  *
  * Usage: node scripts/importer-artiklar.mjs <folder with .md files> [--overwrite]
  *

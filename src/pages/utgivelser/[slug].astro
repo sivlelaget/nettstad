@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const utg = await reader.collections.utgivelser.read(slug!);
-if (!utg) throw new Error(`Fant ikke utgivelse: ${slug}`);
+if (!utg) throw new Error(`Fann ikkje utgivelse: ${slug}`);
 
 const forfattar = utg.forfattar ? await forfattarnamn(utg.forfattar) : undefined;
 // «av …» is shown only when the book is not by Per Sivle, as in the list.

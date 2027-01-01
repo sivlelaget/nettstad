@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * One-off import of whole books (transcriptions of the printed editions, one .md file per
- * text) into the Keystatic collection «Dikt og fortellinger» (src/content/tekster/*.mdoc).
+ * text) into the Keystatic collection «Dikt og forteljingar» (src/content/tekster/*.mdoc).
  *
  * Usage: node scripts/importer-boker.mjs <folder with the unpacked «…_nettside» folders> [--overwrite] [--ventande]
  *

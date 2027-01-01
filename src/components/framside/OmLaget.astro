@@ -1,6 +1,6 @@
 ---
 /**
- * Section «om-laget»: Om Sivle-laget. Same grid as «forfattarskap»: the «Formål» card (tall, on the left)
+ * Section «om-laget»: Om Sivle-laget. Same grid as «forfattarskap»: the «Føremål» card (tall, on the left)
  * and the cards from Keystatic («Framsida og nyhende» → formaal, omLagetKort).
  */
 import Band from '../Band.astro';
@@ -24,7 +24,7 @@ const vis = harFormaal || kort.length > 0;
       <div class="bento">
         {harFormaal && (
           <article class="bento__kort bento__kort--hoeg">
-            <h3 class="bento__overskrift bento__overskrift--merke">Formål</h3>
+            <h3 class="bento__overskrift bento__overskrift--merke">Føremål</h3>
             <RikTekst tekst={heim.formaal} class="bento__formaal" />
           </article>
         )}

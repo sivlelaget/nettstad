@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const entry = await reader.collections.artikler.read(slug!);
-if (!entry) throw new Error(`Fant ikke artikkel: ${slug}`);
+if (!entry) throw new Error(`Fann ikkje artikkel: ${slug}`);
 
 const tre = await markdocTre(entry.content, 'artikler');
 const hovud = await artikkelbilete(entry);

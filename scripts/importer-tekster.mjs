@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * One-off import of poems and stories exported from the old site (Styreweb) as .md files
- * into the Keystatic collection «Dikt og fortellinger» (src/content/tekster/*.mdoc).
+ * into the Keystatic collection «Dikt og forteljingar» (src/content/tekster/*.mdoc).
  * Output: front matter + Markdoc body, where a paragraph is a stanza and `\` at line end is a line break.
  * Bold and italic are kept; links become plain text; `&nbsp;` indentation becomes U+00A0.
  *
