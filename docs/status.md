@@ -61,6 +61,9 @@ Sist oppdatert: 1. januar 2027.
   mot skanninga hjå Nasjonalbiblioteket (ord, hermeteikn, tankestrekar, kursiv og avsnitt). Fire stader i «Den trettende» (s. 36) står som
   «[uklart ord]»/«[uklart tal]», fordi skanninga er skadd; dei må lesast i ei trykt bok. Opplagde setjefeil i boka er retta (t.d. «knnde», «eneske»).
   `verified` er av til andre har dobbeltsjekka. Året er 1891 (avgjort 31.12.2026); boka hjå Nasjonalbiblioteket er ei seinare utgåve.
+  Dei seks andre bøkene er samanlikna med skanningane hjå Nasjonalbiblioteket 1.1.2027 («Vossa-Stubba», «Nye Vossa-Stubbar», «Sivle-Stubbar I»,
+  «Nationalt Selvmord» og «Folk og Fæ» side for side). «Streik» er samanlikna ord for ord med OCR-teksten, men berre 18 sider er sedde på, så kursiv kan mangle der.
+  Opplagde setjefeil er retta; resten står som i boka. Ingen tekst er merkt `verified`. Stader som korrekturlesarane bør sjå på, står i korrekturlista (Claude Doc).
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
