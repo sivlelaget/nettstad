@@ -133,8 +133,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   vanlig sidevisning. Ingen informasjonskapsler.
 - Ikonknappene i toppmenyen har en forklaring ved mus over og tastaturfokus (`Tips.astro`, ren CSS; Escape skjuler den), som også
   er navnet skjermlesere får. Ny ikonknapp i toppmenyen: bruk `Tips`, ikke `title` eller `aria-label`. Bjella inviterer til å
-  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm;
-  der står samme invitasjon som en linje i seksjonen `aktuelt` (`data-varsel-hint`) til bjella er åpnet.
+  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm.
+  Samme invitasjon står som en linje i seksjonen `aktuelt` (`data-varsel-hint`) på alle skjermer til bjella er åpnet.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
