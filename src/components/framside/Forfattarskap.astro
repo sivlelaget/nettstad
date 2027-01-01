@@ -22,7 +22,7 @@ const smakebit = await getSmakebit();
   <div class="bento">
     {
       dikt && (
-        <article class="bento__kort bento__kort--dikt">
+        <article class="bento__kort bento__kort--dikt" data-varsel-id={`m:${dikt.slug}`}>
           <p class="eyebrow">Månadens dikt · {dikt.manadsnamn}</p>
           <h3>
             <a href={`/dikt/${dikt.slug}/`}>{dikt.title}</a>

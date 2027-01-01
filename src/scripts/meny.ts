@@ -42,6 +42,19 @@ for (const d of dropdowns) {
   });
 }
 
+// Hover texts on the icon buttons (Tips.astro): Escape hides the text until the pointer or focus moves on.
+const topp = document.querySelector<HTMLElement>('.site-header');
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') topp?.classList.add('tips-av');
+});
+for (const hending of ['pointerout', 'focusout'] as const) {
+  topp?.addEventListener(hending, (e) => {
+    const knapp = (e.target as Element).closest('.icon-btn');
+    const til = (e as PointerEvent | FocusEvent).relatedTarget as Node | null;
+    if (knapp && !knapp.contains(til)) topp.classList.remove('tips-av');
+  });
+}
+
 const dialog = document.getElementById('meny-dialog') as HTMLDialogElement | null;
 const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
 openBtn?.addEventListener('click', () => {

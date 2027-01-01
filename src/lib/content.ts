@@ -8,6 +8,7 @@ import { editorval, formatering, lagBlokker, rikTekstval, sikreLinjestart, tekst
 import { erTag } from './justering';
 import { tekstAv } from './kapittel';
 import { MANADSNAMN } from './manader';
+import { sameDato, sameVekedag } from './gjentaking';
 import { plattformNamn } from './plattformer';
 import { t, type Locale } from '../i18n/ui';
 import { vekasSitat } from './sitatrotasjon';
@@ -724,7 +725,7 @@ export async function getStader() {
   };
 }
 
-// Events: annual events repeat on the same date (29 February becomes 28 February in common years).
+// Events: annual events repeat on the same date or the same weekday in the month (src/lib/gjentaking.ts).
 export type Forekomst = {
   slug: string;
   id: string;
@@ -739,12 +740,6 @@ export type Forekomst = {
   arleg: boolean;
 };
 
-const erSkotaar = (aar: number) => (aar % 4 === 0 && aar % 100 !== 0) || aar % 400 === 0;
-function flyttTilAar(dato: string, aar: number): string {
-  let md = dato.slice(5);
-  if (md === '02-29' && !erSkotaar(aar)) md = '02-28';
-  return `${aar}-${md}`;
-}
 function dagarMellom(a: string, b: string) {
   return Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
 }
@@ -761,7 +756,8 @@ export async function getForekomstar(fra: string, til: string): Promise<Forekoms
   const ut: Forekomst[] = [];
   for (const { slug, entry: e } of alle) {
     const lengd = e.slutt && e.slutt > e.start ? dagarMellom(e.start, e.slutt) : 0;
-    const arleg = e.gjentak === 'arleg';
+    const arleg = e.gjentak !== 'ingen';
+    const flytt = e.gjentak === 'vekedag' ? sameVekedag : sameDato;
     const forsteAar = Number(e.start.slice(0, 4));
     const aar = arleg
       ? Array.from({ length: Number(til.slice(0, 4)) - forsteAar + 1 }, (_, i) => forsteAar + i).filter(
@@ -769,7 +765,7 @@ export async function getForekomstar(fra: string, til: string): Promise<Forekoms
         )
       : [forsteAar];
     for (const y of aar) {
-      const dato = arleg ? flyttTilAar(e.start, y) : e.start;
+      const dato = arleg ? flytt(e.start, y) : e.start;
       const sluttDato = lengd ? leggTilDagar(dato, lengd) : null;
       if ((sluttDato ?? dato) < fra || dato > til) continue;
       ut.push({

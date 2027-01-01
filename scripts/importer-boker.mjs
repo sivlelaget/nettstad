@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One-off import of whole books by Per Sivle (transcriptions of the printed editions, one .md file per
+ * One-off import of whole books (transcriptions of the printed editions, one .md file per
  * text) into the Keystatic collection «Dikt og fortellinger» (src/content/tekster/*.mdoc).
  *
  * Usage: node scripts/importer-boker.mjs <folder with the unpacked «…_nettside» folders> [--overwrite] [--ventande]
@@ -27,6 +27,7 @@ const ventande = flags.includes('--ventande');
 const outDir = path.resolve('src/content/tekster');
 
 /** `seinareUtgave`: the scanned copy is a later edition than `ar`, so the source line says so.
+ *  `korrekturlesen`: compared page by page with the scanned book, see RETTINGAR.
  *  `verk`: all files in the folder are parts of one work, saved as one text with the parts as headings. */
 const BOKER = [
   { mappe: 'Vossa-Stubba_1887_nettside', bok: 'Vossa-Stubba', ar: 1887, utgivelse: 'vossa-stubba', language: 'nynorsk-eldre' },
@@ -39,6 +40,8 @@ const BOKER = [
   { mappe: 'Nationalt_Selvmord_1897_nettside', bok: 'Nationalt Selvmord', ar: 1897, utgivelse: 'nationalt-selvmord', language: 'riksmal-eldre',
     verk: { title: 'Nationalt Selvmord', type: 'foredrag', innleiing: 'Et Foredrag' } },
   { mappe: 'Folk_og_fae_1898_nettside/forteljingar', bok: 'Folk og Fæ', ar: 1898, utgivelse: 'folk-og-fae', language: 'riksmal-eldre' },
+  { mappe: 'Blaaskrinet_1898', bok: 'Blaaskrinet', ar: 1898, utgivelse: 'blaaskrinet', language: 'riksmal-eldre',
+    forfattar: 'wenche-sivle', forfattarnamn: 'Wenche Sivle', korrekturlesen: true, tema: ['barn'] },
 ];
 
 /** File → the text on the site it corresponds to (sometimes with another title or modernised spelling). */
@@ -53,6 +56,25 @@ const ORIGINALAR = {
   '06-tobaks-svult.md': { slug: 'tobaks-svult' },
   '09-ei-feit-steik.md': { slug: 'ei-feit-steik-original' },
 };
+/** Places where the .md file differs from the printed book: [as in the file, as printed]. */
+const RETTINGAR = {
+  '02-dukke-loierten.md': [['Tror du, hun skriver', 'Tror *du*, hun skriver']],
+  '04-et-blad-af-min-dagbog.md': [
+    ['førend vi var færdig', 'førend vi var ferdig'],
+  ],
+  '05-lille-ida.md': [
+    ['pene stilfærdige folk', 'pene stilferdige folk'],
+    ['alle tre stængler, og', 'alle tre stengler, og'],
+    ['husker jeg, »Hvor', 'husker jeg. »Hvor'],
+  ],
+  '06-smaa-gryder-har-ogsaa-orer.md': [
+    ['saadanne usandfærdige sladderhistorier', 'saadanne usandferdige sladderhistorier'],
+    ['saadanne usandfærdige og', 'saadanne usandferdige og'],
+    ['gamle skrummel', 'gamle skrammel'],
+    ['af sengen — nogen!', 'af sengen — nøgen!'],
+    ['saa de var færdig, da kirkeklokkerne', 'saa de var ferdig, da kirkeklokkerne'],
+  ],
+};
 /** Preface to a book, not a text of its own. */
 const FORORD = new Set(['00-forord.md']);
 
@@ -65,7 +87,12 @@ function les(fil) {
     const kv = l.match(/^(\w+):\s*(.*)$/);
     if (kv) fm[kv[1]] = /^".*"$/.test(kv[2]) ? JSON.parse(kv[2]) : kv[2].replace(/^'(.*)'$/, '$1');
   }
-  return { fm, md: raa.slice(m[0].length) };
+  let md = raa.slice(m[0].length);
+  for (const [fra, til] of RETTINGAR[path.basename(fil)] ?? []) {
+    if (md.split(fra).length !== 2) throw new Error(`${fil}: rettinga passar ikkje: ${fra}`);
+    md = md.replace(fra, til);
+  }
+  return { fm, md };
 }
 
 const HEVA = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -105,6 +132,12 @@ function brodtekst(md, delTittel) {
     }
     if (/^## /.test(b)) ut.push(b);
     else if (/^(\* \* \*|---)$/.test(b.trim())) ut.push('---');
+    else if (b.split('\n').every((l) => l.startsWith('>'))) {
+      // A framed note. The editor for texts has no quotations or lists, so each line is a line here,
+      // numbered as in print: «> 1. *x*» → «*1) x*».
+      const linjer = b.split('\n').map((l) => l.replace(/^>\s*/, '').replace(/^(\d+)\. \*/, '*$1) ')).filter(Boolean);
+      ut.push(linjer.join('\\\n'));
+    }
     else {
       ut.push(
         b
@@ -119,9 +152,14 @@ function brodtekst(md, delTittel) {
   return ut.join('\n\n');
 }
 
-const sider = (fm) => (fm.original_pages ?? `${fm.page_start}–${fm.page_end}`).replace(/[[\]]/g, '');
+const sider = (fm) => (fm.original_pages ?? fm.pages ?? `${fm.page_start}–${fm.page_end}`).replace(/[[\]]/g, '');
 
 function kjelde(bok, fm, sidetal) {
+  if (bok.korrekturlesen) {
+    // These files give the place together with the publisher: «Fr. Nygaards Forlag, Bergen».
+    const [forlag, stad] = fm.publisher.split(', ');
+    return `${bok.forfattarnamn}: ${bok.bok} (${stad}: ${forlag}, ${bok.ar}), s. ${sidetal}. Lesen mot den skanna boka, som ligg som PDF på sida til utgjevinga.`;
+  }
   return [
     `Per Sivle: ${bok.bok} (${fm.publication_place}: ${fm.publisher === '[s.n.]' ? fm.printer : fm.publisher}, ${bok.ar})${sidetal ? `, s. ${sidetal}` : ''}.`,
     `Faksimile hos Nasjonalbiblioteket${bok.seinareUtgave ? ' (seinare utgåve, sidetala gjeld denne)' : ''}: ${fm.source_urn ?? fm.source ?? fm.source_url}`,
@@ -143,11 +181,13 @@ const slutt = (bok, source, rekkefolge, side) => ({
   source,
   verified: false,
   iRotasjon: false,
+  ...(bok.tema ? { tema: bok.tema } : {}),
   utgivelser: [{ utgivelse: bok.utgivelse, rekkefolge, side, hovedkilde: true }],
 });
 
 for (const bok of BOKER) {
   const mappe = path.join(rot, bok.mappe);
+  if (!fs.existsSync(mappe)) continue; // The books can be imported one at a time
   const filer = fs.readdirSync(mappe).filter((f) => /^\d\d-.*\.md$/.test(f)).sort();
   if (bok.verk) {
     const delar = filer.map((f) => les(path.join(mappe, f)));

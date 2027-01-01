@@ -508,6 +508,13 @@ export default config({
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
         forlag: fields.text({ label: 'Forlag' }),
+        pdf: fields.file({
+          label: 'Boka som PDF',
+          description:
+            'Valfritt. Skanna utgåve som lesarar kan opne frå sida til boka. Berre bøker der vernetida er ute (70 år etter at opphavspersonen døydde). Helst under 10 MB.',
+          directory: 'public/filer/utgivelser',
+          publicPath: '/filer/utgivelser/',
+        }),
         notes: rikTekst({ label: 'Merknad' }),
       },
     }),
@@ -662,15 +669,19 @@ export default config({
         tittel: fields.slug({ name: { label: 'Tittel' } }),
         start: fields.date({
           label: 'Dato',
-          description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra.',
+          description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra, etter valet under «Gjentaking».',
           validation: { isRequired: true },
         }),
         slutt: fields.date({ label: 'Sluttdato (valfri)', description: 'Berre for aktivitetar over fleire dagar.' }),
         gjentak: fields.select({
           label: 'Gjentaking',
+          description:
+            '«Same vekedag i månaden» følgjer datoen over: er han den andre søndagen i november, vert det den andre søndagen ' +
+            'i november kvart år (farsdag, morsdag). Den femte vekedagen i ein månad tyder den siste.',
           options: [
             { label: 'Ingen (éin gong)', value: 'ingen' },
             { label: 'Kvart år på same dato', value: 'arleg' },
+            { label: 'Kvart år på same vekedag i månaden', value: 'vekedag' },
           ],
           defaultValue: 'ingen',
         }),

@@ -21,7 +21,7 @@ const LES_HEILE: Record<Teksttype, string> = {
 {
   sitat && (
     <Band labelledby="h-sitat" namn="sitat" class="vekas-sitat">
-      <figure>
+      <figure data-varsel-id={`q:${sitat.slug}`}>
         <p class="eyebrow" id="h-sitat">Vekas sitat</p>
         <blockquote lang={sitat.tekstside && LANG_ATTR[sitat.tekstside.language]}>
           <p>

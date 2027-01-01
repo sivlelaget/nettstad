@@ -4,6 +4,7 @@
  * Hidden without JavaScript (class no-js-hide); then Klassisk + the OS mode applies.
  * Storage and logic: src/scripts/theme.ts.
  */
+import Tips from './sideskall/Tips.astro';
 import { t, type Locale } from '../i18n/ui';
 import { PALETTES } from '../lib/tema';
 
@@ -23,7 +24,6 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
   id="mode-btn"
   type="button"
   aria-pressed="false"
-  aria-label={t(locale, 'mode.toDark')}
   data-to-dark={t(locale, 'mode.toDark')}
   data-to-light={t(locale, 'mode.toLight')}
 >
@@ -34,6 +34,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
     <circle cx="12" cy="12" r="4"></circle>
     <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
   </svg>
+  <Tips tekst={t(locale, 'mode.toDark')} data-mode-tips />
 </button>
 )}
 
@@ -43,7 +44,6 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
     class="icon-btn"
     id="palette-btn"
     type="button"
-    aria-label={t(locale, 'theme.label')}
     aria-haspopup="true"
     aria-expanded="false"
     aria-controls="theme-pop"
@@ -54,6 +54,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
       <circle cx="8.5" cy="14.5" r="5.5" fill="var(--icon-rgb-g)" fill-opacity=".9"></circle>
       <circle cx="15.5" cy="14.5" r="5.5" fill="var(--icon-rgb-b)" fill-opacity=".9"></circle>
     </svg>
+    <Tips tekst={t(locale, 'theme.open')} />
   </button>
   <div class="theme-pop" id="theme-pop" hidden>
     <p class="eyebrow theme-pop__label" id="theme-pop-label">{t(locale, 'theme.label')}</p>
@@ -91,6 +92,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
   } from '../scripts/theme';
 
   const modeBtn = document.getElementById('mode-btn') as HTMLButtonElement;
+  const modeTips = modeBtn.querySelector<HTMLElement>('[data-mode-tips]')!;
   const palBtn = document.getElementById('palette-btn') as HTMLButtonElement;
   const pop = document.getElementById('theme-pop') as HTMLDivElement;
   const resetBtn = document.getElementById('theme-reset') as HTMLButtonElement;
@@ -100,7 +102,7 @@ const palettes = PALETTES.map((id) => ({ id, label: t(locale, `theme.${id}`) }))
   function sync() {
     const dark = currentMode() === 'dark';
     modeBtn.setAttribute('aria-pressed', String(dark));
-    modeBtn.setAttribute('aria-label', (dark ? modeBtn.dataset.toLight : modeBtn.dataset.toDark) ?? '');
+    modeTips.textContent = (dark ? modeBtn.dataset.toLight : modeBtn.dataset.toDark) ?? '';
     const p = currentPalette();
     opts.forEach((o) => {
       const on = o.dataset.value === p;

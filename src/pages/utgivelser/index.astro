@@ -14,7 +14,7 @@ for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slu
   <div class="wrap page">
     <header class="page__head">
       <h1>Utgjevingar</h1>
-      <p class="lede">Originalutgåver og nyutgåver, sorterte etter utgjevingsår.</p>
+      <p class="lede">Originalutgåver og nyutgåver, sorterte etter utgjevingsår. Bøkene er av Per Sivle når ikkje anna står.</p>
     </header>
 
     <ul class="list">
@@ -24,7 +24,8 @@ for (const u of utgivelser) antall.set(u.slug, (await getInnholdIUtgivelse(u.slu
             <span class="year">{u.ar}</span>
             <span>
               <a href={`/utgivelser/${u.slug}/`}>{u.title}</a>
-              <span class="meta">{forfattar.has(u.slug) && ` · ${forfattar.get(u.slug)}`} · {antall.get(u.slug)} tekstar</span>
+              {forfattar.has(u.slug) && ` av ${forfattar.get(u.slug)}`}
+              <span class="meta"> · {antall.get(u.slug)} tekstar</span>
             </span>
             <span class={`badge ${u.type === 'nyutgivelse' ? 'badge--warn' : ''}`}>
               {u.type === 'original' ? 'Original' : 'Nyutgåve'}

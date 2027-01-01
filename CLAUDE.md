@@ -29,6 +29,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
+| `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/keystatic/Formatering.tsx` | Felles tekstformatering i alle editorane: midtstilt, høgrestilt, tekstfarge, understreking |
 | `src/components/RikTekst.astro` | Viser korte tekstar frå `rikTekst()` (ingress, korttekst, presentasjon …) |
@@ -50,7 +51,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/assets/bilete/` | Alle bilder i innholdet, lastet opp i «Biletgalleri» i Keystatic (undermappe per oppføring). |
 | `.github/workflows/manadsbilete.yml` | «Planlagd bygging»: hver natt (herobilde, rotasjon, kalender, planlagte artikler). Se `DEPLOY.md`. |
 | `scripts/importer-tekster.mjs` | Engangsimport av dikt og forteljingar frå det gamle nettstaden (.md → `.mdoc`). Hoppar over filer som finst. |
-| `scripts/importer-boker.mjs` | Engangsimport av heile bøker (Vossa-Stubba, Streik, Blandet Selskab, Nye Vossa-Stubbar, Sivle-Stubbar I, Nationalt Selvmord, Folk og Fæ) med utgjeving og sidetal. Ordlyden vert ikkje endra. Hoppar over tekstar som finst. Felles hjelparar i `scripts/lib/tekstimport.mjs`. |
+| `scripts/importer-boker.mjs` | Engangsimport av heile bøker (Vossa-Stubba, Streik, Blandet Selskab, Nye Vossa-Stubbar, Sivle-Stubbar I, Nationalt Selvmord, Folk og Fæ, Blaaskrinet av Wenche Sivle) med utgjeving og sidetal. Ordlyden vert ikkje endra, utanom rettingar mot den trykte boka (`RETTINGAR`). Hoppar over tekstar som finst. Felles hjelparar i `scripts/lib/tekstimport.mjs`. |
 | `scripts/importer-artiklar.mjs` | Engangsimport av nyhendeartiklar med bilete frå det gamle nettstaden (.md → `.mdoc`, bilete til `src/assets/artikler/<slug>/`). Hoppar over filer som finst. |
 | `scripts/importer-biletgalleri.mjs` | Engangsflytting av bilete i innhald til «Biletgalleri» (like filer slått saman, foto-PNG → JPEG, `cover` → `hovudbilete`, innebygde bilete → blokka «Bilete frå galleriet»). Bruker `sharp` frå Astro. |
 | `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
@@ -58,7 +59,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artikler/gammal/<id>`. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
-| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png` |
+| `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png`, og skanna bøker som PDF (`filer/utgivelser/<slug>/`, feltet «Boka som PDF» på utgivelser) |
 
 ## Faste regler
 
@@ -120,15 +121,20 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   virker uten JavaScript): overskrift og søkefelt til venstre, to kolonner med hurtigsøk til høyre. Det skal
   alltid finnes og sende til `/sok/?q=`. Hurtigsøkene (`hurtigsok` i `site.config.ts`) er brukerens eksempler,
   plassholdere til de byttes med de mest brukte søkene fra Google Search Console.
-- Bjella i toppmenyen (`Varsel.astro`), hybrid: før besøkende har åpnet den, lagres ingenting, og telleren viser
-  artikler publisert de siste `bjelle.ferskeDagar` dagene (`site.config.ts`, 14), regnet ut i nettleseren.
-  Første gang den åpnes, blir alt på nettstedet unntatt disse artiklene «nullstilt» (grunnlinje), og artiklene
-  vises som nye og uleste, så tallet ikke hopper. Senere er alt i `/nytt.json` (`src/lib/varsel.ts`: artikler, arrangement,
-  utgivelser, tekster, sider) som ikke var i grunnlinjen «nytt». Rød sirkel = nye som ikke er klikket
-  (aldri «alle minus leste»), maks «25+». Panelet lister de nye med en prikk i aksentfargen for uleste;
-  klikk fjerner prikken. Leste går inn i grunnlinjen etter 14 dager. Lagres i `localStorage` (`sivle-sett`)
+- Bjella i toppmenyen (`Varsel.astro`): før besøkende har åpnet den, lagres ingenting, og den viser ikke noe tall
+  (for en ny besøkende er alt nytt). Første gang den åpnes, blir alt på nettstedet «nullstilt» (grunnlinje). Senere er alt i
+  `/nytt.json` (`src/lib/varsel.ts`: artikler, Månadens dikt, Vekas sitat, arrangement, utgivelser, omtalar, tekster, sider)
+  som ikke er i grunnlinjen «nytt». Rød sirkel = nye som ikke er sett (aldri «alle minus leste»), maks «25+»; hver
+  tekst i en stor import teller for seg. «Sett» = klikket i bjella, siden åpnet på annen måte, eller et element med
+  `data-varsel-id` vist på skjermen i ett sekund (Vekas sitat og Månadens dikt på framsida), eller knappen «Merk alt som lese». Panelet lister de nye, usette
+  først, med en prikk i aksentfargen. Sette går inn i grunnlinjen etter 14 dager. Ny innholdstype: legg den i
+  `varsel.ts` med eget prefiks i id-en; det som finnes fra før, varsles ikke. Lagres i `localStorage` (`sivle-sett`)
   **bare etter at bjella er åpnet** (aktivt valg, ingen samtykkebanner etter ekomloven 2025), aldri ved
   vanlig sidevisning. Ingen informasjonskapsler.
+- Ikonknappene i toppmenyen har en forklaring ved mus over og tastaturfokus (`Tips.astro`, ren CSS; Escape skjuler den), som også
+  er navnet skjermlesere får. Ny ikonknapp i toppmenyen: bruk `Tips`, ikke `title` eller `aria-label`. Bjella inviterer til å
+  klikke (`bell.start`) til den er åpnet første gang, deretter `bell.label`. Vises ikke på berøringsskjerm;
+  der står samme invitasjon som en linje i seksjonen `aktuelt` (`data-varsel-hint`) til bjella er åpnet.
 - «Bli medlem» i toppmenyen er mindre enn vanlige knapper (`.header-cta`), og logoen er større (`--logo-height`).
 - Rekkefølgen til høyre i toppmenyen (brukerens valg): bjelle, søk, lys/mørk, flagg, fargetema, «Bli medlem».
   `ThemeSwitcher` tegnes derfor i to deler (`vis="modus"` og `vis="tema"`) med flagget imellom.
@@ -164,7 +170,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
-  gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
+  gjentas på samme dato (29. februar blir 28. februar i vanlige år) eller samme ukedag i måneden (farsdag: andre søndag i november, lest fra startdatoen) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved tydelig rulling oppover (48 px) eller fokus (`meny.ts`). Overrulling og adresselinja på mobil telles ikke. Uten JavaScript står den fast.
 - Språkvalget er ett flagg mellom modusknappen og fargetemaet (`LangSwitch.astro`): flagget for språket siden

@@ -31,12 +31,14 @@ Sist oppdatert: 1. januar 2027.
 - Digitalt bibliotek (`/dikt/`, desember 2026): A–Å med hopp til forbokstav, temasider og «Første verselinje»,
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
-  og må gås gjennom av redaktørene. Temaene «Barn», «Natur», «Skaldedikt», «Danmarks-visene» og
+  og må gås gjennom av redaktørene. Temaene «Natur», «Skaldedikt», «Danmarks-visene» og
   «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
 - Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
   Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
-  Ventar på .md-filer frå brukaren: «Blaaskrinet» og tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
+  «Blaaskrinet» (1898) av Wenche Sivle er lagd inn 1.1.2027: seks tekstar (tema «Barn»), lesne mot den skanna boka, og ei utgjeving med boka som PDF (feltet «Boka som PDF»).
+  Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
+  Ventar på .md-fil frå brukaren: tiårsmeldinga for Drammen kvinnesaksforening (typen «Sakprosa» er klar).
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
@@ -62,8 +64,9 @@ Sist oppdatert: 1. januar 2027.
   «Bli medlem» og større logo. Sidefanen på heroen er fjernet; bjella har tatt over innholdet.
 - Bjella (avgjort 9.12.2026): grunnlinje når bjella åpnes første gang (ikke ved første besøk, som ville
   krevd samtykkebanner); teller bare nye etter grunnlinjen, maks «25+»; prikk for uleste.
-  Hybrid (avgjort 9.12.2026): før første åpning viser telleren artikler fra de siste 14 dagene, uten lagring.
-  Bare artikler har publiseringsdato; dikt, utgivelser og sider telles først etter grunnlinjen.
+  Endret 1.1.2027: ingen telling før første åpning (erstatter «artikler fra de siste 14 dagene»). Etterpå teller alt nytt,
+  også omtalar, Månadens dikt og Vekas sitat, og en sak er kvittert ut når den besøkende har sett på den, uansett vei dit.
+  Telling starter når bjella åpnes første gang (avgjort 1.1.2027); forklaring ved mus over på alle ikonknappene i toppmenyen.
 - Stad-merket nederst til høyre på herobildet er glass (9.12.2026).
 - Parallaksen på herobildet (avgjort 9.12.2026): teksten stopper like over toppen av stad-merket.
 - Ikonrekkefølge i toppmenyen: bjelle, søk, lys/mørk, ett flagg (det andre språket), fargetema, «Bli medlem».
@@ -78,6 +81,7 @@ Sist oppdatert: 1. januar 2027.
 - Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
   Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
+- Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.

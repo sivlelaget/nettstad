@@ -1,0 +1,15 @@
+---
+/**
+ * Name and explanation of an icon button in the header. Always the accessible name; shown as a small label
+ * under the button on mouse-over and keyboard focus (.tips in global.css, no JavaScript needed).
+ * Escape hides it (src/scripts/meny.ts, WCAG 1.4.13). Not shown on touch screens, which have no hover.
+ * Place it inside an .icon-btn. Extra attributes (data-*) go on the element.
+ */
+interface Props {
+  tekst: string;
+  [attributt: `data-${string}`]: unknown;
+}
+const { tekst, ...resten } = Astro.props;
+---
+
+<span class="visually-hidden tips" {...resten}>{tekst}</span>

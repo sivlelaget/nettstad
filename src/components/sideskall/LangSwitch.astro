@@ -3,8 +3,9 @@
  * Language switch in the header (between the mode button and the colour theme): one flag, for the language
  * the page is NOT shown in. Nynorsk pages show the USA/UK flag, English pages the Norwegian flag. It links to
  * the same page in that language when it exists, otherwise its front page.
- * The flag is decorative for sighted users; screen readers get the language name.
+ * The flag is decorative; its text (hover, focus, screen readers) is written in the language it leads to.
  */
+import Tips from './Tips.astro';
 import { t, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -13,8 +14,8 @@ interface Props {
 }
 const { locale, alternate } = Astro.props;
 const items = [
-  { code: 'nn' as const, label: 'Nynorsk' },
-  { code: 'en' as const, label: 'English' },
+  { code: 'nn' as const, label: 'Les på nynorsk' },
+  { code: 'en' as const, label: 'Read in English' },
 ].filter((i) => i.code !== locale);
 ---
 
@@ -54,9 +55,9 @@ const items = [
           </svg>
         );
       return (
-        <a class="icon-btn flagg__item" href={alternate} hreflang={i.code} lang={i.code} title={i.label}>
+        <a class="icon-btn flagg__item" href={alternate} hreflang={i.code} lang={i.code}>
           {flagg}
-          <span class="visually-hidden">{i.label}</span>
+          <Tips tekst={i.label} />
         </a>
       );
     })
