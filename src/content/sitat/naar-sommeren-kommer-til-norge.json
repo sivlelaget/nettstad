@@ -1,0 +1,14 @@
+{
+  "namn": "Naar Sommeren kommer til Norge",
+  "tekst": "Naar Sommeren kommer til Norge,\nsaa kommer Svalen med den.",
+  "kjeldeTekst": "Frå «Svalen»",
+  "kjelde": "svalen",
+  "iRotasjon": true,
+  "manader": [
+    "6",
+    "7",
+    "8"
+  ],
+  "dag": "",
+  "festa": false
+}

@@ -5,6 +5,7 @@
  * Profiles without an address show a placeholder instead of the button. Hidden when the list is empty.
  */
 import Band from '../Band.astro';
+import RikTekst from '../RikTekst.astro';
 import ProfilKort from './ProfilKort.astro';
 import { getHeim, getInnstillingar } from '../../lib/content';
 
@@ -17,7 +18,7 @@ const f = heim.folgOss;
   profilar.length > 0 && (
     <Band labelledby="h-folg-oss" namn="folg-oss">
       <h2 id="h-folg-oss">{f?.tittel || 'Følg oss i sosiale media'}</h2>
-      {f?.tekst && <p class="lead">{f.tekst}</p>}
+      <RikTekst tekst={f?.tekst} class="lead" />
       <div class="kort-rad">
         {profilar.map((p) => (
           <ProfilKort plattform={p.plattform} namn={p.namn || p.plattformNamn} tekst={p.tekst} href={p.href} />

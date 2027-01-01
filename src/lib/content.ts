@@ -4,7 +4,9 @@ import type { ImageMetadata } from 'astro';
 import { fields } from '@keystatic/core';
 import type { RenderableTreeNode } from '@markdoc/markdoc';
 import keystaticConfig from '../../keystatic.config';
-import { editorval, lagBlokker, tekstval, type Samling } from './blokker';
+import { editorval, formatering, lagBlokker, rikTekstval, sikreLinjestart, tekstval, type Samling } from './blokker';
+import { erTag } from './justering';
+import { tekstAv } from './kapittel';
 import { MANADSNAMN } from './manader';
 import { plattformNamn } from './plattformer';
 import { t, type Locale } from '../i18n/ui';
@@ -103,8 +105,14 @@ export async function markdocTre(
   return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
 }
 
-// Poems and stories («tekster»): bold and italic only, no blocks.
-const tekstConfig = fields.markdoc.createMarkdocConfig({ options: tekstval });
+// The shared text formatting (underline, colour, alignment), named in the tree for Markdoc.astro.
+const formateringsval = {
+  components: formatering,
+  render: { tags: Object.fromEntries(Object.keys(formatering).map((k) => [k, k])) },
+};
+
+// Poems and stories («tekster»): text formatting, but no blocks.
+const tekstConfig = fields.markdoc.createMarkdocConfig({ options: tekstval, ...formateringsval });
 
 /** Render tree for a poem or story. Paragraph = stanza, `br` = line break inside a stanza. */
 export async function tekstTre(content: () => Promise<{ node: unknown }>): Promise<RenderableTreeNode[]> {
@@ -112,6 +120,35 @@ export async function tekstTre(content: () => Promise<{ node: unknown }>): Promi
   const tre = Markdoc.transform(node as MarkdocNode, tekstConfig as never);
   if (tre && typeof tre === 'object' && !Array.isArray(tre) && 'children' in tre) return tre.children as RenderableTreeNode[];
   return Array.isArray(tre) ? tre : [tre as RenderableTreeNode];
+}
+
+/** Value of a `rikTekst` field (src/lib/blokker.ts), or plain text with the same syntax. */
+export type RikTekst = string | { node: unknown } | null | undefined;
+
+const rikTekstBase = fields.markdoc.createMarkdocConfig({ options: rikTekstval, ...formateringsval });
+// A single line break is shown as one, as in the editor.
+const rikTekstConfig = { ...rikTekstBase, nodes: { ...rikTekstBase.nodes, softbreak: { transform: () => new Markdoc.Tag('br') } } };
+
+/** Render tree for a short text (RikTekst.astro). Empty list when there is no text. */
+export function rikTekstTre(tekst: RikTekst): RenderableTreeNode[] {
+  if (!tekst) return [];
+  const node = typeof tekst === 'string' ? Markdoc.parse(sikreLinjestart(tekst)) : tekst.node;
+  const rot = Markdoc.transform(node as MarkdocNode, rikTekstConfig as never);
+  const tre = rot && typeof rot === 'object' && !Array.isArray(rot) && 'children' in rot ? (rot.children as RenderableTreeNode[]) : [];
+  return tekstAv(tre).trim() ? tre : [];
+}
+
+/** A short text without formatting, on one line: meta descriptions and structured data. */
+export function reinTekst(tekst: RikTekst): string {
+  const gaa = (noder: RenderableTreeNode[]): string =>
+    noder
+      .map((n) => {
+        if (typeof n === 'string') return n;
+        if (!erTag(n)) return '';
+        return n.name === 'br' ? ' ' : gaa(n.children) + (/^(p|h[1-6])$/.test(n.name) ? ' ' : '');
+      })
+      .join('');
+  return gaa(rikTekstTre(tekst)).replace(/\s+/g, ' ').trim();
 }
 
 /** Plain text of a Markdoc document as blocks (paragraphs/stanzas) of lines. Formatting is dropped. */
@@ -518,11 +555,11 @@ export const getHeim = eiGong(async (): Promise<Partial<Heim>> => (await reader.
 
 /** A card in the front-page grids (BentoKort.astro), as edited in Keystatic (optional English texts). */
 type KortRad = {
-  merke?: string; tittel?: string; tekst?: string; lenkje?: string;
-  merkeEn?: string; tittelEn?: string; tekstEn?: string;
+  merke?: string; tittel?: string; tekst?: RikTekst; lenkje?: string;
+  merkeEn?: string; tittelEn?: string; tekstEn?: RikTekst;
 };
 /** A card ready for BentoKort. lang is set when the English page falls back to the Norwegian text. */
-export type Kort = { merke?: string; tittel?: string; tekst?: string; lenkje?: string; lang?: 'nn' };
+export type Kort = { merke?: string; tittel?: string; tekst?: RikTekst; lenkje?: string; lang?: 'nn' };
 
 /**
  * Card list from Keystatic without empty rows (a row needs at least a label or a title).
@@ -536,7 +573,7 @@ export function kortFraa(liste: readonly KortRad[] | null | undefined, locale: '
       return {
         merke: en ? k.merkeEn : k.merke,
         tittel: en ? k.tittelEn : k.tittel,
-        tekst: en ? k.tekstEn || k.tekst : k.tekst,
+        tekst: en && rikTekstTre(k.tekstEn).length ? k.tekstEn : k.tekst,
         lenkje: k.lenkje,
         lang: locale === 'en' && !en ? ('nn' as const) : undefined,
       };
@@ -678,7 +715,7 @@ export type Forekomst = {
   sluttDato: string | null;
   klokkeslett: string;
   stad: string;
-  ingress: string;
+  ingress: RikTekst;
   /** Image from the image library, with alt text. */
   galleri?: GalleriBilete;
   arleg: boolean;
@@ -725,7 +762,7 @@ export async function getForekomstar(fra: string, til: string): Promise<Forekoms
         sluttDato,
         klokkeslett: e.klokkeslett ?? '',
         stad: e.stad ?? '',
-        ingress: e.ingress ?? '',
+        ingress: e.ingress,
         galleri: velBilete(kart, e.bilete, { altOverstyring: e.alt }),
         arleg,
       });
@@ -800,18 +837,10 @@ export function splitBlocks(body: string): string[][] {
     .map((block) => block.split('\n'));
 }
 
-/** Non-empty, trimmed lines of a multi-line field (hero text, quote, card text). */
+/** Non-empty, trimmed lines of a multi-line field (hero text, quote). */
 export function tekstlinjer(tekst: string | null | undefined): string[] {
   return normaliser(tekst ?? '')
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean);
-}
-
-/** Paragraphs (separated by a blank line) of a multi-line field, each as its trimmed lines. */
-export function tekstavsnitt(tekst: string | null | undefined): string[][] {
-  return normaliser(tekst ?? '')
-    .split(/\n\s*\n/)
-    .map(tekstlinjer)
-    .filter((a) => a.length > 0);
 }

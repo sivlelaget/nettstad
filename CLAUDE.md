@@ -30,6 +30,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
+| `src/components/keystatic/Formatering.tsx` | Felles tekstformatering i alle editorane: midtstilt, høgrestilt, tekstfarge, understreking |
+| `src/components/RikTekst.astro` | Viser korte tekstar frå `rikTekst()` (ingress, korttekst, presentasjon …) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
 | `src/components/sideskall/` | Hovedmeny med nedtrekk, hamburgermeny, språkvalg (flagg), søkepanel (`HeaderSok`), bjella (`Varsel`), bunntekst |
@@ -74,6 +76,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 4. **Linjeskift i dikt skal bevares.** Dikt og forteljingar lagres som Markdoc (`src/content/tekster/*.mdoc`):
    avsnitt = strofe, `\` på slutten av linja = linjeskift (Shift+Enter i editoren). Feit og kursiv bevares.
    Innrykk er hardt mellomrom (U+00A0). Vises via `Poem.astro`; ren tekst til framsida via `markdocStrofer()`.
+   Tekstfelt med løpende tekst lages med `rikTekst()` i `src/lib/blokker.ts` (samme editor overalt), aldri `fields.text` med `multiline`,
+   og vises med `RikTekst.astro` (`reinTekst()` til metadata). Unntak, fordi de har eget linjeoppsett eller ikke vises: sitat,
+   tekst på herobilder og intern merknad i Biletgalleri.
 5. **Endring i innholdsmodellen** (`keystatic.config.ts`) krever at eksisterende innholdsfiler fortsatt bygger.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
@@ -153,7 +158,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
-- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Aktivitetar» (nøkkel og mapper heter fortsatt `arrangement`). Årlige aktiviteter
+- Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mapper heter fortsatt `arrangement`). Årlige aktiviteter
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller
   nedover, og kommer tilbake ved tydelig rulling oppover (48 px) eller fokus (`meny.ts`). Overrulling og adresselinja på mobil telles ikke. Uten JavaScript står den fast.

@@ -1,9 +1,10 @@
 ---
 /** One review, obituary or poem about Per Sivle: the person who wrote it, then the text. */
 import Base from '../../../layouts/Base.astro';
+import RikTekst from '../../../components/RikTekst.astro';
 import Markdoc from '../../../components/Markdoc.astro';
 import Forfattarpresentasjon from '../../../components/Forfattarpresentasjon.astro';
-import { getOmtalar, markdocTre } from '../../../lib/content';
+import { getOmtalar, markdocTre, rikTekstTre } from '../../../lib/content';
 import { OMTALE_TYPE } from '../../../lib/omtalar';
 
 export async function getStaticPaths() {
@@ -26,6 +27,6 @@ const tre = await markdocTre(o.content, 'omtalar');
     <div class="prose">
       <Markdoc node={tre} ctx={{ samling: 'omtalar', slug: o.slug }} />
     </div>
-    {o.kjelde && <p class="meta">Kjelde: {o.kjelde}</p>}
+    {rikTekstTre(o.kjelde).length > 0 && <div class="meta">Kjelde: <RikTekst tekst={o.kjelde} paaLinje /></div>}
   </article>
 </Base>

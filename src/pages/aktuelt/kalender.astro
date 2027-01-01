@@ -1,10 +1,11 @@
 ---
 /**
  * Activity calendar (style guide §8: upcoming events grouped by month).
- * Events are edited in Keystatic (Aktivitetar, collection key `arrangement`). Annual events repeat automatically.
+ * Events are edited in Keystatic (Kalender, collection key `arrangement`). Annual events repeat automatically.
  * The list is computed at build time; the nightly scheduled build removes events that are over.
  */
 import Base from '../../layouts/Base.astro';
+import RikTekst from '../../components/RikTekst.astro';
 import { Image } from 'astro:assets';
 import { formatDate, getArrangement } from '../../lib/content';
 import { MANADSNAMN } from '../../lib/manader';
@@ -53,7 +54,7 @@ for (const f of komande) {
                           {f.arleg && <span class="badge">Kvart år</span>}
                           {f.stad && <span class="hending__stad">{f.stad}</span>}
                         </p>
-                        {f.ingress && <p>{f.ingress}</p>}
+                        <RikTekst tekst={f.ingress} />
                       </div>
                       {img && (
                         <Image class="hending__bilete" src={img} alt={f.galleri?.alt ?? ''} widths={[240, 480]} sizes="12rem" />

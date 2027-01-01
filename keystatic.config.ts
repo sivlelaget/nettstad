@@ -1,5 +1,5 @@
 import { config, collection, fields, singleton } from '@keystatic/core';
-import { editorval, lagBlokker, tekstval } from './src/lib/blokker';
+import { editorval, formatering, lagBlokker, rikTekst, tekstval } from './src/lib/blokker';
 import { galleriBileteFelt } from './src/components/keystatic/BileteVeljar';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
@@ -53,11 +53,11 @@ const kortliste = (label: string, description: string, dome: string) =>
     fields.object({
       merke: fields.text({ label: 'Overskrift med store bokstavar' }),
       tittel: fields.text({ label: 'Tittel (valfri)' }),
-      tekst: fields.text({ label: 'Tekst (valfri)', multiline: true }),
+      tekst: rikTekst({ label: 'Tekst (valfri)' }),
       lenkje: fields.text({ label: 'Lenkje', description: `Til dømes ${dome}` }),
       merkeEn: fields.text({ label: 'Overskrift på engelsk (valfri)', description: 'Til den engelske framsida. Tomt: den norske teksten.' }),
       tittelEn: fields.text({ label: 'Tittel på engelsk (valfri)' }),
-      tekstEn: fields.text({ label: 'Tekst på engelsk (valfri)', multiline: true }),
+      tekstEn: rikTekst({ label: 'Tekst på engelsk (valfri)' }),
     }),
     { label, description, itemLabel: (props) => props.fields.merke.value || 'Kort' },
   );
@@ -67,7 +67,7 @@ const ctaKort = (label: string, description?: string) =>
   fields.object(
     {
       tittel: fields.text({ label: 'Overskrift' }),
-      tekst: fields.text({ label: 'Tekst', multiline: true }),
+      tekst: rikTekst({ label: 'Tekst' }),
       knapp: fields.text({ label: 'Tekst på knappen' }),
     },
     { label, description },
@@ -172,10 +172,9 @@ export default config({
         ),
         quizKort: kortliste('Seksjon quiz: kort', 'Tre kort fyller éi rad.', '/quiz/tidslinje-forfattarskap/'),
         skular: ctaKort('Seksjon skular'),
-        formaal: fields.text({
+        formaal: rikTekst({
           label: 'Seksjon om-laget: formålsparagrafen',
-          description: 'Vert vist i kortet «Formål» til venstre. Tom linje gir nytt avsnitt.',
-          multiline: true,
+          description: 'Vert vist i kortet «Formål» til venstre.',
         }),
         omLagetKort: kortliste(
           'Seksjon om-laget: kort',
@@ -186,7 +185,7 @@ export default config({
         folgOss: fields.object(
           {
             tittel: fields.text({ label: 'Overskrift' }),
-            tekst: fields.text({ label: 'Ingress', multiline: true }),
+            tekst: rikTekst({ label: 'Ingress' }),
           },
           { label: 'Seksjon folg-oss: overskrift og ingress', description: 'Profilane vert redigerte i Innstillingar.' },
         ),
@@ -220,7 +219,7 @@ export default config({
               defaultValue: 'facebook',
             }),
             namn: fields.text({ label: 'Namn på profilen', description: 'Til dømes «Per Sivle».' }),
-            tekst: fields.text({ label: 'Kva de deler der (kort)', multiline: true }),
+            tekst: rikTekst({ label: 'Kva de deler der (kort)' }),
             url: fields.url({ label: 'Adresse til profilen' }),
           }),
           {
@@ -310,7 +309,7 @@ export default config({
           description: 'Brukes til omdirigeringer fra det gamle nettstedet.',
         }),
         language: spraakform,
-        summary: fields.text({ label: 'Ingress', multiline: true }),
+        summary: rikTekst({ label: 'Ingress' }),
         hovudbilete: galleriBilete('Hovudbilete'),
         hovudbileteAlt: fields.text({
           label: 'Alternativ tekst for hovudbiletet her (valfri)',
@@ -385,17 +384,17 @@ export default config({
           description: 'Tomt hvis ukjent. Ikke gjett.',
         }),
         language: spraakform,
-        innleiing: fields.text({
+        innleiing: rikTekst({
           label: 'Innleiing (valfri)',
-          description: 'Vert vist over teksten, til dømes bakgrunn eller melodi. Tom linje gir nytt avsnitt.',
-          multiline: true,
+          description: 'Vert vist over teksten, til dømes bakgrunn eller melodi.',
         }),
         body: fields.markdoc({
           label: 'Tekst',
-          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Feit og kursiv vert tekne vare på. Mellomtittel og skiljelinje er til kapittel i prosa.',
+          description: 'Enter: ny strofe/nytt avsnitt. Shift+Enter: ny linje i same strofe. Overskrifter og skiljelinje er til kapittel i prosa.',
           options: tekstval,
+          components: formatering,
         }),
-        source: fields.text({ label: 'Kilde', multiline: true }),
+        source: rikTekst({ label: 'Kilde' }),
         verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
         legacyUrl: fields.url({
           label: 'Gammal adresse',
@@ -440,10 +439,9 @@ export default config({
           },
         }),
         titleEn: fields.text({ label: 'Namn på engelsk (valfri)' }),
-        beskriving: fields.text({
+        beskriving: rikTekst({
           label: 'Kort skildring (valfri)',
           description: 'Vert vist øvst på temasida.',
-          multiline: true,
         }),
         rekkefolge: fields.integer({
           label: 'Plass i lista',
@@ -479,7 +477,7 @@ export default config({
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
         forlag: fields.text({ label: 'Forlag' }),
-        notes: fields.text({ label: 'Merknad', multiline: true }),
+        notes: rikTekst({ label: 'Merknad' }),
       },
     }),
 
@@ -615,7 +613,7 @@ export default config({
           ],
           defaultValue: 'minnesmerke',
         }),
-        kortTekst: fields.text({ label: 'Kort tekst', description: 'Vist på kortet på framsida.' }),
+        kortTekst: rikTekst({ label: 'Kort tekst', description: 'Vist på kortet på framsida.' }),
         bilete: galleriBilete('Bilete (valfritt)', 'Vel frå «Biletgalleri». Utan bilete vert det vist ei teikning av fjell.'),
         alt: altOverstyring(),
         framheva: fields.checkbox({ label: 'Vis på framsida (seksjon stader)', defaultValue: false }),
@@ -623,9 +621,9 @@ export default config({
       },
     }),
 
-    // Shown as «Aktivitetar»; the key, folder and image folder keep the name «arrangement» so content and links stay valid.
+    // Shown as «Kalender»; the key, folder and image folder keep the name «arrangement» so content and links stay valid.
     arrangement: collection({
-      label: 'Aktivitetar',
+      label: 'Kalender',
       slugField: 'tittel',
       path: 'src/content/arrangement/*',
       format: { data: 'json' },
@@ -652,7 +650,7 @@ export default config({
         }),
         klokkeslett: fields.text({ label: 'Klokkeslett', description: 'Til dømes «19.00».' }),
         stad: fields.text({ label: 'Stad' }),
-        ingress: fields.text({ label: 'Kort tekst', multiline: true }),
+        ingress: rikTekst({ label: 'Kort tekst' }),
         bilete: galleriBilete('Bilete (valfritt)'),
         alt: altOverstyring(),
       },
@@ -676,7 +674,7 @@ export default config({
           ],
           defaultValue: '8-10',
         }),
-        skildring: fields.text({ label: 'Kort skildring', multiline: true }),
+        skildring: rikTekst({ label: 'Kort skildring' }),
         bilete: galleriBilete('Bilete (valfritt)'),
         alt: altOverstyring(),
         kahootUrl: fields.url({ label: 'Kahoot-lenkje (valfri)' }),
@@ -703,14 +701,13 @@ export default config({
           ],
           defaultValue: 'omtale',
         }),
-        presentasjon: fields.text({
+        presentasjon: rikTekst({
           label: 'Kort presentasjon av forfattaren',
           description: 'Nokre setningar om kven personen var. Vert vist med biletet over teksten og i lista.',
-          multiline: true,
         }),
         bilete: galleriBilete('Bilete av forfattaren (valfri)'),
         bileteAlt: altOverstyring(),
-        kjelde: fields.text({ label: 'Kjelde', description: 'Kvar teksten er henta frå, til dømes bok og år.', multiline: true }),
+        kjelde: rikTekst({ label: 'Kjelde', description: 'Kvar teksten er henta frå, til dømes bok og år.' }),
         rekkefolge: fields.integer({ label: 'Plass i lista', description: 'Lågaste tal først. Tomt kjem sist.' }),
         legacyUrl: fields.url({
           label: 'Gammal adresse',
@@ -739,7 +736,7 @@ export default config({
             'Berre små bokstavar, tal, bindestrek og skråstrek.',
           validation: { pattern: { regex: /^$|^\/?[a-z0-9-]+(\/[a-z0-9-]+)*\/?$/, message: 'Til dømes /sivle-laget/vedtekter/' } },
         }),
-        summary: fields.text({ label: 'Ingress', multiline: true }),
+        summary: rikTekst({ label: 'Ingress' }),
         legacyUrl: fields.url({
           label: 'Gammal adresse (valfri)',
           description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',

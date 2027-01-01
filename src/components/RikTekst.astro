@@ -1,0 +1,29 @@
+---
+/**
+ * Short running text from Keystatic (`rikTekst` in src/lib/blokker.ts): ingress, card text, presentation …
+ * Renders nothing when the text is empty. Headings are shown in heading size but are not headings in the document
+ * outline, since these texts sit inside cards and page headers that have their own.
+ *
+ * `class` goes on the wrapper, so the text looks like the plain paragraph it replaces (e.g. «lede»).
+ * `paaLinje`: the first paragraph continues on the same line as the text before it (e.g. «Kjelde: …»).
+ */
+import Markdoc from './Markdoc.astro';
+import { rikTekstTre, type RikTekst } from '../lib/content';
+
+interface Props {
+  tekst: RikTekst;
+  class?: string;
+  lang?: string;
+  paaLinje?: boolean;
+}
+const { tekst, class: klasse, lang, paaLinje = false } = Astro.props;
+const tre = rikTekstTre(tekst);
+---
+
+{
+  tre.length > 0 && (
+    <div class:list={['rik-tekst', klasse, { 'rik-tekst--linje': paaLinje }]} lang={lang}>
+      <Markdoc node={tre} ctx={{ samling: 'tekster', slug: '' }} kompakt />
+    </div>
+  )
+}

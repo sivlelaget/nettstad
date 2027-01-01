@@ -4,7 +4,7 @@ Kort oversikt for den som tar opp arbeidet i en ny økt (menneske eller AI). Les
 Oppdater fila når en avgjørelse tas eller et punkt blir ferdig, i samme PR som endringen.
 Detaljert sjekkliste før lansering: `docs/lansering.md`.
 
-Sist oppdatert: 31. desember 2026.
+Sist oppdatert: 1. januar 2027.
 
 ## Der vi står
 
@@ -18,7 +18,7 @@ Sist oppdatert: 31. desember 2026.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 22 sitat (20 valde av brukaren 31.12.2026) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
@@ -71,6 +71,9 @@ Sist oppdatert: 31. desember 2026.
   viser at det ikke holder; Cloudinary vurderes ved ca. 800 bilder. Lansering kan vente til redigeringen fungerer.
   Steg 1 (bildevelger med miniatyrer, søk og filter for manglende alt-tekst) steg 2 (bildeblokkene viser
   bildene i editoren) og steg 3 (arbeidsliste `/redaksjon/bilete/`) er gjort.
+- Teksteditor (1.1.2027): alle felt med løpende tekst bruker samme editor (`rikTekst()`): overskrift og to undertitler (Heading 2–4),
+  feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
+  Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
   overstyre alt-teksten. I repoet ligger en nettutgave (ca. 3200 px, JPEG), originalene i brukerens eget arkiv.

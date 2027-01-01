@@ -2,7 +2,8 @@
 /** Section «stader»: Stader å besøkje (style guide §7.5). Memorials marked «Vis på framsida», at most four. */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
-import { getStader, MINNESMERKE_TYPE } from '../../lib/content';
+import RikTekst from '../RikTekst.astro';
+import { getStader, rikTekstTre, MINNESMERKE_TYPE } from '../../lib/content';
 
 const { framheva } = await getStader();
 ---
@@ -28,10 +29,11 @@ const { framheva } = await getStader();
             sizes="(max-width: 40rem) 100vw, 18rem"
             fjell={i}
           >
-            <p class="meta">
+            <div class="meta">
               {MINNESMERKE_TYPE[m.type]}
-              {m.kortTekst && ` · ${m.kortTekst}`}
-            </p>
+              {rikTekstTre(m.kortTekst).length > 0 && ' · '}
+              <RikTekst tekst={m.kortTekst} paaLinje />
+            </div>
           </MediaKort>
         ))}
       </ul>

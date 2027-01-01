@@ -2,19 +2,20 @@
 /** Section «skular»: For skular – UnderVis med Per Sivle (style guide §7.7). Open content, no access code. */
 import Band from '../Band.astro';
 import MediaKort from '../MediaKort.astro';
+import RikTekst from '../RikTekst.astro';
 import { getHeim, getOpplegg, TRINN } from '../../lib/content';
 
 const heim = await getHeim();
-const s = heim.skular ?? { tittel: '', tekst: '', knapp: '' };
+const s = heim.skular;
 const opplegg = await getOpplegg();
 ---
 
 <Band labelledby="h-skular" namn="skular" class="skular">
   <div class="skular__tekst">
     <p class="eyebrow">For skular</p>
-    <h2 id="h-skular">{s.tittel || 'UnderVis med Per Sivle'}</h2>
-    {s.tekst && <p>{s.tekst}</p>}
-    <a class="btn btn--outline" href="/for-skular/">{s.knapp || 'Til undervisningsopplegga'}</a>
+    <h2 id="h-skular">{s?.tittel || 'UnderVis med Per Sivle'}</h2>
+    <RikTekst tekst={s?.tekst} />
+    <a class="btn btn--outline" href="/for-skular/">{s?.knapp || 'Til undervisningsopplegga'}</a>
   </div>
   {
     opplegg.length > 0 && (
@@ -32,7 +33,7 @@ const opplegg = await getOpplegg();
             <p class="badge" slot="over">
               {TRINN[o.trinn]}
             </p>
-            {o.skildring && <p>{o.skildring}</p>}
+            <RikTekst tekst={o.skildring} />
           </MediaKort>
         ))}
       </ul>

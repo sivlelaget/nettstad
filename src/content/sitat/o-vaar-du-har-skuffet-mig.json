@@ -1,0 +1,14 @@
+{
+  "namn": "O Vaar, du har skuffet mig",
+  "tekst": "O Vaar, du har skuffet mig\nGang paa Gang.\n— Men skuf mig dog engang endnu.",
+  "kjeldeTekst": "Frå «O Vaar!»",
+  "kjelde": "o-vaar",
+  "iRotasjon": true,
+  "manader": [
+    "3",
+    "4",
+    "5"
+  ],
+  "dag": "",
+  "festa": false
+}

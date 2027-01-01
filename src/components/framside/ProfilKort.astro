@@ -8,6 +8,8 @@
  * to this site's owner.
  */
 import { plattformNamn } from '../../lib/plattformer';
+import { rikTekstTre, type RikTekst as RikTekstverdi } from '../../lib/content';
+import RikTekst from '../RikTekst.astro';
 import NyFane from '../NyFane.astro';
 import PlattformLogo from './PlattformLogo.astro';
 
@@ -15,7 +17,7 @@ interface Props {
   /** Platform value from src/lib/plattformer.ts, e.g. «facebook». */
   plattform: string;
   namn: string;
-  tekst?: string;
+  tekst?: RikTekstverdi;
   href?: string | null;
 }
 const { plattform, namn, tekst, href } = Astro.props;
@@ -26,7 +28,8 @@ const etikett = plattformNamn(plattform);
   <PlattformLogo plattform={plattform} />
   <p class="eyebrow">{etikett}</p>
   <h3>{namn}</h3>
-  {tekst ? <p>{tekst}</p> : <p />}
+  {/* The empty paragraph keeps the button in its grid row. */}
+  {rikTekstTre(tekst).length > 0 ? <RikTekst tekst={tekst} /> : <p />}
   {
     href ? (
       <a class="btn" href={href} target="_blank" rel="me noopener">

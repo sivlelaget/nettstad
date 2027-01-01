@@ -1989,6 +1989,71 @@ a.kalender__tittel:hover {
   border-top: 1px solid var(--color-border);
 }
 
+/* ---------- Formatting from the editors (Formatering.tsx), in long and short texts ---------- */
+.tekst-midt {
+  text-align: center;
+}
+.tekst-hogre {
+  text-align: right;
+}
+.tekst-blokk {
+  display: block;
+}
+.tekst-farge--aksent {
+  color: var(--color-accent);
+}
+.tekst-farge--lenkje {
+  color: var(--color-link);
+}
+.tekst-farge--dempa {
+  color: var(--color-text-muted);
+}
+.tekst-farge a {
+  color: inherit;
+}
+/* Short texts (RikTekst.astro): the paragraphs look like the single paragraph they replace. */
+/* Full width also in grids that start-align their items, so centred text is centred in the card. */
+.rik-tekst {
+  justify-self: stretch;
+}
+.rik-tekst > * {
+  margin: 0;
+}
+.rik-tekst > * + * {
+  margin-top: var(--space-3);
+}
+.rik-tekst .rik-tekst__h2,
+.rik-tekst .rik-tekst__h3,
+.rik-tekst .rik-tekst__h4 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--color-text);
+}
+.rik-tekst__h2 {
+  font-size: var(--fs-h2);
+}
+.rik-tekst__h3 {
+  font-size: var(--fs-h3);
+}
+.rik-tekst .rik-tekst__h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.rik-tekst--linje,
+.rik-tekst--linje > p:first-child {
+  display: inline;
+}
+/* Links inside a card where the title link covers the whole card */
+:is(.bento__kort, .card) .rik-tekst a {
+  position: relative;
+  z-index: 1;
+}
+/* On coloured surfaces the theme colours are not readable: everything follows the text colour there. */
+:is(.cta--feature, .bento__kort--hoeg) .rik-tekst :is(p, a, span) {
+  color: inherit;
+}
+
 /* The person behind a review or obituary (Forfattarpresentasjon.astro). */
 .forfattar {
   display: flex;
