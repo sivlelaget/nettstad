@@ -54,9 +54,10 @@ Sist oppdatert: 1. januar 2027.
   «Rypen med det røde Baand», «Slumpelukko», «Til Norges Kvinder», «Vetle-Raurn»), no 190 tekstar i alt med omsetjingar. Dei manglar tema og korrektur.
   31.12.2026: seks bøker importerte (`scripts/importer-boker.mjs`): 26 forteljingar, romanen «Streik» (éi side med innhaldsliste) og
   foredraget «Nationalt Selvmord», no 221 tekstar. Kvar er kopla til utgjevinga med sidetal. Tekstane er ikkje ferdig korrekturlesne og manglar tema.
-  Dei seks forteljingane i «Blandet Selskab» ventar til dei er korrekturlesne (avgjort 31.12.2026): dei har tolv merke «[uklart ord]» og feillesne
-  hermeteikn. Dei ligg i prosjektfilene (`bibliotek-ventar/`) og kan importerast med `--ventande`. Året er 1891 (avgjort 31.12.2026);
-  boka hjå Nasjonalbiblioteket er ei seinare utgåve.
+  Dei seks forteljingane i «Blandet Selskab» er lagde inn 1.1.2027 etter gjennomgang av brukaren, no 233 tekstar. Åtte av tolv uleselege ord
+  og feillesne hermeteikn er retta mot skanninga hjå Nasjonalbiblioteket. Fire «[uklart ord]» står att: tre i «Den trettende» (s. 36) og eitt i
+  «Stolten» (s. 73), der sjølve skanninga er skadd; dei må lesast i ei trykt bok. Resten av teksten er ikkje lesen mot skanninga og har avvik
+  (hermeteikn, tankestrekar, kursiv, einskilde ord), så `verified` er framleis av. Året er 1891 (avgjort 31.12.2026); boka der er ei seinare utgåve.
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
