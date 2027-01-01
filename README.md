@@ -27,8 +27,8 @@ npm run preview   # se ferdig bygg med søk
 
 | Samling | Format | Merknad |
 |---|---|---|
-| Artikler | `.mdoc` | `publishedAt` er original publiseringsdato, `legacyUrl` er gammel adresse |
-| Dikt og fortellinger | `.json` | Linjeskift bevares. Kobles til én eller flere utgivelser med rekkefølge. |
+| Artiklar | `.mdoc` | `publishedAt` er original publiseringsdato, `legacyUrl` er gammel adresse |
+| Dikt og forteljingar | `.json` | Linjeskift bevares. Kobles til én eller flere utgivelser med rekkefølge. |
 | Utgivelser | `.json` | Original eller nyutgivelse, med eget år |
 | Sider | `.mdoc` | Vanlige sider som «Om» |
 

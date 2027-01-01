@@ -22,6 +22,7 @@ Sist oppdatert: 1. januar 2027.
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
+  «Neste i kalenderen» lenker til `/aktuelt/kalender/` (1.1.2027), som er gruppert per år og måned og også ligger under «Sivle-laget» i toppmenyen.
 - Under hver artikkel vises de fem nyeste andre artiklene og et kort til alle artikler (`FleireArtiklar.astro`, 31.12.2026).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
   pil på «meir»-lenkjer, lesesider sentrert, hovudbilete i artiklar avgrensa i høgd, «Opphavleg adresse» fjerna,
@@ -32,7 +33,7 @@ Sist oppdatert: 1. januar 2027.
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler
   og må gås gjennom av redaktørene. Temaene «Natur», «Skaldedikt», «Danmarks-visene» og
-  «Sikkerhet & Beredskap» er tomme og vises ikke før de får tekster.
+  «Tryggleik & Beredskap» er tomme og vises ikke før de får tekster.
 - Forfattarfilter i Digitalt bibliotek (1.1.2027): biblioteket opnar på Per Sivle, med val for andre forfattarar før «Tema».
   Forfattarane ligg i samlinga «Forfattarar» i Keystatic (Per Sivle, Wenche Sivle, Anders Hovden). Dei fire hyllestdikta i «Omtalar og minneord» er med
   (Hovden med eige val, Skaatan og Tyssen under «Andre forfattarar»). Wenche Sivle vert synleg når den fyrste teksten hennar er lagd inn.
@@ -40,12 +41,13 @@ Sist oppdatert: 1. januar 2027.
   Ho døydde 21.10.1932 (Store norske leksikon), så vernetida gjekk ut med 2002. Teiknaren av omslaget er ikkje namngjeven i boka.
   «10-Aars Beretning for Drammens Kvindesagsforening 1896—1906» (1906) er lagd inn 1.1.2027 som sakprosa, lesen mot skanninga, med PDF, omslag og tre bilete. To rettingar mot trykket:
   «men ikke mindst» og «Lagerløffs». Trykkfeila i originalen står. Omslaget er truleg signert Marie Hauge (død 1931); fotografane er ukjende.
+  «en vakker Sang» (s. 11) er lenkja til «Til Norges Kvinder» etter ynske frå brukaren. Beretninga nemner ikkje tittelen; koplinga byggjer på artikkelen «Medan far kjem heim til jul».
   Tekstar kan no ha blokka «Bilete frå galleriet» (`tekstblokker`), og utgjevingar har feltet «Omslag».
 - Forfatterskapet er importert (9.12.2026): 176 dikt og forteljingar fra det gamle nettstedet
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
   kinesisk) har «Omsett av» og «Originalen» (lenkje begge vegar) og er ikkje med i rotasjonen på framsida.
-  Omsetjar for den tyske og den kinesiske er ukjend. Artikkelen om det uekte femte verset venter på dato.
+  Omsetjar for den tyske og den kinesiske er ukjend. «Det uekte femte verset» er lagt inn 1.1.2027 som side (`/per-sivle/det-uekte-femte-verset/`, uten dato), og «Den fyrste songen» lenkjer til alle utgåvene.
 - Artiklane er importerte (9.12.2026): 48 nyhendeartiklar frå det gamle nettstaden med bilete
   (`scripts/importer-artiklar.mjs`), med opphavleg publiseringsdato og «Gammal adresse». Gamle adresser
   (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
@@ -60,6 +62,11 @@ Sist oppdatert: 1. januar 2027.
   mot skanninga hjå Nasjonalbiblioteket (ord, hermeteikn, tankestrekar, kursiv og avsnitt). Fire stader i «Den trettende» (s. 36) står som
   «[uklart ord]»/«[uklart tal]», fordi skanninga er skadd; dei må lesast i ei trykt bok. Opplagde setjefeil i boka er retta (t.d. «knnde», «eneske»).
   `verified` er av til andre har dobbeltsjekka. Året er 1891 (avgjort 31.12.2026); boka hjå Nasjonalbiblioteket er ei seinare utgåve.
+  Dei seks andre bøkene er samanlikna med skanningane hjå Nasjonalbiblioteket 1.1.2027 («Vossa-Stubba», «Nye Vossa-Stubbar», «Sivle-Stubbar I»,
+  «Nationalt Selvmord» og «Folk og Fæ» side for side). «Streik» er samanlikna ord for ord med OCR-teksten, men berre 18 sider er sedde på, så kursiv kan mangle der.
+  Opplagde setjefeil er retta; resten står som i boka. Ingen tekst er merkt `verified`. Stader som korrekturlesarane bør sjå på, står i korrekturlista (Claude Doc).
+  «Præsident Kruger» er fjerna 1.1.2027 (same ordlyd som «Præsident Krüger»), med vidaresending. Teksten låg på den gamle sida «Ingegerd»; eit eige dikt med den tittelen er ikkje funne.
+  Skal ikkje lenkjast saman (avgjort 1.1.2027): «Erla liti» / «Olav og Erla liti», «1889» / «Heis os et rødt», «Her spirer i Norge» / «Vi vil os et Land».
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
@@ -85,6 +92,7 @@ Sist oppdatert: 1. januar 2027.
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
   Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
 - Datoer i Keystatic (1.1.2027, brukerens valg): dd.mm.åååå i alle datofelt og i listene, uansett språk i nettleseren. Filene lagrer fortsatt ÅÅÅÅ-MM-DD.
+- Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
   Ett bilde = én oppføring med alternativ tekst, «Foto: …», kilde og lisens; innhold peker på bildet og kan
@@ -110,7 +118,7 @@ Sist oppdatert: 1. januar 2027.
 
 ## Venter på innhold fra brukeren eller redaktørene
 
-- Formålsparagrafen (Framsida og nyhende → «Seksjon om-laget: formålsparagrafen»).
+- Føremålsparagrafen (Framsida og nyhende → «Seksjon om-laget: føremålsparagrafen»).
 - Liste over gamle adresser på sivlelaget.no (fra Styreweb og Google Search Console).
 
 ## Neste tekniske steg (i anbefalt rekkefølge)

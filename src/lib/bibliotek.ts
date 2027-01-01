@@ -16,7 +16,7 @@ import {
   type RikTekst, type Teksttype,
 } from './content';
 
-/** A text in the library: from «Dikt og fortellinger», or a poem from «Omtalar og minneord». */
+/** A text in the library: from «Dikt og forteljingar», or a poem from «Omtalar og minneord». */
 export interface Tekst {
   slug: string;
   title: string;

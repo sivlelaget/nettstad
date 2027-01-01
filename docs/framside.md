@@ -19,7 +19,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
 | 5 | `tidslinje` | Livet på ei tidslinje | (plasshaldar til tidslinja finst) | `index.astro` |
-| 6 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og fortellinger («Med i utvalet») | `framside/Forfattarskap.astro` |
+| 6 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og forteljingar («Med i utvalet») | `framside/Forfattarskap.astro` |
 | 7 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 8 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
 | 9 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
@@ -38,7 +38,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | Månadens dikt | Den 1. kvar månad | Blant dikt «Med i utvalet til framsida»; fast val i Framsida overstyrer |
 | Smakebit | Kvar måndag | Blant tekstar «Med i utvalet», aldri same som Månadens dikt |
 | Festa artiklar | Natta etter «Festa til og med» | Artikkelen går attende til vanleg plass etter dato |
-| Neste i kalenderen | Ved kvar bygging | Ut frå dagens dato |
+| Neste i kalenderen (overskrifta lenkjer til `/aktuelt/kalender/`) | Ved kvar bygging | Ut frå dagens dato |
 
 Ny bygging skjer når redaktørar lagrar, og automatisk kvar natt
 (GitHub Action «Planlagd bygging», sjå `DEPLOY.md`).

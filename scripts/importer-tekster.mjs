@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * One-off import of poems and stories exported from the old site (Styreweb) as .md files
- * into the Keystatic collection «Dikt og fortellinger» (src/content/tekster/*.mdoc).
+ * into the Keystatic collection «Dikt og forteljingar» (src/content/tekster/*.mdoc).
  * Output: front matter + Markdoc body, where a paragraph is a stanza and `\` at line end is a line break.
  * Bold and italic are kept; links become plain text; `&nbsp;` indentation becomes U+00A0.
  *
@@ -30,7 +30,7 @@ const outDir = path.resolve('src/content/tekster');
 // Translations: `language` in the front matter → Keystatic language form. The original is the
 // file title without « (engelsk)» etc.; the translator comes from «tr. <name>» in the attribution line.
 const OMSETJING = { engelsk: 'en', tysk: 'de', kinesisk: 'zh' };
-// Not a text by Per Sivle (an article about a poem). Imported as an article by hand.
+// Not a text by Per Sivle (an article about a poem). Added by hand as the page src/content/sider/det-uekte-femte-verset.mdoc.
 const SKIP_FILES = new Set(['Det uekte femte verset til Den fyrste songen.md']);
 
 // Old-site pages where the stanza breaks were lost (every line separated by a blank line).
@@ -240,7 +240,7 @@ for (const file of files) {
   const omsettAv = attribusjon.match(/, tr\. ([^)]+)\)/)?.[1]?.trim();
   // The intros on translation pages only linked to other old pages; the new fields replace them.
   const innleiing = omsetjing ? '' : introParts.filter(Boolean).join('\n\n');
-  let source = 'Importert frå det gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.';
+  let source = 'Importert frå den gamle nettstaden til Sivle-laget (sivlelaget.no). Ikkje kontrollert mot trykt kjelde.';
   if (omsetjing === 'zh' && /based on the English translation by Finn Tømmerberg/.test(attribusjon)) {
     source += ' Omsett til kinesisk etter den engelske omsetjinga til Finn Tømmerberg.';
   }

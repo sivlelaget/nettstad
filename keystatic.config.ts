@@ -77,7 +77,7 @@ const ctaKort = (label: string, description?: string) =>
 
 const spraakform = fields.select({
   label: 'Språkform',
-  description: 'Styrer lang-attributtet på siden og vises til leseren.',
+  description: 'Styrer lang-attributtet på sida og vert vist til lesaren.',
   options: [
     { label: 'Nynorsk', value: 'nn' },
     { label: 'Bokmål', value: 'nb' },
@@ -175,12 +175,12 @@ export default config({
         quizKort: kortliste('Seksjon quiz: kort', 'Tre kort fyller éi rad.', '/quiz/tidslinje-forfattarskap/'),
         skular: ctaKort('Seksjon skular'),
         formaal: rikTekst({
-          label: 'Seksjon om-laget: formålsparagrafen',
-          description: 'Vert vist i kortet «Formål» til venstre.',
+          label: 'Seksjon om-laget: føremålsparagrafen',
+          description: 'Vert vist i kortet «Føremål» til venstre.',
         }),
         omLagetKort: kortliste(
           'Seksjon om-laget: kort',
-          'Seks kort fyller to rader til høgre for «Formål».',
+          'Seks kort fyller to rader til høgre for «Føremål».',
           '/sivle-laget/vedtekter/',
         ),
         bliMedlem: ctaKort('Seksjon bli-medlem: kortet «Bli medlem»'),
@@ -289,7 +289,7 @@ export default config({
     }),
 
     artikler: collection({
-      label: 'Artikler',
+      label: 'Artiklar',
       slugField: 'title',
       path: 'src/content/artikler/*',
       format: { contentField: 'content' },
@@ -302,13 +302,13 @@ export default config({
             'Planlagd publisering: artikkelen vert synleg på nettstaden natt til denne datoen. Tomt: synleg med ein gong. Alle planlagde i datorekkjefølgje: klikk éin gong på kolonnen «Publiser frå» i artikkellista.',
         }),
         publishedAt: datoFelt({
-          label: 'Opprinnelig publisert',
-          description: 'Faktisk publiseringsdato. Ikke dagens dato ved migrering.',
+          label: 'Opphavleg publisert',
+          description: 'Den faktiske publiseringsdatoen. Ikkje dagens dato når artikkelen er flytt hit.',
           isRequired: true,
         }),
         legacyUrl: fields.url({
-          label: 'Gammel adresse',
-          description: 'Brukes til omdirigeringer fra det gamle nettstedet.',
+          label: 'Gammal adresse',
+          description: 'Adressa på den gamle nettstaden. Vert brukt til vidaresending.',
         }),
         language: spraakform,
         summary: rikTekst({ label: 'Ingress' }),
@@ -318,7 +318,7 @@ export default config({
           description: 'Tomt: teksten frå galleriet.',
         }),
         content: fields.markdoc({
-          label: 'Innhold',
+          label: 'Innhald',
           options: editorval('artikler'),
           components: lagBlokker('artikler'),
         }),
@@ -326,7 +326,7 @@ export default config({
     }),
 
     tekster: collection({
-      label: 'Dikt og fortellinger',
+      label: 'Dikt og forteljingar',
       slugField: 'title',
       path: 'src/content/tekster/*',
       format: { contentField: 'body' },
@@ -337,7 +337,7 @@ export default config({
           label: 'Type',
           options: [
             { label: 'Dikt', value: 'dikt' },
-            { label: 'Fortelling', value: 'fortelling' },
+            { label: 'Forteljing', value: 'fortelling' },
             { label: 'Roman', value: 'roman' },
             { label: 'Foredrag', value: 'foredrag' },
             { label: 'Sakprosa (til dømes ei melding eller beretning)', value: 'sakprosa' },
@@ -381,8 +381,8 @@ export default config({
           collection: 'tekster',
         }),
         forstUtgittAr: fields.integer({
-          label: 'Først utgitt (år)',
-          description: 'Tomt hvis ukjent. Ikke gjett.',
+          label: 'Først utgjeven (år)',
+          description: 'Tomt om året er ukjent. Ikkje gjett.',
         }),
         language: spraakform,
         innleiing: rikTekst({
@@ -395,11 +395,11 @@ export default config({
           options: tekstval,
           components: tekstblokker,
         }),
-        source: rikTekst({ label: 'Kilde' }),
-        verified: fields.checkbox({ label: 'Kontrollert mot kilde', defaultValue: false }),
+        source: rikTekst({ label: 'Kjelde' }),
+        verified: fields.checkbox({ label: 'Kontrollert mot kjelde', defaultValue: false }),
         legacyUrl: fields.url({
           label: 'Gammal adresse',
-          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+          description: 'Adressa på den gamle nettstaden. Vert brukt til vidaresending.',
         }),
         iRotasjon: fields.checkbox({
           label: 'Med i utvalet til framsida',
@@ -409,17 +409,17 @@ export default config({
         utgivelser: fields.array(
           fields.object({
             utgivelse: fields.relationship({
-              label: 'Utgivelse',
+              label: 'Utgjeving',
               collection: 'utgivelser',
               validation: { isRequired: true },
             }),
-            rekkefolge: fields.integer({ label: 'Plass i utgivelsen', validation: { isRequired: true } }),
-            side: fields.integer({ label: 'Side (valgfritt)' }),
-            hovedkilde: fields.checkbox({ label: 'Hovedkilde for teksten som vises', defaultValue: false }),
+            rekkefolge: fields.integer({ label: 'Plass i utgjevinga', validation: { isRequired: true } }),
+            side: fields.integer({ label: 'Side (valfritt)' }),
+            hovedkilde: fields.checkbox({ label: 'Hovudkjelde for teksten som vert vist', defaultValue: false }),
           }),
           {
-            label: 'Utgivelser teksten står i',
-            itemLabel: (props) => props.fields.utgivelse.value ?? 'Utgivelse',
+            label: 'Utgjevingar teksten står i',
+            itemLabel: (props) => props.fields.utgivelse.value ?? 'Utgjeving',
           },
         ),
       },
@@ -478,7 +478,7 @@ export default config({
     }),
 
     utgivelser: collection({
-      label: 'Utgivelser',
+      label: 'Utgjevingar',
       slugField: 'title',
       path: 'src/content/utgivelser/*',
       format: { data: 'json' },
@@ -490,15 +490,15 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         ar: fields.integer({
-          label: 'Utgivelsesår',
-          description: 'Året for akkurat denne utgaven.',
+          label: 'Utgjevingsår',
+          description: 'Året for akkurat denne utgåva.',
           validation: { isRequired: true },
         }),
         type: fields.select({
           label: 'Type',
           options: [
             { label: 'Original', value: 'original' },
-            { label: 'Nyutgivelse', value: 'nyutgivelse' },
+            { label: 'Nyutgåve', value: 'nyutgivelse' },
           ],
           defaultValue: 'original',
         }),
@@ -507,7 +507,7 @@ export default config({
           description: 'Namnet vert vist ved boka i lista og på sida. Tomt for bøkene til Per Sivle.',
           collection: 'forfattarar',
         }),
-        redaktor: fields.text({ label: 'Redaktør (nyutgivelser)' }),
+        redaktor: fields.text({ label: 'Redaktør (nyutgåver)' }),
         forlag: fields.text({ label: 'Forlag' }),
         pdf: fields.file({
           label: 'Boka som PDF',
@@ -666,9 +666,14 @@ export default config({
       slugField: 'tittel',
       path: 'src/content/kalender/*',
       format: { data: 'json' },
-      columns: ['tittel', 'start', 'gjentak'],
+      columns: ['tittel', 'publiserFraa', 'start', 'gjentak'],
       schema: {
         tittel: fields.slug({ name: { label: 'Tittel' } }),
+        publiserFraa: datoFelt({
+          label: 'Publiser frå',
+          description:
+            'Når aktiviteten vert synleg på nettstaden (natt til denne datoen), på framsida, i kalenderen og i bjella. Tomt: synleg med ein gong.',
+        }),
         start: datoFelt({
           label: 'Dato',
           description: 'For årlege aktivitetar: datoen første gong. Kalenderen reknar ut dei neste åra, etter valet under «Gjentaking».',
@@ -761,7 +766,7 @@ export default config({
         rekkefolge: fields.integer({ label: 'Plass i lista', description: 'Lågaste tal først. Tomt kjem sist.' }),
         legacyUrl: fields.url({
           label: 'Gammal adresse',
-          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+          description: 'Adressa på den gamle nettstaden. Vert brukt til vidaresending.',
         }),
         content: fields.markdoc({
           label: 'Tekst',
@@ -789,10 +794,10 @@ export default config({
         summary: rikTekst({ label: 'Ingress' }),
         legacyUrl: fields.url({
           label: 'Gammal adresse (valfri)',
-          description: 'Adressa på det gamle nettstaden. Vert brukt til vidaresending.',
+          description: 'Adressa på den gamle nettstaden. Vert brukt til vidaresending.',
         }),
         content: fields.markdoc({
-          label: 'Innhold',
+          label: 'Innhald',
           options: editorval('sider'),
           components: lagBlokker('sider'),
         }),
