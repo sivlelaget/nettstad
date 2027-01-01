@@ -3,12 +3,18 @@
  * The whole quote is clickable when «Teksten sitatet er henta frå» is set and the text is on the site. */
 import Band from '../Band.astro';
 import Linjer from '../Linjer.astro';
-import { getVekasSitat, tekstlinjer } from '../../lib/content';
+import { getVekasSitat, LANG_ATTR, tekstlinjer, type Teksttype } from '../../lib/content';
 
 const sitat = await getVekasSitat();
 // Line breaks typed in the «Sitat» field are kept (<br>). A «|» inside a line breaks on narrow
 // screens only (mobile); elsewhere it becomes a space. See Linjer.astro (mobilbrot).
 const linjer = tekstlinjer(sitat?.tekst);
+const LES_HEILE: Record<Teksttype, string> = {
+  dikt: 'Les heile diktet',
+  fortelling: 'Les heile forteljinga',
+  roman: 'Les heile romanen',
+  foredrag: 'Les heile foredraget',
+};
 ---
 
 {
@@ -16,7 +22,7 @@ const linjer = tekstlinjer(sitat?.tekst);
     <Band labelledby="h-sitat" namn="sitat" class="vekas-sitat">
       <figure>
         <p class="eyebrow" id="h-sitat">Vekas sitat</p>
-        <blockquote>
+        <blockquote lang={sitat.tekstside && LANG_ATTR[sitat.tekstside.language]}>
           <p>
             «
             <Linjer linjer={linjer} mobilbrot />
@@ -29,7 +35,7 @@ const linjer = tekstlinjer(sitat?.tekst);
             {sitat.kjeldeTekst && sitat.tekstside && ' · '}
             {sitat.tekstside && (
               <a class="more card__stretch" href={`/dikt/${sitat.tekstside.slug}/`}>
-                {sitat.tekstside.type === 'fortelling' ? 'Les heile forteljinga' : 'Les heile diktet'}
+                {LES_HEILE[sitat.tekstside.type]}
                 <span aria-hidden="true"> →</span>
               </a>
             )}

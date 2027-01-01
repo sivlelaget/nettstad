@@ -572,10 +572,23 @@ export default config({
         kjeldeTekst: fields.text({ label: 'Kjelde', description: 'Til dømes «Frå «Tord Foleson»».' }),
         kjelde: fields.relationship({
           label: 'Teksten sitatet er henta frå',
-          description: 'Gjer sitatet klikkbart, med lenkja «Les heile diktet» eller «Les heile forteljinga».',
+          description: 'Gjer sitatet klikkbart, med lenkja «Les heile diktet», «Les heile forteljinga» eller liknande etter teksttypen.',
           collection: 'tekster',
         }),
         iRotasjon: fields.checkbox({ label: 'Med i vekesutvalet', defaultValue: true }),
+        manader: fields.multiselect({
+          label: 'Vis i desse månadene',
+          description: 'Tomt: heile året. Med månader valde vert sitatet berre vist i dei.',
+          options: MANADER,
+          defaultValue: [],
+        }),
+        dag: fields.text({
+          label: 'Fast dag (DD.MM)',
+          description: 'Til dømes 17.05. Sitatet vert då vist i veka med denne dagen, og ikkje elles. Går føre månadene.',
+          validation: {
+            pattern: { regex: /^$|^(0[1-9]|[12]\d|3[01])\.(0[1-9]|1[0-2])$/, message: 'Skriv dagen som DD.MM, til dømes 17.05.' },
+          },
+        }),
         festa: fields.checkbox({
           label: 'Fest som Vekas sitat',
           description: 'Vert vist kvar veke til du fjernar avkryssinga.',
