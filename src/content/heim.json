@@ -10,7 +10,7 @@
     "vis": false,
     "tekst": "170 år sidan han vart fødd · 2027"
   },
-  "manadensDikt": null,
+  "festaArtiklar": [],
   "oppdagKort": [
     {
       "merke": "Liv og virke",
@@ -23,39 +23,30 @@
     },
     {
       "merke": "Familie og omgangskrets",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/per-sivle/familie-og-omgangskrets/",
-      "merkeEn": "Family and circle of friends",
-      "tittelEn": "",
-      "tekstEn": ""
+      "merkeEn": "Family and circle of friends"
     },
     {
       "merke": "Omtalar og minneord",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/per-sivle/omtalar/",
-      "merkeEn": "Reviews and obituaries",
-      "tittelEn": "",
-      "tekstEn": ""
+      "merkeEn": "Reviews and obituaries"
     }
   ],
   "forfattarskapKort": [
     {
       "merke": "Vossastubbar",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/dikt/"
     },
     {
       "merke": "Noveller og forteljingar",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/dikt/"
     },
     {
       "merke": "Nasjonale dikt",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/dikt/"
     },
@@ -67,7 +58,6 @@
     },
     {
       "merke": "Norrøne dikt",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/dikt/"
     }
@@ -75,19 +65,16 @@
   "quizKort": [
     {
       "merke": "Tidslinje – forfattarskap",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/quiz/tidslinje-forfattarskap/"
     },
     {
       "merke": "Tidslinje – liv og virke",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/quiz/tidslinje-liv-og-virke/"
     },
     {
       "merke": "Utgjeving vs. tekstar",
-      "tittel": "",
       "tekst": "EKSEMPELTEKST.",
       "lenkje": "/quiz/utgjeving-og-tekstar/"
     }
@@ -97,42 +84,30 @@
     "tekst": "Gratis undervisningsopplegg til norskfaget, med tekstar, oppgåver, refleksjonsspørsmål og Kahoot.",
     "knapp": "Til undervisningsopplegga"
   },
-  "formaal": "EKSEMPELTEKST. Her skal formålsparagrafen frå vedtektene til Sivle-laget stå.",
+  "formaal": "*Føremålet med laget er å styrkja interessa for og auka kjennskapen til diktaren og nasjonalskalden Per Sivle og forfattarskapen hans.*",
   "omLagetKort": [
     {
       "merke": "Vedtekter",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/sivle-laget/vedtekter/"
     },
     {
       "merke": "Historia",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/sivle-laget/historia/"
     },
     {
       "merke": "Arbeidsprogram",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/sivle-laget/arbeidsprogram/"
     },
     {
       "merke": "Medlemsfordelar",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/sivle-laget/medlemsfordelar/"
     },
     {
       "merke": "Presentasjonar",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/sivle-laget/presentasjonar/"
     },
     {
       "merke": "Gje gåve",
-      "tittel": "",
-      "tekst": "",
       "lenkje": "/stott-oss/"
     }
   ],
@@ -141,13 +116,13 @@
     "tekst": "Ver med og ta vare på arven etter Per Sivle. Medlemer får Gamla-Marta og invitasjon til arrangement.",
     "knapp": "Meld deg inn"
   },
+  "folgOss": {
+    "tittel": "Følg oss i sosiale media",
+    "tekst": "Følg profilane våre, lik og del det vi legg ut – så når Per Sivle og diktinga hans fleire."
+  },
   "nyheitsbrev": {
     "tittel": "Følg med på laget",
     "tekst": "Vil du følgje med utan å melde deg inn? Få e-post om arrangement og nytt frå laget, og nyheitsbrevet når det kjem ut.",
     "knapp": "Abonner på nyheiter"
-  },
-  "folgOss": {
-    "tittel": "Følg oss i sosiale media",
-    "tekst": "Følg profilane våre, lik og del det vi legg ut – så når Per Sivle og diktinga hans fleire."
   }
 }
