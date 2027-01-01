@@ -15,7 +15,7 @@ const kalender = (await getArrangement()).komande.slice(0, 5);
 <Band labelledby="h-aktuelt" namn="aktuelt">
   <div class="section__head">
     <h2 id="h-aktuelt">Nytt frå Sivle-laget</h2>
-    <a href="/artikler/">Alle artiklar</a>
+    <a href="/artiklar/">Alle artiklar</a>
     {/* Many visitors scroll past the header without noticing the bell. Varsel.astro shows this until the bell has been opened. */}
     <p class="meta varsel-hint" data-varsel-hint hidden>Trykk på bjølla øvst for å få varsel om nyhende her på heimesida.</p>
   </div>
@@ -25,7 +25,7 @@ const kalender = (await getArrangement()).komande.slice(0, 5);
         artiklar.map((a, i) => (
           <MediaKort
             tittel={a.title}
-            href={`/artikler/${a.slug}/`}
+            href={`/artiklar/${a.slug}/`}
             lang={LANG_ATTR[a.language]}
             bilete={a.bilete?.image}
             alt={a.bilete?.alt}

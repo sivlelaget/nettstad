@@ -32,7 +32,7 @@ const fleire = await Promise.all(
           {fleire.map((a, i) => (
             <MediaKort
               tittel={a.title}
-              href={`/artikler/${a.slug}/`}
+              href={`/artiklar/${a.slug}/`}
               lang={LANG_ATTR[a.language]}
               bilete={a.bilete?.image}
               alt={a.bilete?.alt}
@@ -47,7 +47,7 @@ const fleire = await Promise.all(
           ))}
           <li class="card card--media fleire__alle">
             <h3>
-              <a href="/artikler/" class="card__stretch">Alle artiklar <span aria-hidden="true">→</span></a>
+              <a href="/artiklar/" class="card__stretch">Alle artiklar <span aria-hidden="true">→</span></a>
             </h3>
             <p>{alle.length} artiklar, sorterte etter år</p>
           </li>

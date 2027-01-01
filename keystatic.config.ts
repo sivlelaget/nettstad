@@ -192,7 +192,7 @@ export default config({
           { label: 'Seksjon folg-oss: overskrift og ingress', description: 'Profilane vert redigerte i Innstillingar.' },
         ),
         nyheitsbrev: ctaKort(
-          'Seksjon bli-medlem: kortet for nyheiter',
+          'Seksjon bli-medlem: kortet for nyhende',
           'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
         ),
       },
@@ -513,8 +513,8 @@ export default config({
           label: 'Boka som PDF',
           description:
             'Valfritt. Skanna utgåve som lesarar kan opne frå sida til boka. Berre bøker der vernetida er ute (70 år etter at opphavspersonen døydde). Helst under 10 MB.',
-          directory: 'public/filer/utgivelser',
-          publicPath: '/filer/utgivelser/',
+          directory: 'public/filer/utgjevingar',
+          publicPath: '/filer/utgjevingar/',
         }),
         omslag: galleriBilete('Omslag (valfritt)', 'Vel frå «Biletgalleri». Vert vist på sida til boka.'),
         notes: rikTekst({ label: 'Merknad' }),

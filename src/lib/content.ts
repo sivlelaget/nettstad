@@ -607,7 +607,7 @@ export function kortFraa(liste: readonly KortRad[] | null | undefined, locale: '
     });
 }
 
-/** Temporary page for «Abonner på nyheiter» until the external sign-up address (e.g. Brevo) is set. */
+/** Temporary page for «Abonner på nyhende» until the external sign-up address (e.g. Brevo) is set. */
 const NYHEITSBREV_MELLOMBELS = '/nyheitsbrev/';
 
 /** The singleton «Innstillingar» with fallbacks, read once per build. */

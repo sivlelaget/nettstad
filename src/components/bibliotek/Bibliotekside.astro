@@ -46,7 +46,7 @@ const temalenkjer = [
   { href: bibliotekHref(filter), title: 'Alle tema', aktiv: !temaSlug && !forsteLinje },
   ...tema.map((t) => ({ href: bibliotekHref(filter, t.slug), title: t.title, tal: t.tal, aktiv: t.slug === temaSlug })),
   ...(filter === PER_SIVLE ? [{ href: '/dikt/forste-verselinje/', title: 'Første verselinje', aktiv: forsteLinje }] : []),
-  ...(filter === PER_SIVLE || filter === ALLE ? [{ href: '/utgivelser/', title: 'Utgjevingar' }] : []),
+  ...(filter === PER_SIVLE || filter === ALLE ? [{ href: '/utgjevingar/', title: 'Utgjevingar' }] : []),
 ];
 // With a single theme that holds everything there is nothing to choose between.
 const visTema = tema.length > 1 || !!temaSlug || filter === PER_SIVLE;

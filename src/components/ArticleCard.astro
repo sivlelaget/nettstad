@@ -33,7 +33,7 @@ const img = (await artikkelbilete({ hovudbilete }))?.image;
   <div class="card__body">
     <span class="meta">{publishedAt ? formatDate(publishedAt) : 'Ukjend dato'}</span>
     <h3 class="card__title" lang={LANG_ATTR[language]}>
-      <a href={`/artikler/${slug}/`}>{title}</a>
+      <a href={`/artiklar/${slug}/`}>{title}</a>
     </h3>
     <RikTekst tekst={summary} lang={LANG_ATTR[language]} />
   </div>

@@ -33,7 +33,7 @@ const meny: Menygruppe[] = [
     id: 'bibliotek',
     label: 'Bibliotek', en: 'Library',
     lenkjer: [
-      { label: 'Bibliografi', en: 'Bibliography', href: '/utgivelser/' },
+      { label: 'Bibliografi', en: 'Bibliography', href: '/utgjevingar/' },
       { label: 'Digitalt Bibliotek', en: 'Digital library', href: '/dikt/' },
       { label: 'Sitat', en: 'Quotes', href: '/bibliotek/sitat/' },
       { label: 'Musikk', en: 'Music', href: '/bibliotek/musikk/' },
@@ -58,7 +58,7 @@ const meny: Menygruppe[] = [
     iToppmeny: false,
     label: 'Aktuelt', en: 'News',
     lenkjer: [
-      { label: 'Nyheiter og artiklar', en: 'News and articles', href: '/artikler/' },
+      { label: 'Nyhende og artiklar', en: 'News and articles', href: '/artiklar/' },
       { label: 'Aktivitetskalender', en: 'Events calendar', href: '/aktuelt/kalender/' },
       { label: 'Månadens dikt', en: 'Poem of the month', href: '/aktuelt/manadens-dikt/' },
       { label: 'Gamla-Marta', en: 'Gamla-Marta', href: '/aktuelt/gamla-marta/' },
@@ -84,7 +84,7 @@ const meny: Menygruppe[] = [
       { label: 'Bli medlem', en: 'Join us', href: '/bli-medlem/' },
       { label: 'Gje gåve og Grasrotandel', en: 'Donate and Grasrotandel', href: '/stott-oss/' },
       { label: 'Kontakt', en: 'Contact', href: '/sivle-laget/kontakt/' },
-      { label: 'Artiklar', en: 'Articles', href: '/artikler/' },
+      { label: 'Artiklar', en: 'Articles', href: '/artiklar/' },
     ],
   },
 ];

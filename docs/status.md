@@ -21,7 +21,7 @@ Sist oppdatert: 1. januar 2027.
 - Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
   så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
-  (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artikler/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
+  (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artiklar/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
   «Neste i kalenderen» lenker til `/aktuelt/kalender/` (1.1.2027), som er gruppert per år og måned og også ligger under «Sivle-laget» i toppmenyen.
 - Under hver artikkel vises de fem nyeste andre artiklene og et kort til alle artikler (`FleireArtiklar.astro`, 31.12.2026).
 - Utseende-revisjon etter Hallmark (13. desember 2026, rapport i prosjektfilene `audit/hallmark-2026-12-13.md`):
@@ -50,7 +50,7 @@ Sist oppdatert: 1. januar 2027.
   Omsetjar for den tyske og den kinesiske er ukjend. «Det uekte femte verset» er lagt inn 1.1.2027 som side (`/per-sivle/det-uekte-femte-verset/`, uten dato), og «Den fyrste songen» lenkjer til alle utgåvene.
 - Artiklane er importerte (9.12.2026): 48 nyhendeartiklar frå det gamle nettstaden med bilete
   (`scripts/importer-artiklar.mjs`), med opphavleg publiseringsdato og «Gammal adresse». Gamle adresser
-  (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artikler/gammal/<id>` (`scripts/redirects.mjs`).
+  (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artiklar/gammal/<id>` (`scripts/redirects.mjs`).
   Språkform er gjetta, ingress og alternativ tekst manglar, bilete er krympte til maks 2400 px og strippa for EXIF/GPS.
   Biletet i «Påskekrim frå virkeligheten» mangla i eksporten.
   31.12.2026: tre nye artiklar kopierte over (ID 66549, 66617, 66639), no 51. Artiklar som vert lagde ut på den gamle nettstaden etter dette, må kopierast for hand.
@@ -92,6 +92,9 @@ Sist oppdatert: 1. januar 2027.
   feit, kursiv, understreking, tekstfarge, midtstilt/høgrestilt og lenkjer. Artikler, sider, omtalar og dikt fikk de samme knappene.
   Samlinga «Aktivitetar» heter nå «Kalender» i Keystatic, og adressa og mappa er endra frå `arrangement` til `kalender`. Ikke bygget: søkbar sidevelger for lenkjer (adressen skrives inn).
 - Datoer i Keystatic (1.1.2027, brukerens valg): dd.mm.åååå i alle datofelt og i listene, uansett språk i nettleseren. Filene lagrer fortsatt ÅÅÅÅ-MM-DD.
+- Nynorske adresser (1.1.2027, brukerens valg): `/artiklar/`, `/utgjevingar/` og `/filer/utgjevingar/` med 301 fra de gamle (`OMDOYPTE` i `scripts/redirects.mjs`).
+  Samlingene i Keystatic og mappene i `src/content/` heter fortsatt `artikler` og `utgivelser`. «Nyhende», ikke «nyheiter» («nyheitsbrev» beholdes).
+  «Per Sivle på 2 minutt» og merknadene på utgjevingane er oversatt til nynorsk; venter på korrektur fra brukeren.
 - Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
 - Biletgalleri (avgjort 12.12.2026): samlinga «Biletgalleri» i Keystatic (`bilete`), ikke Cloudinary eller Git LFS.
