@@ -16,7 +16,7 @@ type Arbeidspunkt = {
   fase: keyof typeof ARBEID.fase; ansvar: string; lenkje: string; oppdatert: string;
   arbeidsliste_merknader: { id: number; tekst: string; namn: string; oppretta: string }[];
 };
-type Rolle = { id: string; namn: string; niva: Niva };
+type Rolle = { id: string; namn: string; niva: Niva; verna: boolean };
 /** A person with their roles, as PostgREST nests the tables. */
 type Person = { user_id: string; epost: string; namn: string; admin_tilgang: { admin_roller: Rolle }[] };
 type Dag = { dag: string; visingar: number; inngangar: number; facebook: number };
@@ -60,7 +60,7 @@ const meld = (tekst: string) => ($('admin-melding').textContent = tekst);
 let okt: Okt | null = null;
 let niva: Niva | null = null;
 let egNamn = '';
-const PERSON = 'admin_personar?select=user_id,epost,namn,admin_tilgang(admin_roller(id,namn,niva))';
+const PERSON = 'admin_personar?select=user_id,epost,namn,admin_tilgang(admin_roller(id,namn,niva,verna))';
 const rollene = (p: Person) => p.admin_tilgang.map((t) => t.admin_roller);
 
 function lagreOkt(d: { access_token: string; refresh_token: string; expires_in: number; user: { id: string } } | null) {
@@ -379,12 +379,12 @@ async function hentStatus() {
 // ---------- Access ----------
 async function hentTilgang() {
   const [personar, roller] = await Promise.all([
-    db<Person[]>(`${PERSON}&order=namn`), db<Rolle[]>('admin_roller?select=id,namn,niva&order=sortering'),
+    db<Person[]>(`${PERSON}&order=namn`), db<Rolle[]>('admin_roller?select=id,namn,niva,verna&order=sortering'),
   ]);
-  $('tilgang-rolle').replaceChildren(...roller.map((r) => el('option', { value: r.id }, `${r.namn} (${NIVA[r.niva]})`)));
+  $('tilgang-rolle').replaceChildren(...roller.map((r) => el('option', { value: r.id }, `${r.namn} (${NIVA[r.niva]})${r.verna ? ', kan ikkje takast bort her' : ''}`)));
   const rader = personar.flatMap((p) => rollene(p).map((r) => {
     const id = `tilgang-${p.user_id}-${r.id}`;
-    return [p.namn, p.epost, r.namn, NIVA[r.niva], p.user_id === okt?.id && r.niva === 'admin' ? 'Deg' : knapp('Ta bort', () => {
+    return [p.namn, p.epost, r.namn, NIVA[r.niva], r.verna ? 'Fast' : knapp('Ta bort', () => {
       if (!stadfest(id)) return;
       void prov(async () => {
         await db('rpc/fjern_tilgang', 'POST', { p_user_id: p.user_id, p_rolle: r.id });

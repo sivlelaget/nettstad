@@ -126,7 +126,7 @@ Sist oppdatert: 2. januar 2027.
   galleriet; gamle felt og editorens innebygde bilde er fjernet. 
 - Oversikt for styret (2.1.2027): `/admin/` med personlig innlogging (Supabase), besøksstatistikk, arbeidsliste, status og lenker til administrasjon.
   Roller (brukerens valg): admin, styreleder, redaktør for medlemsbladet, styremedlem, vara, kasserer og revisor; én person kan ha flere.
-  Hva hver rolle får gjøre (`DEPLOY.md` §8) er et forslag. Kanban-tavle for arbeidslista er ønsket på sikt; hvert punkt har status og ansvarlig fra før. Oppsett: `DEPLOY.md` §8.
+  Hva hver rolle får gjøre (`DEPLOY.md` §8) er et forslag, unntatt at styreleder også styrer tilgang og at admin- og styrelederrollen bare kan fjernes i Supabase (brukerens valg). Kanban-tavle for arbeidslista er ønsket på sikt; hvert punkt har status og ansvarlig fra før. Oppsett: `DEPLOY.md` §8.
 - Besøksstatistikk (2.1.2027): egen teller på serveren (`netlify/edge-functions/tel-vising.ts`), uten skript, informasjonskapsler og IP-adresser.
   Bare summer per dag, side og kanal. Starter når `STATISTIKK_NOKKEL` er satt i Netlify.
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.

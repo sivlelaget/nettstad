@@ -103,8 +103,8 @@ rolle ser ingenting. Tabellane og reglane står i `supabase/migrations/20270102_
 
 | Rolle | Arbeidslista | Styre tilgang |
 |---|---|---|
-| Administrator | alt | ja |
-| Styreleiar, Redaktør for medlemsbladet | legge til, endre, slette | nei |
+| Administrator, Styreleiar | alt | ja |
+| Redaktør for medlemsbladet | legge til, endre, slette | nei |
 | Styremedlem, Vara | ta oppgåver, endre status, skrive merknader | nei |
 | Kasserar, Revisor | lese | nei |
 
@@ -126,6 +126,13 @@ rolle ser ingenting. Tabellane og reglane står i `supabase/migrations/20270102_
 Ny nøkkel: gjer det same på nytt. Den gamle sluttar å verke med ein gong.
 
 **Når nokon går ut av styret:** ta bort rollene på `/admin/`, og slett kontoen i Supabase.
+
+**Ny styreleiar eller administrator:** desse to rollene kan gjevast på `/admin/`, men ikkje takast bort der, verken frå ein sjølv
+eller andre (`verna` i `admin_roller`, handheva i databasen). Etter eit val:
+1. Gje den nye personen rolla på `/admin/`.
+2. Den som eig Supabase-prosjektet, tek bort den gamle i **SQL Editor** (byt ut e-posten, og rolla om det trengst):
+   `select public.fjern_tilgang((select id from auth.users where email = '<e-post>'), 'styreleiar');`
+Difor bør minst to personar ha tilgang til Supabase-prosjektet.
 
 ## Redaktørtest
 

@@ -11,21 +11,23 @@ grant usage on schema private to authenticated;
 -- ---------- Who has access ----------
 -- Roles are rows, so a new role needs no code change. niva decides what the role may do:
 -- les = read, bidra = also take a task, change its status and comment, rediger = also add, edit and delete tasks,
--- admin = also manage access.
+-- admin = also manage access. verna = the role cannot be taken from anyone on the page, only in the SQL editor:
+-- admin and styreleiar cannot remove the access of themselves or each other.
 create table public.admin_roller (
   id text primary key check (id ~ '^[a-z-]{2,30}$'),
   namn text not null,
   niva text not null check (niva in ('les', 'bidra', 'rediger', 'admin')),
+  verna boolean not null default false,
   sortering integer not null default 100
 );
-insert into public.admin_roller (id, namn, niva, sortering) values
-  ('admin', 'Administrator', 'admin', 10),
-  ('styreleiar', 'Styreleiar', 'rediger', 20),
-  ('redaktor', 'Redaktør for medlemsbladet', 'rediger', 30),
-  ('styremedlem', 'Styremedlem', 'bidra', 40),
-  ('vara', 'Vara', 'bidra', 50),
-  ('kasserar', 'Kasserar', 'les', 60),
-  ('revisor', 'Revisor', 'les', 70);
+insert into public.admin_roller (id, namn, niva, verna, sortering) values
+  ('admin', 'Administrator', 'admin', true, 10),
+  ('styreleiar', 'Styreleiar', 'admin', true, 20),
+  ('redaktor', 'Redaktør for medlemsbladet', 'rediger', false, 30),
+  ('styremedlem', 'Styremedlem', 'bidra', false, 40),
+  ('vara', 'Vara', 'bidra', false, 50),
+  ('kasserar', 'Kasserar', 'les', false, 60),
+  ('revisor', 'Revisor', 'les', false, 70);
 
 create table public.admin_personar (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -260,7 +262,7 @@ begin
   insert into public.admin_tilgang (user_id, rolle) values (u.id, p_rolle) on conflict do nothing;
 end $$;
 
--- Takes away one role. An admin cannot drop their own admin role, so there is always one left.
+-- Takes away one role. Protected roles (verna) only from the SQL editor, by the owner of the Supabase project.
 create function public.fjern_tilgang(p_user_id uuid, p_rolle text) returns void
 language plpgsql security definer set search_path = ''
 as $$
@@ -268,8 +270,8 @@ begin
   if coalesce(private.niva(), '') <> 'admin' and not (session_user = 'postgres' and auth.uid() is null) then
     raise exception 'Berre administratorar kan ta bort tilgang.' using errcode = '42501';
   end if;
-  if p_user_id = auth.uid() and exists (select 1 from public.admin_roller where id = p_rolle and niva = 'admin') then
-    raise exception 'Du kan ikkje ta bort di eiga administratorrolle. Gje henne til ein annan fyrst, så kan den personen gjere det.';
+  if auth.uid() is not null and exists (select 1 from public.admin_roller where id = p_rolle and verna) then
+    raise exception 'Denne rolla kan ikkje takast bort her. Sjå DEPLOY.md, punkt 8.' using errcode = '42501';
   end if;
   delete from public.admin_tilgang where user_id = p_user_id and rolle = p_rolle;
   delete from public.admin_personar p where p.user_id = p_user_id

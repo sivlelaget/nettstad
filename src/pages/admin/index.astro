@@ -101,6 +101,7 @@ const nokkel = process.env.SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.SUPABASE_
         <div id="tilgang" hidden>
           <h3>Kven som har tilgang</h3>
           <div id="tilgang-ut"></div>
+          <p class="meta">Rollene administrator og styreleiar er faste: dei kan gjevast her, men berre takast bort i Supabase.</p>
           <form class="admin__skjema" id="tilgang-gi">
             <p class="meta">Personen må fyrst ha ein konto: Supabase, «Authentication», «Users», «Add user».</p>
             <label>E-post <input type="email" name="epost" required /></label>
