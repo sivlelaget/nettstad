@@ -171,7 +171,6 @@ Ta bort eit punkt når det er avgjort. Tekniske punkt og domenebytet står i `do
 | Signaturar | Kva dikt som var signerte P.S. (òg «P. P.» / «Per Poor» er funne) |
 | «Blandet Selskab», «Den trettende» s. 36 | Fire stader er uleselege i skanninga; treng ei trykt bok |
 | Korrektur av tekstane | Ingen av tekstane er merkte `verified`, heller ikkje «Gut»; «Streik» kan mangle kursiv |
-| Trulege skrivefeil frå den gamle nettstaden | «Han Kolbein Hausa» og «Vetle-Raurn» |
 | Tema | Koplingane er framlegg, og mange tekstar manglar tema |
 | Artiklar | Språkform og ingress |
 | Bilete | 80 av 91 manglar alternativ tekst, og mange manglar fotograf (`/redaksjon/bilete/`). Alternativ tekst på framsida og dei nyaste artiklane bør kome før lansering |
