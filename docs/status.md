@@ -127,9 +127,10 @@ Sist oppdatert: 2. januar 2027.
 - Oversikt for styret (2.1.2027): `/admin/` med personlig innlogging (Supabase), besøksstatistikk, arbeidsliste, status og lenker til administrasjon.
   Roller (brukerens valg): admin, styreleder, redaktør for medlemsbladet, styremedlem, vara, kasserer og revisor; én person kan ha flere.
   Hva hver rolle får gjøre (`DEPLOY.md` §8) er et forslag, unntatt at styreleder også styrer tilgang og at admin- og styrelederrollen bare kan fjernes i Supabase (brukerens valg). Kanban-tavle for arbeidslista er ønsket på sikt; hvert punkt har status og ansvarlig fra før. Oppsett: `DEPLOY.md` §8.
+  Innlogging er satt opp, og åpen registrering er slått av (2.1.2027). Lenken «Logg inn for tillitsvalde» står i bunnteksten.
   Tabellene og arbeidslista ligger i Supabase (2.1.2027).
 - Besøksstatistikk (2.1.2027): egen teller på serveren (`netlify/edge-functions/tel-vising.ts`), uten skript, informasjonskapsler og IP-adresser.
-  Bare summer per dag, side og kanal. Starter når `STATISTIKK_NOKKEL` er satt i Netlify.
+  Bare summer per dag, side og kanal. `STATISTIKK_NOKKEL` ble satt 2.1.2027; tellingen starter med første bygging etter det.
 - Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
   Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
   Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).

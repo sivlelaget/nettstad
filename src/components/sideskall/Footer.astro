@@ -77,6 +77,8 @@ const botn = [
 
     <nav class="footer-legal" aria-label={t(locale, 'nav.legal')}>
       <Lenkjeliste lenkjer={site.juridisk} locale={locale}>
+        {/* Not in site.config.ts: the board's page has no English version. */}
+        <li><a href="/admin/">{t(locale, 'footer.board')}</a></li>
         <li><a href="#toppen">{t(locale, 'footer.top')}</a></li>
       </Lenkjeliste>
     </nav>

@@ -234,7 +234,7 @@ async function hentStatistikk() {
   $('stat-side').hidden = !valdSide;
   $('stat-side').querySelector('span')!.textContent = `Viser berre «${titlar[valdSide] ?? valdSide}».`;
   if (!s.start) {
-    ut.replaceChildren(el('p', {}, 'Ingen besøk er talde enno. Teljinga startar når nøkkelen er lagd inn i Netlify, sjå DEPLOY.md, punkt 8.'));
+    ut.replaceChildren(el('p', {}, 'Ingen besøk er talde enno. Teljinga startar neste gong nettstaden vert bygd. Står dette her framleis etter eit døgn, sei frå til administrator.'));
     return;
   }
   const fb = s.kanalar.find((k) => k.kanal === 'facebook')?.tal ?? 0;
