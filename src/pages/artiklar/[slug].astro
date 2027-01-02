@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
 import Markdoc from '../../components/Markdoc.astro';
 import Bilete from '../../components/blokker/Bilete.astro';
+import Deling from '../../components/Deling.astro';
 import FleireArtiklar from '../../components/FleireArtiklar.astro';
 import {
   reader,
@@ -78,6 +79,8 @@ const jsonLd = Astro.site && [
         />
       )
     }
+
+    <Deling tittel={entry.title} lang={lang} merke="Artikkel" ingress={reinTekst(entry.summary)} />
 
     <div class="prose"><Markdoc node={tre} ctx={{ samling: 'artikler', slug: slug! }} /></div>
   </article>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
 import Poem from '../../components/Poem.astro';
+import Deling from '../../components/Deling.astro';
 import Spraakflagg from '../../components/Spraakflagg.astro';
 import Innhaldsliste from '../../components/Innhaldsliste.astro';
 import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, forfattarnamn, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
@@ -81,9 +82,19 @@ const jsonLd = Astro.site && [
 
     {kap.length >= 3 && <Innhaldsliste kapittel={kap} nummer={false} />}
 
-    <div lang={erOmsetjing ? lang : undefined}>
+    <div id="teksten" lang={erOmsetjing ? lang : undefined}>
       <Poem tre={tre} type={tekst.type} slug={slug} />
     </div>
+
+    {/* No image of translations: the agreements with the translators cover this website and print. */}
+    <Deling
+      tittel={tekst.title}
+      lang={lang}
+      merke={typeLabel}
+      forfattar={forfattar}
+      dikt={tekst.type === 'dikt' ? '#teksten' : undefined}
+      instagram={!tekst.omsettAv && !tekst.original}
+    />
 
     <dl class="facts">
       <dt>Forfattar</dt>
