@@ -2495,6 +2495,11 @@ aside.forfattar {
   font-weight: 600;
   margin: 0;
 }
+.forfattar__rolle {
+  margin: 0;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
 .forfattar__presentasjon {
   margin: var(--space-2) 0 0;
   color: var(--color-text-muted);
@@ -2505,6 +2510,17 @@ aside.forfattar {
   margin: 0;
   display: grid;
   gap: var(--space-6);
+}
+
+/* List of people: two columns when there is room (/sivle-laget/styret/). */
+.forfattarliste--personar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+.forfattarliste--personar .forfattar {
+  align-items: center;
+}
+.persongruppe {
+  margin-bottom: var(--space-7);
 }
 
 /* Table of contents on pages with chapters (Innhaldsliste.astro). */

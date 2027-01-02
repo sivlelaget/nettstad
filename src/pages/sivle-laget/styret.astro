@@ -1,0 +1,39 @@
+---
+/** Board, deputies, auditor and nomination committee. Edited as «Styret og valnemnd» in Keystatic. */
+import Base from '../../layouts/Base.astro';
+import RikTekst from '../../components/RikTekst.astro';
+import Forfattarpresentasjon from '../../components/Forfattarpresentasjon.astro';
+import { getInnstillingar, getStyret } from '../../lib/content';
+
+const { ingress, grupper } = await getStyret();
+const { epost } = await getInnstillingar();
+---
+
+<Base title="Styret og valnemnd" description="Styret, varamedlemmer, revisor og valnemnd i Sivle-laget.">
+  <div class="wrap page" data-pagefind-body>
+    <meta data-pagefind-filter="type[content]" content="Side" />
+    <header class="page__head">
+      <p class="meta">Sivle-laget</p>
+      <h1>Styret og valnemnd</h1>
+      <RikTekst tekst={ingress} class="lede" />
+      {epost && <p>Vil du kontakta styret eller valnemnda? Skriv til <a href={`mailto:${epost}`}>{epost}</a>.</p>}
+    </header>
+    {
+      grupper.map((g) => (
+        <section class="persongruppe" aria-labelledby={g.id}>
+          <h2 id={g.id}>{g.tittel}</h2>
+          <ul class="forfattarliste forfattarliste--personar">
+            {g.personar.map((p) => (
+              <Forfattarpresentasjon
+                namn={p.namn}
+                bilete={p.galleri?.image}
+                alt={p.galleri?.alt}
+                person={{ rolle: p.rolle, telefon: p.telefon, epost: p.epost }}
+              />
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

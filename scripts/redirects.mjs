@@ -30,6 +30,8 @@ const FASTE = [
   ['/Medlem/Bli_medlem', '/bli-medlem/'],
   ['/Kontakt/Kontakt_Oss', '/sivle-laget/kontakt/'],
   ['/Kontakt/Kontaktskjema', '/sivle-laget/kontakt/'],
+  ['/Kontakt/Styret', '/sivle-laget/styret/'],
+  ['/Kontakt/Valnemnd', '/sivle-laget/styret/'],
   ['/Sivle-laget/Medlemsblad', '/aktuelt/gamla-marta/'],
   // The old page «Ingegerd» held a duplicate of «Præsident Krüger», removed 1 January 2027.
   ['/Per_Sivle/Bibliotek/Ingegerd', '/dikt/praesident-krueger/'],

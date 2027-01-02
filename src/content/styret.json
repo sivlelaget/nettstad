@@ -1,0 +1,98 @@
+{
+  "ingress": "",
+  "styre": [
+    {
+      "namn": "Fredrik Galtung",
+      "rolle": "Styreleiar og IKT-ansvarleg",
+      "bilete": "fredrik-galtung",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Arne Gjeraker",
+      "rolle": "Nestleiar",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Ronald Gunnestad",
+      "rolle": "Kasserar",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Wenche Margrethe Selland Galtung",
+      "rolle": "Styremedlem og redaktør for medlemsbladet Gamla-Marta",
+      "bilete": "wenche-margrethe-selland-galtung",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Johan Egdetveit",
+      "rolle": "Styremedlem",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Halvor Folgerø",
+      "rolle": "Styremedlem",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Torill Nedberge Klevmark",
+      "rolle": "Styremedlem",
+      "telefon": "",
+      "epost": ""
+    }
+  ],
+  "vara": [
+    {
+      "namn": "Olav Ellingsen",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Klaus Gjukastein",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Merete Sejersted Bødtker",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    }
+  ],
+  "revisor": [
+    {
+      "namn": "Tone Charlotte Brekke",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    }
+  ],
+  "valnemnd": [
+    {
+      "namn": "Leif Inge Underdal",
+      "rolle": "",
+      "bilete": "leif-inge-underdal",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Anne Elisabeth Vinje",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Jarle Løno",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    }
+  ]
+}
