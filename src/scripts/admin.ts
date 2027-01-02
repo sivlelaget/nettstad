@@ -191,7 +191,7 @@ function soyler(dagar: Dag[], fra: string, til: string): Soyle[] {
   }
   return ut;
 }
-function diagram(tittel: string, data: Soyle[], felt: 'visingar' | 'facebook'): HTMLElement {
+function diagram(tittel: string, data: Soyle[], felt: 'visingar' | 'inngangar' | 'facebook'): HTMLElement {
   const maks = Math.max(...data.map((d) => d[felt]), 1);
   const topp = data.reduce((a, b) => (b[felt] > a[felt] ? b : a), data[0]);
   const kvile = topp[felt] ? `Høgast: ${topp.namn}, ${visTal(topp[felt])}` : 'Ingen i perioden';
@@ -206,6 +206,19 @@ function diagram(tittel: string, data: Soyle[], felt: 'visingar' | 'facebook'): 
   return el('figure', { class: 'admin__diagram' },
     el('figcaption', {}, el('strong', {}, tittel), les), flate,
     el('p', { class: 'meta admin__akse' }, el('span', {}, data[0].namn), el('span', {}, data[data.length - 1].namn)));
+}
+/**
+ * Days with far more views than a normal day (the median), so nobody takes a robot for readers. Needs a week of
+ * numbers to know what is normal, and ignores small numbers.
+ */
+function uvanlege(dagar: Dag[]): HTMLElement[] {
+  const tal = dagar.map((d) => d.visingar).sort((a, b) => a - b);
+  if (tal.length < 7) return [];
+  const vanleg = tal[Math.floor(tal.length / 2)];
+  const hoge = dagar.filter((d) => d.visingar >= 100 && d.visingar > vanleg * 5);
+  if (!hoge.length) return [];
+  return [el('p', { class: 'admin__varsel' }, el('strong', {}, 'Uvanleg mange visingar: '),
+    `${hoge.map((d) => `${visDag(d.dag)} (${visTal(d.visingar)})`).join(', ')}. Ein vanleg dag har om lag ${visTal(vanleg)}. Det kan vere ein robot, eller ei lenkje som er delt mykje. Sjå kvar lesarane kjem frå.`)];
 }
 /** A list with one proportional bar per line. */
 function soyleliste(tittel: string, rader: { namn: string; tal: number }[]): HTMLElement {
@@ -241,21 +254,23 @@ async function hentStatistikk() {
   const data = soyler(s.dagar, fra, til);
   ut.replaceChildren(
     el('p', { class: 'meta' }, `Talt sidan ${visDag(s.start)}.`),
-    el('dl', { class: 'admin__fliser' }, flis('Visingar', visTal(s.visingar)), flis('Inngangar', visTal(s.inngangar)), flis('Frå Facebook', visTal(fb))),
+    el('dl', { class: 'admin__fliser' }, flis('Besøk', visTal(s.inngangar)), flis('Visingar', visTal(s.visingar)), flis('Besøk frå Facebook', visTal(fb))),
+    ...uvanlege(s.dagar),
+    diagram('Besøk', data, 'inngangar'),
     diagram('Visingar', data, 'visingar'),
-    diagram('Inngangar frå Facebook', data, 'facebook'),
+    diagram('Besøk frå Facebook', data, 'facebook'),
     el('details', {}, el('summary', {}, 'Tala i tabell'),
-      tabell('Besøk over tid', ['Dato', 'Visingar', 'Inngangar', 'Frå Facebook'],
-        [...data].reverse().map((d) => [d.namn, visTal(d.visingar), visTal(d.inngangar), visTal(d.facebook)]))),
+      tabell('Besøk over tid', ['Dato', 'Besøk', 'Visingar', 'Besøk frå Facebook'],
+        [...data].reverse().map((d) => [d.namn, visTal(d.inngangar), visTal(d.visingar), visTal(d.facebook)]))),
     el('div', { class: 'admin__to' },
       soyleliste('Kvar lesarane kjem frå', s.kanalar.map((k) => ({ namn: KANAL[k.kanal] ?? k.kanal, tal: k.tal }))),
       soyleliste('Nettstader som sender lesarar', s.kjelder.map((k) => ({ namn: k.kjelde, tal: k.tal })))),
   );
   if (!valdSide) {
     ut.append(el('h3', {}, 'Mest lesne sider'),
-      tabell('Mest lesne sider', ['Side', 'Visingar', 'Inngangar', 'Frå Facebook', ''],
+      tabell('Mest lesne sider', ['Side', 'Besøk', 'Visingar', 'Besøk frå Facebook', ''],
         s.sider.map((r) => [
-          lenkje(r.sti, titlar[r.sti] ?? r.sti), visTal(r.visingar), visTal(r.inngangar), visTal(r.facebook),
+          lenkje(r.sti, titlar[r.sti] ?? r.sti), visTal(r.inngangar), visTal(r.visingar), visTal(r.facebook),
           knapp('Vis over tid', () => {
             valdSide = r.sti;
             void prov(hentStatistikk).then(() => $('statistikk').scrollIntoView());

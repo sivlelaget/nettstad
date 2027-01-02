@@ -91,6 +91,12 @@
   gap: var(--space-4);
   margin: var(--space-4) 0;
 }
+.admin__varsel {
+  padding: var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
 .admin__flis {
   padding: var(--space-4);
   border: 1px solid var(--color-border);
