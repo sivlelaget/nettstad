@@ -141,50 +141,7 @@ Sist oppdatert: 2. januar 2027.
 
 ## Detaljar som må avklarast
 
-Éi felles liste (oppdatert 2.1.2027). Delinga i før og etter lansering er eit framlegg som brukaren ikkje har stadfesta.
-Ta bort eit punkt når det er avgjort. Tekniske punkt og domenebytet står i `docs/lansering.md`.
-
-### Før lansering
-
-| Punkt | Kva som manglar | Kven |
-|---|---|---|
-| Plassholdarar på framsida | Innhald til `tidslinje` og `quiz`, minnesmerke og opplegg for skular, eller skjule seksjonane | Brukaren |
-| Eksempelinnhald | Slette `eksempel-planlagd-artikkel`, `eksempelfortelling` og dei tre eksempelopplegga | Utviklar, etter klarsignal |
-| Personvern, Vilkår, Tilgjenge, Opphavsrett, Kontakt, Bli medlem, Styret | Ekte tekst; sidene er mellombelse no | Brukaren |
-| Andre tomme menylenkjer | Innhald, eller ta dei ut av menyen til dei er klare | Brukaren |
-| «Liv og virke» og presentasjonane i «Omtalar og minneord» | Tekst til 15 kapittel og forfattarpresentasjonar, eller skjule plassholdarane | Brukaren |
-| Rettar til nyare omtalar | Løyve for Hauge, Sørebø, Fidjestøl og Theil | Brukaren |
-| Omsetjingane til kinesisk og tysk | Omsetjar og løyve er ukjende; kan skjulast til det er avklart | Brukaren |
-| «Det uekte femte verset» | Løyve for sitata frå Dag og Tid (2017) | Brukaren |
-| «Torvslaget i Drammen» | Står som Per Sivle, men er nr. 36 i J. P. Dahl, «En ring lyriske digte» (1885), s. 60. Trykket frå 1881 er signert «S.» | Må sjekkast nærare (brukaren 2.1.2027); inga endring på nettstaden no |
-| «Aanden i Drammen» | Omstridd: Syn og segn 1922 seier Sivle, Fremtiden 16.5.1923 (s. 2) seier bokhaldar Martinius Olsen. | Må sjekkast nærare (brukaren 2.1.2027); inga endring på nettstaden no |
-| Tidslinja (PR 115) | Korrektur av dei nynorske tekstane | Brukaren |
-| «Per Sivle på 2 minutt» | Korrektur av den nynorske teksten | Brukaren |
-| Engelske tekstar på framsida | Korrektur; dei er framlegg | Brukaren |
-| Nye artiklar på den gamle nettstaden | Samanlikne listene rett før domenebytet | Utviklar |
-| Gamle adresser | Liste frå Styreweb og Google Search Console, og test av vidaresendingane | Brukaren, så utviklar |
-| Redigering i Keystatic Cloud | Prøve biletveljar, tekstfelt, datofelt og «Omslag» i produksjon | Brukaren |
-
-### Kan vente til etter lansering
-
-| Punkt | Kva som manglar |
-|---|---|
-| Kjelder til dei andre ekstra dikta i «Lause dikt» | Prenta kjelder er funne for ni av elleve (ikkje i «Dikt i samling»); skal leggjast inn på tekstane. Skrivemåten i «Til Norges Kvinder», «Velkomsthilsen» og «I Bergen – I Drammen» avvik frå prenta |
-| Tidslinja: uavklarte hendingar (dei åtte fyrste er skjulte på nettstaden) | 1) Fyrste prenta dikt: Vossingen 1872 (Norsk biografisk leksikon) eller «Den fyrste songen» 1877 (Vossestrand Sogelag). 2) Landbruksskulen i Sandnes 1875: berre ein blogg som kjelde. 3) «Thord Folesson»: ferdig i København 1884 eller send heim 1885. 4) Fråhaldsmøtet på Elverum 1897: berre ein blogg som kjelde. 5) Året for Sivle-varden på Nordhue (berre «før 1936»). 6) Sendeår for «Per Sivle – eit liv i strid» på NRK (2007 er ikkje stadfesta). 7) «Sivle-songbok» 2011 er ikkje stadfesta. 8) Filmen «Shelley» 2016: kva tekst av Sivle? 9) «Dan fyrste Songen» i Fedraheimen: 21. eller 24. november 1877 (viser «november 1877») |
-| «Til Norges Kvinder», framføringa i 1902 | Kjelde for at Sivle sjølv framførte diktet på festen i Drammen 17.5.1902 (artikkelen «Medan far kjem heim til jul», setninga står som ho er). Det er mogleg: festen var kl. 12 (Buskeruds Blad 17.5.1902, s. 3), og Sivle stod på programmet i Bondeungdomslaget i Kristiania kl. 6 same dag (Dagbladet 15.5.1902, s. 3). Beretninga frå 1906 seier berre at han skreiv songen |
-| «Arbeideren i Drammen» og «November-Marsch» | Står i Syn og segn 1922 (s. 168–172) som songar av Sivle («Per Poor», 1882), men manglar i biblioteket |
-| «1889» | 14 linjer er ikkje kontrollerte; Kristianiaposten 3.1.1889 kan avgjere |
-| «Digte» (1879) | Innhaldsliste og lenkje til kjelde |
-| «Skrifter 1» (1909) | Resten av innhaldet; berre «Lause Dikt» er lagd inn |
-| Signaturar | Kva dikt som var signerte P.S. (òg «P. P.» / «Per Poor» er funne) |
-| «Blandet Selskab», «Den trettende» s. 36 | Fire stader er uleselege i skanninga; treng ei trykt bok |
-| Korrektur av tekstane | Ingen av tekstane er merkte `verified`, heller ikkje «Gut»; «Streik» kan mangle kursiv |
-| Tema | Koplingane er framlegg, og mange tekstar manglar tema |
-| Artiklar | Språkform og ingress |
-| Bilete | 80 av 91 manglar alternativ tekst, og mange manglar fotograf (`/redaksjon/bilete/`). Alternativ tekst på framsida og dei nyaste artiklane bør kome før lansering |
-| Statuen i Drammen | Større biletfil til heroen (no 1152 px) |
-| Stadsider | Eigne sider for minnesmerka, så skildringa i heroen får lenkje |
-| Hurtigsøk | Byte til dei mest brukte søka når Search Console har tal |
+Lista ligg i Supabase (tabellen `arbeidsliste`) og vert vist og endra på `/admin/`, ikkje her. Tekniske punkt og domenebytet står i `docs/lansering.md`.
 
 ## Neste tekniske steg (i anbefalt rekkefølge)
 
