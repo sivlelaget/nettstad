@@ -356,6 +356,14 @@ export default config({
           collection: 'forfattarar',
           validation: { isRequired: true },
         }),
+        signatur: fields.text({
+          label: 'Namn eller signatur på prent (valfri)',
+          description: 'Berre når teksten stod under eit anna namn enn forfattarnamnet, til dømes «S.» eller «Simon de Vita». Vert vist for lesarane.',
+        }),
+        signaturKjelde: fields.text({
+          label: 'Kvar signaturen stod (valfri)',
+          description: 'Avisa, bladet eller boka, til dømes «Fedraheimen».',
+        }),
         omsettAv: fields.text({
           label: 'Omsett av (valfri)',
           description: 'Namnet på omsetjaren, for omsetjingar.',
@@ -379,6 +387,11 @@ export default config({
         originaltekst: fields.relationship({
           label: 'Originalteksten (når denne er modernisert eller ufullstendig)',
           description: 'Same teksten slik han stod i boka. Vert lenkja til begge vegar.',
+          collection: 'tekster',
+        }),
+        versjonAv: fields.relationship({
+          label: 'Annan versjon av (valfri)',
+          description: 'Når forfattaren sjølv har skrive teksten i fleire versjonar, til dømes ei forteljing på både riksmål og landsmål. Vert lenkja til begge vegar, så fyll ut berre den eine teksten.',
           collection: 'tekster',
         }),
         forstUtgittAr: fields.integer({
@@ -516,6 +529,10 @@ export default config({
           label: 'Forfattar (når det ikkje er Per Sivle)',
           description: 'Utgjevingane er grupperte etter forfattar. Tomt for bøkene til Per Sivle, òg nyare diktsamlingar og utval.',
           collection: 'forfattarar',
+        }),
+        signatur: fields.text({
+          label: 'Namn eller signatur på boka (valfri)',
+          description: 'Berre når boka kom ut under eit anna namn enn forfattarnamnet, til dømes «Simon de Vita». Vert vist for lesarane.',
         }),
         redaktor: fields.text({ label: 'Redaktør (nyutgåver)' }),
         forlag: fields.text({ label: 'Forlag' }),

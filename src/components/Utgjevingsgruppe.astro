@@ -1,11 +1,12 @@
 ---
 /**
  * Collapsible list of publications by one author, used on /utgjevingar/. Plain <details>, so it works without JavaScript.
+ * The heading names the author; `signatur` is the name in print when it differs.
  * `tekstar` is the number of registered texts; 0 means the contents are not registered yet, and no number is shown.
  */
 interface Props {
   namn: string;
-  utgjevingar: { href: string; tittel: string; ar?: number | null; merke: string; nyutgave?: boolean; forfattar?: string; tekstar: number }[];
+  utgjevingar: { href: string; tittel: string; ar?: number | null; merke: string; nyutgave?: boolean; forfattar?: string; signatur?: string; tekstar: number }[];
 }
 const { namn, utgjevingar } = Astro.props;
 ---
@@ -23,6 +24,7 @@ const { namn, utgjevingar } = Astro.props;
           <span>
             <a href={u.href}>{u.tittel}</a>
             {u.forfattar && ` av ${u.forfattar}`}
+            {u.signatur && <span class="meta"> · utgjeven som «{u.signatur}»</span>}
             {u.tekstar > 0 && <span class="meta"> · {u.tekstar} {u.tekstar === 1 ? 'tekst' : 'tekstar'}</span>}
           </span>
           <span class={`badge ${u.nyutgave ? 'badge--warn' : ''}`}>{u.merke}</span>

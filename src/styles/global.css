@@ -2498,18 +2498,29 @@ mark {
   padding: 0 0.1em;
 }
 
-/* ---------- Language switch as flags (LangSwitch.astro) ---------- */
+/* ---------- Flags for languages (Spraakflagg.astro) and the language switch (LangSwitch.astro) ---------- */
 .flagg {
   display: flex;
   align-items: center;
   gap: var(--space-1);
 }
-.flagg__item svg {
+.spraakflagg {
   display: block;
+  flex: none;
   width: 1.35rem;
   height: 0.95rem;
   border-radius: 2px;
   box-shadow: 0 0 0 1px var(--color-border);
+}
+/* Flag and language name together in a badge. */
+.badge--flagg {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.badge--flagg .spraakflagg {
+  width: 1.2em;
+  height: 0.85em;
 }
 
 /* ---------- Footer: always dark (style guide §6.4) ---------- */

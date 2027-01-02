@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import RikTekst from '../../components/RikTekst.astro';
 import Poem from '../../components/Poem.astro';
+import Spraakflagg from '../../components/Spraakflagg.astro';
 import Innhaldsliste from '../../components/Innhaldsliste.astro';
-import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, forfattarnamn, PER_SIVLE, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
+import { reader, getTekster, getUtgivelser, tekstTre, rikTekstTre, forfattarnamn, LANG_ATTR, LANG_LABEL, TEKSTTYPE, UTGAVE } from '../../lib/content';
 import { bibliotekHref, getBibliotek } from '../../lib/bibliotek';
 import { kapittel } from '../../lib/kapittel';
 import { tekst as tekstLd } from '../../lib/jsonld';
@@ -28,6 +29,8 @@ const original = tekst.original ? tekstar.find((t) => t.slug === tekst.original)
 const omsetjingar = tekstar.filter((t) => t.original === slug);
 const originaltekst = tekst.originaltekst ? tekstar.find((t) => t.slug === tekst.originaltekst) : undefined;
 const andreUtgaver = tekstar.filter((t) => t.originaltekst === slug);
+// Versions by the author (two written forms, or an earlier version), linked both ways.
+const versjonar = tekstar.filter((t) => t.slug === tekst.versjonAv || t.versjonAv === slug);
 const temaNamn = new Map((await reader.collections.tema.all()).map(({ slug: s, entry }) => [s, entry.title]));
 const tema = (tekst.tema ?? []).filter((s) => temaNamn.has(s));
 const typeLabel = TEKSTTYPE[tekst.type];
@@ -54,7 +57,7 @@ const jsonLd = Astro.site && [
   <article class="wrap page page--lesing" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content={typeLabel} />
     <header class="page__head">
-      <p class="meta">{typeLabel}{tekst.forfattar !== PER_SIVLE && ` av ${forfattar}`} · {LANG_LABEL[tekst.language]}</p>
+      <p class="meta">{typeLabel} av {forfattar} · {LANG_LABEL[tekst.language]}</p>
       <h1>{tekst.title}</h1>
       {UTGAVE[tekst.utgave] && (
         <p class="tekst-utgave">
@@ -62,6 +65,13 @@ const jsonLd = Astro.site && [
           {originaltekst && <a href={`/dikt/${originaltekst.slug}/`}>Les originalteksten</a>}
           {andreUtgaver.map((t) => (
             <a href={`/dikt/${t.slug}/`}>{t.utgave === 'modernisert' ? 'Les utgåva med modernisert språk' : 'Sjå den andre utgåva'}</a>
+          ))}
+        </p>
+      )}
+      {versjonar.length > 0 && (
+        <p class="tekst-utgave">
+          {versjonar.map((t) => (
+            <span>Annan versjon: <a href={`/dikt/${t.slug}/`} lang={LANG_ATTR[t.language]}>{t.title}</a> ({LANG_LABEL[t.language]})</span>
           ))}
         </p>
       )}
@@ -78,6 +88,7 @@ const jsonLd = Astro.site && [
     <dl class="facts">
       <dt>Forfattar</dt>
       <dd><a href={forfattarHref}>{forfattar}</a></dd>
+      {tekst.signatur && (<><dt>Namn på prent</dt><dd>{tekst.signatur}{tekst.signaturKjelde && ` (${tekst.signaturKjelde})`}</dd></>)}
 
       {
         tekst.omsettAv && (
@@ -105,6 +116,7 @@ const jsonLd = Astro.site && [
               <ul style="margin: 0; padding-left: var(--space-4)">
                 {omsetjingar.map((o) => (
                   <li>
+                    <span class="badge badge--flagg"><Spraakflagg lang={LANG_ATTR[o.language]} />{LANG_LABEL[o.language]}</span>{' '}
                     <a href={`/dikt/${o.slug}/`}>{o.title}</a>
                     {o.omsettAv ? `, omsett av ${o.omsettAv}` : ''}
                   </li>

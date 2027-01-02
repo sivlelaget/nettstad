@@ -32,6 +32,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
 | `src/components/keystatic/Formatering.tsx` | Felles tekstformatering i alle editorane: midtstilt, høgrestilt, tekstfarge, understreking |
+| `src/components/Spraakflagg.astro` | Flagg for språk: språkvalet og omsetjingar |
 | `src/components/RikTekst.astro` | Viser korte tekstar frå `rikTekst()` (ingress, korttekst, presentasjon …) |
 | `src/components/Markdoc.astro` | Tegner Markdoc-innhold og blokker (`src/components/blokker/`) uten `set:html` |
 | `src/layouts/Base.astro` | Felles sideskall |
@@ -168,7 +169,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   «Merking av utgåva» (`utgave`): originaltekst, modernisert språk eller ufullstendig. Ei modernisert eller ufullstendig utgåve peikar på
   originalen (`originaltekst`); sidene vert lenkja begge vegar, og framsida brukar originalen.
   Utan avkryssa tekstar vel framsida («Smakebit») berre mellom dikta.
-  Omsetjingar vert viste som språkmerke (EN, ZH) ved originalen, ikkje som eigne linjer.
+  Omsetjingar vert viste ved originalen med flagg og språknamn (`Spraakflagg.astro`, innebygd SVG, aldri emoji), ikkje som eigne linjer. Landskodar for
+  lesarar er CN og UA; `lang` og innhaldet har framleis `zh` og `uk`. Nytt språk: flagg i `Spraakflagg.astro`, namn i `SPRAAKNAMN` (`bibliotek.ts`).
+  «Annan versjon av» (`versjonAv`) koplar versjonar forfattaren sjølv har skrive («Gut»/«Sogor», «1889»/«Heis os et rødt»), lenkja begge vegar.
+  Forfattarnamnet står alltid på tekstar og utgjevingar. Eit anna namn eller ein signatur på prent står i `signatur` (og `signaturKjelde` på tekstar), berre når det er kjent.
 - Utgjevingar (`/utgjevingar/`, menylenka «Bibliografi») er grupperte etter forfattar (`getUtgivelserIGrupper()`, `Utgjevingsgruppe.astro`, `<details>`).
   Tomt forfattarfelt = Per Sivle. Feltet `gruppe` skil ut «Per Sivle: utgjevne etter 1904» og «Om Per Sivle» (biografiar); tomme grupper vert ikkje viste.
   Innhaldet er koplinga frå kvar tekst (`utgivelser`) pluss titlar som manglar i biblioteket (`innhaldUtanTekst`). Bøker utan innhald viser ikkje noko tal.

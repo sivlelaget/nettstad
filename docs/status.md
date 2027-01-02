@@ -47,7 +47,8 @@ Sist oppdatert: 2. januar 2027.
   (`scripts/importer-tekster.mjs`), med «Forfattar» (Per Sivle), «Gammal adresse» og «Innleiing».
   Teksten er Markdoc, så feit og kursiv bevares (avgjort av brukeren). Seks omsetjingar (engelsk, tysk,
   kinesisk) har «Omsett av» og «Originalen» (lenkje begge vegar) og er ikkje med i rotasjonen på framsida.
-  Omsetjar for den tyske og den kinesiske er ukjend. «Det uekte femte verset» er lagt inn 1.1.2027 som side (`/per-sivle/det-uekte-femte-verset/`, uten dato), og «Den fyrste songen» lenkjer til alle utgåvene.
+  Dei fire engelske er av Finn Tømmerberg; Sivle-laget har skriftleg avtale om å publisere dei på nett og på prent (2.1.2027).
+  Omsetjar for den tyske og den kinesiske er ukjend, og løyve for den kinesiske er ikkje avklart. «Det uekte femte verset» er lagt inn 1.1.2027 som side (`/per-sivle/det-uekte-femte-verset/`, uten dato), og «Den fyrste songen» lenkjer til alle utgåvene.
 - Artiklane er importerte (9.12.2026): 48 nyhendeartiklar frå det gamle nettstaden med bilete
   (`scripts/importer-artiklar.mjs`), med opphavleg publiseringsdato og «Gammal adresse». Gamle adresser
   (`/informasjon/nyheter/vis/?…&ID=<id>`) vert vidaresende via `/artiklar/gammal/<id>` (`scripts/redirects.mjs`).
@@ -66,7 +67,11 @@ Sist oppdatert: 2. januar 2027.
   «Nationalt Selvmord» og «Folk og Fæ» side for side). «Streik» er samanlikna ord for ord med OCR-teksten, men berre 18 sider er sedde på, så kursiv kan mangle der.
   Opplagde setjefeil er retta; resten står som i boka. Ingen tekst er merkt `verified`. Stader som korrekturlesarane bør sjå på, står i korrekturlista (Claude Doc).
   «Præsident Kruger» er fjerna 1.1.2027 (same ordlyd som «Præsident Krüger»), med vidaresending. Teksten låg på den gamle sida «Ingegerd»; eit eige dikt med den tittelen er ikkje funne.
-  Skal ikkje lenkjast saman (avgjort 1.1.2027): «Erla liti» / «Olav og Erla liti», «1889» / «Heis os et rødt», «Her spirer i Norge» / «Vi vil os et Land».
+  Skal ikkje lenkjast saman (avgjort 1.1.2027): «Erla liti» / «Olav og Erla liti», «Her spirer i Norge» / «Vi vil os et Land».
+  «1889» er fyrste versjonen av «Heis os et rødt», og dei to er lenkja saman (avgjort 2.1.2027).
+  Diktet «Vinter» heiter no «Vinteren» (avgjort 2.1.2027, adressa er vidaresend) og høyrer til «Lause dikt».
+  «Gut» (2. opplaget, 1897) er lagd inn 2.1.2027: fem forteljingar på riksmål, lesne side for side mot skanninga og kopla til dei same forteljingane i «Sogor».
+  Opplagde setjefeil er retta, og fleire tankestrekar på rad er korta ned. Ikkje merkte `verified`.
   Ikkje importert: forordet til «Vossa-Stubba» og bokutgåvene av fem tekstar med same ordlyd eller små skilnader.
   Originaltekstane er hovudsaka (avgjort 31.12.2026): «Tobaks-Svult», «Ei feit Steik» og «Erling skakke og Sverre Konung» er lagde til ved sida av
   dei gamle utgåvene, som er merkte «Modernisert språk» (dei to fyrste) og «Ufullstendig» (Erling Skakke manglar ei strofe).
@@ -96,10 +101,13 @@ Sist oppdatert: 2. januar 2027.
   Samlingene i Keystatic og mappene i `src/content/` heter fortsatt `artikler` og `utgivelser`. «Nyhende», ikke «nyheiter» («nyheitsbrev» beholdes).
   «Per Sivle på 2 minutt» og merknadene på utgjevingane er oversatt til nynorsk; venter på korrektur fra brukeren.
 - Utgjevingar (1. og 2.1.2027, brukerens valg): `/utgjevingar/` er gruppert per forfattar i grupper som kan foldes sammen, med «Lenkje til kjelde» (nb.no) for
-  alle bøker der brukeren har gitt adressen (mangler: «Digte» 1879, «En Digters Drøm» 1878 og de to av Wenche Sivle, som har PDF). Innhold og rekkefølge er koblet etter brukerens lister.
+  alle bøker der brukeren har gitt adressen (mangler: «Digte» 1879 og de to av Wenche Sivle, som har PDF). Innhold og rekkefølge er koblet etter brukerens lister.
   Posthume utgivelser har egen gruppe (første: «Skrifter 1», 1909, bare avdelingen «Lause Dikt»); flere kommer, også biografier («Om Per Sivle»).
   «Lause dikt (1877 - 1904)» er nettstedets egen samling. Dikt fra minnebøker o.l. skal bekreftes før de legges inn.
-  Mangler: innholdet i «Digte», tekstene i «Gut» (bare titler; brukerens fil er maskinlest og ikke korrekturlest) og «Fædrelandssang».
+  Mangler: innholdet i «Digte». Navn på forfatter vises alltid, med «Namn på prent» når det var et annet («Simon de Vita», «S.»);
+  brukeren finner ut hvilke dikt som var signert P.S. Omsetjinger har flagg og språknavn (2.1.2027).
+  «Fædrelandssang» er fra «Dikt i samling» (1978), s. 239–241; «yngste Gast.» står med punktum der, trolig trykkfeil for komma.
+  «Dikt i samling» er lagt inn med innhold (157 dikt, alle i biblioteket). De 11 ekstra diktene i «Lause dikt» står ikke i den.
   Toppmenyen «Bibliotek» heter nå «Arkiv»; adressene er uendret. «Den fyrste songen» finnes på ukrainsk (Oksana Smerek, løyve er gitt).
 - Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.

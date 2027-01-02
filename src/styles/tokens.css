@@ -174,11 +174,14 @@
   }
 }
 
-/* Flags in the language switch (colours from the official flags) and the shadow under the header. */
+/* Flags for languages, Spraakflagg.astro (colours from the official flags) and the shadow under the header. */
 :root {
   --flag-no-red: #BA0C2F; --flag-no-blue: #00205B; --flag-white: #FFFFFF;
   --flag-uk-blue: #012169; --flag-uk-red: #C8102E;
   --flag-us-red: #BF0A30; --flag-us-blue: #002868;
+  --flag-de-black: #000000; --flag-de-red: #DD0000; --flag-de-gold: #FFCC00;
+  --flag-cn-red: #EE1C25; --flag-cn-yellow: #FFFF00;
+  --flag-ua-blue: #0057B7; --flag-ua-yellow: #FFD700;
   --shadow-header: 0 6px 24px rgba(0, 0, 0, .08);
   /* The RGB icon on the colour-theme button (ThemeSwitcher.astro), the same in every theme */
   /* The badge on the bell (Varsel.astro): notification red, the same in every theme (also Natur). */

@@ -140,8 +140,8 @@ export interface Oppforing {
   /** Muted text after the title, e.g. the poem title on the first-line page. */
   merknad?: string;
   merknadLang?: string;
-  /** Translations, shown as language badges after the title. */
-  omsetjingar?: { href: string; kode: string; namn: string; lang: string }[];
+  /** Translations, shown as badges with flag and language name after the title. */
+  omsetjingar?: { href: string; spraak: string; lang: string }[];
 }
 
 export interface Bokstavgruppe {
@@ -165,12 +165,8 @@ export function grupper(oppforingar: Oppforing[]): Bokstavgruppe[] {
   })).filter((g) => g.oppforingar.length > 0);
 }
 
-const SPRAAKKODE: Record<string, { kode: string; namn: string }> = {
-  en: { kode: 'EN', namn: 'engelsk' },
-  de: { kode: 'DE', namn: 'tysk' },
-  zh: { kode: 'ZH', namn: 'kinesisk' },
-  uk: { kode: 'UK', namn: 'ukrainsk' },
-};
+/** Names of the translation languages, by `lang` value. The flags are in Spraakflagg.astro. */
+const SPRAAKNAMN: Record<string, string> = { en: 'Engelsk', de: 'Tysk', zh: 'Kinesisk', uk: 'Ukrainsk' };
 
 /** Index entries for texts. Translations are attached to their original. `visForfattar` names everyone but Per Sivle. */
 export function tilOppforingar(tekstar: Tekst[], alle: Tekst[], visForfattar = false): Oppforing[] {
@@ -186,11 +182,7 @@ export function tilOppforingar(tekstar: Tekst[], alle: Tekst[], visForfattar = f
       merknad: visForfattar && t.filter !== PER_SIVLE ? t.forfattar : undefined,
       omsetjingar: alle
         .filter((o) => o.original === t.slug)
-        .map((o) => {
-          const { lang } = o;
-          const s = SPRAAKKODE[lang] ?? { kode: lang.toUpperCase(), namn: lang };
-          return { href: o.href, kode: s.kode, namn: `${s.namn} omsetjing`, lang };
-        }),
+        .map(({ href, lang }) => ({ href, spraak: SPRAAKNAMN[lang] ?? lang.toUpperCase(), lang })),
     }));
 }
 

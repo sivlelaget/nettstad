@@ -12,6 +12,7 @@ const grupper = await Promise.all(
         tittel: u.title,
         ar: u.ar,
         forfattar: visForfattar && u.forfattar ? await forfattarnamn(u.forfattar) : undefined,
+        signatur: u.signatur || undefined,
         merke: UTGJEVINGSTYPE[u.type],
         nyutgave: u.type === 'nyutgivelse',
         tekstar: (await getInnholdIUtgivelse(u.slug)).length,
