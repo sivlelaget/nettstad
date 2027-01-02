@@ -1,0 +1,22 @@
+{
+  "tittel": "Sivlesteinen på Stalheim",
+  "ar": 1909,
+  "dato": "20. juni",
+  "manad": 6,
+  "dag": 20,
+  "kategori": "minne",
+  "tekst": "Anders Hovden samla inn pengane og avduka steinen, som er hoggen ut av berget på Skjervheim.",
+  "stad": "Stalheim",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "",
+      "namn": "Sivle-laget: Minnesmerke etter Per Sivle"
+    }
+  ],
+  "kontrollert": false
+}

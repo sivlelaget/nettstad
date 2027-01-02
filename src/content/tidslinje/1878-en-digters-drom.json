@@ -1,0 +1,28 @@
+{
+  "tittel": "Bokdebuten «En Digters Drøm»",
+  "ar": 1878,
+  "dato": "desember",
+  "manad": 12,
+  "kategori": "utgjeving",
+  "tekst": "Langdiktet kom ut under namnet Simon de Vita.",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "en-digters-drom"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Desember: meldingar i Fædrelandet 21.12.1878 og Fedraheimen 28.12.1878 (notane i «Per Sivles forfattarskap»)."
+}

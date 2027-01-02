@@ -1,0 +1,27 @@
+{
+  "tittel": "Mora døyr",
+  "ar": 1859,
+  "dato": "19. oktober",
+  "manad": 10,
+  "dag": 19,
+  "kategori": "liv",
+  "tekst": "Per var to år gamal. Han voks opp i tre fosterheimar, det meste av tida hos familien Brekke på Brekke-garden ved Stalheim. Mora er gravlagd på Oppheim.",
+  "stad": "Oppheim",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista sa 1860 for Brekke, stadregisteret om lag 1863. Sogelaget skriv at han kom til Brekke då han var seks år. Difor ikkje eige punkt."
+}

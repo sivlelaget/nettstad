@@ -1,0 +1,22 @@
+{
+  "tittel": "«Thord Folesson» på vossamål",
+  "ar": 1885,
+  "kategori": "utgjeving",
+  "stad": "København",
+  "framside": false,
+  "skjult": true,
+  "tekster": [
+    "thord-folesson-vossamaol",
+    "tord-foleson"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "MÅ AVKLARAST: Vossestrand Sogelag skriv at diktet vart ferdig i København i 1884, v3-lista seier 1885 (Fedraheimen 1885 er kjelda hos Bokselskap.no)."
+}

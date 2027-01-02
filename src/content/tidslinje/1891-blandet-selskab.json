@@ -1,0 +1,25 @@
+{
+  "tittel": "«Blandet Selskab»",
+  "ar": 1891,
+  "kategori": "utgjeving",
+  "tekst": "Seks forteljingar og eit dikt i den rimelege serien «Bibliothek for de tusen hjem».",
+  "stad": "Høvik",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "blandet-selskap"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}

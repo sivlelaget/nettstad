@@ -4,13 +4,15 @@ import { galleriBileteFelt } from './src/components/keystatic/BileteVeljar';
 import { datoFelt } from './src/components/keystatic/DatoFelt';
 import { MANADSNAMN } from './src/lib/manader';
 import { PLATTFORMER } from './src/lib/plattformer';
+import { TIDSLINJEKATEGORIAR } from './src/lib/tidslinje';
 
-/** Year per publication slug, for the default sort in Keystatic's list (parseSlugForSort below). */
-const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
-  Object.entries(import.meta.glob<{ ar?: number }>('./src/content/utgivelser/*.json', { eager: true, import: 'default' })).map(
-    ([fil, data]) => [fil.replace(/^.*\/|\.json$/g, ''), data.ar],
-  ),
-);
+/** Year per slug, for the default sort in Keystatic's lists: it only passes the slug to parseSlugForSort. */
+const aarPerSlug = (filer: Record<string, { ar?: number }>): Record<string, number | undefined> =>
+  Object.fromEntries(Object.entries(filer).map(([fil, data]) => [fil.replace(/^.*\/|\.json$/g, ''), data.ar]));
+const UTGJEVINGSAR = aarPerSlug(import.meta.glob('./src/content/utgivelser/*.json', { eager: true, import: 'default' }));
+const TIDSLINJEAR = aarPerSlug(import.meta.glob('./src/content/tidslinje/*.json', { eager: true, import: 'default' }));
+/** Oldest first. The years are a snapshot taken when the admin is built; entries added since the last deploy go last. */
+const sorterEtterAar = (kart: Record<string, number | undefined>) => (slug: string) => `${String(kart[slug] ?? 9999).padStart(4, '0')} ${slug}`;
 
 /**
  * Content model for the site. Field labels are in Nynorsk because editors see them in Keystatic.
@@ -25,6 +27,7 @@ const UTGJEVINGSAR: Record<string, number | undefined> = Object.fromEntries(
  *  - herobilete   : front-page hero images; the build picks the image for the month (src/lib/content.ts)
  *  - bilete       : the image library («Biletgalleri»): one file with alt text, credit and source, reused by
  *                   reference from other content (src/lib/content.ts: getBilete, Galleribilete.astro)
+ *  - tidslinje    : events for the timeline (front page section and /per-sivle/tidslinje/)
  *  - sitat, minnesmerke, kalender, opplegg : content for the front-page sections and the calendar
  * Singletons: heim («Framsida og nyhende») and innstillingar («Innstillingar»).
  *
@@ -100,7 +103,7 @@ export default config({
   ui: {
     brand: { name: 'Sivle-laget' },
     navigation: {
-      Innhald: ['artikler', 'tekster', 'forfattarar', 'tema', 'utgivelser', 'sider', 'bilete'],
+      Innhald: ['artikler', 'tekster', 'forfattarar', 'tema', 'utgivelser', 'tidslinje', 'sider', 'bilete'],
       Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'kalender', 'opplegg'],
       Oppsett: ['innstillingar'],
     },
@@ -498,9 +501,7 @@ export default config({
       format: { data: 'json' },
       // Year first after Keystatic's own Slug column (which is always leftmost and cannot be moved).
       columns: ['ar', 'title'],
-      // Default order: oldest first. Keystatic only passes the slug here, so the year is looked up in a
-      // snapshot of the files taken when the admin is built; entries added since the last deploy go last.
-      parseSlugForSort: (slug) => `${String(UTGJEVINGSAR[slug] ?? 9999).padStart(4, '0')} ${slug}`,
+      parseSlugForSort: sorterEtterAar(UTGJEVINGSAR),
       schema: {
         title: fields.slug({ name: { label: 'Tittel' } }),
         ar: fields.integer({
@@ -567,6 +568,72 @@ export default config({
         ),
         omslag: galleriBilete('Omslag (valfritt)', 'Vel frå «Biletgalleri». Vert vist på sida til boka.'),
         notes: rikTekst({ label: 'Merknad' }),
+      },
+    }),
+
+    tidslinje: collection({
+      label: 'Tidslinje',
+      slugField: 'tittel',
+      path: 'src/content/tidslinje/*',
+      format: { data: 'json' },
+      columns: ['ar', 'tittel', 'kontrollert'],
+      parseSlugForSort: sorterEtterAar(TIDSLINJEAR),
+      schema: {
+        tittel: fields.slug({
+          name: { label: 'Hending', description: 'Kort, til dømes «Per Sivle vert fødd i Flåm».' },
+          slug: { label: 'Adresse', description: 'Brukt i lenkjer rett til hendinga (/per-sivle/tidslinje/#…).' },
+        }),
+        ar: fields.integer({ label: 'År', validation: { isRequired: true } }),
+        dato: fields.text({
+          label: 'Dato, slik han skal stå (valfri)',
+          description: 'Utan årstal, til dømes «6. april», «hausten» eller «mai». Tomt når berre året er kjent. Ikkje gjett.',
+        }),
+        manad: fields.integer({
+          label: 'Månad, 1–12 (valfri)',
+          description: 'Berre for rekkjefølgja innan året. Tomt: etter hendingane med månad.',
+          validation: { min: 1, max: 12 },
+        }),
+        dag: fields.integer({
+          label: 'Dag, 1–31 (valfri)',
+          description: 'Berre for rekkjefølgja innan månaden.',
+          validation: { min: 1, max: 31 },
+        }),
+        kategori: fields.select({
+          label: 'Kategori',
+          description: 'Lesaren kan velje kategori på tidslinjesida.',
+          options: TIDSLINJEKATEGORIAR.map(({ value, label }) => ({ value, label })),
+          defaultValue: 'liv',
+        }),
+        tekst: rikTekst({ label: 'Tekst (valfri)', description: 'Éi til tre korte setningar.' }),
+        stad: fields.text({ label: 'Stad (valfri)' }),
+        framside: fields.checkbox({
+          label: 'Vis på framsida (seksjon tidslinje)',
+          description: 'Alle hendingar står på tidslinjesida. Framsida bør ha 10–15 hovudpunkt.',
+          defaultValue: false,
+        }),
+        skjult: fields.checkbox({
+          label: 'Ikkje vis på nettstaden enno',
+          description: 'For hendingar som må avklarast først. Skriv kva som manglar i merknaden.',
+          defaultValue: false,
+        }),
+        tekster: fields.multiRelationship({ label: 'Dikt og forteljingar (valfritt)', description: 'Vert lenkja til Digitalt bibliotek.', collection: 'tekster' }),
+        utgivelser: fields.multiRelationship({ label: 'Utgjevingar (valfritt)', description: 'Vert lenkja til sida om boka.', collection: 'utgivelser' }),
+        lenkjer: fields.array(
+          fields.object({
+            namn: fields.text({ label: 'Tekst på lenkja', validation: { isRequired: true } }),
+            url: fields.text({ label: 'Adresse', description: 'Til dømes /artiklar/… eller https://…', validation: { isRequired: true } }),
+          }),
+          { label: 'Andre lenkjer (valfritt)', itemLabel: (props) => props.fields.namn.value || 'Lenkje' },
+        ),
+        kjelder: fields.array(
+          fields.object({
+            namn: fields.text({ label: 'Kjelde', validation: { isRequired: true } }),
+            url: fields.text({ label: 'Adresse (valfri)', description: 'Til dømes https://snl.no/Per_Sivle' }),
+          }),
+          { label: 'Kjelder', description: 'Vert viste på tidslinjesida.', itemLabel: (props) => props.fields.namn.value || 'Kjelde' },
+        ),
+        kontrollert: fields.checkbox({ label: 'Kontrollert mot kjelde', description: 'Berre til bruk her i Keystatic.', defaultValue: false }),
+        merknad: fields.text({ label: 'Merknad (valfri)', description: 'Intern merknad. Vert ikkje vist på nettstaden.', multiline: true }),
       },
     }),
 

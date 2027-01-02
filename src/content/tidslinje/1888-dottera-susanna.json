@@ -1,0 +1,25 @@
+{
+  "tittel": "Dottera Susanna vert fødd",
+  "ar": 1888,
+  "dato": "6. august",
+  "manad": 8,
+  "dag": 6,
+  "kategori": "liv",
+  "tekst": "Ho vart kalla Sussi.",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    }
+  ],
+  "kontrollert": false
+}

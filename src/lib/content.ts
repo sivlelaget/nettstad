@@ -767,6 +767,36 @@ export async function getStader() {
   };
 }
 
+/** Timeline events in chronological order, without those marked «Ikkje vis på nettstaden enno». Linked texts and books are resolved. */
+export const getTidslinje = eiGong(async () => {
+  const [alle, tekster, utgivelser] = await Promise.all([reader.collections.tidslinje.all(), getTekster(), getUtgivelser()]);
+  const tekstkart = new Map(tekster.map((t) => [t.slug, t]));
+  const bokkart = new Map(utgivelser.map((u) => [u.slug, u]));
+  return alle
+    .filter((h) => !h.entry.skjult)
+    .map(({ slug, entry }) => ({
+      slug,
+      ...entry,
+      ar: entry.ar ?? 0,
+      lenkjer: [
+        ...entry.tekster.flatMap((s) => {
+          const t = s ? tekstkart.get(s) : undefined;
+          return t ? [{ namn: t.title, href: `/dikt/${t.slug}/`, lang: LANG_ATTR[t.language] }] : [];
+        }),
+        ...entry.utgivelser.flatMap((s) => {
+          const u = s ? bokkart.get(s) : undefined;
+          return u ? [{ namn: `Om boka «${u.title.replace(/\.$/, '')}»`, href: `/utgjevingar/${u.slug}/`, lang: undefined }] : [];
+        }),
+        ...entry.lenkjer.map((l) => ({ namn: l.namn, href: l.url, lang: undefined })),
+      ].filter((l) => TRYGG_LENKJE.test(l.href)),
+      kjelder: entry.kjelder.map((k) => ({ namn: k.namn, href: TRYGG_LENKJE.test(k.url) ? k.url : undefined })),
+    }))
+    .sort((a, b) => a.ar - b.ar || (a.manad ?? 13) - (b.manad ?? 13) || (a.dag ?? 32) - (b.dag ?? 32) || a.slug.localeCompare(b.slug, 'nb'));
+});
+/** Internal address or http(s). Anything else typed in a plain address field is ignored. */
+const TRYGG_LENKJE = /^(\/(?!\/)|https?:\/\/)/i;
+export type Hending = Awaited<ReturnType<typeof getTidslinje>>[number];
+
 // Events: annual events repeat on the same date or the same weekday in the month (src/lib/gjentaking.ts).
 export type Forekomst = {
   slug: string;

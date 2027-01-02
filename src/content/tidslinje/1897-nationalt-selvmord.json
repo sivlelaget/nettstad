@@ -1,0 +1,24 @@
+{
+  "tittel": "«Nationalt Selvmord» som bok",
+  "ar": 1897,
+  "kategori": "utgjeving",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "nationalt-selvmord"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}

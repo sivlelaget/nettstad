@@ -1,0 +1,29 @@
+{
+  "tittel": "«Dan fyrste Songen» i Fedraheimen",
+  "ar": 1877,
+  "dato": "november",
+  "manad": 11,
+  "kategori": "utgjeving",
+  "tekst": "Diktet stod i avisa til Arne Garborg, signert «S.». I dag kjenner vi det som «Den fyrste songen».",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [
+    "dan-fyrste-songen",
+    "den-fyrste-songen"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "MÅ AVKLARAST: dagen. v3-lista seier 24. november, medan Vossestrand Sogelag og omtalen «Nasjonalskald og politikar» seier 21. november. Avisa kan sjekkast hos nb.no."
+}

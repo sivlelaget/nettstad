@@ -1,0 +1,50 @@
+---
+/** One event on the full timeline page: year, date, place, text, links to texts and books, and sources. */
+import RikTekst from './RikTekst.astro';
+import NyFane from './NyFane.astro';
+import type { Hending, RikTekst as Tekst } from '../lib/content';
+import { TIDSLINJEKATEGORIAR } from '../lib/tidslinje';
+
+interface Props {
+  hending: Pick<Hending, 'slug' | 'ar' | 'dato' | 'stad' | 'kategori' | 'tittel' | 'lenkjer' | 'kjelder'> & { tekst?: Tekst };
+}
+const { hending: h } = Astro.props;
+const kategori = TIDSLINJEKATEGORIAR.find((k) => k.value === h.kategori)?.label;
+const ekstern = (href: string) => /^https?:/i.test(href);
+---
+
+<li class="tidshending" id={h.slug} data-kategori={h.kategori}>
+  <p class="tidshending__ar">{h.ar}</p>
+  <div class="tidshending__innhald">
+    <h3>{h.tittel}</h3>
+    <p class="meta">{[h.dato, h.stad, kategori].filter(Boolean).join(' · ')}</p>
+    <RikTekst tekst={h.tekst} />
+    {
+      h.lenkjer.length > 0 && (
+        <ul class="tidshending__lenkjer">
+          {h.lenkjer.map((l) => (
+            <li>
+              <a href={l.href} lang={l.lang} target={ekstern(l.href) ? '_blank' : undefined} rel={ekstern(l.href) ? 'noopener' : undefined}>
+                {l.namn}
+                {ekstern(l.href) && <NyFane />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      h.kjelder.length > 0 && (
+        <p class="tidshending__kjelder">
+          Kjelde:{' '}
+          {h.kjelder.map((k, i) => (
+            <>
+              {i > 0 && ', '}
+              {k.href ? <a href={k.href}>{k.namn}</a> : k.namn}
+            </>
+          ))}
+        </p>
+      )
+    }
+  </div>
+</li>

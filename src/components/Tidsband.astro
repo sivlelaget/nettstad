@@ -1,0 +1,36 @@
+---
+/**
+ * Horizontal timeline: a row of events on a line, scrolled sideways (touch, trackpad, scrollbar or arrow keys).
+ * No JavaScript: browsers with CSS scroll buttons (::scroll-button) also get arrows. Used on the front page.
+ * `labelledby` is the id of the heading that names the scrollable group.
+ */
+import RikTekst from './RikTekst.astro';
+import type { RikTekst as Tekst } from '../lib/content';
+
+interface Props {
+  labelledby: string;
+  punkt: { ar: number; dato?: string; tittel: string; tekst?: Tekst; href: string }[];
+}
+const { labelledby, punkt } = Astro.props;
+---
+
+<div class="tidsband">
+  <div class="tidsband__rull" role="group" aria-labelledby={labelledby} tabindex="0">
+    <ol class="tidsband__liste">
+      {
+        punkt.map((p) => (
+          <li class="tidsband__punkt">
+            <p class="tidsband__ar">
+              {p.ar}
+              {p.dato && <span class="tidsband__dato">{p.dato}</span>}
+            </p>
+            <h3 class="tidsband__tittel">
+              <a href={p.href}>{p.tittel}</a>
+            </h3>
+            <RikTekst tekst={p.tekst} class="tidsband__tekst" />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+{
+  "tittel": "Skriv «Gøym meg, Mor!»",
+  "ar": 1904,
+  "dato": "27. mai",
+  "manad": 5,
+  "dag": 27,
+  "kategori": "utgjeving",
+  "tekst": "Diktet vart ståande som avskilen hans og kom på prent etter at han døydde.",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "goym-meg-mor"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "27. mai er datoen diktet vart skrive. v3-lista seier at det stod i Verdens Gang to dagar etter dødsfallet; avisa er ikkje kontrollert."
+}

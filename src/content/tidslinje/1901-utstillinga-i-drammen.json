@@ -1,0 +1,21 @@
+{
+  "tittel": "Kantate til utstillinga i Drammen",
+  "ar": 1901,
+  "kategori": "utgjeving",
+  "tekst": "Eyvind Alnæs skreiv musikken. Same året kom småtrykka «Tordenskiold» og «Ved Landsarbeidermødet i Drammen».",
+  "stad": "Drammen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "tordenskjold"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}

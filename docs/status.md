@@ -18,8 +18,12 @@ Sist oppdatert: 2. januar 2027.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `tidslinje` og `quiz` er vist igjen med plassholdere (30.12.2026),
-  så brukeren kan bestemme innholdet. De må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `quiz` er vist igjen med plassholdere (30.12.2026),
+  så brukeren kan bestemme innholdet. Den må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
+- Tidslinje (2.1.2027): samlinga «Tidslinje» i Keystatic, 68 hendingar fra brukerens fil `per_sivle_tidslinje_v3.json` (84 rader: doble slått sammen, museer uten årstall utelatt,
+  «Mor si grav» 2007 lagt til). 60 vises, 15 av dem på framsida. Åtte er skjult til de er avklart (se `merknad`, «MÅ AVKLARAST»): diktet i Vossingen 1872, landbruksskulen 1875,
+  «Thord Folesson» 1884/1885, avhaldslandsmøtet 1897, varden på Nordhue, NRK-filmen «Eit liv i strid», «Sivle-songbok» 2011 og «Shelley» 2016. Dagen for «Dan fyrste Songen» (21. eller 24. november 1877) er òg open.
+  Dataene i brukerens HTML-fil (`sivle_tidslinje.html`) er ikke brukt: de strider mot SNL (andre foreldre, annen ektefelle, bøker som ikke finnes). Nynorsken skal korrekturleses av brukeren.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artiklar/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
   «Neste i kalenderen» lenker til `/aktuelt/kalender/` (1.1.2027), som er gruppert per år og måned og også ligger under «Sivle-laget» i toppmenyen.
@@ -120,6 +124,9 @@ Sist oppdatert: 2. januar 2027.
   peker på galleriet. Alle 80 mangler alt-tekst og «Foto» (byggeloggen lister dem).
   Trinn 4 (12.12.2026): alle bildefelt (herobilete, omtalar, minnesmerke, arrangement, opplegg, artikler) peker på
   galleriet; gamle felt og editorens innebygde bilde er fjernet. 
+- Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
+  Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
+  Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)
@@ -128,7 +135,6 @@ Sist oppdatert: 2. januar 2027.
 |---|---|---|
 | Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
-| Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |
 | Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |

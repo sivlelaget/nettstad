@@ -1,0 +1,23 @@
+{
+  "tittel": "Wenche og Sussi flyttar til Bergen",
+  "ar": 1893,
+  "kategori": "liv",
+  "tekst": "Per var mykje på reis og klarte ikkje å forsørgje familien.",
+  "stad": "Bergen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    }
+  ],
+  "kontrollert": false
+}

@@ -1,0 +1,24 @@
+{
+  "tittel": "Flyttar til Anders Hovden på Lista",
+  "ar": 1894,
+  "dato": "juni",
+  "manad": 6,
+  "kategori": "liv",
+  "tekst": "Han var sjuk, og diktarpresten tok han med heim til prestegarden. Der budde han til juli 1895 og skreiv mykje.",
+  "stad": "Lista",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "lista",
+    "haust"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false
+}

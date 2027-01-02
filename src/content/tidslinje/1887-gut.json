@@ -1,0 +1,21 @@
+{
+  "tittel": "«Gut»",
+  "ar": 1887,
+  "kategori": "utgjeving",
+  "tekst": "Forteljingane frå «Sogor» på riksmål. Wenche Sivle sette dei om, utan at namnet hennar stod i boka.",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "gut-led-af-et-hverdagsliv"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false
+}

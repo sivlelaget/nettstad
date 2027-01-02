@@ -1,0 +1,22 @@
+{
+  "tittel": "Minnesteinen i Flåm",
+  "ar": 1948,
+  "dato": "17. mai",
+  "manad": 5,
+  "dag": 17,
+  "kategori": "minne",
+  "tekst": "Flåm Ungdomslag reiste steinen der Per Sivle vart fødd. Dottera Susanna Collett var til stades.",
+  "stad": "Flåm",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "",
+      "namn": "Sivle-laget: Minnesmerke etter Per Sivle"
+    }
+  ],
+  "kontrollert": false
+}

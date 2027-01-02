@@ -1,0 +1,21 @@
+{
+  "tittel": "Valviser på prent i Drammen",
+  "ar": 1882,
+  "kategori": "utgjeving",
+  "tekst": "Småtrykka «I Bergen – I Drammen. Valgvise» og «To nye Viser. Af Per Poor».",
+  "stad": "Drammen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "i-bergen-i-drammen-valgvise"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}

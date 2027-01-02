@@ -1,0 +1,31 @@
+{
+  "tittel": "Diktsamlinga «Noreg»",
+  "ar": 1894,
+  "dato": "17. mai",
+  "manad": 5,
+  "dag": 17,
+  "kategori": "utgjeving",
+  "tekst": "Ni nasjonale dikt, mellom dei «Tord Foleson» og «Varde».",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [
+    "tord-foleson",
+    "varde"
+  ],
+  "utgivelser": [
+    "noreg"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false
+}

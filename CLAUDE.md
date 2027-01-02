@@ -25,9 +25,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | Sted | Innhold |
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
-| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, omtalar, sider, biletgalleri |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, tidslinje, omtalar, sider, biletgalleri |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
+| `src/lib/tidslinje.ts` | Kategoriar og periodar på tidslinja |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
@@ -85,7 +86,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
 7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`) og heroen (`src/scripts/hero.ts`). Øvrige unntak er listet i
+   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`) og delinga (`src/scripts/deling.ts`). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -177,6 +178,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Tomt forfattarfelt = Per Sivle. Feltet `gruppe` skil ut «Per Sivle: utgjevne etter 1904» og «Om Per Sivle» (biografiar); tomme grupper vert ikkje viste.
   Innhaldet er koplinga frå kvar tekst (`utgivelser`) pluss titlar som manglar i biblioteket (`innhaldUtanTekst`). Bøker utan innhald viser ikkje noko tal.
   Typen `samling` er ikkje ei trykt bok («Lause dikt (1877 - 1904)»: dikt som ikkje står i bøkene, utan omsetjingar). Nytt dikt som ikkje står i ei bok: kople det dit. «Lenkje til kjelde» (`kjeldeUrl`, til dømes nb.no) vert vist på sida til boka.
+- Tidslinje (samlinga «Tidslinje», `getTidslinje()`): hovudpunkta med «Vis på framsida» står vassrett i seksjonen `tidslinje` (`Tidsband.astro`, òg på mobil),
+  alle hendingane på `/per-sivle/tidslinje/` (`Tidshending.astro`, periodar og kategoriar i `src/lib/tidslinje.ts`). Ingen JavaScript: pilene er CSS `::scroll-button`
+  (berre i nokre nettlesarar, elles rullefelt) og filteret er radioknappar med `:has()`. Ny kategori treng òg ei linje i `global.css` («tidsside»).
+  Uavklarte hendingar har «Ikkje vis på nettstaden enno» og grunnen i `merknad`. Ikkje rekna med i bjella.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
@@ -208,6 +213,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   artikler bruker hovedbildet), ellers månedens herobilde. Sider med `noindex` får ikke canonical og kommer ikke i `sitemap.xml`.
   Strukturert data (JSON-LD, `src/lib/jsonld.ts`): organisasjon og nettsted på framsida, `Article`, dikt/forteljing
   (`CreativeWork`) og `Book` (utgivelser). Bare felt fra innholdet, ingen opplysninger om Per Sivle utenfra.
+- Deling (`Deling.astro`, `src/lib/deling.ts`): under biletet i artiklar, etter teksten i dikt og forteljingar. E-post og Facebook er vanlege lenkjer
+  (verkar utan JavaScript), aldri skript eller teljarar frå plattformene. Delte adresser får `?utm_source=<kanal>` (`KANALAR`, òg brukt av besøksstatistikken; ikkje gje dei nye namn),
+  aldri noko om den som deler. Canonical og `og:url` er utan merket. «Instagram» teiknar eit bilete (canvas, 4:5 og 9:16) i fargane til temaet i nettlesaren til den besøkande:
+  berre tekst, aldri foto (fotokrediteringa er ikkje avklart), og ikkje for omsetjingar (avtalane gjeld nettstaden og prent).
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
@@ -296,7 +305,6 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
-- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), tidslinja
-  (seksjonen `tidslinje` er plassholder), lydopplesing og «Ny smakebit»-knappen i `forfattarskap`, «Bilete for [månad]»
+- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), lydopplesing og «Ny smakebit»-knappen i `forfattarskap`, «Bilete for [månad]»
   og lenke til minnesmerke i heroen, fade-up-animasjon. Eksempelinnhold i sitat, minnesmerke, arrangement
   og opplegg er merket EKSEMPELTEKST og skal erstattes av redaktørene.
