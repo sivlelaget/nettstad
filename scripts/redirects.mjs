@@ -43,6 +43,8 @@ const OMDOYPTE = [
   ['/utgivelser/*', '/utgjevingar/:splat'],
   ['/en/utgivelser/*', '/en/utgjevingar/:splat'],
   ['/filer/utgivelser/*', '/filer/utgjevingar/:splat'],
+  // The poem «Vinter» was renamed «Vinteren» 2 January 2027.
+  ['/dikt/vinter', '/dikt/vinteren/'],
 ];
 
 /** @param {string} sti */

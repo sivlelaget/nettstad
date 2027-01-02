@@ -361,7 +361,7 @@ const sections = [
       <Utgjevingsgruppe
         namn="EKSEMPELTEKST. Forfattar"
         utgjevingar={[
-          { href: '#utgjevingsgruppe-sg', tittel: 'EKSEMPELTEKST. Bok', merke: 'Original', tekstar: 3 },
+          { href: '#utgjevingsgruppe-sg', tittel: 'EKSEMPELTEKST. Bok', merke: 'Original', signatur: 'EKSEMPELTEKST', tekstar: 3 },
           { href: '#utgjevingsgruppe-sg', tittel: 'EKSEMPELTEKST. Utan registrert innhald', merke: 'Nyutgåve', nyutgave: true, tekstar: 0 },
         ]}
       />
@@ -372,7 +372,7 @@ const sections = [
       <h2 id="bibliotek-sg">Digitalt bibliotek</h2>
       <p class="meta">
         <code>bibliotek/Brikkeliste.astro</code> (filter for forfattar og tema med tal, gjeldande val utheva) og
-        <code>bibliotek/Bibliotekliste.astro</code> (hopp til forbokstav, grupper A–Å, merke og omsetjingar)
+        <code>bibliotek/Bibliotekliste.astro</code> (hopp til forbokstav, grupper A–Å, merke og omsetjingar med flagg, <code>Spraakflagg.astro</code>)
       </p>
       <Brikkeliste
         label="Tema (døme)"
@@ -391,7 +391,12 @@ const sections = [
             tittel: 'Eksempel med omsetjing (EKSEMPELTEKST)',
             href: '#bibliotek-sg',
             lang: 'nn',
-            omsetjingar: [{ href: '#bibliotek-sg', kode: 'EN', namn: 'engelsk omsetjing', lang: 'en' }],
+            omsetjingar: [
+              { href: '#bibliotek-sg', spraak: 'Engelsk', lang: 'en' },
+              { href: '#bibliotek-sg', spraak: 'Tysk', lang: 'de' },
+              { href: '#bibliotek-sg', spraak: 'Kinesisk', lang: 'zh' },
+              { href: '#bibliotek-sg', spraak: 'Ukrainsk', lang: 'uk' },
+            ],
           },
           { tittel: 'Verselinje (EKSEMPELTEKST)', href: '#bibliotek-sg', lang: 'nn', merknad: '«Tittel»' },
         ]}

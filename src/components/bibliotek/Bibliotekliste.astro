@@ -3,6 +3,7 @@
  * Alphabetical library list with a jump bar (A–Å). Used on /dikt/, the theme pages and the
  * first-line index. Plain HTML and CSS: the bar is a list of anchors, letters without entries are dimmed.
  */
+import Spraakflagg from '../Spraakflagg.astro';
 import { ALFABET, bokstavId, grupper, type Oppforing } from '../../lib/bibliotek';
 
 interface Props {
@@ -51,8 +52,9 @@ const har = new Set(grupperte.map((g) => g.bokstav));
               {o.merke && <span class="badge">{o.merke}</span>}
               {o.utgave && <span class="badge">{o.utgave}</span>}
               {o.omsetjingar?.map((t) => (
-                <a class="badge bibliotek__omsetjing" href={t.href} title={t.namn} aria-label={t.namn}>
-                  {t.kode}
+                <a class="badge badge--flagg bibliotek__omsetjing" href={t.href} aria-label={`${t.spraak} omsetjing`}>
+                  <Spraakflagg lang={t.lang} />
+                  {t.spraak}
                 </a>
               ))}
             </li>

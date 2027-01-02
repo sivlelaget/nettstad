@@ -16,9 +16,9 @@ const { slug } = Astro.params;
 const utg = await reader.collections.utgivelser.read(slug!);
 if (!utg) throw new Error(`Fann ikkje utgivelse: ${slug}`);
 
-const forfattar = utg.forfattar ? await forfattarnamn(utg.forfattar) : undefined;
-// «av …» is shown only when the book is not by Per Sivle, as in the list.
-const annanForfattar = utg.forfattar && utg.forfattar !== PER_SIVLE ? forfattar : undefined;
+// An empty field means Per Sivle, except for books about him.
+const forfattarSlug = utg.forfattar || (utg.gruppe === 'om' ? undefined : PER_SIVLE);
+const forfattar = forfattarSlug && (await forfattarnamn(forfattarSlug));
 const pdfStorleik = utg.pdf
   ? `${(statSync(`public${utg.pdf}`).size / 1e6).toLocaleString('nn-NO', { maximumFractionDigits: 1 })} MB`
   : undefined;
@@ -30,16 +30,17 @@ const jsonLd = Astro.site && utg.type !== 'samling' && [
 ];
 ---
 
-<Base title={utg.title} description={`Utgjeving${annanForfattar ? ` av ${annanForfattar}` : ''}${utg.ar ? ` frå ${utg.ar}` : ''}`} jsonLd={jsonLd}>
+<Base title={utg.title} description={`Utgjeving${forfattar ? ` av ${forfattar}` : ''}${utg.ar ? ` frå ${utg.ar}` : ''}`} jsonLd={jsonLd}>
   <article class="wrap page" data-pagefind-body>
     <meta data-pagefind-filter="type[content]" content="Utgjeving" />
     <header class="page__head">
-      <p class="meta">{{ original: 'Originalutgåve', nyutgivelse: 'Nyutgåve', samling: 'Samling, ikkje ei trykt bok' }[utg.type]}{annanForfattar && ` av ${annanForfattar}`}{utg.ar && ` · ${utg.ar}`}</p>
+      <p class="meta">{{ original: 'Originalutgåve', nyutgivelse: 'Nyutgåve', samling: 'Samling (ikkje ei trykt bok)' }[utg.type]}{forfattar && ` av ${forfattar}`}{utg.ar && ` · ${utg.ar}`}</p>
       <h1>{utg.title}</h1>
     </header>
 
     <dl class="facts">
       {forfattar && (<><dt>Forfattar</dt><dd>{forfattar}</dd></>)}
+      {utg.signatur && (<><dt>Namn på boka</dt><dd>{utg.signatur}</dd></>)}
       {utg.ar && (<><dt>Utgjevingsår</dt><dd>{utg.ar}</dd></>)}
       {utg.forlag && (<><dt>Forlag</dt><dd>{utg.forlag}</dd></>)}
       {utg.redaktor && (<><dt>Redaktør</dt><dd>{utg.redaktor}</dd></>)}
