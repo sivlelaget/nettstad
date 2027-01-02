@@ -1,0 +1,47 @@
+---
+/**
+ * Contact form (/sivle-laget/kontakt/). A plain HTML form without JavaScript: Netlify finds data-netlify when it
+ * deploys the page, receives the message and sends it by e-mail to the society (setup in DEPLOY.md §9).
+ * The field names matter: «email» becomes the Reply-To address, and «subject» the subject line.
+ * What is collected must match the privacy text in Kontaktside.astro.
+ */
+import { t, localizedPath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+  /** Style guide: looks the same, but is not registered with Netlify and cannot be sent. */
+  demo?: boolean;
+}
+const { locale = 'nn', demo = false } = Astro.props;
+const en = locale === 'en';
+const netlify = demo ? {} : { 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' };
+---
+
+<form
+  class="skjema"
+  name={demo ? undefined : en ? 'kontakt-en' : 'kontakt'}
+  method="post"
+  action={demo ? undefined : localizedPath('/sivle-laget/kontakt/takk/', locale)}
+  aria-label={t(locale, 'contact.form')}
+  {...netlify}
+>
+  <input type="hidden" name="subject" value={`${en ? 'Engelsk melding' : 'Melding'} frå kontaktskjemaet på nettstaden (%{submissionId})`} />
+  {/* Trap for robots: people never see it, and Netlify rejects the message when it is filled in. */}
+  <p hidden>
+    <label>{t(locale, 'contact.trap')} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <p class="skjema__merknad">{t(locale, 'contact.required')}</p>
+  <label>
+    {t(locale, 'contact.name')}
+    <input type="text" name="name" autocomplete="name" maxlength="100" required />
+  </label>
+  <label>
+    {t(locale, 'contact.email')}
+    <input type="email" name="email" autocomplete="email" maxlength="200" required />
+  </label>
+  <label>
+    {t(locale, 'contact.message')}
+    <textarea name="message" rows="8" maxlength="5000" required></textarea>
+  </label>
+  <button class="btn" type={demo ? 'button' : 'submit'}>{t(locale, 'contact.send')}</button>
+</form>

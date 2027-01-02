@@ -859,6 +859,42 @@ main {
   color: var(--color-text);
 }
 
+/* Form with labels above the fields (Kontaktskjema.astro). */
+.skjema {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 36rem;
+  margin-bottom: var(--space-6);
+}
+.skjema [hidden] {
+  display: none;
+}
+.skjema__merknad {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.skjema label {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  font-weight: 600;
+}
+.skjema :is(input, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
+}
+.skjema textarea {
+  resize: vertical;
+}
+
 /* ---------- Hero with image (Hero.astro, style guide §7.2) ---------- */
 .hero {
   position: relative;
