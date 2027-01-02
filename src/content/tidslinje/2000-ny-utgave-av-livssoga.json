@@ -1,0 +1,18 @@
+{
+  "tittel": "Ny utgåve av livssoga til Hovden",
+  "ar": 2000,
+  "kategori": "minne",
+  "stad": "Oslo",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false
+}

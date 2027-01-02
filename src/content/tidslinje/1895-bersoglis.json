@@ -1,0 +1,27 @@
+{
+  "tittel": "«Bersøglis- og andre Viser»",
+  "ar": 1895,
+  "dato": "17. mai",
+  "manad": 5,
+  "dag": 17,
+  "kategori": "utgjeving",
+  "tekst": "28 dikt, mellom dei «Vaar-Von» og «Heis os et rødt».",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [
+    "heis-os-et-rodt"
+  ],
+  "utgivelser": [
+    "bersorglis-og-andre-viser"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista sa «kritikerrost som Sivles sterkeste diktsamling». Fidjestøl skriv at boka vart «merkeleg oversedd», så påstanden er teken ut."
+}

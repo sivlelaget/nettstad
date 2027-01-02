@@ -1,0 +1,28 @@
+{
+  "tittel": "Den siste boka: «Olavs-Kvæde»",
+  "ar": 1901,
+  "dato": "mars",
+  "manad": 3,
+  "kategori": "utgjeving",
+  "tekst": "Ein diktsyklus om Olav den heilage. Mottakinga var for det meste hard.",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "olavs-kvaede"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Mars: melding i Den 17de Mai 30.3.1901."
+}

@@ -6,9 +6,9 @@
  */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Band from '../components/Band.astro';
 import VekasSitat from '../components/framside/VekasSitat.astro';
 import OppdagSivle from '../components/framside/OppdagSivle.astro';
+import Tidslinje from '../components/framside/Tidslinje.astro';
 import Forfattarskap from '../components/framside/Forfattarskap.astro';
 import Stader from '../components/framside/Stader.astro';
 import Skular from '../components/framside/Skular.astro';
@@ -46,11 +46,8 @@ const { manad, test } = aktivManad();
   {/* sitat: Vekas sitat (Keystatic: Sitat). */}
   <VekasSitat />
 
-  {/* tidslinje: placeholder until the timeline is ready. */}
-  <Band labelledby="h-tidslinje" namn="tidslinje" class="plasshaldar">
-    <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
-    <p>EKSEMPELTEKST. Tidslinja kjem her.</p>
-  </Band>
+  {/* tidslinje: key events on a horizontal timeline (Keystatic: Tidslinje, «Vis på framsida»). */}
+  <Tidslinje />
 
   {/* forfattarskap: Utforsk forfattarskapet: Månadens dikt, category cards and Smakebit (Keystatic: Framsida og nyhende, Dikt og forteljingar). */}
   <Forfattarskap />

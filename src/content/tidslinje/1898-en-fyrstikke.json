@@ -1,0 +1,24 @@
+{
+  "tittel": "«En Fyrstikke og andre Viser»",
+  "ar": 1898,
+  "kategori": "utgjeving",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "en-fyrstikke-og-andre-viser"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false
+}

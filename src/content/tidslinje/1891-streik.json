@@ -1,0 +1,29 @@
+{
+  "tittel": "Romanen «Streik»",
+  "ar": 1891,
+  "dato": "desember",
+  "manad": 12,
+  "kategori": "utgjeving",
+  "tekst": "Den einaste romanen hans byggjer på Torvslaget i Drammen. Han vert rekna som den første norske arbeidarromanen.",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [
+    "streik"
+  ],
+  "utgivelser": [
+    "streik"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false
+}

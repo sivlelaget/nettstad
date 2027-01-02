@@ -1,0 +1,27 @@
+{
+  "tittel": "Reiser til Kristiania for å studere",
+  "ar": 1875,
+  "kategori": "liv",
+  "tekst": "Målet var å bli prest. Meslingar og ein nervesjukdom gjorde at han måtte gje opp skulegangen før artium.",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-internasjonalt-nasjonal/",
+      "namn": "Rolf Theil: «Per Sivle – internasjonalt nasjonal»"
+    }
+  ],
+  "kontrollert": false
+}

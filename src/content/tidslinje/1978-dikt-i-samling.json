@@ -1,0 +1,20 @@
+{
+  "tittel": "«Dikt i samling»",
+  "ar": 1978,
+  "kategori": "minne",
+  "tekst": "157 dikt, redigerte av Knut Johansen.",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "dikt-i-samling"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false
+}

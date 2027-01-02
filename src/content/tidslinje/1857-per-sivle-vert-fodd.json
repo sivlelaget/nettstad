@@ -1,0 +1,27 @@
+{
+  "tittel": "Per Sivle vert fødd i Flåm",
+  "ar": 1857,
+  "dato": "6. april",
+  "manad": 4,
+  "dag": 6,
+  "kategori": "liv",
+  "tekst": "Han var tvilling, men broren døydde. Per vart døypt Peder i Flåm kyrkje 24. mai.",
+  "stad": "Flåm",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Dåpsdatoen og dåpskyrkja står berre i v3-lista (lokalhistoriewiki.no / Ove Sandvik), ikkje funne i SNL. Hendinga om mora og råka i isen er utelaten til ho har ei sikker kjelde."
+}

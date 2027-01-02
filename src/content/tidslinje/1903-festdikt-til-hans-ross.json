@@ -1,0 +1,23 @@
+{
+  "tittel": "Festdikt til Hans Ross",
+  "ar": 1903,
+  "dato": "15. februar",
+  "manad": 2,
+  "dag": 15,
+  "kategori": "utgjeving",
+  "tekst": "«Og ein heitte Ivar og ein heitte Hans», til syttiårsdagen.",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "hans-ross"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}

@@ -1,0 +1,31 @@
+{
+  "tittel": "Gjennombrotet med «Sogor»",
+  "ar": 1887,
+  "dato": "april",
+  "manad": 4,
+  "kategori": "utgjeving",
+  "tekst": "Dei fem forteljingane, mellom dei «Berre ein Hund» og «Fanta-Nils», vart svært godt mottekne.",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [
+    "berre-ein-hund",
+    "fante-nils"
+  ],
+  "utgivelser": [
+    "sogor-ein-bundel"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "April: melding i Dagbladet 9.4.1887, få dagar etter utgjevinga."
+}

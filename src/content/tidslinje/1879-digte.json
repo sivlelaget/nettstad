@@ -1,0 +1,26 @@
+{
+  "tittel": "«Digte»",
+  "ar": 1879,
+  "kategori": "utgjeving",
+  "tekst": "Ei sterkt religiøs diktsamling, under døypenamnet Peder Sivle.",
+  "stad": "Bergen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "digte"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista sa at Sivle bruker landsmål frå denne boka. Ikkje stadfesta, utelate."
+}

@@ -1,0 +1,23 @@
+{
+  "tittel": "Sivle-laget vert stifta",
+  "ar": 2002,
+  "dato": "21. september",
+  "manad": 9,
+  "dag": 21,
+  "kategori": "minne",
+  "tekst": "Laget arbeider for å styrkje interessa for Per Sivle og forfattarskapen hans.",
+  "stad": "Stalheim hotel",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/om/",
+      "namn": "Om Sivle-laget"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista hadde ukjent år. Datoen står på «Om Sivle-laget»."
+}

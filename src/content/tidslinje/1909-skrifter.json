@@ -1,0 +1,27 @@
+{
+  "tittel": "«Skrifter» i tre band",
+  "ar": 1909,
+  "dato": "1909–1910",
+  "kategori": "minne",
+  "tekst": "Her kom dikt som «Gøym meg, Mor!» og «Eit Ord» i bokform for første gong.",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [
+    "skrifter-1"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista sa 1907. SNL skriv 1909–10 i tre band, og boka «Skrifter 1» hos nb.no er frå 1909. Påstanden om Severin Eskeland og skodespelet «Svolder» er ikkje stadfesta og er utelaten."
+}

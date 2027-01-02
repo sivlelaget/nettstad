@@ -1,0 +1,20 @@
+{
+  "tittel": "«Eit halvt liv»",
+  "ar": 2007,
+  "kategori": "minne",
+  "tekst": "Alfred Fidjestøl gav ut ein biografi, 150 år etter at Per Sivle vart fødd.",
+  "stad": "Oslo",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "v3-lista kalla han «den første fullstendige biografien». Ikkje stadfesta, utelate."
+}

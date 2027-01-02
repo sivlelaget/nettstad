@@ -1,0 +1,26 @@
+{
+  "tittel": "Mistar diktarstønaden",
+  "ar": 1904,
+  "dato": "juni",
+  "manad": 6,
+  "kategori": "liv",
+  "tekst": "Namnet hans vart stroke frå lista over diktarar som fekk statsstønad.",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "eit-ord"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false
+}

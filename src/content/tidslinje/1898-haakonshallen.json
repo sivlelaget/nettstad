@@ -1,0 +1,22 @@
+{
+  "tittel": "Les dikt i Håkonshallen",
+  "ar": 1898,
+  "dato": "olsok",
+  "manad": 7,
+  "dag": 29,
+  "kategori": "liv",
+  "tekst": "Sivle var med då den restaurerte hallen vart opna att, og fekk stor fagning.",
+  "stad": "Bergen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false
+}

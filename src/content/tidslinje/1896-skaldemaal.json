@@ -1,0 +1,29 @@
+{
+  "tittel": "«Skaldemaal»",
+  "ar": 1896,
+  "dato": "hausten",
+  "manad": 10,
+  "kategori": "utgjeving",
+  "tekst": "Den første boka sidan «Streik» som fekk brei omtale i dei store avisene. «Lerka» står her.",
+  "stad": "Bergen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "lerka"
+  ],
+  "utgivelser": [
+    "skaldemaal"
+  ],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    },
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false
+}
