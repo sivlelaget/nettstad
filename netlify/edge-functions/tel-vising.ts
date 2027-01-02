@@ -22,7 +22,17 @@ const PROSJEKT = 'https://rrdzzryeciyeewxvzzcq.supabase.co';
 /** Values of utm_source on shared links. Same list as the share buttons (src/lib/deling.ts) and public.tel_vising. */
 const KANALAR = ['facebook', 'epost', 'instagram', 'kopi', 'delemeny'];
 const SOK = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|qwant\.com|kvasir\.no|search\.yahoo\.com|search\.brave\.com|startpage\.com)$/;
-const ROBOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|facebookcatalog|whatsapp|monitor|lighthouse|headless|curl|wget|python|axios|node|go-http|java\//i;
+/** Robots and scripts that say who they are. Cubot is a phone brand, not a robot. */
+const ROBOT = new RegExp(
+  [
+    '(?<!cu)bot', 'crawl', 'spider', 'slurp', 'scrap', 'scan', 'fetch', 'preview', 'monitor', 'uptime', 'validator', 'archiver',
+    'facebookexternalhit', 'facebookcatalog', 'meta-external', 'whatsapp', 'google-', 'googleother', 'ahrefs', 'semrush',
+    'chatgpt', 'claude', 'perplexity', 'openai', 'anthropic', 'cohere',
+    'lighthouse', 'headless', 'phantomjs', 'puppeteer', 'playwright', 'selenium',
+    'curl', 'wget', 'python', 'axios', 'node', 'go-http', 'okhttp', 'httpclient', 'libwww', 'ruby', 'perl', 'php', 'java\\/',
+  ].join('|'),
+  'i',
+);
 /** Pages for editors and the board are not visits. */
 const INTERNE = /^\/(admin|redaksjon|keystatic|api|stilguide|_astro|pagefind|\.netlify)(\/|$)/;
 
@@ -32,8 +42,8 @@ export function erSidevising(req: Request): boolean {
   if (req.method !== 'GET' || INTERNE.test(pathname)) return false;
   if (/\.[a-z0-9]+$/i.test(pathname) && !pathname.endsWith('.html')) return false;
   if (/prefetch|prerender/.test(`${req.headers.get('sec-purpose')} ${req.headers.get('purpose')}`)) return false;
-  const maal = req.headers.get('sec-fetch-dest');
-  if (maal ? maal !== 'document' : !req.headers.get('accept')?.includes('text/html')) return false;
+  // Every browser since 2023 says that it is opening a page. Simple scripts posing as a browser do not.
+  if (req.headers.get('sec-fetch-dest') !== 'document') return false;
   const nettlesar = req.headers.get('user-agent') ?? '';
   return nettlesar !== '' && !ROBOT.test(nettlesar);
 }
