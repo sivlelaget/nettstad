@@ -1,0 +1,62 @@
+{
+  "tittel": "Bokdebuten under anna namn",
+  "ar": 1878,
+  "samandrag": "I 1877 stod diktet «Dan fyrste Songen» i bladet Fedraheimen. Året etter kom bokdebuten, langdiktet «En Digters Drøm», under psevdonymet Simon de Vita. I 1879 følgde «Digte».",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva skjedde med Sivle i 1878?",
+      "rett": "Han gav ut si første bok",
+      "feil": [
+        "Han gifta seg",
+        "Han reiste til Amerika",
+        "Han vart redaktør"
+      ],
+      "forklaring": "Bokdebuten var langdiktet «En Digters Drøm»."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Under kva psevdonym gav Sivle ut den første boka si?",
+      "rett": "Simon de Vita",
+      "feil": [
+        "Per på Brekke",
+        "Fanta-Nils",
+        "Peder Voss"
+      ],
+      "forklaring": "«En Digters Drøm» (1878) kom under namnet Simon de Vita."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva mål var debutboka «En Digters Drøm» skriven på?",
+      "rett": "Dansk-norsk",
+      "feil": [
+        "Landsmål",
+        "Svensk",
+        "Vossamål"
+      ],
+      "forklaring": "Tittelen avslører det: debutboka var på dansk-norsk. Sivle skreiv på både riksmål og landsmål gjennom livet."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "I kva blad stod diktet «Dan fyrste Songen» i 1877?",
+      "rett": "Fedraheimen",
+      "feil": [
+        "Dagbladet",
+        "Bergens Tidende",
+        "Verdens Gang"
+      ],
+      "forklaring": "Fedraheimen var bladet til Arne Garborg. Diktet stod der under signaturen «S.»."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva forfattar var debutboka «En Digters Drøm» retta mot?",
+      "rett": "Gunnar Heiberg",
+      "feil": [
+        "Henrik Ibsen",
+        "Bjørnstjerne Bjørnson",
+        "Ivar Aasen"
+      ],
+      "forklaring": "Store norske leksikon kallar langdiktet ein polemikk mot Gunnar Heiberg."
+    }
+  ]
+}

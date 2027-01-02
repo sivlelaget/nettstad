@@ -1,0 +1,40 @@
+{
+  "tittel": "Askov i Danmark",
+  "ar": 1885,
+  "samandrag": "Etter tida som redaktør av Buskeruds Amtstidende (1883–84) kom Sivle til Askov Højskole i Danmark. Der møtte han Wenche von der Lippe Nilsen frå Bergen.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "I kva land ligg Askov, der Sivle var i 1885?",
+      "rett": "Danmark",
+      "feil": [
+        "Sverige",
+        "Tyskland",
+        "England"
+      ],
+      "forklaring": "Askov Højskole ligg i Danmark. Sivle var eldre enn dei fleste elevane der."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva skjedde på Askov?",
+      "rett": "Sivle møtte ho som vart kona hans",
+      "feil": [
+        "Sivle vart rektor",
+        "Sivle skreiv romanen «Streik»",
+        "Sivle lærte seg tysk"
+      ],
+      "forklaring": "Han møtte Wenche von der Lippe Nilsen der. Dei gifta seg i 1887."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva avis var Sivle redaktør for i 1883–84?",
+      "rett": "Buskeruds Amtstidende",
+      "feil": [
+        "Kristianiaposten",
+        "Fedraheimen",
+        "Bergens Tidende"
+      ],
+      "forklaring": "Han styrte Buskeruds Amtstidende før han reiste til Danmark."
+    }
+  ]
+}

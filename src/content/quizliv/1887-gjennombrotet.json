@@ -1,0 +1,62 @@
+{
+  "tittel": "Gjennombrotet",
+  "ar": 1887,
+  "samandrag": "I 1887 kom «Sogor» og «Vossa-Stubba», og Sivle slo gjennom som forfattar. Same året gifta han seg med Wenche og vart redaktør av Venstre-avisa Kristianiaposten (1887–91). Dottera Susanna vart fødd i 1888.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva bygd viser tittelen «Vossa-Stubba» til?",
+      "rett": "Voss",
+      "feil": [
+        "Flåm",
+        "Sogndal",
+        "Aurland"
+      ],
+      "forklaring": "Stubbane er humoristiske forteljingar på dialekt frå Voss, der Sivle voks opp."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva bok frå 1887 inneheld forteljinga «Berre ein Hund»?",
+      "rett": "Sogor",
+      "feil": [
+        "Noreg",
+        "Streik",
+        "Skaldemaal"
+      ],
+      "forklaring": "«Sogor» inneheld mellom anna «Berre ein Hund» og «Fanta-Nils», og vert rekna som gjennombrotet hans."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva parti stødde Kristianiaposten, som Sivle var redaktør for?",
+      "rett": "Venstre",
+      "feil": [
+        "Høgre",
+        "Arbeidarpartiet",
+        "Bondepartiet"
+      ],
+      "forklaring": "Kristianiaposten var ei Venstre-avis og støtta dei moderate i partiet."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva politikar forsvarte Sivle som redaktør i Kristianiaposten?",
+      "rett": "Johan Sverdrup",
+      "feil": [
+        "Christian Michelsen",
+        "Emil Stang",
+        "Gunnar Knudsen"
+      ],
+      "forklaring": "Avisa støtta Johan Sverdrup og dei moderate i Venstre."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva heitte dottera til Sivle, fødd i 1888?",
+      "rett": "Susanna",
+      "feil": [
+        "Wenche",
+        "Ingrid",
+        "Sigrid"
+      ],
+      "forklaring": "Ho vart kalla Sussi. Mor til Per heitte òg Susanna."
+    }
+  ]
+}

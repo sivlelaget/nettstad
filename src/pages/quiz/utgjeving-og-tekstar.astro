@@ -1,0 +1,20 @@
+---
+/** Quiz: put each poem or story on the book it first stood in (Keystatic: «Quiz: dikt og forteljingar på rett bok»). */
+import Quizside from '../../components/quiz/Quizside.astro';
+import { getHyllequiz } from '../../lib/quiz';
+
+const data = await getHyllequiz();
+---
+
+<Quizside
+  title="Kvar høyrer lappen heime?"
+  lede="Kvar lapp er eit dikt eller ei forteljing av Per Sivle. Legg lappen på den boka teksten først stod i."
+  data={data}
+  kjelder={[
+    { href: '/utgjevingar/', title: 'Bibliografi' },
+    { href: '/dikt/', title: 'Digitalt bibliotek' },
+  ]}
+/>
+<script>
+  import '../../scripts/quiz/hylle';
+</script>

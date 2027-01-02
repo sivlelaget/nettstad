@@ -1,0 +1,40 @@
+{
+  "tittel": "Til hovudstaden",
+  "ar": 1875,
+  "samandrag": "Sivle reiste til Kristiania for å studere, og målet var å bli prest. Meslingar og ein nervesjukdom gjorde at han måtte gje opp skulegangen.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva yrke tenkte Sivle å utdanne seg til då han kom til Kristiania?",
+      "rett": "Prest",
+      "feil": [
+        "Lege",
+        "Advokat",
+        "Offiser"
+      ],
+      "forklaring": "Han ville bli prest, men sjukdom sette ein stoppar for det. I staden vart skrivinga vegen vidare."
+    },
+    {
+      "niva": "1",
+      "sporsmal": "Kva heitte hovudstaden i Noreg då Sivle kom dit?",
+      "rett": "Kristiania",
+      "feil": [
+        "Oslo",
+        "Nidaros",
+        "Bjørgvin"
+      ],
+      "forklaring": "Byen fekk att namnet Oslo i 1925, lenge etter at Sivle var død."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kvifor måtte Sivle gje opp skulen i Kristiania?",
+      "rett": "Han vart sjuk",
+      "feil": [
+        "Han vart kalla inn til militæret",
+        "Han vart kasta ut",
+        "Han fekk fast arbeid i ei avis"
+      ],
+      "forklaring": "Han fekk meslingar, og deretter ein nervesjukdom han aldri vart kvitt."
+    }
+  ]
+}

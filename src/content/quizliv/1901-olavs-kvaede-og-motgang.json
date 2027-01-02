@@ -1,0 +1,40 @@
+{
+  "tittel": "«Olavs-Kvæde» og motgang",
+  "ar": 1901,
+  "samandrag": "«Olavs-Kvæde» kom i 1901, etter mellom anna «Skaldemaal» (1896) og «Folk og Fæ» (1898). Det var den siste boka Sivle gav ut, og mottakinga var for det meste hard.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Korleis vart «Olavs-Kvæde» motteken i 1901?",
+      "rett": "Ho fekk for det meste hard kritikk",
+      "feil": [
+        "Ho vart ein bestseljar",
+        "Ho vart forboden",
+        "Ho vart omsett til ti språk"
+      ],
+      "forklaring": "Kritikarane meinte at Sivle ikkje lenger greidde å fornye seg."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva var den siste diktsamlinga Sivle gav ut sjølv?",
+      "rett": "Olavs-Kvæde",
+      "feil": [
+        "Noreg",
+        "Skaldemaal",
+        "Digte"
+      ],
+      "forklaring": "«Olavs-Kvæde» kom i 1901. «Skrifter» kom først etter at han var død."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva bok gav Sivle ut i 1896?",
+      "rett": "Skaldemaal",
+      "feil": [
+        "Noreg",
+        "Sogor",
+        "Olavs-Kvæde"
+      ],
+      "forklaring": "«Skaldemaal» kom hausten 1896, mellom «Noreg» (1894) og «Folk og Fæ» (1898)."
+    }
+  ]
+}

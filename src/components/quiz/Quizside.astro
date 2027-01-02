@@ -1,0 +1,44 @@
+---
+/**
+ * Shared frame for the three quizzes: heading, the game (drawn by a script in src/scripts/quiz/), sources and
+ * links to the other quizzes. The data is passed to the script in data-quiz. Nothing is stored in the browser.
+ */
+import Base from '../../layouts/Base.astro';
+import Brikkeliste from '../bibliotek/Brikkeliste.astro';
+import { QUIZAR } from '../../lib/quiz';
+
+interface Props {
+  title: string;
+  lede: string;
+  data: unknown;
+  /** Where the answers can be read on the site. Also shown without JavaScript. */
+  kjelder: { href: string; title: string }[];
+}
+const { title, lede, data, kjelder } = Astro.props;
+---
+
+<Base title={`${title} – Sivle-quiz`} description={lede}>
+  <article class="wrap page quiz">
+    <header class="page__head" data-pagefind-body>
+      <p class="meta">Sivle-quiz</p>
+      <h1>{title}</h1>
+      <p class="lede">{lede}</p>
+    </header>
+
+    <noscript>
+      <p>Quizen treng JavaScript. Svara finn du på sidene under.</p>
+    </noscript>
+    <div class="quiz__spel" data-quiz={JSON.stringify(data)}><slot /></div>
+
+    <footer class="quiz__botn">
+      <div>
+        <h2>Les meir</h2>
+        <Brikkeliste label="Les meir" lenkjer={kjelder} />
+      </div>
+      <div>
+        <h2>Fleire quizar</h2>
+        <Brikkeliste label="Fleire quizar" lenkjer={QUIZAR.filter((q) => q.href !== Astro.url.pathname)} />
+      </div>
+    </footer>
+  </article>
+</Base>

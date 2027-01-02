@@ -1,0 +1,51 @@
+{
+  "tittel": "Romanen «Streik»",
+  "ar": 1891,
+  "samandrag": "Romanen «Streik» byggjer på ein sagbruksstreik i Drammen i 1881. Han fekk hard kritikk, og Sivle tok sjølv avstand frå han. I dag vert han rekna som den første norske arbeidarromanen.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva handlar romanen «Streik» om?",
+      "rett": "Arbeidarar som streikar",
+      "feil": [
+        "Ei kjærleikssoge på Voss",
+        "Slaget på Stiklestad",
+        "Ei reise til Danmark"
+      ],
+      "forklaring": "Boka vert i dag rekna som den første norske arbeidarromanen."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva hending bygde romanen «Streik» på?",
+      "rett": "Ein sagbruksstreik i Drammen",
+      "feil": [
+        "Ein fiskarstreik i Lofoten",
+        "Ein gruvestreik på Røros",
+        "Ein jernbanestreik i Bergen"
+      ],
+      "forklaring": "Streiken er kjend som Torvslaget i Drammen. Sivle var vitne til han."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Korleis såg Sivle sjølv på «Streik» seinare?",
+      "rett": "Han tok avstand frå boka",
+      "feil": [
+        "Han meinte ho var den beste boka hans",
+        "Han skreiv ein oppfølgjar",
+        "Han gav ho ut på nytt på landsmål"
+      ],
+      "forklaring": "Boka fekk hard medfart i samtida, og Sivle tok sjølv avstand frå ho."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva år var streiken som «Streik» bygde på?",
+      "rett": "1881",
+      "feil": [
+        "1891",
+        "1871",
+        "1901"
+      ],
+      "forklaring": "Torvslaget i Drammen var i juni 1881, ti år før romanen kom."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+/** Quiz: questions along the life of Per Sivle (Keystatic: «Quiz: liv og virke»), then a sorting task from the timeline. */
+import Quizside from '../../components/quiz/Quizside.astro';
+import { getLivsquiz } from '../../lib/quiz';
+
+const data = await getLivsquiz();
+---
+
+<Quizside
+  title="Eit liv langs tidslinja"
+  lede="Gå gjennom livet til Per Sivle, år for år. Svar på spørsmåla, så opnar tidslinja seg. Kvar runde har nye spørsmål."
+  data={data}
+  kjelder={[
+    { href: '/per-sivle/tidslinje/', title: 'Tidslinje' },
+    { href: '/per-sivle/omtalar/', title: 'Omtalar og minneord' },
+  ]}
+/>
+<script>
+  import '../../scripts/quiz/liv';
+</script>

@@ -18,12 +18,13 @@ Sist oppdatert: 2. januar 2027.
   `SUPABASE_PUBLISHABLE_KEY` er satt i Netlify (`DEPLOY.md` §5). Ellers, eller hvis lesingen feiler, brukes bildene i Keystatic.
   Tretten bilder er registrert i Supabase (30.12.2026). Det gamle Nærøydalen-bildet er tatt ut av heroen; reserven i Keystatic er
   bare Sivlesteinen. Bildene vises på nettstedet, og språkbytte beholder bildet man ser på. Mangler: større fil av statuen i Drammen (1152 px).
-- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `quiz` er vist igjen med plassholdere (30.12.2026),
-  så brukeren kan bestemme innholdet. Den må få innhold eller skjules før lansering. Rekkefølge og navn: `docs/framside.md`.
+- Framsida viser alle seksjoner fra stilguiden. `folg-oss` har adresser og plattformlogoer (31.12.2026, `PlattformLogo.astro`), og lenkjene opnar i ny fane, òg i bunnteksten. «Vekas sitat» lenkjer til teksten det er henta frå (feltet «Teksten sitatet er henta frå»), har 52 sitat (20 valde av brukaren 31.12.2026 og 30 til 1.1.2027) og held fram gjennom lista over nyttår, med valfrie månader eller fast dag per sitat. `quiz` lenkjer til dei tre quizane. Rekkefølge og navn: `docs/framside.md`.
 - Tidslinje (2.1.2027): samlinga «Tidslinje» i Keystatic, 68 hendingar fra brukerens fil `per_sivle_tidslinje_v3.json` (84 rader: doble slått sammen, museer uten årstall utelatt,
   «Mor si grav» 2007 lagt til). 60 vises, 15 av dem på framsida. Åtte er skjult til de er avklart (se `merknad`, «MÅ AVKLARAST»): diktet i Vossingen 1872, landbruksskulen 1875,
   «Thord Folesson» 1884/1885, avhaldslandsmøtet 1897, varden på Nordhue, NRK-filmen «Eit liv i strid», «Sivle-songbok» 2011 og «Shelley» 2016. Dagen for «Dan fyrste Songen» (21. eller 24. november 1877) er òg open.
   Dataene i brukerens HTML-fil (`sivle_tidslinje.html`) er ikke brukt: de strider mot SNL (andre foreldre, annen ektefelle, bøker som ikke finnes). Nynorsken skal korrekturleses av brukeren.
+- Sivle-quiz (2.1.2027): tre quizar på `/quiz/…` etter prototypane frå brukaren, redigerte i Keystatic («Sivle-quiz» og feltet «Sjanger» på utgjevingar). Fasiten er kontrollert mot
+  utgjevingane, tidslinja, omtalane og Store norske leksikon. Spørsmåla i «Liv og virke» er retta der prototypen ikkje stemte, og skal korrekturlesast av brukaren. Ingenting vert lagra i nettlesaren.
 - Seksjonen `aktuelt` (avgjort 30.12.2026): én stor og tre små artikler i stedet for artikkel + aktivitet, inntil to festet i «Framsida og nyhende»
   (`festaArtiklar`, med valgfri sluttdato), lenken går til `/artiklar/`. Aktiviteter vises bare i kalenderen til høyre (inntil fem).
   «Neste i kalenderen» lenker til `/aktuelt/kalender/` (1.1.2027), som er gruppert per år og måned og også ligger under «Sivle-laget» i toppmenyen.

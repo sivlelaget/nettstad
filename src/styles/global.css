@@ -3542,3 +3542,458 @@ a.bibliotek__omsetjing:hover {
     flex: none;
   }
 }
+
+/* ---------- Sivle-quiz (/quiz/…, drawn by src/scripts/quiz/) ---------- */
+.quiz__spel,
+.quiz__spel > section {
+  display: grid;
+  gap: var(--space-4);
+}
+.quiz__spel {
+  gap: var(--space-5);
+}
+.quiz__spel > *,
+.quiz__spel > section > * {
+  min-width: 0;
+  margin: 0;
+}
+.quiz__spel > section[hidden] {
+  display: none;
+}
+.quiz :is(h2, h3) {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.quiz :where(ul, ol)[class^='quiz-'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quiz button:disabled {
+  cursor: default;
+}
+.quiz .btn:disabled {
+  opacity: 0.5;
+}
+.quiz__botn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-7);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.quiz__botn h2 {
+  margin-bottom: var(--space-2);
+}
+.quiz-linje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.quiz-linje--start {
+  justify-content: flex-start;
+}
+.quiz-kryss {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.quiz-kryss input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-accent);
+}
+.quiz-melding {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+.quiz-dom {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.quiz-dom--rett {
+  color: var(--color-rett);
+}
+.quiz-dom--feil {
+  color: var(--color-feil);
+}
+.quiz .er-rett {
+  background: var(--color-rett-bg);
+  border-color: var(--color-rett);
+}
+.quiz .er-feil {
+  background: var(--color-feil-bg);
+  border-color: var(--color-feil);
+}
+
+/* Cards: books in the pile and on the timeline */
+.quiz-kort {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+.quiz-kort > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.quiz-kort--linje > li {
+  padding: var(--space-3);
+}
+.quiz-kort > li[draggable='true'] {
+  cursor: grab;
+}
+.quiz-kort__tittel {
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+.quiz-kort__val {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 4.5rem;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.quiz-kort > li:has(.quiz-kort__val:hover),
+.quiz-lapp:hover,
+.quiz-nivaa button:hover,
+.quiz-svar button:enabled:hover {
+  border-color: var(--color-accent);
+}
+.quiz .quiz-kort--linje {
+  counter-reset: plass;
+  padding: var(--space-4);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-card);
+}
+.quiz-kort--linje > li:not(.quiz-kort__tom) {
+  counter-increment: plass;
+}
+.quiz-kort--linje > li:not(.quiz-kort__tom)::before {
+  content: counter(plass) '.';
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.quiz-kort > .quiz-kort__tom {
+  grid-column: 1 / -1;
+  border-style: dashed;
+  border-color: var(--color-field-border);
+  background: none;
+  text-align: center;
+}
+.quiz-kort__svar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.quiz-kort__knappar {
+  display: flex;
+  gap: var(--space-1);
+  margin-top: auto;
+}
+.quiz-pil {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+/* One card per row on phones: earlier and later are up and down. */
+@media (max-width: 29rem) {
+  .quiz-kort--linje .quiz-pil:not(:last-child) {
+    transform: rotate(90deg);
+  }
+}
+.quiz-pil:enabled:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.quiz-pil:disabled {
+  opacity: 0.35;
+}
+
+/* Notes: a row that stays at the top while the reader scrolls through the books */
+.quiz-bunke {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+  border-block: 1px solid var(--color-border);
+  transition: top var(--dur) var(--ease);
+}
+.quiz__spel > .quiz-bunke {
+  gap: var(--space-2);
+}
+body:has(.site-header:not(.site-header--skjult)) .quiz-bunke {
+  top: var(--header-h);
+}
+/* All notes placed: nothing to choose from, so the bar scrolls away. */
+.quiz-bunke:has(.quiz-bunke__lappar[hidden]) {
+  position: static;
+}
+.quiz-bunke__tal {
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+.quiz .quiz-bunke__lappar {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-1);
+  overflow-x: auto;
+}
+.quiz .quiz-bunke__lappar[hidden] {
+  display: none;
+}
+.quiz-bunke__lappar > li {
+  flex: 0 0 min(15rem, 75vw);
+  display: flex;
+}
+.quiz-lapp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.quiz-lapp[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.quiz-bunke .quiz-lapp strong {
+  font-size: var(--fs-body);
+}
+.quiz .quiz-hylle {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+}
+.quiz-bok {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-alt);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+}
+.quiz-bok.er-over {
+  border-color: var(--color-accent);
+}
+.quiz-bok__rygg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-left: var(--space-2) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-feature);
+  color: var(--color-on-feature);
+  font: inherit;
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+.quiz-bok__rygg strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+.quiz-bok__rygg:hover strong {
+  text-decoration: underline;
+}
+.quiz .quiz-bok__lappar {
+  display: grid;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  padding: var(--space-2);
+}
+.quiz .quiz-bok__lappar:empty {
+  padding: 0;
+}
+
+/* The life quiz */
+.quiz .quiz-nivaa {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.quiz-nivaa button {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-5);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.quiz-nivaa strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+}
+.quiz-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+}
+.quiz-status .btn {
+  margin-left: auto;
+}
+.quiz-status progress {
+  flex: 1 0 100%;
+  height: var(--space-2);
+  accent-color: var(--color-accent);
+}
+.quiz .quiz-liv {
+  max-width: var(--container-narrow);
+  border-left: 2px solid var(--color-border);
+}
+.quiz-liv > li {
+  position: relative;
+  padding: 0 0 var(--space-5) var(--space-5);
+}
+.quiz-liv > li::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: calc(-0.5rem - 1px);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+.quiz-liv > .er-no::before {
+  background: var(--color-accent);
+}
+.quiz-liv > .er-laast {
+  padding-bottom: var(--space-2);
+}
+.quiz-liv > .er-laast::before {
+  border-color: var(--color-field-border);
+}
+.quiz-liv p {
+  margin: 0;
+}
+.quiz-liv h2 {
+  margin-bottom: var(--space-1);
+}
+.quiz-liv__ar {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.quiz-liv > .er-laast .quiz-liv__ar {
+  color: var(--color-text-muted);
+}
+.quiz-spm {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-top: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  scroll-margin-block: calc(var(--header-h) + var(--space-4)) var(--space-4);
+}
+.quiz__spel > .quiz-spm {
+  max-width: var(--container-narrow);
+}
+.quiz-spm > * {
+  margin: 0;
+}
+.quiz-spm [tabindex='-1']:focus {
+  outline: none;
+}
+.quiz-spm__tid {
+  font-weight: 600;
+}
+.quiz-spm__svar {
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+}
+.quiz .quiz-svar,
+.quiz .quiz-sorter {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+.quiz-svar button,
+.quiz-sorter > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+}
+.quiz-svar button {
+  cursor: pointer;
+}
+.quiz-svar button:disabled:not(.er-rett, .er-feil) {
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+.quiz-sorter > li {
+  flex-wrap: nowrap;
+}
+.quiz-resultat__poeng {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+.quiz .quiz-merke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.quiz-merke li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: 600;
+}

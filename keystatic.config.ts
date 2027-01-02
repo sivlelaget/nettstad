@@ -28,8 +28,9 @@ const sorterEtterAar = (kart: Record<string, number | undefined>) => (slug: stri
  *  - bilete       : the image library («Biletgalleri»): one file with alt text, credit and source, reused by
  *                   reference from other content (src/lib/content.ts: getBilete, Galleribilete.astro)
  *  - tidslinje    : events for the timeline (front page section and /per-sivle/tidslinje/)
+ *  - quizliv      : stops and questions for the quiz about his life (/quiz/tidslinje-liv-og-virke/)
  *  - sitat, minnesmerke, kalender, opplegg : content for the front-page sections and the calendar
- * Singletons: heim («Framsida og nyhende») and innstillingar («Innstillingar»).
+ * Singletons: quiz (the texts in the quiz /quiz/utgjeving-og-tekstar/), heim («Framsida og nyhende») and innstillingar («Innstillingar»).
  *
  * Text and publication are kept apart: `forstUtgittAr` on the text is the year it first came out,
  * while `ar` on the publication applies to that edition only. A text can appear in several
@@ -118,6 +119,7 @@ export default config({
     navigation: {
       Innhald: ['artikler', 'tekster', 'forfattarar', 'tema', 'utgivelser', 'tidslinje', 'sider', 'bilete'],
       Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'kalender', 'opplegg'],
+      'Sivle-quiz': ['quiz', 'quizliv'],
       'Sivle-laget': ['styret'],
       Oppsett: ['innstillingar'],
     },
@@ -212,6 +214,31 @@ export default config({
         nyheitsbrev: ctaKort(
           'Seksjon bli-medlem: kortet for nyhende',
           'For dei som vil følgje med utan å melde seg inn. Knappen går til adressa for påmelding i Innstillingar, elles til ei mellombels side.',
+        ),
+      },
+    }),
+    quiz: singleton({
+      label: 'Quiz: dikt og forteljingar på rett bok',
+      path: 'src/content/quiz',
+      format: { data: 'json' },
+      schema: {
+        lettBoker: fields.multiRelationship({ label: 'Bøker på nivået «Lett»', collection: 'utgivelser' }),
+        middelsBoker: fields.multiRelationship({
+          label: 'Bøker på nivået «Middels»',
+          description: '«Vanskeleg» har alltid alle bøkene som tekstane under høyrer til.',
+          collection: 'utgivelser',
+        }),
+        lappar: fields.array(
+          fields.object({
+            tekst: fields.relationship({ label: 'Dikt eller forteljing', collection: 'tekster', validation: { isRequired: true } }),
+            hint: fields.text({ label: 'Hint (valfritt)', description: 'Éi kort setning som ikkje røper boka.' }),
+          }),
+          {
+            label: 'Dikt og forteljingar i quizen',
+            description:
+              'Fasiten er den første boka teksten stod i, henta frå «Utgjevingar teksten står i» på sjølve teksten. Boka må ha «Sjanger» for å vere med.',
+            itemLabel: (props) => props.fields.tekst.value || 'Vel ein tekst',
+          },
         ),
       },
     }),
@@ -544,6 +571,11 @@ export default config({
           ],
           defaultValue: 'original',
         }),
+        sjanger: fields.text({
+          label: 'Sjanger (valfri)',
+          description:
+            'Til dømes «Diktsamling», «Forteljingar» eller «Roman». Vert vist i Sivle-quizane. Originalutgåver av Per Sivle med sjanger og utgjevingsår er med i quizen om forfattarskapen.',
+        }),
         gruppe: fields.select({
           label: 'Gruppe i Bibliografi',
           options: [
@@ -661,6 +693,46 @@ export default config({
         ),
         kontrollert: fields.checkbox({ label: 'Kontrollert mot kjelde', description: 'Berre til bruk her i Keystatic.', defaultValue: false }),
         merknad: fields.text({ label: 'Merknad (valfri)', description: 'Intern merknad. Vert ikkje vist på nettstaden.', multiline: true }),
+      },
+    }),
+
+    quizliv: collection({
+      label: 'Quiz: liv og virke',
+      slugField: 'tittel',
+      path: 'src/content/quizliv/*',
+      format: { data: 'json' },
+      columns: ['ar', 'tittel'],
+      schema: {
+        tittel: fields.slug({ name: { label: 'Stopp på tidslinja', description: 'Til dømes «Fødd i Flåm».' } }),
+        ar: fields.integer({ label: 'År', description: 'Styrer òg rekkjefølgja.', validation: { isRequired: true } }),
+        samandrag: fields.text({ label: 'Samandrag', description: 'Vert vist når spelaren er ferdig med stoppet. To til fire setningar, utan formatering.' }),
+        sporsmal: fields.array(
+          fields.object({
+            niva: fields.select({
+              label: 'Nivå',
+              options: [
+                { label: 'Lett', value: '1' },
+                { label: 'Middels', value: '2' },
+                { label: 'Vanskeleg', value: '3' },
+              ],
+              defaultValue: '1',
+            }),
+            sporsmal: fields.text({ label: 'Spørsmål', validation: { isRequired: true } }),
+            rett: fields.text({ label: 'Rett svar', validation: { isRequired: true } }),
+            feil: fields.array(fields.text({ label: 'Feil svar' }), {
+              label: 'Feile svar (tre)',
+              description: 'Rekkjefølgja vert stokka i spelet.',
+              itemLabel: (props) => props.value || 'Feil svar',
+              validation: { length: { min: 3, max: 3 } },
+            }),
+            forklaring: fields.text({ label: 'Forklaring', description: 'Vert vist etter svaret. Éi til to setningar.' }),
+          }),
+          {
+            label: 'Spørsmål',
+            description: 'Minst eitt lett eller middels og to på middels eller vanskeleg, så stoppet fungerer på alle tre nivåa.',
+            itemLabel: (props) => props.fields.sporsmal.value || 'Spørsmål',
+          },
+        ),
       },
     }),
 

@@ -1,0 +1,51 @@
+{
+  "tittel": "Det siste året",
+  "ar": 1904,
+  "samandrag": "I 1904 vart namnet til Sivle stroke frå lista over diktarar som fekk statsstønad. Han var sjuk og sleit med alkohol. Han tok sitt eige liv i Kristiania 6. september 1904, 47 år gamal, og er gravlagd på Strømsgodset kirkegård i Drammen.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva skjedde med statsstønaden til Sivle i 1904?",
+      "rett": "Han mista han",
+      "feil": [
+        "Han vart dobla",
+        "Han gjekk vidare til dottera",
+        "Sivle sa han frå seg"
+      ],
+      "forklaring": "Namnet hans vart stroke frå lista. Han hadde fått statleg stipend fleire gonger på 1890-talet."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kvar ligg Per Sivle gravlagd?",
+      "rett": "På Strømsgodset kirkegård i Drammen",
+      "feil": [
+        "På Voss",
+        "I Flåm",
+        "På Vår Frelsers gravlund i Oslo"
+      ],
+      "forklaring": "Bautaen på grava vart avduka i juni 1909."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kor gammal vart Per Sivle?",
+      "rett": "47 år",
+      "feil": [
+        "37 år",
+        "57 år",
+        "67 år"
+      ],
+      "forklaring": "Han levde frå 1857 til 1904."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva arva Per Sivle då faren døydde i 1898?",
+      "rett": "Garden Langum ved Drammen",
+      "feil": [
+        "Brekke-garden ved Stalheim",
+        "Eit trykkeri i Kristiania",
+        "Eit hotell på Voss"
+      ],
+      "forklaring": "Sivle var ingen gardbrukar og selde garden i 1900."
+    }
+  ]
+}

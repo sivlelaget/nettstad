@@ -599,6 +599,26 @@ const sections = [
       <div class="cta cta--feature"><RikTekst tekst={rikDome} /></div>
     </section>
 
+    <!-- Quiz -->
+    <section class="sg-section quiz" aria-labelledby="quiz-sg">
+      <h2 id="quiz-sg">Quiz</h2>
+      <p>
+        Brukt på <code>/quiz/…</code> og teikna av <code>src/scripts/quiz/</code>. Rett og feil har eigne fargar (<code>--color-rett</code>,
+        <code>--color-feil</code>), alltid saman med ikon og ord.
+      </p>
+      <ul class="quiz-svar">
+        <li><button type="button">Svar som kan veljast</button></li>
+        <li><button type="button" class="er-rett" disabled>Rett svar <span class="quiz-dom quiz-dom--rett">✓ Rett svar</span></button></li>
+        <li><button type="button" class="er-feil" disabled>Feil svar <span class="quiz-dom quiz-dom--feil">✗ Svaret ditt</span></button></li>
+      </ul>
+      <ul class="quiz-hylle">
+        <li class="quiz-bok">
+          <button type="button" class="quiz-bok__rygg"><strong>EKSEMPELTEKST. Boktittel</strong><span>1900 · Diktsamling</span></button>
+          <ul class="quiz-bok__lappar"><li><button type="button" class="quiz-lapp"><strong>EKSEMPELTEKST. Lapp</strong></button></li></ul>
+        </li>
+      </ul>
+    </section>
+
     <!-- Search results -->
     <section class="sg-section" aria-labelledby="treff">
       <h2 id="treff">Søketreff</h2>

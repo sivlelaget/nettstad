@@ -22,7 +22,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 6 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og forteljingar («Med i utvalet») | `framside/Forfattarskap.astro` |
 | 7 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 8 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |
-| 9 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort») | `framside/Quiz.astro` |
+| 9 | `quiz` | Sivle-quiz | Framsida og nyhende («quizKort»). Innhaldet i quizane: «Sivle-quiz» | `framside/Quiz.astro` |
 | 10 | `om-laget` | Om Sivle-laget | Framsida og nyhende («formaal», «omLagetKort») | `framside/OmLaget.astro` |
 | 11 | `bli-medlem` | Bli medlem / Følg med på laget | Framsida og nyhende, Innstillingar (adresse til påmelding, t.d. Brevo) | `framside/BliMedlem.astro` |
 | 12 | `folg-oss` | Følg oss i sosiale media | Innstillingar («Sosiale media»), Framsida og nyhende («folgOss») | `framside/FolgOss.astro` |

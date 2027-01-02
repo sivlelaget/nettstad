@@ -1,0 +1,17 @@
+---
+/** Quiz: put the books in order of year. The books come from «Utgjevingar» (src/lib/quiz.ts). */
+import Quizside from '../../components/quiz/Quizside.astro';
+import { getQuizboker } from '../../lib/quiz';
+
+const boker = await getQuizboker();
+---
+
+<Quizside
+  title="Bøkene i rett rekkjefølgje"
+  lede="Set bøkene til Per Sivle på tidslinja, med den eldste først."
+  data={boker}
+  kjelder={[{ href: '/utgjevingar/', title: 'Bibliografi' }]}
+/>
+<script>
+  import '../../scripts/quiz/boker';
+</script>
