@@ -106,7 +106,8 @@ Sist oppdatert: 2. januar 2027.
   «Lause dikt (1877 - 1904)» er nettstedets egen samling. Dikt fra minnebøker o.l. skal bekreftes før de legges inn.
   Mangler: innholdet i «Digte». Navn på forfatter vises alltid, med «Namn på prent» når det var et annet («Simon de Vita», «S.»);
   brukeren finner ut hvilke dikt som var signert P.S. Omsetjinger har flagg og språknavn (2.1.2027).
-  «Fædrelandssang» er skrevet av etter bilder fra brukeren; «yngste Gast.» står med punktum i boka, trolig trykkfeil for komma.
+  «Fædrelandssang» er fra «Dikt i samling» (1978), s. 239–241; «yngste Gast.» står med punktum der, trolig trykkfeil for komma.
+  «Dikt i samling» er lagt inn med innhold (157 dikt, alle i biblioteket). De 11 ekstra diktene i «Lause dikt» står ikke i den.
   Toppmenyen «Bibliotek» heter nå «Arkiv»; adressene er uendret. «Den fyrste songen» finnes på ukrainsk (Oksana Smerek, løyve er gitt).
 - Kalender (1.1.2027): feltet «Publiser frå» skjuler en oppføring til datoen, som for artikler.
 - Kalender (1.1.2027): valget «Kvart år på same vekedag i månaden» finner riktig dato for farsdag og morsdag hvert år.
