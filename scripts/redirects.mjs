@@ -45,6 +45,9 @@ const OMDOYPTE = [
   ['/filer/utgivelser/*', '/filer/utgjevingar/:splat'],
   // The poem «Vinter» was renamed «Vinteren» 2 January 2027.
   ['/dikt/vinter', '/dikt/vinteren/'],
+  // Titles corrected to the spelling in «Dikt i samling» (1978).
+  ['/dikt/til-bjornestjerne-bjornson', '/dikt/til-bjornstjerne-bjornson/'],
+  ['/dikt/aslak-fitjeskalle', '/dikt/aslak-fitjaskalle/'],
 ];
 
 /** @param {string} sti */
