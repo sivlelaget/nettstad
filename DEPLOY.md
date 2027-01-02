@@ -134,6 +134,24 @@ eller andre (`verna` i `admin_roller`, handheva i databasen). Etter eit val:
    `select public.fjern_tilgang((select id from auth.users where email = '<e-post>'), 'styreleiar');`
 Difor bør minst to personar ha tilgang til Supabase-prosjektet.
 
+### 9. Kontaktskjema (Netlify Forms)
+
+Netlify tek imot skjemaet på `/sivle-laget/kontakt/` og sender meldinga til post@sivlelaget.no. Det er inkludert i
+Pro-abonnementet (kredittbaserte planar), og krev verken eiga e-postteneste eller nøklar.
+
+**Fyrste gong**
+1. Netlify → prosjektet `sivlelaget` → **Forms** → **Enable form detection**. Verkar frå neste bygging.
+2. Bygg på nytt. **Forms** skal då vise `kontakt` og `kontakt-en`.
+3. **Forms → Submission notifications**: legg til e-postvarsel for alle skjema (any form) til `post@sivlelaget.no`.
+4. Netlify sender ein stadfestingse-post til adressa. Trykk **Confirm** der. Før det kjem det ingen meldingar.
+5. Send ei prøvemelding med ei ekte e-postadresse og heile setningar (elles kan ho hamne i «Spam submissions»).
+
+**Drift**
+- Trykk «Svar» på e-posten: svaret går til den som skreiv. Avsendaren er `formresponses@netlify.com`.
+- Kjem det ikkje noko: sjå i søppelposten, og i **Forms → Spam submissions**.
+- Netlify slettar ikkje meldingar av seg sjølv. Personvernteksten på sida lovar sletting innan **tre månader**, så nokon må
+  gå gjennom **Forms** minst kvar månad og slette gamle meldingar, både «Verified» og «Spam».
+
 ## Redaktørtest
 
 Gjør oppgavene selv, og noter tid og hva som er uklart. T7 og T8 kan gjøres med to nettleservinduer.

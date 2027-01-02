@@ -281,7 +281,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Ikke bruk `set:html`. Eneste unntak: `src/components/seo/JsonLd.astro` (strukturert data), der inndata er et objekt
   serialisert av `serialiser()` i `src/lib/jsonld.ts` med alle `<` escapet, aldri HTML. Markdoc-innhold tegnes av `Markdoc.astro`, som bare slipper gjennom kjente element
   og trygge lenker (http(s), mailto, tel, interne).
-- Ingen skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
+- Kontaktskjemaet (`Kontaktskjema.astro`, `/sivle-laget/kontakt/`, godkjent av brukeren) er vanlig HTML som Netlify Forms tar imot og sender til post@sivlelaget.no.
+  Feltet `email` blir svaradresse. Endres feltene eller lagringen, må personvernteksten (`contact.privacy*` i `ui.ts`) endres i samme PR. Oppsett i `DEPLOY.md` §9.
+- Ingen andre skjema som sender data, ingen innlogging og ingen tredjeparts skript (analyse, chat, widgets) uten godkjenning.
 - Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem. Content-Security-Policy lages ved bygging av
   `scripts/csp.mjs` (`dist/_headers`, hash for inline-skript), foreløpig i rapportmodus (se `DEPLOY.md`).
   Nye inline-skript får hash automatisk; eksterne domener (skript, bilder, iframe) krever endring i policyen.

@@ -1,0 +1,59 @@
+---
+/**
+ * The contact page in both languages (/sivle-laget/kontakt/ and /en/sivle-laget/kontakt/), and the page shown after
+ * a message is sent (takk). The privacy text describes what Netlify stores. Netlify never deletes messages by itself,
+ * so the three months are a promise the society must keep by hand (DEPLOY.md §9).
+ */
+import Base from '../layouts/Base.astro';
+import Kontaktskjema from './Kontaktskjema.astro';
+import { getInnstillingar } from '../lib/content';
+import { gruppeFor, gruppePaa } from '../site.config';
+import { t, localizedPath, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale?: Locale;
+  takk?: boolean;
+}
+const { locale = 'nn', takk = false } = Astro.props;
+const STI = '/sivle-laget/kontakt/';
+const { epost } = await getInnstillingar();
+const gruppe = gruppeFor(STI);
+const tittel = t(locale, takk ? 'contact.thanks' : 'contact.title');
+---
+
+<Base
+  title={tittel}
+  description={t(locale, 'contact.description')}
+  noindex={takk}
+  alternate={takk ? localizedPath(STI, locale === 'en' ? 'nn' : 'en') : undefined}
+>
+  <article class="wrap page page--lesing" data-pagefind-body={!takk && locale === 'nn' ? true : undefined}>
+    <header class="page__head">
+      {gruppe && <p class="meta">{gruppePaa(gruppe, locale)}</p>}
+      <h1>{tittel}</h1>
+      <p class="lede">{t(locale, takk ? 'contact.thanksLede' : 'contact.lede')}</p>
+    </header>
+    {
+      takk ? (
+        <p>
+          <a class="more" href={localizedPath('/', locale)}>{t(locale, 'contact.home')}</a>
+        </p>
+      ) : (
+        <>
+          <Kontaktskjema locale={locale} />
+          <div class="prose">
+            {epost && (
+              <p>
+                {t(locale, 'contact.direct')} <a href={`mailto:${epost}`}>{epost}</a>.
+              </p>
+            )}
+            <h2>{t(locale, 'contact.privacy')}</h2>
+            <p>{t(locale, 'contact.privacyWhat')}</p>
+            <p>{t(locale, 'contact.privacyWhere')}</p>
+            <p>{t(locale, 'contact.privacyHowLong')}</p>
+          </div>
+        </>
+      )
+    }
+  </article>
+</Base>

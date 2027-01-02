@@ -1,15 +1,21 @@
 ---
 /**
  * English pages for all menu links (framework, style guide §10). Until English content exists,
- * the page shows a message and a link to the Norwegian page. Marked noindex.
+ * the page shows a message and a link to the Norwegian page. Marked noindex. Addresses with a file of their own in
+ * src/pages/en are left out.
  */
 import Base from '../../layouts/Base.astro';
 import { alleLenkjer, gruppeFor, gruppePaa, lenkjePaa } from '../../site.config';
 import { t } from '../../i18n/ui';
 
 export async function getStaticPaths() {
+  const eigne = new Set(
+    Object.keys(import.meta.glob('/src/pages/en/**/*.astro'))
+      .filter((f) => !f.includes('['))
+      .map((f) => f.replace(/^\/src\/pages\/en/, '').replace(/(index)?\.astro$/, '').replace(/\/?$/, '/')),
+  );
   return alleLenkjer()
-    .filter((l) => l.href.startsWith('/'))
+    .filter((l) => l.href.startsWith('/') && !eigne.has(l.href))
     .map((l) => ({ params: { side: l.href.replace(/^\/|\/$/g, '') }, props: { lenkje: l } }));
 }
 

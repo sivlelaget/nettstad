@@ -136,6 +136,8 @@ Sist oppdatert: 2. januar 2027.
 - Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
   Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
   Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).
+- Kontaktside (2.1.2027, ønsket av brukeren): `/sivle-laget/kontakt/` (også på engelsk) med skjema som Netlify Forms sender til post@sivlelaget.no.
+  Oppsett hos Netlify: `DEPLOY.md` §9. Ikke testet ennå: at e-posten kommer fram. Sletting innen tre måneder er et forslag som brukeren må bekrefte.
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)
@@ -163,7 +165,7 @@ Sist oppdatert: 2. januar 2027.
 2. Teste videresendingene (`scripts/redirects.mjs`, 182 gamle adresser fra importen) mot listen over gamle URL-er
    fra Styreweb og Google Search Console. Gamle adresser som ikke er tekster eller artikler (forside, om laget o.l.)
    må legges til for hånd, for eksempel i `netlify.toml`.
-3. Ekte sider for resten av menylenkene (Bli medlem, Kontakt, Personvern o.l.). Om laget, Vedtekter, «Per Sivle på 2 minutt»
+3. Ekte sider for resten av menylenkene (Bli medlem, Personvern o.l.). Om laget, Vedtekter, «Per Sivle på 2 minutt»
    og Liv og virke er laget fra det gamle nettstedet. Kapitlene i Liv og virke er EKSEMPELTEKST til teksten kommer.
    Omtalar og minneord: 12 tekster importert; presentasjon og bilde av forfatterne mangler (EKSEMPELTEKST), unntatt
    Einar Skaatan. «Den spontane begravelsestalen» (Hovden) og «Etterskrift» (Fyrde) hadde ingen tekst på det gamle nettstedet.
