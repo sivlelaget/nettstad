@@ -48,6 +48,19 @@ const galleriBilete = (label: string, description = 'Vel frå «Biletgalleri». 
 const altOverstyring = (label = 'Alternativ tekst her (valfri)') =>
   fields.text({ label, description: 'Tomt: teksten frå galleriet. Fyll ut berre om biletet skal skildrast annleis her.' });
 
+/** One group of people in the singleton «Styret og valnemnd». Same fields in every group. */
+const personliste = (label: string, description: string) =>
+  fields.array(
+    fields.object({
+      namn: fields.text({ label: 'Namn', validation: { isRequired: true } }),
+      rolle: fields.text({ label: 'Rolle (valfri)', description: 'Til dømes Styreleiar, Nestleiar eller Kasserar.' }),
+      bilete: galleriBilete('Portrett (valfritt)', 'Vel frå «Biletgalleri». Tomt: initialane vert viste.'),
+      telefon: fields.text({ label: 'Telefon (valfri)', description: 'Vert synleg for alle. Fyll ut berre når personen har sagt ja.' }),
+      epost: fields.text({ label: 'E-post (valfri)', description: 'Vert synleg for alle. Fyll ut berre når personen har sagt ja.' }),
+    }),
+    { label, description, itemLabel: (props) => [props.fields.namn.value || 'Person', props.fields.rolle.value].filter(Boolean).join(', ') },
+  );
+
 /**
  * List of front-page cards (BentoKort.astro) in the singleton «Framsida og nyhende».
  * One definition for every card section, so the fields stay identical. `dome` gives the
@@ -105,6 +118,7 @@ export default config({
     navigation: {
       Innhald: ['artikler', 'tekster', 'forfattarar', 'tema', 'utgivelser', 'tidslinje', 'sider', 'bilete'],
       Framsida: ['heim', 'herobilete', 'sitat', 'minnesmerke', 'kalender', 'opplegg'],
+      'Sivle-laget': ['styret'],
       Oppsett: ['innstillingar'],
     },
   },
@@ -201,6 +215,19 @@ export default config({
         ),
       },
     }),
+    styret: singleton({
+      label: 'Styret og valnemnd',
+      path: 'src/content/styret',
+      format: { data: 'json' },
+      schema: {
+        ingress: rikTekst({ label: 'Ingress (valfri)', description: 'Vert vist under tittelen på /sivle-laget/styret/.' }),
+        styre: personliste('Styre', 'Vert viste i denne rekkjefølgja. Gå gjennom alle fire listene etter kvart årsmøte.'),
+        vara: personliste('Varamedlemmer', 'Rolla kan stå tom.'),
+        revisor: personliste('Revisor', 'Rolla kan stå tom.'),
+        valnemnd: personliste('Valnemnd', 'Rolla kan stå tom.'),
+      },
+    }),
+
     innstillingar: singleton({
       label: 'Innstillingar',
       path: 'src/content/innstillingar',

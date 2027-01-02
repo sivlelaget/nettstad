@@ -187,6 +187,8 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Uavklarte hendingar har «Ikkje vis på nettstaden enno» og grunnen i `merknad`. Ikkje rekna med i bjella.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
+- Styret (`/sivle-laget/styret/`): «Styret og valnemnd» i Keystatic (`src/content/styret.json`, `getStyret()`), fire lister. Telefon og e-post er
+  valfrie og skal berre fyllast ut når personen har sagt ja (repoet er offentleg).
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
   gjentas på samme dato (29. februar blir 28. februar i vanlige år) eller samme ukedag i måneden (farsdag: andre søndag i november, lest fra startdatoen) til «Gjenta til og med år».
 - Toppmenyen er glass (gjennomsiktig bakgrunn, uskarphet, `--shadow-header`) og skjuler seg når man ruller

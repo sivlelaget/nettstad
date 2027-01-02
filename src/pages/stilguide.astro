@@ -465,6 +465,11 @@ const sections = [
       <ul class="forfattarliste">
         <Forfattarpresentasjon namn="Ola Nordmann" presentasjon="EKSEMPELTEKST. Rad i lista, utan bilete." tittel="EKSEMPELTEKST tittel" href="#forfattar-sg" merke="Minneord" />
       </ul>
+      <p>Personliste (styret og valnemnd), med <code>person</code>:</p>
+      <ul class="forfattarliste forfattarliste--personar">
+        <Forfattarpresentasjon namn="Ola Nordmann" person={{ rolle: 'EKSEMPELTEKST rolle' }} />
+        <Forfattarpresentasjon namn="Kari Nordmann" person={{ rolle: 'EKSEMPELTEKST rolle', epost: 'namn@example.org' }} />
+      </ul>
     </section>
 
     <!-- Poem -->

@@ -664,6 +664,26 @@ export const getInnstillingar = eiGong(async () => {
   };
 });
 
+/** Board, deputies, auditor and nomination committee (/sivle-laget/styret/), in editor order. Empty groups are left out. */
+export async function getStyret() {
+  const s = await reader.singletons.styret.read();
+  const kart = await biletgalleri();
+  const gruppe = (id: string, tittel: string, liste: NonNullable<typeof s>['styre'] = []) => ({
+    id,
+    tittel,
+    personar: liste.map((p) => ({ ...p, galleri: velBilete(kart, p.bilete) })),
+  });
+  return {
+    ingress: s?.ingress,
+    grupper: [
+      gruppe('styre', 'Styre', s?.styre),
+      gruppe('vara', 'Varamedlemmer', s?.vara),
+      gruppe('revisor', 'Revisor', s?.revisor),
+      gruppe('valnemnd', 'Valnemnd', s?.valnemnd),
+    ].filter((g) => g.personar.length > 0),
+  };
+}
+
 /** Build date for «Sist oppdatert» in the footer (style guide §6.4). Display logic, not a content date. */
 export const BYGGJEDATO = new Date().toISOString().slice(0, 10);
 

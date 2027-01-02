@@ -33,6 +33,8 @@ Sist oppdatert: 2. januar 2027.
   «Ikkje kontrollert mot kjelde» vises ikkje lenger for lesarar, færre midtprikkar (kalender, bunntekst).
   Åpne forslag fra rapporten: færre kort og eyebrows på framsida, ny rekkefølge så h1 kommer høyere.
 - De fleste menylenker går til midlertidige sider (EKSEMPELTEKST).
+- Styret, vara, revisor og valnemnd (2.1.2027): `/sivle-laget/styret/`, redigert som «Styret og valnemnd» i Keystatic. Namna er frå den gamle nettstaden,
+  med rettingar frå brukaren (Olav Ellingsen er vara, Jarle Løno er i valnemnda). Same namn står òg i tabellen på `/om/`.
 - Digitalt bibliotek (`/dikt/`, desember 2026): A–Å med hopp til forbokstav, temasider og «Første verselinje»,
   erstatter `/Per_Sivle/Bibliotek/`. Tema redigeres i Keystatic (samlinga «Tema» + feltet «Tema» på hver tekst).
   Det gamle nettstedet hadde temanavn, men ingen koblinger: koblingene som ligger inne er forslag ut fra titler

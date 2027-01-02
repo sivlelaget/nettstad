@@ -1,0 +1,98 @@
+{
+  "ingress": "",
+  "styre": [
+    {
+      "namn": "Fredrik Galtung",
+      "rolle": "Styreleiar og IKT-ansvarleg",
+      "bilete": "fredrik-galtung",
+      "telefon": "900 82 258",
+      "epost": ""
+    },
+    {
+      "namn": "Arne Gjeraker",
+      "rolle": "Nestleiar",
+      "telefon": "976 22 222",
+      "epost": ""
+    },
+    {
+      "namn": "Ronald Gunnestad",
+      "rolle": "Kasserar",
+      "telefon": "995 01 010",
+      "epost": ""
+    },
+    {
+      "namn": "Wenche Margrethe Selland Galtung",
+      "rolle": "Styremedlem og redaktør for medlemsbladet Gamla-Marta",
+      "bilete": "wenche-margrethe-selland-galtung",
+      "telefon": "480 71 544",
+      "epost": ""
+    },
+    {
+      "namn": "Johan Egdetveit",
+      "rolle": "Styremedlem",
+      "telefon": "917 55 724",
+      "epost": ""
+    },
+    {
+      "namn": "Halvor Folgerø",
+      "rolle": "Styremedlem",
+      "telefon": "924 38 473",
+      "epost": ""
+    },
+    {
+      "namn": "Torill Nedberge Klevmark",
+      "rolle": "Styremedlem",
+      "telefon": "976 77 107",
+      "epost": ""
+    }
+  ],
+  "vara": [
+    {
+      "namn": "Olav Ellingsen",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    },
+    {
+      "namn": "Klaus Gjukastein",
+      "rolle": "",
+      "telefon": "908 53 859",
+      "epost": ""
+    },
+    {
+      "namn": "Merete Sejersted Bødtker",
+      "rolle": "",
+      "telefon": "913 20 537",
+      "epost": ""
+    }
+  ],
+  "revisor": [
+    {
+      "namn": "Tone Charlotte Brekke",
+      "rolle": "",
+      "telefon": "977 69 265",
+      "epost": ""
+    }
+  ],
+  "valnemnd": [
+    {
+      "namn": "Leif Inge Underdal",
+      "rolle": "",
+      "bilete": "leif-inge-underdal",
+      "telefon": "951 37 403",
+      "epost": ""
+    },
+    {
+      "namn": "Anne Elisabeth Vinje",
+      "rolle": "",
+      "telefon": "474 16 828",
+      "epost": ""
+    },
+    {
+      "namn": "Jarle Løno",
+      "rolle": "",
+      "telefon": "",
+      "epost": ""
+    }
+  ]
+}
