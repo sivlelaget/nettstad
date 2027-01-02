@@ -153,6 +153,7 @@ Ta bort eit punkt når det er avgjort. Tekniske punkt og domenebytet står i `do
 | «Torvslaget i Drammen» | Står som Per Sivle, men er nr. 36 i J. P. Dahl, «En ring lyriske digte» (1885), s. 60. Trykket frå 1881 er signert «S.» | Brukaren avgjer |
 | «Aanden i Drammen» | Omstridd: Syn og segn 1922 seier Sivle, Fremtiden 16.5.1923 (s. 2) seier bokhaldar Martinius Olsen. Treng ein merknad | Brukaren avgjer |
 | «Til Norges Kvinder», framføringa i 1902 | Artikkelen «Medan far kjem heim til jul» seier at Sivle sjølv framførte diktet i Drammen 17.5.1902. Buskeruds Blad 22.5.1902 (s. 2) seier at han var på besøk i Kristiania den dagen. Beretninga frå 1906 seier berre at han skreiv songen | Brukaren: kjelde, eller endre setninga |
+| Tidslinja (PR 115) | Korrektur av dei nynorske tekstane | Brukaren |
 | «Per Sivle på 2 minutt» | Korrektur av den nynorske teksten | Brukaren |
 | Engelske tekstar på framsida | Korrektur; dei er framlegg | Brukaren |
 | Nye artiklar på den gamle nettstaden | Samanlikne listene rett før domenebytet | Utviklar |
@@ -164,6 +165,7 @@ Ta bort eit punkt når det er avgjort. Tekniske punkt og domenebytet står i `do
 | Punkt | Kva som manglar |
 |---|---|
 | Kjelder til dei andre ekstra dikta i «Lause dikt» | Prenta kjelder er funne for ni av elleve (ikkje i «Dikt i samling»); skal leggjast inn på tekstane. Skrivemåten i «Til Norges Kvinder», «Velkomsthilsen» og «I Bergen – I Drammen» avvik frå prenta |
+| Tidslinja: uavklarte hendingar (dei åtte fyrste er skjulte på nettstaden) | 1) Fyrste prenta dikt: Vossingen 1872 (Norsk biografisk leksikon) eller «Den fyrste songen» 1877 (Vossestrand Sogelag). 2) Landbruksskulen i Sandnes 1875: berre ein blogg som kjelde. 3) «Thord Folesson»: ferdig i København 1884 eller send heim 1885. 4) Fråhaldsmøtet på Elverum 1897: berre ein blogg som kjelde. 5) Året for Sivle-varden på Nordhue (berre «før 1936»). 6) Sendeår for «Per Sivle – eit liv i strid» på NRK (2007 er ikkje stadfesta). 7) «Sivle-songbok» 2011 er ikkje stadfesta. 8) Filmen «Shelley» 2016: kva tekst av Sivle? 9) «Dan fyrste Songen» i Fedraheimen: 21. eller 24. november 1877 (viser «november 1877») |
 | «Arbeideren i Drammen» og «November-Marsch» | Står i Syn og segn 1922 (s. 168–172) som songar av Sivle («Per Poor», 1882), men manglar i biblioteket |
 | «1889» | 14 linjer er ikkje kontrollerte; Kristianiaposten 3.1.1889 kan avgjere |
 | «Digte» (1879) | Innhaldsliste og lenkje til kjelde |
