@@ -7,28 +7,20 @@
  * address), it is no longer generated here. The page is marked noindex and is not searchable.
  */
 import Base from '../layouts/Base.astro';
-import { alleLenkjer, gruppeFor } from '../site.config';
+import { gruppeFor } from '../site.config';
 import { getSider } from '../lib/content';
+import { sideoversikt } from '../lib/sideoversikt';
 import Lenkjeliste from '../components/Lenkjeliste.astro';
 import SideInnhald from '../components/SideInnhald.astro';
 
 export async function getStaticPaths() {
   const sider = await getSider();
-  // Addresses that already have a real page: every static file in src/pages (dynamic routes with
-  // [..] are skipped) and every «Side» in Keystatic. Derived automatically, so a new page in
-  // src/pages replaces its temporary page without editing this file.
-  const filsider = Object.keys(import.meta.glob('/src/pages/**/*.astro'))
-    .filter((f) => !f.includes('['))
-    .map((f) => f.replace(/^\/src\/pages/, '').replace(/(index)?\.astro$/, ''))
-    .map((f) => (f.endsWith('/') ? f : `${f}/`));
-  const finst = new Set([...filsider, ...sider.map((s) => s.href)]);
+  const { filsider, mellombelse } = await sideoversikt();
   const utanSlug = (href: string) => href.replace(/^\/|\/$/g, '');
   const ekte = sider
     .filter((s) => s.href !== `/${s.slug}/` && !filsider.includes(s.href))
     .map((s) => ({ params: { side: utanSlug(s.href) }, props: { side: s, label: s.title, href: s.href } }));
-  const mellombels = alleLenkjer()
-    .filter((l) => l.href.startsWith('/') && !finst.has(l.href))
-    .map((l) => ({ params: { side: utanSlug(l.href) }, props: { side: undefined, label: l.label, href: l.href } }));
+  const mellombels = mellombelse.map((l) => ({ params: { side: utanSlug(l.href) }, props: { side: undefined, label: l.label, href: l.href } }));
   return [...ekte, ...mellombels];
 }
 

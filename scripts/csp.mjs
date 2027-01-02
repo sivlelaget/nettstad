@@ -54,7 +54,8 @@ const policy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // Supabase: sign-in and data on the board's page (/admin/). No other page contacts it.
+  "connect-src 'self' https://rrdzzryeciyeewxvzzcq.supabase.co",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

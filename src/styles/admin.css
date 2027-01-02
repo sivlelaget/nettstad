@@ -1,0 +1,217 @@
+/* The board's overview (/admin/). Loaded only there. Tokens only; charts use one colour (one series each). */
+.admin section {
+  margin-block: var(--space-7);
+}
+.admin [hidden] {
+  display: none !important;
+}
+.admin h2,
+.admin h3 {
+  scroll-margin-top: calc(var(--header-h) + var(--space-5));
+}
+.admin h3 {
+  margin: var(--space-6) 0 var(--space-3);
+}
+.admin__melding:empty {
+  display: none;
+}
+.admin__melding,
+.admin__varsel {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface-alt);
+}
+.admin__nav,
+.admin__filter,
+.admin__knappar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+.admin__knappar {
+  gap: var(--space-2);
+}
+.admin__filter {
+  margin-block: var(--space-4);
+}
+.admin__filter p {
+  margin: 0;
+}
+.admin__skjema {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 28rem;
+}
+.admin__skjema .btn {
+  justify-self: start;
+}
+.admin__skjema label {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+.admin :is(input, select, textarea) {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.admin__knappar select {
+  width: auto;
+}
+.admin__filter select {
+  width: auto;
+  margin-left: var(--space-2);
+}
+.admin__dialog {
+  width: min(36rem, calc(100vw - 2 * var(--gutter)));
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.admin__dialog .admin__skjema {
+  max-width: none;
+}
+.admin__dialog h2 {
+  margin: 0;
+}
+.admin__fliser {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+.admin__flis {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.admin__flis dt {
+  font-size: var(--fs-small);
+  color: var(--color-text-muted);
+}
+.admin__flis dd {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+.admin__diagram {
+  margin: var(--space-6) 0;
+}
+.admin__diagram figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+  margin-bottom: var(--space-2);
+}
+.admin__avlesing,
+.admin__akse {
+  margin: 0;
+}
+.admin__soyler {
+  display: flex;
+  height: 10rem;
+  border-bottom: 1px solid var(--color-border);
+}
+/* The whole column is the hover target; the 1px padding on each side gives a 2px gap between bars. */
+.admin__soyle {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: 1px;
+}
+.admin__soyle:hover {
+  background: var(--color-surface-alt);
+}
+.admin__soyle > span {
+  width: 100%;
+  max-width: 1.5rem;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-accent);
+}
+.admin__akse {
+  display: flex;
+  justify-content: space-between;
+}
+.admin__to {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0 var(--space-7);
+}
+.admin__rader,
+.admin__liste,
+.admin__lenkjer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.admin__rader li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.admin__strek {
+  grid-column: 1 / -1;
+}
+.admin__strek > span {
+  display: block;
+  height: 8px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-accent);
+}
+.admin__tal,
+.admin .tabell td {
+  font-variant-numeric: tabular-nums;
+}
+.admin__liste li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.admin__liste li > div:first-child {
+  flex: 1 1 24rem;
+  max-width: var(--container-narrow);
+}
+.admin__liste p {
+  margin: 0 0 var(--space-1);
+}
+.admin__detalj {
+  white-space: pre-line;
+}
+.admin__lenkjer li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding-block: var(--space-2);
+}
+.admin summary {
+  cursor: pointer;
+  padding-block: var(--space-2);
+}
+.admin__mangel {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+p.admin__mangel {
+  padding-block: var(--space-2);
+}
