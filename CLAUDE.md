@@ -28,6 +28,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, tidslinje, omtalar, sider, biletgalleri |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
+| `src/lib/quiz.ts`, `src/scripts/quiz/` | Sivle-quizane (`/quiz/…`): data med fasit frå innhaldet, og spela |
 | `src/lib/tidslinje.ts` | Kategoriar og periodar på tidslinja |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
@@ -89,7 +90,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
 7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`), delinga (`src/scripts/deling.ts`) og styresida `/admin/` (`src/scripts/admin.ts`, lastes bare der). Øvrige unntak er listet i
+   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`), delinga (`src/scripts/deling.ts`) quizane (`src/scripts/quiz/`, bare på `/quiz/…`) og styresida `/admin/` (`src/scripts/admin.ts`, lastes bare der). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -185,6 +186,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   alle hendingane på `/per-sivle/tidslinje/` (`Tidshending.astro`, periodar og kategoriar i `src/lib/tidslinje.ts`). Ingen JavaScript: pilene er CSS `::scroll-button`
   (berre i nokre nettlesarar, elles rullefelt) og filteret er radioknappar med `:has()`. Ny kategori treng òg ei linje i `global.css` («tidsside»).
   Uavklarte hendingar har «Ikkje vis på nettstaden enno» og grunnen i `merknad`. Ikkje rekna med i bjella.
+- Sivle-quiz (`/quiz/…`, tre sider, `Quizside.astro`): fasiten kjem frå innhaldet, aldri frå koden. «Forfattarskap» brukar originalutgåver av Per Sivle med «Sjanger» (`sjanger`).
+  «Utgjeving og tekstar» brukar lista i singletonen `quiz`, og rett bok er den første teksten stod i (`utgivelser`). «Liv og virke» er samlinga `quizliv` pluss framsidehendingane på tidslinja.
+  Poeng, rekord og merke vert ikkje lagra i nettlesaren. Rett/feil: `--color-rett`/`--color-feil`, alltid med ikon og ord. Endrar du eit årstal eller ei kopling i innhaldet, endrar fasiten seg.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Styret (`/sivle-laget/styret/`): «Styret og valnemnd» i Keystatic (`src/content/styret.json`, `getStyret()`), fire lister. Telefon og e-post er

@@ -1,0 +1,51 @@
+{
+  "tittel": "Fødd i Flåm",
+  "ar": 1857,
+  "samandrag": "Per Sivle vart fødd 6. april 1857 i Flåm. Faren, Eirik Hansson Sivle, var hestehandlar. Mora heitte Susanna Andersdotter Ryum.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kvar vart Per Sivle fødd?",
+      "rett": "Flåm",
+      "feil": [
+        "Vossevangen",
+        "Bergen",
+        "Sogndal"
+      ],
+      "forklaring": "Han vart fødd i Flåm, men det er Voss og Stalheim han oftast blir knytt til. Det var der han voks opp."
+    },
+    {
+      "niva": "1",
+      "sporsmal": "Kva dreiv faren til Sivle med?",
+      "rett": "Han handla med hestar og krøter",
+      "feil": [
+        "Han var prest",
+        "Han var fiskar",
+        "Han var lærar"
+      ],
+      "forklaring": "Eirik Hansson Sivle var hestehandlar og var ofte på reis."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva dato vart Per Sivle fødd?",
+      "rett": "6. april 1857",
+      "feil": [
+        "17. mai 1857",
+        "6. september 1857",
+        "24. desember 1856"
+      ],
+      "forklaring": "Han vart fødd 6. april 1857. Han døydde òg på den 6. dagen i månaden: 6. september 1904."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva heitte mora til Per Sivle?",
+      "rett": "Susanna Andersdotter Ryum",
+      "feil": [
+        "Wenche von der Lippe Nilsen",
+        "Ingeborg Flåm",
+        "Kari Stalheim"
+      ],
+      "forklaring": "Susanna Andersdotter Ryum. Dottera til Per og Wenche fekk òg namnet Susanna."
+    }
+  ]
+}

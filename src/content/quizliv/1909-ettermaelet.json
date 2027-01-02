@@ -1,0 +1,51 @@
+{
+  "tittel": "Ettermælet",
+  "ar": 1909,
+  "samandrag": "I 1909 vart Sivlesteinen reist på toppen av Stalheimskleiva, og «Skrifter» tok til å koma ut, i tre band (1909–10). Komponistar som Geirr Tveitt har sett tone til dikta hans.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva er oppkalla etter Sivle fleire stader i Noreg?",
+      "rett": "Vegar",
+      "feil": [
+        "Flyplassar",
+        "Fotballag",
+        "Togstasjonar"
+      ],
+      "forklaring": "Det finst vegar med namnet hans fleire stader i landet."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kvar vart Sivlesteinen reist i 1909?",
+      "rett": "På toppen av Stalheimskleiva",
+      "feil": [
+        "På Stiklestad",
+        "Ved Stortinget",
+        "Ved kyrkja i Sogndal"
+      ],
+      "forklaring": "Steinen står på Stalheim, nær Brekke-garden der han voks opp. Anders Hovden avduka han."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kor mange band kom «Skrifter» ut i (1909–10)?",
+      "rett": "Tre",
+      "feil": [
+        "Eitt",
+        "Seks",
+        "Tolv"
+      ],
+      "forklaring": "Samleutgåva kom i tre band etter at han var død."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva komponist skreiv «Sju Sivle-songar»?",
+      "rett": "Geirr Tveitt",
+      "feil": [
+        "Edvard Grieg",
+        "Ole Bull",
+        "Arne Nordheim"
+      ],
+      "forklaring": "Verket er for solistar, damekor og orkester, frå 1957."
+    }
+  ]
+}

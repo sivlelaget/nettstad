@@ -1,0 +1,165 @@
+{
+  "lettBoker": [
+    "sogor-ein-bundel",
+    "vossa-stubba",
+    "noreg"
+  ],
+  "middelsBoker": [
+    "sogor-ein-bundel",
+    "vossa-stubba",
+    "noreg",
+    "bersorglis-og-andre-viser",
+    "folk-og-fae",
+    "olavs-kvaede"
+  ],
+  "lappar": [
+    {
+      "tekst": "berre-ein-hund",
+      "hint": "Ein gut, ein engelskmann og hunden hans."
+    },
+    {
+      "tekst": "fante-nils",
+      "hint": "Ein utstøytt fantegut som kjem til bygda ein kald haustdag."
+    },
+    {
+      "tekst": "ein-triskilling",
+      "hint": "Ei soge bygd rundt ein liten skillemynt."
+    },
+    {
+      "tekst": "hjelpelaus",
+      "hint": "Tre par auge som dukkar opp att i minnet til forteljaren."
+    },
+    {
+      "tekst": "han-kolbein-hausa",
+      "hint": "Her møter vi skrønemakaren for fyrste gong."
+    },
+    {
+      "tekst": "vetle-raurn",
+      "hint": "Ein liten hest og ein hestehandel."
+    },
+    {
+      "tekst": "slumpelukko",
+      "hint": "Ein heldig morgon med ei ny øks."
+    },
+    {
+      "tekst": "tord-foleson",
+      "hint": "Merkesmannen på Stiklestad. Merket stend sjølv om mannen fell."
+    },
+    {
+      "tekst": "svolder",
+      "hint": "Olav Tryggvason sitt siste sjøslag."
+    },
+    {
+      "tekst": "harald-haarfagre",
+      "hint": "Kongen som samla Noreg."
+    },
+    {
+      "tekst": "varde",
+      "hint": "Vardane vert tende når fienden kjem."
+    },
+    {
+      "tekst": "dragsmaale-med-hinn-mannen",
+      "hint": "Eit basketak med sjølvaste Fanden."
+    },
+    {
+      "tekst": "kvepsa-bole",
+      "hint": "Eit kvefsebol skapar uro."
+    },
+    {
+      "tekst": "tobaks-svult",
+      "hint": "Når tobakken tek slutt."
+    },
+    {
+      "tekst": "ein-gamal-kjenning",
+      "hint": "Ein kjend skrønemakar dukkar opp att."
+    },
+    {
+      "tekst": "vi-vil-os-et-land",
+      "hint": "Den kjende sjølvstendesongen."
+    },
+    {
+      "tekst": "haust",
+      "hint": "Kvar vart det av alle sumarfuglane?"
+    },
+    {
+      "tekst": "dronning-gyda",
+      "hint": "Kvinna som tende tanken om eit samla Noreg i kong Harald."
+    },
+    {
+      "tekst": "arbeideren",
+      "hint": "Arbeidaren gjennom hundreåra."
+    },
+    {
+      "tekst": "hausen-min",
+      "hint": "Ein tale til sitt eige hovud."
+    },
+    {
+      "tekst": "staven-min",
+      "hint": "Spaserstokken og ein gamal ven frå Drammen."
+    },
+    {
+      "tekst": "eirik-jarl",
+      "hint": "Helten frå Hjørungavåg som seinare stod mot Noreg."
+    },
+    {
+      "tekst": "henrik-wergeland",
+      "hint": "Diktaren på sjukesenga som vil kvede ei vise til."
+    },
+    {
+      "tekst": "prometevs",
+      "hint": "Titanen lenkja til berget."
+    },
+    {
+      "tekst": "olav-kyrre",
+      "hint": "Fredskongen."
+    },
+    {
+      "tekst": "en-fyrstikke",
+      "hint": "Ei einaste fyrstikk kan setje ei verd i brann."
+    },
+    {
+      "tekst": "ivar-aasen-daa-han-doydde",
+      "hint": "Til mannen bak landsmålet, då han døydde."
+    },
+    {
+      "tekst": "snorre",
+      "hint": "Om sogeskrivaren frå Island."
+    },
+    {
+      "tekst": "mors-juleaften",
+      "hint": "Julekvelden til mor."
+    },
+    {
+      "tekst": "frilin",
+      "hint": "Geita til familien."
+    },
+    {
+      "tekst": "en-bjornejaeger",
+      "hint": "Bjørnejegeren Klemmet-Eirik."
+    },
+    {
+      "tekst": "du-dagros",
+      "hint": "Dorte og den kjære kua hennar."
+    },
+    {
+      "tekst": "vesle-marta-og-maanen",
+      "hint": "Ei lita jente og månen."
+    },
+    {
+      "tekst": "ringerik",
+      "hint": "Det fagre Ringerike ved Tyrifjorden."
+    },
+    {
+      "tekst": "aasta",
+      "hint": "Mor til ein konge."
+    },
+    {
+      "tekst": "dale-gudbrand",
+      "hint": "Den heidne høvdingen i Gudbrandsdalen."
+    },
+    {
+      "tekst": "torstein-knarre-smed",
+      "hint": "Mannen som hogg kongen på Stiklestad."
+    }
+  ]
+}

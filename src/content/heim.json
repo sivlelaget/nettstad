@@ -65,17 +65,17 @@
   "quizKort": [
     {
       "merke": "Tidslinje – forfattarskap",
-      "tekst": "EKSEMPELTEKST.",
+      "tekst": "Set bøkene til Per Sivle i rett rekkjefølgje, frå eldst til nyast.",
       "lenkje": "/quiz/tidslinje-forfattarskap/"
     },
     {
       "merke": "Tidslinje – liv og virke",
-      "tekst": "EKSEMPELTEKST.",
+      "tekst": "Gå gjennom livet til diktaren, år for år, med spørsmål på tre nivå.",
       "lenkje": "/quiz/tidslinje-liv-og-virke/"
     },
     {
       "merke": "Utgjeving vs. tekstar",
-      "tekst": "EKSEMPELTEKST.",
+      "tekst": "Legg kvart dikt og kvar forteljing på rett bok.",
       "lenkje": "/quiz/utgjeving-og-tekstar/"
     }
   ],

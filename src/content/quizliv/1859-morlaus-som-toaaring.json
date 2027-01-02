@@ -1,0 +1,40 @@
+{
+  "tittel": "Morlaus som toåring",
+  "ar": 1859,
+  "samandrag": "Hausten 1859 døydde mora. Per voks opp i tre ulike fosterheimar, det meste av tida hos familien Brekke på Brekke-garden ved Stalheim.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kor gammal var Per då mora døydde?",
+      "rett": "Om lag to år",
+      "feil": [
+        "Tolv år",
+        "Han var vaksen",
+        "Ho døydde same dagen han vart fødd"
+      ],
+      "forklaring": "Mora døydde i oktober 1859, då Per var om lag to og eit halvt år gamal."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kvar budde Per Sivle mest i oppveksten etter at mora døydde?",
+      "rett": "På Brekke-garden ved Stalheim",
+      "feil": [
+        "Hos faren i Bergen",
+        "På ein barneheim i Kristiania",
+        "Hos besteforeldra i Flåm"
+      ],
+      "forklaring": "Han budde mest hos familien Brekke ved Stalheim."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "I kor mange fosterheimar budde Per i oppveksten?",
+      "rett": "Tre",
+      "feil": [
+        "Éin",
+        "Fem",
+        "Ingen, han budde hos faren heile tida"
+      ],
+      "forklaring": "Han budde i tre ulike fosterheimar, lengst hos familien Brekke ved Stalheim."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "tittel": "Folkehøgskule i Sogndal",
+  "ar": 1872,
+  "samandrag": "Som 15-åring tok Per til på folkehøgskulen i Sogndal, der Jakob Sverdrup var styrar. Der vart han kjend med målmannen Henrik Krohn.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva slags skule gjekk Sivle på i Sogndal?",
+      "rett": "Folkehøgskule",
+      "feil": [
+        "Presteskule",
+        "Militærskule",
+        "Sjømannsskule"
+      ],
+      "forklaring": "Han gjekk to år på folkehøgskulen til Jakob Sverdrup."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kven vart Sivle kjend med i Sogndal, ein viktig mann i målrørsla?",
+      "rett": "Henrik Krohn",
+      "feil": [
+        "Ivar Aasen",
+        "Arne Garborg",
+        "Aasmund Olavsson Vinje"
+      ],
+      "forklaring": "Henrik Krohn var leiaren for målreisinga på Vestlandet, og synet hans på målspørsmålet tok Per med seg vidare."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kor gammal var Sivle då han tok til på folkehøgskulen i Sogndal?",
+      "rett": "15 år",
+      "feil": [
+        "10 år",
+        "20 år",
+        "25 år"
+      ],
+      "forklaring": "Han var 15 år då han kom til Sogndal hausten 1872."
+    }
+  ]
+}

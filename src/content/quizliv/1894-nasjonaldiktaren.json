@@ -1,0 +1,62 @@
+{
+  "tittel": "Nasjonaldiktaren",
+  "ar": 1894,
+  "samandrag": "I 1894 kom diktsamlinga «Noreg». Same året skreiv Sivle «Vi vil os et Land» til Venstre sin kamp for allmenn røysterett. Christian Sinding sette tone til diktet i 1897.",
+  "sporsmal": [
+    {
+      "niva": "1",
+      "sporsmal": "Kva heitte diktsamlinga Sivle gav ut i 1894?",
+      "rett": "Noreg",
+      "feil": [
+        "Streik",
+        "Sogor",
+        "Digte"
+      ],
+      "forklaring": "«Noreg» har ni nasjonale dikt, mellom dei «Tord Foleson» og «Varde»."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Diktet «Tord Foleson» handlar om ein merkesmann som fell. I kva slag?",
+      "rett": "Slaget på Stiklestad",
+      "feil": [
+        "Slaget i Hafrsfjord",
+        "Slaget ved Kringen",
+        "Slaget ved Svolder"
+      ],
+      "forklaring": "Tord Foleson bar merket til Olav Haraldsson på Stiklestad. Poenget i diktet er at merket står, sjølv om mannen fell."
+    },
+    {
+      "niva": "2",
+      "sporsmal": "Kva kamp var «Vi vil os et Land» skriven for?",
+      "rett": "Kampen for allmenn røysterett",
+      "feil": [
+        "Kampen mot alkohol",
+        "Kampen for kvinners rett til å studere",
+        "Kampen mot jernbanen"
+      ],
+      "forklaring": "Sivle skreiv diktet til Venstre sin kampanje for allmenn røysterett. Seinare vart det ein av dei mest kjende songane i sjølvstendekampen."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva komponist sette tone til «Vi vil os et Land» i 1897?",
+      "rett": "Christian Sinding",
+      "feil": [
+        "Edvard Grieg",
+        "Johan Svendsen",
+        "Rikard Nordraak"
+      ],
+      "forklaring": "Songen vart ein av dei mest kjende i sjølvstendekampen fram mot 1905."
+    },
+    {
+      "niva": "3",
+      "sporsmal": "Kva skjedde med ei strofe frå «Tord Foleson» under andre verdskrigen?",
+      "rett": "Ho vart brukt på ein NS-bauta på Stiklestad",
+      "feil": [
+        "Ho vart prega på ein mynt",
+        "Ho vart brukt på eit frimerke",
+        "Ho vart hoggen inn på Akershus festning"
+      ],
+      "forklaring": "Nasjonal Samling misbrukte diktet på ein bauta på Stiklestad. Sivle hadde då vore død i 40 år."
+    }
+  ]
+}

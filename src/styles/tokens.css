@@ -151,6 +151,14 @@
   --color-ok-bg: color-mix(in srgb, var(--color-feature) 16%, var(--color-surface));
   --color-warn-bg: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
   --color-field-border: var(--color-text-muted);
+  /* Right and wrong answers in the quizzes: green and red in every theme (Natur and Poetisk have no such pair).
+   * Always together with an icon and a word, never colour alone. */
+  --color-rett: #1F6B3A; --color-feil: #A32A22;
+  --color-rett-bg: color-mix(in srgb, var(--color-rett) 12%, var(--color-surface));
+  --color-feil-bg: color-mix(in srgb, var(--color-feil) 12%, var(--color-surface));
+}
+[data-palette][data-mode="dark"] {
+  --color-rett: #7CC48A; --color-feil: #F0958A;
 }
 :root {
   --measure: 65ch;
