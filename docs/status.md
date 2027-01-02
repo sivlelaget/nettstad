@@ -127,8 +127,12 @@ Sist oppdatert: 2. januar 2027.
 - Oversikt for styret (2.1.2027): `/admin/` med personlig innlogging (Supabase), besøksstatistikk, arbeidsliste, status og lenker til administrasjon.
   Roller (brukerens valg): admin, styreleder, redaktør for medlemsbladet, styremedlem, vara, kasserer og revisor; én person kan ha flere.
   Hva hver rolle får gjøre (`DEPLOY.md` §8) er et forslag, unntatt at styreleder også styrer tilgang og at admin- og styrelederrollen bare kan fjernes i Supabase (brukerens valg). Kanban-tavle for arbeidslista er ønsket på sikt; hvert punkt har status og ansvarlig fra før. Oppsett: `DEPLOY.md` §8.
+  Tabellene og arbeidslista ligger i Supabase (2.1.2027).
 - Besøksstatistikk (2.1.2027): egen teller på serveren (`netlify/edge-functions/tel-vising.ts`), uten skript, informasjonskapsler og IP-adresser.
   Bare summer per dag, side og kanal. Starter når `STATISTIKK_NOKKEL` er satt i Netlify.
+- Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
+  Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
+  Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)
@@ -136,7 +140,6 @@ Sist oppdatert: 2. januar 2027.
 | Tema | Alternativer | Merknad |
 |---|---|---|
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
-| Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |
 | Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |

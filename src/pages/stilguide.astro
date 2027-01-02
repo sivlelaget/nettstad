@@ -12,6 +12,7 @@ import Base from '../layouts/Base.astro';
 import { t } from '../i18n/ui';
 import { PALETTES } from '../lib/tema';
 import ArticleCard from '../components/ArticleCard.astro';
+import Deling from '../components/Deling.astro';
 import Poem from '../components/Poem.astro';
 import SearchForm from '../components/SearchForm.astro';
 import Hero from '../components/Hero.astro';
@@ -473,6 +474,13 @@ const sections = [
       <Poem body={posterBody} type="dikt" />
       <p class="meta"><code>type="fortelling"</code> gir vanlige avsnitt (også <code>roman</code> og <code>foredrag</code>)</p>
       <Poem body={prosaBody} type="fortelling" />
+    </section>
+
+    <!-- Sharing -->
+    <section class="sg-section" aria-labelledby="deling-sg">
+      <h2 id="deling-sg">Deling</h2>
+      <p class="meta"><code>src/components/Deling.astro</code> · under biletet i artiklar og etter teksten i dikt og forteljingar. Vanlege lenkjer, ingen skript frå plattformene. «Instagram» lagar eit bilete i fargane til temaet.</p>
+      <Deling tittel="EKSEMPELTEKST. Tittel" merke="Dikt" forfattar="EKSEMPELTEKST Namn" ingress="EKSEMPELTEKST. Kort ingress." />
     </section>
 
     <!-- Section header -->

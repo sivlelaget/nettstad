@@ -89,7 +89,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
 7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`) heroen (`src/scripts/hero.ts`) og styresida `/admin/` (`src/scripts/admin.ts`, lastes bare der). Øvrige unntak er listet i
+   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`), delinga (`src/scripts/deling.ts`) og styresida `/admin/` (`src/scripts/admin.ts`, lastes bare der). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -216,6 +216,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   artikler bruker hovedbildet), ellers månedens herobilde. Sider med `noindex` får ikke canonical og kommer ikke i `sitemap.xml`.
   Strukturert data (JSON-LD, `src/lib/jsonld.ts`): organisasjon og nettsted på framsida, `Article`, dikt/forteljing
   (`CreativeWork`) og `Book` (utgivelser). Bare felt fra innholdet, ingen opplysninger om Per Sivle utenfra.
+- Deling (`Deling.astro`, `src/lib/deling.ts`): under biletet i artiklar, etter teksten i dikt og forteljingar. E-post og Facebook er vanlege lenkjer
+  (verkar utan JavaScript), aldri skript eller teljarar frå plattformene. Delte adresser får `?utm_source=<kanal>` (`KANALAR`, òg brukt av besøksstatistikken; ikkje gje dei nye namn),
+  aldri noko om den som deler. Canonical og `og:url` er utan merket. «Instagram» teiknar eit bilete (canvas, 4:5 og 9:16) i fargane til temaet i nettlesaren til den besøkande:
+  berre tekst, aldri foto (fotokrediteringa er ikkje avklart), og ikkje for omsetjingar (avtalane gjeld nettstaden og prent).
 - Søkeskjema i innhold bruker `SearchForm.astro`. Søket i toppmenyen er eget mønster i `Base.astro`.
 - Logoen vises som maske fylt med `--color-text` (samme farge som teksten i toppmenyen), så den følger temaet.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
