@@ -124,6 +124,12 @@ Sist oppdatert: 2. januar 2027.
   peker på galleriet. Alle 80 mangler alt-tekst og «Foto» (byggeloggen lister dem).
   Trinn 4 (12.12.2026): alle bildefelt (herobilete, omtalar, minnesmerke, arrangement, opplegg, artikler) peker på
   galleriet; gamle felt og editorens innebygde bilde er fjernet. 
+- Oversikt for styret (2.1.2027): `/admin/` med personlig innlogging (Supabase), besøksstatistikk, arbeidsliste, status og lenker til administrasjon.
+  Roller (brukerens valg): admin, styreleder, redaktør for medlemsbladet, styremedlem, vara, kasserer og revisor; én person kan ha flere.
+  Hva hver rolle får gjøre (`DEPLOY.md` §8) er et forslag, unntatt at styreleder også styrer tilgang og at admin- og styrelederrollen bare kan fjernes i Supabase (brukerens valg). Kanban-tavle for arbeidslista er ønsket på sikt; hvert punkt har status og ansvarlig fra før. Oppsett: `DEPLOY.md` §8.
+  Tabellene og arbeidslista ligger i Supabase (2.1.2027).
+- Besøksstatistikk (2.1.2027): egen teller på serveren (`netlify/edge-functions/tel-vising.ts`), uten skript, informasjonskapsler og IP-adresser.
+  Bare summer per dag, side og kanal. Starter når `STATISTIKK_NOKKEL` er satt i Netlify.
 - Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
   Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
   Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).
@@ -133,7 +139,6 @@ Sist oppdatert: 2. januar 2027.
 
 | Tema | Alternativer | Merknad |
 |---|---|---|
-| Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |

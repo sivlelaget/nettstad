@@ -96,6 +96,44 @@ Når prøveperioden har gått utan brot (Keystatic-admin kan krevje unntak), ver
 Inviter en testperson som ikke er teknisk (helst den som faktisk skal redigere) til Keystatic Cloud-teamet.
 Personen skal ikke trenge GitHub-konto.
 
+### 8. Oversikt for styret (`/admin/`) og besøksstatistikk
+
+Sida er for tillitsvalde med eigen konto. Databasen kontrollerer tilgangen ved kvart oppslag (RLS), så ein konto utan
+rolle ser ingenting. Tabellane og reglane står i `supabase/migrations/20270102_admin_dashboard.sql`.
+
+| Rolle | Arbeidslista | Styre tilgang |
+|---|---|---|
+| Administrator, Styreleiar | alt | ja |
+| Redaktør for medlemsbladet | legge til, endre, slette | nei |
+| Styremedlem, Vara | ta oppgåver, endre status, skrive merknader | nei |
+| Kasserar, Revisor | lese | nei |
+
+Éin person kan ha fleire roller. Ny rolle: legg til ei rad i tabellen `admin_roller` (`niva`: `les`, `bidra`, `rediger` eller `admin`).
+
+**Fyrste gong**
+1. Supabase → **Authentication → Sign In / Providers**: slå av «Allow new users to sign up».
+2. **Authentication → Users → Add user → Create new user**: e-post og eit mellombels passord, med «Auto Confirm User» på.
+   Gje passordet vidare på telefon, ikkje på e-post eller i chat.
+3. Den fyrste administratoren, i **SQL Editor**:
+   `select public.gi_tilgang('<e-post>', 'admin', '<namn>');` og det same med `'styreleiar'`.
+4. Logg inn på `/admin/` og byt passord under «Konto». Resten av rollene gjev du der.
+
+**Slå på teljinga**
+1. Supabase → **SQL Editor**: `select private.ny_teljenokkel();` Nøkkelen vert vist éin gong.
+2. Netlify → **Project configuration → Environment variables**: `STATISTIKK_NOKKEL` = nøkkelen, merkt som hemmeleg.
+   `SUPABASE_PUBLISHABLE_KEY` (§5) må òg vere tilgjengeleg for «Functions».
+3. Bygg på nytt. Opne framsida, og sjå at talet på `/admin/` aukar.
+Ny nøkkel: gjer det same på nytt. Den gamle sluttar å verke med ein gong.
+
+**Når nokon går ut av styret:** ta bort rollene på `/admin/`, og slett kontoen i Supabase.
+
+**Ny styreleiar eller administrator:** desse to rollene kan gjevast på `/admin/`, men ikkje takast bort der, verken frå ein sjølv
+eller andre (`verna` i `admin_roller`, handheva i databasen). Etter eit val:
+1. Gje den nye personen rolla på `/admin/`.
+2. Den som eig Supabase-prosjektet, tek bort den gamle i **SQL Editor** (byt ut e-posten, og rolla om det trengst):
+   `select public.fjern_tilgang((select id from auth.users where email = '<e-post>'), 'styreleiar');`
+Difor bør minst to personar ha tilgang til Supabase-prosjektet.
+
 ## Redaktørtest
 
 Gjør oppgavene selv, og noter tid og hva som er uklart. T7 og T8 kan gjøres med to nettleservinduer.

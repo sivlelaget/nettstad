@@ -1,0 +1,144 @@
+---
+/**
+ * Overview for the board: sign-in, visitor statistics, work list, state of the site, links to admin sites, and access.
+ * Not in the menu, noindex. This page holds no data: everything is fetched after sign-in by src/scripts/admin.ts, and
+ * Supabase checks access on every request (supabase/migrations/). See DEPLOY.md §8.
+ */
+import Base from '../../layouts/Base.astro';
+import NyFane from '../../components/NyFane.astro';
+import { ARBEID, PERIODAR, ADMINLENKJER } from '../../lib/admin';
+
+const nokkel = process.env.SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.SUPABASE_PUBLISHABLE_KEY ?? '';
+---
+
+<Base title="Oversikt for styret" description="Innlogging for tillitsvalde i Sivle-laget." noindex>
+  <div class="wrap page admin" id="admin" data-nokkel={nokkel}>
+    <header class="page__head">
+      <h1>Oversikt for styret</h1>
+      <p id="admin-kven" hidden></p>
+    </header>
+    <noscript><p>Denne sida treng JavaScript for innlogging.</p></noscript>
+    <p class="admin__melding" id="admin-melding" role="status"></p>
+
+    <form class="admin__skjema admin__innlogging" id="admin-logginn" hidden>
+      <label>E-post <input type="email" name="epost" autocomplete="username" required /></label>
+      <label>Passord <input type="password" name="passord" autocomplete="current-password" required /></label>
+      <button class="btn" type="submit">Logg inn</button>
+      <p class="meta">Berre for tillitsvalde med tilgang. Kontakt administrator om du har gløymt passordet.</p>
+    </form>
+
+    <div id="admin-innhald" hidden>
+      <nav class="admin__nav" aria-label="Innhald på sida">
+        <a href="#statistikk">Besøk</a>
+        <a href="#arbeidsliste">Arbeidsliste</a>
+        <a href="#status">Status</a>
+        <a href="#lenkjer">Lenkjer</a>
+        <a href="#konto">Konto</a>
+        <button class="btn btn--small btn--outline" type="button" id="admin-loggut">Logg ut</button>
+      </nav>
+
+      <section aria-labelledby="statistikk">
+        <h2 id="statistikk">Besøk</h2>
+        <form class="admin__filter" id="stat-filter">
+          <label>Periode
+            <select name="dagar">
+              {PERIODAR.map((p) => <option value={p.dagar} selected={p.dagar === 30}>{p.namn}</option>)}
+            </select>
+          </label>
+          <p id="stat-side" hidden><span></span> <button class="btn btn--small btn--outline" type="button">Vis alle sidene</button></p>
+        </form>
+        <div id="stat-ut"></div>
+        <details>
+          <summary>Kva tala tyder</summary>
+          <ul>
+            <li><strong>Visingar</strong> er alle gongene ei side er opna. Same person kan telje fleire gonger.</li>
+            <li><strong>Inngangar</strong> er visingar der lesaren kom utanfrå, og ikkje frå ei anna side hjå oss. Det er det næraste vi kjem talet på besøk utan å kjenne att folk.</li>
+            <li><strong>Direkte</strong> er inngangar utan kjend kjelde: adressa er skriven inn, eit bokmerke, eller ein app som ikkje seier kvar lesaren kom frå.</li>
+            <li>Kjende robotar er haldne utanfor. Dine eigne besøk på dei opne sidene tel med.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section aria-labelledby="arbeidsliste">
+        <h2 id="arbeidsliste">Arbeidsliste</h2>
+        <p>Det som må kontrollerast, korrekturlesast eller avgjerast.</p>
+        <form class="admin__filter" id="liste-filter">
+          <label>Vis
+            <select name="vis"><option value="opne">Alt som ikkje er ferdig</option><option value="ferdig">Ferdig</option></select>
+          </label>
+          <label>Type
+            <select name="kategori"><option value="">Alle</option>{Object.entries(ARBEID.kategori).map(([id, n]) => <option value={id}>{n}</option>)}</select>
+          </label>
+          <button class="btn btn--small" type="button" id="liste-ny" hidden>Nytt punkt</button>
+        </form>
+        <div id="liste-ut"></div>
+      </section>
+
+      <section aria-labelledby="status">
+        <h2 id="status">Status på nettstaden</h2>
+        <div id="status-ut"></div>
+      </section>
+
+      <section aria-labelledby="lenkjer">
+        <h2 id="lenkjer">Lenkjer til administrasjon</h2>
+        <p>Kvar teneste har si eiga innlogging.</p>
+        <ul class="admin__lenkjer">
+          {ADMINLENKJER.map((l) => (
+            <li>
+              <a href={l.href} target={l.href.startsWith('/') ? undefined : '_blank'} rel="noopener">{l.namn}{!l.href.startsWith('/') && <NyFane locale="nn" />}</a>
+              <span class="meta">{l.tekst}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="konto">
+        <h2 id="konto">Konto</h2>
+        <form class="admin__skjema" id="konto-passord">
+          <label>Nytt passord (minst 12 teikn) <input type="password" name="passord" autocomplete="new-password" minlength="12" required /></label>
+          <button class="btn btn--small" type="submit">Byt passord</button>
+        </form>
+        <div id="tilgang" hidden>
+          <h3>Kven som har tilgang</h3>
+          <div id="tilgang-ut"></div>
+          <p class="meta">Rollene administrator og styreleiar er faste: dei kan gjevast her, men berre takast bort i Supabase.</p>
+          <form class="admin__skjema" id="tilgang-gi">
+            <p class="meta">Personen må fyrst ha ein konto: Supabase, «Authentication», «Users», «Add user».</p>
+            <label>E-post <input type="email" name="epost" required /></label>
+            <label>Namn (kan stå tomt om personen har ei rolle frå før) <input name="namn" /></label>
+            <label>Rolle <select name="rolle" id="tilgang-rolle"></select></label>
+            <button class="btn btn--small" type="submit">Gje rolla</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <dialog class="admin__dialog" id="punkt-dialog" aria-labelledby="punkt-tittel">
+      <form class="admin__skjema" id="punkt-skjema">
+        <h2 id="punkt-tittel">Punkt i arbeidslista</h2>
+        <label>Kva må gjerast? <input name="tittel" maxlength="200" required /></label>
+        <label>Detaljar <textarea name="detalj" rows="5" maxlength="4000"></textarea></label>
+        {(['status', 'kategori', 'fase'] as const).map((felt) => (
+          <label>{ARBEID.etikett[felt]}
+            <select name={felt}>{Object.entries(ARBEID[felt]).map(([id, n]) => <option value={id}>{n}</option>)}</select>
+          </label>
+        ))}
+        <label>Ansvarleg <input name="ansvar" maxlength="100" /></label>
+        <label>Lenkje (valfri) <input name="lenkje" pattern="(/|https://).*" placeholder="/dikt/… eller https://…" /></label>
+        <p class="admin__melding" id="punkt-melding" role="status"></p>
+        <div class="admin__knappar">
+          <button class="btn btn--small" type="submit">Lagre</button>
+          <button class="btn btn--small btn--outline" type="button" id="punkt-avbryt">Avbryt</button>
+          <button class="btn btn--small btn--outline" type="button" id="punkt-slett">Slett</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/admin';
+</script>
+<style is:global>
+  @import '../../styles/admin.css';
+</style>

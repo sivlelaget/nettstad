@@ -1,7 +1,8 @@
 ---
 /**
  * Cookies and storage. The text is verbatim from style guide §8.1, except the second item (the bell in
- * the header, Varsel.astro), added in December 2026.
+ * the header, Varsel.astro), added in December 2026, and the statistics
+ * and board sign-in sections (January 2027). They must match netlify/edge-functions/tel-vising.ts.
  * The style guide wants the text editable in Keystatic; that can be done later as a «Side».
  */
 import Base from '../layouts/Base.astro';
@@ -34,6 +35,20 @@ import Base from '../layouts/Base.astro';
           </tbody>
         </table>
       </div>
+      <p>
+        Tillitsvalde som loggar inn på styresida, får i tillegg lagra innlogginga (<code>sivle-admin</code>) til dei lukkar fana.
+      </p>
+      <h2>Besøksstatistikk</h2>
+      <p>
+        Vi tel kor mange gonger kvar side vert opna, og kva slags stad lesarane kjem frå, til dømes Facebook eller ein
+        søkemotor. Teljinga skjer på tenaren når sida vert levert. Vi lagrar berre summar per dag: dato, side, kanal og
+        namnet på nettstaden du kom frå. Vi lagrar ikkje IP-adressa di, kva nettlesar du brukar eller noko anna som kan
+        kjenne deg att, og teljinga lagrar ingenting i nettlesaren din.
+      </p>
+      <p>
+        Summane ligg hjå Supabase, og berre tillitsvalde med tilgang kan sjå dei. Lenkjer som er delte frå nettstaden, kan
+        ha eit tillegg som <code>?utm_source=facebook</code>. Det seier kvar lenkja vart delt, ikkje kven som delte ho.
+      </p>
       <p>
         Når du spelar av ein video eller opnar kartet, hentar du innhald frå ein annan teneste (YouTube /
         OpenStreetMap). Det skjer berre når du klikkar, og vi fortel deg det før du gjer det.

@@ -59,6 +59,9 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | `scripts/hent-herobilete.mjs` | Før bygging: herobilder fra Supabase til `src/assets/supabase/` (ikke i Git), uten EXIF/GPS. Krever `SUPABASE_PUBLISHABLE_KEY` (aldri «Secret key»). Se `DEPLOY.md` §5. |
 | `scripts/sitemap.mjs` | `sitemap.xml` og `robots.txt` etter bygging: alle sider med canonical (ikke `noindex`). Uten `URL` bare `robots.txt`. |
 | `scripts/redirects.mjs` | `_redirects` etter bygging: 301 fra «Gammal adresse» (`legacyUrl`, bare sivlelaget.no) på artikler, tekster, omtalar og sider til ny side, bare når siden er bygget. Faste regler for gamle oversiktssider i `FASTE`. Gamle nyhende (`/informasjon/nyheter/vis/?ID=`) via `/artiklar/gammal/<id>`. |
+| `src/pages/admin/`, `src/scripts/admin.ts`, `src/lib/admin.ts` | Oversikt for styret (`/admin/`): innlogging, besøk, arbeidsliste, status, lenker, tilgang. Oppsett i `DEPLOY.md` §8. |
+| `netlify/edge-functions/` | `tel-vising.ts` (besøksstatistikk på serveren) og `admin-data.ts` (krever tilgang til `/admin/data/`) |
+| `supabase/migrations/` | Tabeller og tilgangsregler i Supabase for `/admin/`. Bare struktur, aldri nøkler, navn eller innhold. |
 | `docs/framside.md` | Seksjonene på framsida: faste navn, rekkefølge og hvor innholdet redigeres |
 | `src/components/framside/` | Seksjonskomponentene på framsida |
 | `public/` | Filer som leveres uendret med fast adresse: `favicon.ico`, `apple-touch-icon.png`, og skanna bøker som PDF (`filer/utgjevingar/<slug>/`, feltet «Boka som PDF» på utgivelser) |
@@ -86,7 +89,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
    Legg til felt som valgfrie, eller migrer alle filer i samme endring.
 6. **Ingen nye avhengigheter** uten at brukeren har godkjent det. Foretrekk ren CSS og Astro-komponenter.
 7. **Null JavaScript til besøkende** som standard. Unntak: søkesiden, temavelgeren, menyen (nedtrekk og
-   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`) og delinga (`src/scripts/deling.ts`). Øvrige unntak er listet i
+   hamburgermeny, `src/scripts/meny.ts`), telleren på bjella (`Varsel.astro`), heroen (`src/scripts/hero.ts`), delinga (`src/scripts/deling.ts`) og styresida `/admin/` (`src/scripts/admin.ts`, lastes bare der). Øvrige unntak er listet i
    stilguiden §0. Alt skal fungere uten JavaScript (da gjelder Klassisk + systemets lys/mørk).
 8. **Farger bare via semantiske tokens** (`var(--color-*)`). Ingen fargekoder utenfor `tokens.css`.
    Stilguidesiden viser avvik under «Avvik å rydde».
@@ -222,7 +225,7 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Knappen for fargetema viser et RGB-ikon (tre sirkler, `--icon-rgb-*`), uansett antall tema.
 - Temavelgeren (`ThemeSwitcher.astro`) lagrer bare etter et aktivt valg, aldri standardverdier,
   og bare i nøkkelen `sivle-tema`. Ingen informasjonskapsler. Den eneste andre nøkkelen er `sivle-sett`
-  (bjella). Ny lagring skal også inn i tabellen på `/informasjonskapslar/`.
+  (bjella), og `sivle-admin` i `sessionStorage` (innlogging på `/admin/`). Ny lagring skal også inn i tabellen på `/informasjonskapslar/`.
 
 ## Bilder
 
@@ -280,6 +283,11 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Sikkerhetshoder ligger i `netlify.toml`. Ikke svekk dem. Content-Security-Policy lages ved bygging av
   `scripts/csp.mjs` (`dist/_headers`, hash for inline-skript), foreløpig i rapportmodus (se `DEPLOY.md`).
   Nye inline-skript får hash automatisk; eksterne domener (skript, bilder, iframe) krever endring i policyen.
+- `/admin/`: tilgangen håndheves i Supabase (RLS og `private.niva()`), aldri bare i nettsiden. Ny tabell skal ha RLS. Repoet er offentlig:
+  legg aldri noe fortrolig i `status.json.ts` eller i Git. Tekst fra databasen settes inn som tekst, aldri som HTML.
+  Roller er rader i `admin_roller`; én person kan ha flere.
+- Besøksstatistikken lagrer bare summer (dag, side, kanal, nettstedet leseren kom fra). Aldri IP-adresse, nettleser, klokkeslett eller `fbclid`.
+  Endres det som lagres, må `/informasjonskapslar/` endres i samme PR.
 - Pakkeoppdateringer kommer som Dependabot-PR og flettes bare når «Verifiser» er grønn.
 
 ## Språk
