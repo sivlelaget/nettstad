@@ -124,6 +124,9 @@ Sist oppdatert: 2. januar 2027.
   peker på galleriet. Alle 80 mangler alt-tekst og «Foto» (byggeloggen lister dem).
   Trinn 4 (12.12.2026): alle bildefelt (herobilete, omtalar, minnesmerke, arrangement, opplegg, artikler) peker på
   galleriet; gamle felt og editorens innebygde bilde er fjernet. 
+- Deling (2.1.2027, ønsket av brukeren): artikler, dikt og forteljinger har knapper for e-post, Facebook, Instagram og kopiering av lenke (`Deling.astro`).
+  Delte lenker er merket med kanal (`utm_source`) til besøksstatistikken. Instagram: ferdig bilde til innlegg eller story, siden Instagram ikke har delingslenke for nettsteder.
+  Ikke testet ennå: forhåndsvisning på Facebook (nettstedet er passordbeskyttet) og deling av bildet fra en ekte telefon. «Omtalar og minneord» har ikke deling (løyve mangler for flere tekster).
 - Mål: nettstedet klart til offentliggjøring tidlig i januar 2027, på `www.sivlelaget.no`.
 
 ## Åpne avgjørelser (brukeren bestemmer)
@@ -132,7 +135,6 @@ Sist oppdatert: 2. januar 2027.
 |---|---|---|
 | Besøksstatistikk | Netlify Analytics (serverlogger, ingen tid på side) · Umami/Plausible (tid på side, ferdig dashbord, skript må godkjennes) · egen teller med eget dashbord (nytt JS-unntak) | Google Analytics er frarådet: informasjonskapsler krever samtykke etter ekomloven 2025 |
 | Nyhetsbrev | Brevo, via påmeldingsside hos Brevo (ingen skjema på nettstedet) | Krever databehandleravtale og dobbel bekreftelse |
-| Delingslenker på artikler og dikt | Vanlige delingsadresser (Facebook, LinkedIn), uten skript | Ikke startet |
 | Beskyttelse av `main` | Kan nå settes opp gratis (repoet er offentlig) | Anbefalt: krav om PR og grønn «Verifiser» |
 | Hurtigsøk i søkepanelet | Brukerens eksempler (nå) · de mest brukte søkene fra Google Search Console | Krever tilgang til Search Console |
 | Chatbot over forfatterskapet | Senere, når forfatterskapet er importert og kontrollert | Krever serverfunksjon og språkmodell; bryter med «null JS» og «ingen tredjepart» |
