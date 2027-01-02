@@ -1,0 +1,23 @@
+---
+/** Section «tidslinje»: the events marked «Vis på framsida» in Keystatic, on a horizontal timeline. Links to the full page. */
+import Band from '../Band.astro';
+import Tidsband from '../Tidsband.astro';
+import { getTidslinje } from '../../lib/content';
+
+const side = '/per-sivle/tidslinje/';
+const punkt = (await getTidslinje())
+  .filter((h) => h.framside)
+  .map(({ slug, ar, dato, tittel, tekst }) => ({ ar, dato, tittel, tekst, href: `${side}#${slug}` }));
+---
+
+{
+  punkt.length > 0 && (
+    <Band labelledby="h-tidslinje" namn="tidslinje">
+      <div class="section__head">
+        <h2 id="h-tidslinje">Livet på ei tidslinje</h2>
+        <a href={side}>Opne heile tidslinja</a>
+      </div>
+      <Tidsband labelledby="h-tidslinje" punkt={punkt} />
+    </Band>
+  )
+}

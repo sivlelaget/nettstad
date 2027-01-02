@@ -1,0 +1,23 @@
+{
+  "tittel": "Redaktør i Kristianiaposten",
+  "ar": 1887,
+  "kategori": "liv",
+  "tekst": "Avisa støtta Johan Sverdrup og dei moderate i Venstre. Sivle styrte ho til 1891.",
+  "stad": "Kristiania",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    }
+  ],
+  "kontrollert": false
+}

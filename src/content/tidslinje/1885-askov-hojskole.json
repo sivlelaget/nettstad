@@ -1,0 +1,24 @@
+{
+  "tittel": "Til Askov Højskole i Danmark",
+  "ar": 1885,
+  "kategori": "liv",
+  "tekst": "Der møtte han Wenche von der Lippe Nilsen frå Bergen, som vart kona hans.",
+  "stad": "Askov, Danmark",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Sogelaget skriv at han reiste til Danmark i 1884 og var på Askov frå 1885."
+}

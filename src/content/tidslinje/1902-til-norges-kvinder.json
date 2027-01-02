@@ -1,0 +1,25 @@
+{
+  "tittel": "«Til Norges Kvinder»",
+  "ar": 1902,
+  "dato": "17. mai",
+  "manad": 5,
+  "dag": 17,
+  "kategori": "utgjeving",
+  "tekst": "Songen stod i songheftet til pinsekveldsfesten i Drammens Kvindesagsforening.",
+  "stad": "Drammen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "til-norges-kvinder"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/utgjevingar/",
+      "namn": "Sivle-laget: Bibliografi"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Ventar på Fredrik si kjelde om framføringa (sjå open detalj om «Til Norges Kvinder»)."
+}

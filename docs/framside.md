@@ -18,7 +18,7 @@ Nummeret er berre rekkjefølgja i dag og endrar seg når seksjonar vert flytta. 
 | 2 | `aktuelt` | Nytt frå Sivle-laget | Artikler (dei fire nyaste, den første stor), Framsida og nyhende («festaArtiklar»: inntil to festa først, med valfri sluttdato), Kalender | `framside/Aktuelt.astro` |
 | 3 | `oppdag` | Oppdag diktaren og nasjonalskalden | Framsida og nyhende («oppdagKort»: korta til høgre, merke «170 år») | `framside/OppdagSivle.astro` |
 | 4 | `sitat` | Vekas sitat | Sitat (Vekas sitat) | `framside/VekasSitat.astro` |
-| 5 | `tidslinje` | Livet på ei tidslinje | (plasshaldar til tidslinja finst) | `index.astro` |
+| 5 | `tidslinje` | Livet på ei tidslinje | Tidslinje («Vis på framsida», 10–15 hovudpunkt) | `framside/Tidslinje.astro` |
 | 6 | `forfattarskap` | Utforsk forfattarskapet | Framsida og nyhende («forfattarskapKort», fest Månadens dikt), Dikt og forteljingar («Med i utvalet») | `framside/Forfattarskap.astro` |
 | 7 | `stader` | Stader å besøkje | Minnesmerke og stader («Vis på framsida», rekkjefølgje) | `framside/Stader.astro` |
 | 8 | `skular` | UnderVis med Per Sivle | Framsida og nyhende, Undervisningsopplegg | `framside/Skular.astro` |

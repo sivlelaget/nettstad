@@ -1,0 +1,26 @@
+{
+  "tittel": "Per Sivle døyr, 47 år gamal",
+  "ar": 1904,
+  "dato": "6. september",
+  "manad": 9,
+  "dag": 6,
+  "kategori": "liv",
+  "tekst": "Han tok sitt eige liv. Den 10. september vart han gravlagd i Drammen, på det som i dag heiter Strømsgodset kirkegård.",
+  "stad": "Kristiania",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false
+}

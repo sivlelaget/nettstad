@@ -25,9 +25,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 | Sted | Innhold |
 |---|---|
 | `src/site.config.ts` | Navn, beskrivelse, standardspråk, **menyen** (toppmeny, nedtrekk, bunntekst, juridisk rad) |
-| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, omtalar, sider, biletgalleri |
+| `keystatic.config.ts` | Innholdsmodellen: artikler, tekster, forfattarar, tema, utgivelser, tidslinje, omtalar, sider, biletgalleri |
 | `src/lib/content.ts` | Henting av innhold, språkformer, datoformat, bilder, Markdoc-tre |
 | `src/lib/bibliotek.ts` | Digitalt bibliotek: forbokstav, sortering (nb, «aa» = «å»), tema, første verselinje |
+| `src/lib/tidslinje.ts` | Kategoriar og periodar på tidslinja |
 | `src/lib/manader.ts` | Månadsnamn (delt av Keystatic, framsida og kalenderen) |
 | `src/lib/gjentaking.ts` | Datoar for årlege aktivitetar: same dato, eller same vekedag i månaden (farsdag, morsdag) |
 | `src/lib/blokker.ts` | Blokkene i Keystatic-editoren (Tekst med bilete, Album, Sitat med kjelde, Kolonnar) |
@@ -177,6 +178,10 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
   Tomt forfattarfelt = Per Sivle. Feltet `gruppe` skil ut «Per Sivle: utgjevne etter 1904» og «Om Per Sivle» (biografiar); tomme grupper vert ikkje viste.
   Innhaldet er koplinga frå kvar tekst (`utgivelser`) pluss titlar som manglar i biblioteket (`innhaldUtanTekst`). Bøker utan innhald viser ikkje noko tal.
   Typen `samling` er ikkje ei trykt bok («Lause dikt (1877 - 1904)»: dikt som ikkje står i bøkene, utan omsetjingar). Nytt dikt som ikkje står i ei bok: kople det dit. «Lenkje til kjelde» (`kjeldeUrl`, til dømes nb.no) vert vist på sida til boka.
+- Tidslinje (samlinga «Tidslinje», `getTidslinje()`): hovudpunkta med «Vis på framsida» står vassrett i seksjonen `tidslinje` (`Tidsband.astro`, òg på mobil),
+  alle hendingane på `/per-sivle/tidslinje/` (`Tidshending.astro`, periodar og kategoriar i `src/lib/tidslinje.ts`). Ingen JavaScript: pilene er CSS `::scroll-button`
+  (berre i nokre nettlesarar, elles rullefelt) og filteret er radioknappar med `:has()`. Ny kategori treng òg ei linje i `global.css` («tidsside»).
+  Uavklarte hendingar har «Ikkje vis på nettstaden enno» og grunnen i `merknad`. Ikkje rekna med i bjella.
 - Omtalar og minneord (`/per-sivle/omtalar/`): samlinga «Omtalar og minneord» i Keystatic. Kvar tekst har forfattar med
   bilete og kort presentasjon (`Forfattarpresentasjon.astro`, initialar utan bilete), deretter teksten. Shift+Enter gir linjeskift i dikt.
 - Aktivitetskalenderen (`/aktuelt/kalender/`) bygges fra samlingen «Kalender» (nøkkel og mappe `kalender`, tidligere `arrangement`). Årlige aktiviteter
@@ -296,7 +301,6 @@ En oppgave er ikke ferdig før `npm run verify` går uten feil.
 - Redigering i produksjon (Keystatic Cloud) er beskrevet i `DEPLOY.md`.
 - Video-blokk er ikke bygget (krever avgjørelse om innebygging fra YouTube/Vimeo, personvern og sikkerhetshoder).
 - Engelsk innhold, engelsk søkeindeks (søket går til norske treff) og engelske adresser (`/en/cookies` o.l.).
-- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), tidslinja
-  (seksjonen `tidslinje` er plassholder), lydopplesing og «Ny smakebit»-knappen i `forfattarskap`, «Bilete for [månad]»
+- Fra stilguiden er ikke bygget ennå: egne sider bak menylenkene (de fleste er midlertidige), lydopplesing og «Ny smakebit»-knappen i `forfattarskap`, «Bilete for [månad]»
   og lenke til minnesmerke i heroen, fade-up-animasjon. Eksempelinnhold i sitat, minnesmerke, arrangement
   og opplegg er merket EKSEMPELTEKST og skal erstattes av redaktørene.

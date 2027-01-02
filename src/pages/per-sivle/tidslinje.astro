@@ -1,0 +1,61 @@
+---
+/**
+ * The full timeline (style guide §8): every event from Keystatic («Tidslinje»), under a heading for each period.
+ * The category filter is radio buttons and CSS :has() (global.css, «tidsfilter»), so it works without JavaScript.
+ */
+import Base from '../../layouts/Base.astro';
+import Brikkeliste from '../../components/bibliotek/Brikkeliste.astro';
+import Tidshending from '../../components/Tidshending.astro';
+import { getTidslinje } from '../../lib/content';
+import { PERIODAR, periodeFor, TIDSLINJEKATEGORIAR } from '../../lib/tidslinje';
+
+const alle = await getTidslinje();
+const periodar = PERIODAR.map((p) => ({ ...p, hendingar: alle.filter((h) => periodeFor(h.ar).id === p.id) })).filter((p) => p.hendingar.length > 0);
+const val = [
+  { value: 'alle', label: 'Alle', tal: alle.length },
+  ...TIDSLINJEKATEGORIAR.map((k) => ({ ...k, tal: alle.filter((h) => h.kategori === k.value).length })).filter((k) => k.tal > 0),
+];
+---
+
+<Base title="Tidslinje" description="Livet, bøkene og ettermælet til Per Sivle, år for år.">
+  <article class="wrap page tidsside" data-pagefind-body>
+    <header class="page__head">
+      <p class="meta">Per Sivle</p>
+      <h1>Tidslinje</h1>
+      <p class="lede">Livet, bøkene og ettermælet til Per Sivle, år for år.</p>
+    </header>
+
+    <div class="tidsside__val" data-pagefind-ignore>
+      <div>
+        <p class="tidsside__merke" aria-hidden="true">Hopp til periode</p>
+        <Brikkeliste label="Hopp til periode" lenkjer={periodar.map((p) => ({ href: `#${p.id}`, title: p.namn }))} />
+      </div>
+      <fieldset class="tidsfilter">
+        <legend class="tidsside__merke">Vis</legend>
+        {
+          val.map((k) => (
+            <label>
+              <input type="radio" name="kategori" autocomplete="off" value={k.value} checked={k.value === 'alle'} />
+              <span>
+                {k.label} <span class="brikkeliste__tal">{k.tal}</span>
+              </span>
+            </label>
+          ))
+        }
+      </fieldset>
+    </div>
+
+    {
+      periodar.map((p) => (
+        <section class="tidsperiode" aria-labelledby={p.id}>
+          <h2 id={p.id}>{p.namn}</h2>
+          <ol>
+            {p.hendingar.map((h) => (
+              <Tidshending hending={h} />
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </article>
+</Base>

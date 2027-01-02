@@ -1,0 +1,24 @@
+{
+  "tittel": "Foredraget «Nationalt Selvmord»",
+  "ar": 1895,
+  "dato": "9. desember",
+  "manad": 12,
+  "dag": 9,
+  "kategori": "liv",
+  "tekst": "Første gongen Sivle heldt foredraget. Året etter reiste han mykje av landet rundt med det.",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "nationalt-selvmord"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false,
+  "merknad": "Kvar han heldt det første gongen, er ikkje oppgjeve i kjelda."
+}

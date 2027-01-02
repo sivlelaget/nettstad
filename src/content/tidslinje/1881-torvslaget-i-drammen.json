@@ -1,0 +1,28 @@
+{
+  "tittel": "Torvslaget i Drammen",
+  "ar": 1881,
+  "dato": "23. og 24. juni",
+  "manad": 6,
+  "dag": 23,
+  "kategori": "samtid",
+  "tekst": "Ein streik mellom sagbruksarbeidarar enda med at soldatar skaut mot folkemengda. Per Sivle hadde nett flytta til Drammen og var vitne til det. Ti år seinare skreiv han romanen «Streik».",
+  "stad": "Drammen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "torvslaget-i-drammen-23-og-24-juni-1881"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "/per-sivle/omtalar/per-sivle-internasjonalt-nasjonal/",
+      "namn": "Rolf Theil: «Per Sivle – internasjonalt nasjonal»"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false
+}

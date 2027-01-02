@@ -1,0 +1,29 @@
+{
+  "tittel": "Byrjar på folkehøgskulen i Sogndal",
+  "ar": 1872,
+  "dato": "hausten",
+  "manad": 10,
+  "kategori": "liv",
+  "tekst": "Per var 15 år og gjekk to år på skulen til Jakob Sverdrup. Der møtte han målmannen Henrik Krohn.",
+  "stad": "Sogndal",
+  "framside": true,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-internasjonalt-nasjonal/",
+      "namn": "Rolf Theil: «Per Sivle – internasjonalt nasjonal»"
+    }
+  ],
+  "kontrollert": false
+}

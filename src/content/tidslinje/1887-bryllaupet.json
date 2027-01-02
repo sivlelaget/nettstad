@@ -1,0 +1,26 @@
+{
+  "tittel": "Per og Wenche giftar seg",
+  "ar": 1887,
+  "dato": "1. august",
+  "manad": 8,
+  "dag": 1,
+  "kategori": "liv",
+  "tekst": "Ekteskapet varte livet ut, men dei budde åtskilde i mange år.",
+  "stad": "Laksevåg ved Bergen",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivle-sitt-liv/",
+      "namn": "Alfred Fidjestøl: «Per Sivle sitt liv»"
+    }
+  ],
+  "kontrollert": false
+}

@@ -26,6 +26,8 @@ import RikTekst from '../components/RikTekst.astro';
 import Bibliotekliste from '../components/bibliotek/Bibliotekliste.astro';
 import Brikkeliste from '../components/bibliotek/Brikkeliste.astro';
 import Innhaldsliste from '../components/Innhaldsliste.astro';
+import Tidsband from '../components/Tidsband.astro';
+import Tidshending from '../components/Tidshending.astro';
 import Forfattarpresentasjon from '../components/Forfattarpresentasjon.astro';
 import Galleribilete from '../components/Galleribilete.astro';
 import eks1 from '../assets/site/eksempel/eksempelbilde-1.jpg';
@@ -401,6 +403,39 @@ const sections = [
           { tittel: 'Verselinje (EKSEMPELTEKST)', href: '#bibliotek-sg', lang: 'nn', merknad: '«Tittel»' },
         ]}
       />
+    </section>
+
+    <!-- Timeline -->
+    <section class="sg-section" aria-labelledby="tidslinje-sg">
+      <h2 id="tidslinje-sg">Tidslinje</h2>
+      <p class="meta"><code>Tidsband.astro</code> (framsida, vassrett) og <code>Tidshending.astro</code> (heile tidslinja, loddrett)</p>
+      <Tidsband
+        labelledby="tidslinje-sg"
+        punkt={[1, 2, 3, 4, 5, 6].map((n) => ({
+          ar: 1000 * n,
+          dato: n % 2 ? '1. januar' : undefined,
+          tittel: `EKSEMPELTEKST. Hending ${n}`,
+          tekst: 'EKSEMPELTEKST. Kort tekst om hendinga.',
+          href: '#tidslinje-sg',
+        }))}
+      />
+      <div class="tidsperiode">
+        <ol>
+          <Tidshending
+            hending={{
+              slug: 'tidshending-sg',
+              ar: 1000,
+              dato: 'hausten',
+              stad: 'EKSEMPELTEKST',
+              kategori: 'liv',
+              tittel: 'EKSEMPELTEKST. Hending',
+              tekst: 'EKSEMPELTEKST. Kort tekst.',
+              lenkjer: [{ namn: 'EKSEMPELTEKST. Lenkje', href: '#tidslinje-sg', lang: undefined }],
+              kjelder: [{ namn: 'EKSEMPELTEKST. Kjelde', href: undefined }],
+            }}
+          />
+        </ol>
+      </div>
     </section>
 
     <!-- Fact box -->

@@ -1,0 +1,22 @@
+{
+  "tittel": "«Berre ein hund» på NRK",
+  "ar": 1975,
+  "dato": "julaftan",
+  "manad": 12,
+  "dag": 24,
+  "kategori": "kultur",
+  "tekst": "Fjernsynsfilmen vart spela inn på Stalheim.",
+  "stad": "Stalheim",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [
+    {
+      "namn": "Sjå filmen på NRK TV",
+      "url": "https://tv.nrk.no/program/FOLA01000975"
+    }
+  ],
+  "kjelder": [],
+  "kontrollert": false
+}

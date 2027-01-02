@@ -1,0 +1,23 @@
+{
+  "tittel": "Faren, Eirik Hansson Sivle, vert fødd",
+  "ar": 1825,
+  "kategori": "liv",
+  "tekst": "Han var heste- og krøterhandlar.",
+  "stad": "Stalheim",
+  "framside": false,
+  "skjult": false,
+  "tekster": [],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://snl.no/Per_Sivle",
+      "namn": "Store norske leksikon"
+    },
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    }
+  ],
+  "kontrollert": false
+}

@@ -1,0 +1,28 @@
+{
+  "tittel": "Per frir til Wenche",
+  "ar": 1886,
+  "dato": "18. mai",
+  "manad": 5,
+  "dag": 18,
+  "kategori": "liv",
+  "tekst": "Dagen før hadde han tala på 17. mai-festen i København. Ho sa ja, og han skreiv kjærleiksdiktet «Vaar-Von».",
+  "stad": "København og Askov",
+  "framside": false,
+  "skjult": false,
+  "tekster": [
+    "vaar-von"
+  ],
+  "utgivelser": [],
+  "lenkjer": [],
+  "kjelder": [
+    {
+      "url": "https://www.vossestrand.no/tema/merkesmenn/per-sivle-fremste-merkesmannen-pa-vossestrand",
+      "namn": "Vossestrand Sogelag"
+    },
+    {
+      "url": "/per-sivle/omtalar/per-sivles-forfattarskap/",
+      "namn": "Alfred Fidjestøl: «Per Sivles forfattarskap»"
+    }
+  ],
+  "kontrollert": false
+}
